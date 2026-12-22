@@ -48,6 +48,7 @@ export const App: React.FC = () => {
     }
   });
   const [route, setRoute] = useState<Route>(parseHash);
+  const lastListHashRef = React.useRef<string>('');
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -119,15 +120,38 @@ export const App: React.FC = () => {
   };
 
   const navigate = useCallback((hash: string) => {
+    if (!hash.startsWith('/exhibit/')) {
+      lastListHashRef.current = hash;
+    }
     window.location.hash = hash;
     setMobileOpen(false);
   }, []);
 
   const openExhibitById = useCallback((id: string) => {
+    const currentHash = window.location.hash.replace(/^#/, '');
+    if (currentHash && !currentHash.startsWith('/exhibit/')) {
+      lastListHashRef.current = currentHash;
+    }
     navigate(`/exhibit/${encodeURIComponent(id)}`);
   }, [navigate]);
 
-  const handleBackFromExhibit = useCallback(() => {
+  // 详情页内左右滑动/切换上下张时，用 replaceState 替换 URL，绝不污染 history 栈！
+  const replaceExhibitById = useCallback((id: string) => {
+    const nextHash = `#/exhibit/${encodeURIComponent(id)}`;
+    window.history.replaceState(null, '', nextHash);
+    setRoute({ page: 'exhibit', id });
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, []);
+
+  const handleBackFromExhibit = useCallback((fallbackYm?: string) => {
+    if (lastListHashRef.current && !lastListHashRef.current.startsWith('/exhibit/')) {
+      window.location.hash = lastListHashRef.current;
+      return;
+    }
+    if (fallbackYm) {
+      navigate(`/timeline/${fallbackYm}`);
+      return;
+    }
     if (window.history.length > 1) {
       window.history.back();
     } else {
@@ -352,8 +376,12 @@ export const App: React.FC = () => {
               navigate(`/timeline/${ym}`);
             }}
             onOpenEvent={(eid) => navigate(`/events/${eid}`)}
-            onOpenExhibitId={openExhibitById}
-            onRandomNext={handleRandomVisit}
+            onOpenExhibitId={replaceExhibitById}
+            onRandomNext={() => {
+              if (searchIndex.length === 0) return;
+              const pick = searchIndex[Math.floor(Math.random() * searchIndex.length)];
+              replaceExhibitById(pick.id);
+            }}
           />
         )}
 

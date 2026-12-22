@@ -6,6 +6,7 @@ import {
   Columns2,
   Download,
   Link2,
+  Loader2,
   Maximize2,
   Rows3,
   Shuffle,
@@ -25,7 +26,7 @@ interface Props {
   monthCache: Record<string, ExhibitItem[]>;
   onCacheMonth: (ym: string, items: ExhibitItem[]) => void;
   theme: ThemeMode;
-  onBack: () => void;
+  onBack: (fallbackYm?: string) => void;
   onOpenMonth: (ym: string) => void;
   onOpenEvent: (eventId: string) => void;
   onOpenExhibitId: (id: string) => void;
@@ -37,11 +38,45 @@ function inferYmFromId(id: string): string | null {
   return m ? `${m[1]}-${m[2]}` : null;
 }
 
-/**
- * 独立展品详情页（#/exhibit/:id）
- * - 桌面端参照 X（Twitter）媒体详情页：左侧沉浸大图舞台 + 右侧推文式档案信息与评论栏
- * - 手机端参照 Pixiv 手机版：满宽原比例图流 + 左右跟手滑动切图 + 点击纯图全屏查看 + 底部同月相邻推荐
- */
+/** 单个滑动槽位：图片未加载完时显示优雅的「正在加载展品…」占位 */
+const CarouselSlide: React.FC<{
+  item: ExhibitItem | null;
+  config: MuseumConfig;
+  slot: 'prev' | 'current' | 'next';
+  onImageClick?: () => void;
+}> = ({ item, config, slot, onImageClick }) => {
+  const [loaded, setLoaded] = useState(false);
+  const src = item ? resolveAssetUrl(config, item.year, item.fullPath) : '';
+
+  useEffect(() => {
+    setLoaded(false);
+  }, [src]);
+
+  if (!item) {
+    return <div className={`ep-slide ep-slide-${slot} ep-slide-empty`} />;
+  }
+
+  return (
+    <div className={`ep-slide ep-slide-${slot}`}>
+      {!loaded && (
+        <div className="ep-slide-loader" aria-live="polite">
+          <Loader2 size={24} className="ep-spin" />
+          <span>正在加载 {item.catalogNo}…</span>
+        </div>
+      )}
+      <img
+        src={src}
+        alt={getDisplayTitle(item)}
+        className={loaded ? 'is-loaded' : 'is-loading'}
+        draggable={false}
+        onLoad={() => setLoaded(true)}
+        onError={() => setLoaded(true)}
+        onClick={onImageClick}
+      />
+    </div>
+  );
+};
+
 export const ExhibitPage: React.FC<Props> = ({
   exhibitId,
   config,
@@ -67,16 +102,20 @@ export const ExhibitPage: React.FC<Props> = ({
   const [feedback, setFeedback] = useState('');
   const [fullscreen, setFullscreen] = useState(false);
 
-  // Pixiv 式跟手左右滑动状态
-  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
-  const [dragOffset, setDragOffset] = useState(0);
+  // 真三栏衔接滑动状态：prev (-1) | current (0) | next (+1)
+  const stageRef = useRef<HTMLDivElement>(null);
+  const touchStartRef = useRef<{ x: number; y: number; t: number; width: number } | null>(null);
+  const [dragPx, setDragPx] = useState(0);
+  const [animating, setAnimating] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
+  const settleTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     setPageIdx(0);
     setDesktopMode('page');
     setFeedback('');
-    setDragOffset(0);
+    setDragPx(0);
+    setAnimating(false);
     if (!inferredYm) {
       setLoading(false);
       return;
@@ -101,6 +140,12 @@ export const ExhibitPage: React.FC<Props> = ({
       cancelled = true;
     };
   }, [exhibitId, inferredYm, monthCache, onCacheMonth]);
+
+  useEffect(() => {
+    return () => {
+      if (settleTimerRef.current) window.clearTimeout(settleTimerRef.current);
+    };
+  }, []);
 
   const targetItem = useMemo(
     () => monthItems.find((it) => it.id === exhibitId) || null,
@@ -130,35 +175,54 @@ export const ExhibitPage: React.FC<Props> = ({
   const isSeries = seriesItems.length > 1;
   const active = seriesItems[pageIdx] || targetItem;
 
-  const neighborIds = useMemo(() => {
-    if (!targetItem || monthItems.length === 0) return { prev: null, next: null };
+  const neighborItems = useMemo(() => {
+    if (!targetItem || monthItems.length === 0) return { prev: null as ExhibitItem | null, next: null as ExhibitItem | null };
     const idx = monthItems.findIndex((x) => x.id === targetItem.id);
     return {
-      prev: idx > 0 ? monthItems[idx - 1].id : null,
-      next: idx >= 0 && idx < monthItems.length - 1 ? monthItems[idx + 1].id : null,
+      prev: idx > 0 ? monthItems[idx - 1] : null,
+      next: idx >= 0 && idx < monthItems.length - 1 ? monthItems[idx + 1] : null,
     };
   }, [monthItems, targetItem]);
 
-  const goPrev = () => {
-    if (isSeries) {
-      if (pageIdx > 0) setPageIdx((i) => i - 1);
-      else if (neighborIds.prev) onOpenExhibitId(neighborIds.prev);
-    } else if (neighborIds.prev) {
-      onOpenExhibitId(neighborIds.prev);
-    }
+  // 真实相邻的上一张/下一张展品对象（供三栏滑动轨道直接渲染衔接）
+  const prevItem: ExhibitItem | null = isSeries
+    ? pageIdx > 0
+      ? seriesItems[pageIdx - 1]
+      : neighborItems.prev
+    : neighborItems.prev;
+
+  const nextItem: ExhibitItem | null = isSeries
+    ? pageIdx < seriesItems.length - 1
+      ? seriesItems[pageIdx + 1]
+      : neighborItems.next
+    : neighborItems.next;
+
+  const commitPrev = () => {
+    if (isSeries && pageIdx > 0) setPageIdx((i) => i - 1);
+    else if (neighborItems.prev) onOpenExhibitId(neighborItems.prev.id);
   };
 
-  const goNext = () => {
-    if (isSeries) {
-      if (pageIdx < seriesItems.length - 1) setPageIdx((i) => i + 1);
-      else if (neighborIds.next) onOpenExhibitId(neighborIds.next);
-    } else if (neighborIds.next) {
-      onOpenExhibitId(neighborIds.next);
-    }
+  const commitNext = () => {
+    if (isSeries && pageIdx < seriesItems.length - 1) setPageIdx((i) => i + 1);
+    else if (neighborItems.next) onOpenExhibitId(neighborItems.next.id);
   };
 
-  const canPrev = isSeries ? pageIdx > 0 || Boolean(neighborIds.prev) : Boolean(neighborIds.prev);
-  const canNext = isSeries ? pageIdx < seriesItems.length - 1 || Boolean(neighborIds.next) : Boolean(neighborIds.next);
+  // 执行带物理衔接过渡的翻页（滑满 100% 宽度后再静默切换数据并重置轨道）
+  const slideTo = (dir: -1 | 1) => {
+    if (animating) return;
+    if (dir === -1 && !prevItem) return;
+    if (dir === 1 && !nextItem) return;
+    const width = stageRef.current?.clientWidth || window.innerWidth;
+    setAnimating(true);
+    setDragPx(dir === 1 ? -width : width);
+    if (settleTimerRef.current) window.clearTimeout(settleTimerRef.current);
+    settleTimerRef.current = window.setTimeout(() => {
+      setAnimating(false);
+      setDragPx(0);
+      if (dir === 1) commitNext();
+      else commitPrev();
+    }, 240);
+  };
 
   // 键盘左右翻页 + Esc 退出全屏
   useEffect(() => {
@@ -168,17 +232,23 @@ export const ExhibitPage: React.FC<Props> = ({
         setFullscreen(false);
         return;
       }
-      if (e.key === 'ArrowLeft') goPrev();
-      if (e.key === 'ArrowRight') goNext();
+      if (e.key === 'ArrowLeft') slideTo(-1);
+      if (e.key === 'ArrowRight') slideTo(1);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   });
 
-  // Pixiv 式触摸左右滑动（仅在明显横向滑动时接管，不影响竖滑读长图与评论）
+  // 触摸事件：真·三栏紧贴跟手滑动
   const onTouchStart = (e: React.TouchEvent) => {
-    if (e.touches.length !== 1) return;
-    touchStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    if (animating || e.touches.length !== 1) return;
+    const width = (e.currentTarget as HTMLElement).clientWidth || window.innerWidth;
+    touchStartRef.current = {
+      x: e.touches[0].clientX,
+      y: e.touches[0].clientY,
+      t: Date.now(),
+      width,
+    };
     setIsDragging(true);
   };
 
@@ -188,9 +258,9 @@ export const ExhibitPage: React.FC<Props> = ({
     const dx = e.touches[0].clientX - start.x;
     const dy = e.touches[0].clientY - start.y;
     if (Math.abs(dx) > Math.abs(dy) * 1.15) {
-      // 阻尼感：边缘阻力更大
-      const factor = (dx > 0 && !canPrev) || (dx < 0 && !canNext) ? 0.2 : 0.72;
-      setDragOffset(Math.max(-140, Math.min(140, dx * factor)));
+      // 没图的一侧加阻尼
+      const blocked = (dx > 0 && !prevItem) || (dx < 0 && !nextItem);
+      setDragPx(blocked ? dx * 0.22 : dx);
     }
   };
 
@@ -198,14 +268,32 @@ export const ExhibitPage: React.FC<Props> = ({
     const start = touchStartRef.current;
     touchStartRef.current = null;
     setIsDragging(false);
-    setDragOffset(0);
-    if (!start || e.changedTouches.length === 0) return;
+    if (!start || e.changedTouches.length === 0) {
+      setDragPx(0);
+      return;
+    }
     const dx = e.changedTouches[0].clientX - start.x;
     const dy = e.changedTouches[0].clientY - start.y;
-    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
-      if (dx < 0 && canNext) goNext();
-      else if (dx > 0 && canPrev) goPrev();
+    const dt = Math.max(Date.now() - start.t, 1);
+    const speed = Math.abs(dx) / dt; // px/ms
+    const isHorizontal = Math.abs(dx) > Math.abs(dy) * 1.15;
+    const threshold = start.width * 0.18;
+
+    if (isHorizontal && (Math.abs(dx) > threshold || (Math.abs(dx) > 36 && speed > 0.45))) {
+      if (dx < 0 && nextItem) {
+        slideTo(1);
+        return;
+      }
+      if (dx > 0 && prevItem) {
+        slideTo(-1);
+        return;
+      }
     }
+    // 未达阈值：平滑回弹中间槽位
+    setAnimating(true);
+    setDragPx(0);
+    if (settleTimerRef.current) window.clearTimeout(settleTimerRef.current);
+    settleTimerRef.current = window.setTimeout(() => setAnimating(false), 200);
   };
 
   const relatedItems = useMemo(() => {
@@ -226,9 +314,9 @@ export const ExhibitPage: React.FC<Props> = ({
   if (!active || !targetItem) {
     return (
       <main className="container hall-main">
-        <button type="button" className="back-link-btn" onClick={onBack}>
+        <button type="button" className="back-link-btn" onClick={() => onBack(inferredYm || undefined)}>
           <ArrowLeft size={16} />
-          <span>返回</span>
+          <span>返回上一级</span>
         </button>
         <div className="hall-empty">未找到编号为 {exhibitId} 的展品。</div>
       </main>
@@ -242,7 +330,6 @@ export const ExhibitPage: React.FC<Props> = ({
 
   const title = isSeries ? seriesObj?.title || `${seriesItems[0].catalogNo} 连续组图` : getDisplayTitle(active);
   const discussionTerm = isSeries ? `series-${seriesObj?.id || active.seriesId}` : `exhibit-${active.catalogNo}`;
-  const fullImgUrl = resolveAssetUrl(config, active.year, active.fullPath);
 
   const handleExport = async () => {
     setExporting(true);
@@ -272,16 +359,50 @@ export const ExhibitPage: React.FC<Props> = ({
     }
   };
 
-  const imgStyle: React.CSSProperties = {
-    transform: dragOffset ? `translateX(${dragOffset}px)` : undefined,
-    transition: isDragging ? 'none' : 'transform 200ms cubic-bezier(0.22, 1, 0.36, 1)',
+  const trackStyle: React.CSSProperties = {
+    transform: `translate3d(${dragPx}px, 0, 0)`,
+    transition: isDragging ? 'none' : animating ? 'transform 240ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
   };
+
+  // 红圈区块：手机端放在图片上方，桌面端放在右侧 X 推文栏顶部
+  const headerAndNoteBlock = (
+    <div className="ep-head-note-block">
+      <div className="ep-post-head">
+        <SealStamp text={isSeries ? '系列' : active.isTreasure ? '镇' : '藏'} size={36} />
+        <div className="ep-post-head-text">
+          <h1>{title}</h1>
+          <div className="ep-post-meta tabular">
+            <button type="button" className="inline-link-btn" onClick={() => onOpenMonth(active.ym)}>
+              {active.year} 年 {active.month} 月展馆
+            </button>
+            <span>·</span>
+            <span>{active.capturedAt}</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="ep-post-body">
+        {isSeries && seriesObj?.caption && (
+          <p className="dossier-note series-note">系列总注：{seriesObj.caption}</p>
+        )}
+        <p className="ep-caption">
+          {active.caption?.trim() ||
+            '此件电子文物尚未撰写考据注释。如果你是亲历者，欢迎在下方留言簿补充当年背景。'}
+        </p>
+      </div>
+    </div>
+  );
 
   return (
     <div className="exhibit-page">
       <div className="ep-topbar">
         <div className="ep-topbar-left">
-          <button type="button" className="ep-back-btn" onClick={onBack} aria-label="返回上一页">
+          <button
+            type="button"
+            className="ep-back-btn"
+            onClick={() => onBack(active.ym)}
+            aria-label="返回上一级目录"
+          >
             <ArrowLeft size={18} />
             <span>返回</span>
           </button>
@@ -334,32 +455,36 @@ export const ExhibitPage: React.FC<Props> = ({
         </div>
       </div>
 
+      {/* 手机端专属：把标题、日期与注记（红圈部分）放在图片上方 */}
+      <div className="ep-mobile-top-note">{headerAndNoteBlock}</div>
+
       <div className="ep-layout">
         <section className={`ep-media-col ${isSeries && desktopMode === 'strip' ? 'is-strip' : ''}`}>
           {(!isSeries || desktopMode === 'page') && (
-            <div
-              className="ep-stage-desktop"
-              onTouchStart={onTouchStart}
-              onTouchMove={onTouchMove}
-              onTouchEnd={onTouchEnd}
-            >
+            <div className="ep-stage-desktop">
               <button
                 type="button"
                 className="stage-nav-btn stage-prev"
-                disabled={!canPrev}
-                onClick={goPrev}
+                disabled={!prevItem}
+                onClick={() => slideTo(-1)}
                 aria-label={isSeries ? '上一页' : '上一件'}
               >
                 <ChevronLeft size={24} />
               </button>
 
-              <div className="ep-stage-img-wrap">
-                <img
-                  src={fullImgUrl}
-                  alt={title}
-                  style={imgStyle}
-                  onClick={() => setFullscreen(true)}
-                />
+              {/* 真·三栏连续滑动视口：prev | active | next */}
+              <div
+                ref={stageRef}
+                className="ep-carousel-viewport"
+                onTouchStart={onTouchStart}
+                onTouchMove={onTouchMove}
+                onTouchEnd={onTouchEnd}
+              >
+                <div className="ep-carousel-track" style={trackStyle}>
+                  <CarouselSlide slot="prev" item={prevItem} config={config} />
+                  <CarouselSlide slot="current" item={active} config={config} onImageClick={() => setFullscreen(true)} />
+                  <CarouselSlide slot="next" item={nextItem} config={config} />
+                </div>
                 {isSeries && (
                   <span className="ep-page-counter tabular">
                     {pageIdx + 1} / {seriesItems.length}
@@ -370,8 +495,8 @@ export const ExhibitPage: React.FC<Props> = ({
               <button
                 type="button"
                 className="stage-nav-btn stage-next"
-                disabled={!canNext}
-                onClick={goNext}
+                disabled={!nextItem}
+                onClick={() => slideTo(1)}
                 aria-label={isSeries ? '下一页' : '下一件'}
               >
                 <ChevronRight size={24} />
@@ -419,19 +544,18 @@ export const ExhibitPage: React.FC<Props> = ({
             </div>
           )}
 
-          {/* 手机端 Pixiv 滑动提示与底栏翻页 */}
           <div className="ep-swipe-hint">
-            ← 左右滑动切换{isSeries ? '页面' : '展品'} · 点击图片全屏查看 →
+            ← 左右滑动衔接切换{isSeries ? '页面' : '展品'} · 点击图片全屏查看 →
           </div>
           <div className="ep-mobile-pager">
-            <button type="button" className="btn-ghost compact" disabled={!canPrev} onClick={goPrev}>
+            <button type="button" className="btn-ghost compact" disabled={!prevItem} onClick={() => slideTo(-1)}>
               <ChevronLeft size={15} />
               {isSeries && pageIdx > 0 ? '上一页' : '上一件'}
             </button>
             <span className="tabular ep-mobile-pager-text">
               {isSeries ? `${pageIdx + 1} / ${seriesItems.length}` : `#${String(targetItem.order).padStart(3, '0')}`}
             </span>
-            <button type="button" className="btn-ghost compact" disabled={!canNext} onClick={goNext}>
+            <button type="button" className="btn-ghost compact" disabled={!nextItem} onClick={() => slideTo(1)}>
               {isSeries && pageIdx < seriesItems.length - 1 ? '下一页' : '下一件'}
               <ChevronRight size={15} />
             </button>
@@ -439,39 +563,8 @@ export const ExhibitPage: React.FC<Props> = ({
         </section>
 
         <aside className="ep-info-col">
-          <div className="ep-post-head">
-            <SealStamp text={isSeries ? '系列' : active.isTreasure ? '镇' : '藏'} size={36} />
-            <div className="ep-post-head-text">
-              <h1>{title}</h1>
-              <div className="ep-post-meta tabular">
-                <button type="button" className="inline-link-btn" onClick={() => onOpenMonth(active.ym)}>
-                  {active.year} 年 {active.month} 月展馆
-                </button>
-                <span>·</span>
-                <span>{active.capturedAt}</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="ep-post-body">
-            {isSeries && seriesObj?.caption && (
-              <p className="dossier-note series-note">系列总注：{seriesObj.caption}</p>
-            )}
-            <p className="ep-caption">
-              {active.caption?.trim() ||
-                '此件电子文物尚未撰写考据注释。如果你是亲历者，欢迎在下方留言簿补充当年背景。'}
-            </p>
-          </div>
-
-          {linkedEvents.length > 0 && (
-            <div className="ep-tags">
-              {linkedEvents.map((ev) => (
-                <button key={ev.id} type="button" className="kw-btn" onClick={() => onOpenEvent(ev.id)}>
-                  #{ev.title}
-                </button>
-              ))}
-            </div>
-          )}
+          {/* 桌面端专属：X 推文栏顶部标题与注记 */}
+          <div className="ep-desktop-top-note">{headerAndNoteBlock}</div>
 
           <div className="ep-actions">
             <button type="button" className="btn-primary compact" onClick={handleExport} disabled={exporting}>
@@ -489,6 +582,7 @@ export const ExhibitPage: React.FC<Props> = ({
           </div>
           {feedback && <p className="dossier-feedback">{feedback}</p>}
 
+          {/* 文物登记卡（专题标签移入此处，明显可点击变色！） */}
           <section className="ep-dossier-card">
             <h2 className="dossier-subtitle">馆藏文物登记卡</h2>
             <dl className="dossier-table">
@@ -496,6 +590,23 @@ export const ExhibitPage: React.FC<Props> = ({
                 <dt>馆藏编号</dt>
                 <dd className="tabular">{active.catalogNo}</dd>
               </div>
+              {linkedEvents.length > 0 && (
+                <div>
+                  <dt>关联专题</dt>
+                  <dd className="ep-dossier-tags">
+                    {linkedEvents.map((ev) => (
+                      <button
+                        key={ev.id}
+                        type="button"
+                        className="ep-tag-link"
+                        onClick={() => onOpenEvent(ev.id)}
+                      >
+                        #{ev.title} ↗
+                      </button>
+                    ))}
+                  </dd>
+                </div>
+              )}
               <div>
                 <dt>介质形制</dt>
                 <dd>{active.material}</dd>
@@ -548,7 +659,7 @@ export const ExhibitPage: React.FC<Props> = ({
         </aside>
       </div>
 
-      {/* Pixiv 式全屏纯图沉浸预览（同样支持左右滑切换 + 点击退出） */}
+      {/* 全屏沉浸查看（复用真·三栏衔接滑动轨道） */}
       {fullscreen && (
         <div
           className="ep-fullscreen-overlay"
@@ -569,8 +680,12 @@ export const ExhibitPage: React.FC<Props> = ({
           >
             <X size={20} />
           </button>
-          <div className="ep-fs-img-wrap" onClick={() => setFullscreen(false)}>
-            <img src={fullImgUrl} alt={title} style={imgStyle} onClick={(e) => e.stopPropagation()} />
+          <div className="ep-carousel-viewport is-fullscreen" onClick={() => setFullscreen(false)}>
+            <div className="ep-carousel-track" style={trackStyle} onClick={(e) => e.stopPropagation()}>
+              <CarouselSlide slot="prev" item={prevItem} config={config} />
+              <CarouselSlide slot="current" item={active} config={config} onImageClick={() => setFullscreen(false)} />
+              <CarouselSlide slot="next" item={nextItem} config={config} />
+            </div>
           </div>
         </div>
       )}
