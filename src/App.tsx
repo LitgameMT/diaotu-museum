@@ -201,9 +201,8 @@ export const App: React.FC = () => {
 
   return (
     <div className={`app-shell ${isExhibitView ? 'is-exhibit-route' : ''}`}>
-      {!isExhibitView && (
-        <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
-          <div className="header-inner">
+      <header className={`site-header ${scrolled || isExhibitView ? 'is-scrolled' : ''}`}>
+        <div className="header-inner">
             <button type="button" className="brand-btn" onClick={() => navigate('/')}>
               <SealStamp text="弔" size={30} />
               <span className="brand-name">弔图博物馆</span>
@@ -281,13 +280,12 @@ export const App: React.FC = () => {
                   {n.label}
                 </button>
               ))}
-              <a className="mobile-nav-link" href={config.blogUrl} target="_blank" rel="noopener">
-                返回白玖博客
-              </a>
-            </div>
-          )}
-        </header>
-      )}
+            <a className="mobile-nav-link" href={config.blogUrl} target="_blank" rel="noopener">
+              返回白玖博客
+            </a>
+          </div>
+        )}
+      </header>
 
       <div className="page-body">
         {route.page === 'home' && (

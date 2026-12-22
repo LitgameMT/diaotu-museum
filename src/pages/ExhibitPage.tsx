@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ChevronLeft,
@@ -6,8 +6,10 @@ import {
   Columns2,
   Download,
   Link2,
+  Maximize2,
   Rows3,
   Shuffle,
+  X,
 } from 'lucide-react';
 import type { ExhibitItem, ExhibitSeries, HistoricalEvent, MuseumConfig, ThemeMode } from '../types';
 import { formatBytes, getDisplayTitle, loadMonthItems, resolveAssetUrl } from '../lib/data';
@@ -30,7 +32,6 @@ interface Props {
   onRandomNext: () => void;
 }
 
-/** 根据编号如 DT-202401-001 推断月份 YYYY-MM */
 function inferYmFromId(id: string): string | null {
   const m = id.match(/^DT-(\d{4})(\d{2})-/);
   return m ? `${m[1]}-${m[2]}` : null;
@@ -39,7 +40,7 @@ function inferYmFromId(id: string): string | null {
 /**
  * 独立展品详情页（#/exhibit/:id）
  * - 桌面端参照 X（Twitter）媒体详情页：左侧沉浸大图舞台 + 右侧推文式档案信息与评论栏
- * - 手机端参照 Pixiv 手机版：精简顶栏 + 满宽无边框自然比例图流 + 文物信息 + 同月相关展品
+ * - 手机端参照 Pixiv 手机版：满宽原比例图流 + 左右跟手滑动切图 + 点击纯图全屏查看 + 底部同月相邻推荐
  */
 export const ExhibitPage: React.FC<Props> = ({
   exhibitId,
@@ -64,11 +65,18 @@ export const ExhibitPage: React.FC<Props> = ({
   const [desktopMode, setDesktopMode] = useState<'page' | 'strip'>('page');
   const [exporting, setExporting] = useState(false);
   const [feedback, setFeedback] = useState('');
+  const [fullscreen, setFullscreen] = useState(false);
+
+  // Pixiv 式跟手左右滑动状态
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
 
   useEffect(() => {
     setPageIdx(0);
     setDesktopMode('page');
     setFeedback('');
+    setDragOffset(0);
     if (!inferredYm) {
       setLoading(false);
       return;
@@ -122,7 +130,6 @@ export const ExhibitPage: React.FC<Props> = ({
   const isSeries = seriesItems.length > 1;
   const active = seriesItems[pageIdx] || targetItem;
 
-  // 键盘左右翻页（同系列）或切换上下张（单图）
   const neighborIds = useMemo(() => {
     if (!targetItem || monthItems.length === 0) return { prev: null, next: null };
     const idx = monthItems.findIndex((x) => x.id === targetItem.id);
@@ -132,28 +139,80 @@ export const ExhibitPage: React.FC<Props> = ({
     };
   }, [monthItems, targetItem]);
 
+  const goPrev = () => {
+    if (isSeries) {
+      if (pageIdx > 0) setPageIdx((i) => i - 1);
+      else if (neighborIds.prev) onOpenExhibitId(neighborIds.prev);
+    } else if (neighborIds.prev) {
+      onOpenExhibitId(neighborIds.prev);
+    }
+  };
+
+  const goNext = () => {
+    if (isSeries) {
+      if (pageIdx < seriesItems.length - 1) setPageIdx((i) => i + 1);
+      else if (neighborIds.next) onOpenExhibitId(neighborIds.next);
+    } else if (neighborIds.next) {
+      onOpenExhibitId(neighborIds.next);
+    }
+  };
+
+  const canPrev = isSeries ? pageIdx > 0 || Boolean(neighborIds.prev) : Boolean(neighborIds.prev);
+  const canNext = isSeries ? pageIdx < seriesItems.length - 1 || Boolean(neighborIds.next) : Boolean(neighborIds.next);
+
+  // 键盘左右翻页 + Esc 退出全屏
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
-      if (isSeries && desktopMode === 'page') {
-        if (e.key === 'ArrowLeft') setPageIdx((i) => Math.max(0, i - 1));
-        if (e.key === 'ArrowRight') setPageIdx((i) => Math.min(seriesItems.length - 1, i + 1));
-      } else {
-        if (e.key === 'ArrowLeft' && neighborIds.prev) onOpenExhibitId(neighborIds.prev);
-        if (e.key === 'ArrowRight' && neighborIds.next) onOpenExhibitId(neighborIds.next);
+      if (e.key === 'Escape' && fullscreen) {
+        setFullscreen(false);
+        return;
       }
+      if (e.key === 'ArrowLeft') goPrev();
+      if (e.key === 'ArrowRight') goNext();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [isSeries, desktopMode, seriesItems.length, neighborIds, onOpenExhibitId]);
+  });
 
-  // 相关作品（Pixiv 底部同月相邻推荐）
+  // Pixiv 式触摸左右滑动（仅在明显横向滑动时接管，不影响竖滑读长图与评论）
+  const onTouchStart = (e: React.TouchEvent) => {
+    if (e.touches.length !== 1) return;
+    touchStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    setIsDragging(true);
+  };
+
+  const onTouchMove = (e: React.TouchEvent) => {
+    const start = touchStartRef.current;
+    if (!start || e.touches.length !== 1) return;
+    const dx = e.touches[0].clientX - start.x;
+    const dy = e.touches[0].clientY - start.y;
+    if (Math.abs(dx) > Math.abs(dy) * 1.15) {
+      // 阻尼感：边缘阻力更大
+      const factor = (dx > 0 && !canPrev) || (dx < 0 && !canNext) ? 0.2 : 0.72;
+      setDragOffset(Math.max(-140, Math.min(140, dx * factor)));
+    }
+  };
+
+  const onTouchEnd = (e: React.TouchEvent) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    setIsDragging(false);
+    setDragOffset(0);
+    if (!start || e.changedTouches.length === 0) return;
+    const dx = e.changedTouches[0].clientX - start.x;
+    const dy = e.changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+      if (dx < 0 && canNext) goNext();
+      else if (dx > 0 && canPrev) goPrev();
+    }
+  };
+
   const relatedItems = useMemo(() => {
     if (!targetItem || monthItems.length === 0) return [];
     const idx = monthItems.findIndex((x) => x.id === targetItem.id);
     const start = Math.max(0, idx - 4);
-    const slice = monthItems.slice(start, idx + 7).filter((x) => x.id !== targetItem.id);
-    return slice.slice(0, 6);
+    return monthItems.slice(start, idx + 7).filter((x) => x.id !== targetItem.id).slice(0, 6);
   }, [monthItems, targetItem]);
 
   if (loading) {
@@ -183,6 +242,7 @@ export const ExhibitPage: React.FC<Props> = ({
 
   const title = isSeries ? seriesObj?.title || `${seriesItems[0].catalogNo} 连续组图` : getDisplayTitle(active);
   const discussionTerm = isSeries ? `series-${seriesObj?.id || active.seriesId}` : `exhibit-${active.catalogNo}`;
+  const fullImgUrl = resolveAssetUrl(config, active.year, active.fullPath);
 
   const handleExport = async () => {
     setExporting(true);
@@ -212,9 +272,13 @@ export const ExhibitPage: React.FC<Props> = ({
     }
   };
 
+  const imgStyle: React.CSSProperties = {
+    transform: dragOffset ? `translateX(${dragOffset}px)` : undefined,
+    transition: isDragging ? 'none' : 'transform 200ms cubic-bezier(0.22, 1, 0.36, 1)',
+  };
+
   return (
     <div className="exhibit-page">
-      {/* 精简独立页顶栏（手机端贴合 Pixiv 顶部返回栏） */}
       <div className="ep-topbar">
         <div className="ep-topbar-left">
           <button type="button" className="ep-back-btn" onClick={onBack} aria-label="返回上一页">
@@ -249,27 +313,41 @@ export const ExhibitPage: React.FC<Props> = ({
               </button>
             </div>
           )}
-          <button type="button" className="header-icon-btn" onClick={handleCopyLink} title="复制直达链接" aria-label="复制链接">
+          <button
+            type="button"
+            className="header-icon-btn"
+            onClick={() => setFullscreen(true)}
+            title="全屏看原图"
+            aria-label="全屏看原图"
+          >
+            <Maximize2 size={15} />
+          </button>
+          <button
+            type="button"
+            className="header-icon-btn"
+            onClick={handleCopyLink}
+            title="复制直达链接"
+            aria-label="复制链接"
+          >
             <Link2 size={16} />
           </button>
         </div>
       </div>
 
-      {/* 主体：桌面端参照 X 双栏媒体视图，手机端参照 Pixiv 竖向详情流 */}
       <div className="ep-layout">
-        {/* 左侧（桌面 X 媒体画布）/ 顶部（手机 Pixiv 满宽原比例图） */}
         <section className={`ep-media-col ${isSeries && desktopMode === 'strip' ? 'is-strip' : ''}`}>
-          {/* 桌面端翻页模式 / 单图 */}
           {(!isSeries || desktopMode === 'page') && (
-            <div className="ep-stage-desktop">
+            <div
+              className="ep-stage-desktop"
+              onTouchStart={onTouchStart}
+              onTouchMove={onTouchMove}
+              onTouchEnd={onTouchEnd}
+            >
               <button
                 type="button"
                 className="stage-nav-btn stage-prev"
-                disabled={isSeries ? pageIdx === 0 : !neighborIds.prev}
-                onClick={() => {
-                  if (isSeries) setPageIdx((i) => Math.max(0, i - 1));
-                  else if (neighborIds.prev) onOpenExhibitId(neighborIds.prev);
-                }}
+                disabled={!canPrev}
+                onClick={goPrev}
                 aria-label={isSeries ? '上一页' : '上一件'}
               >
                 <ChevronLeft size={24} />
@@ -277,8 +355,10 @@ export const ExhibitPage: React.FC<Props> = ({
 
               <div className="ep-stage-img-wrap">
                 <img
-                  src={resolveAssetUrl(config, active.year, active.fullPath)}
+                  src={fullImgUrl}
                   alt={title}
+                  style={imgStyle}
+                  onClick={() => setFullscreen(true)}
                 />
                 {isSeries && (
                   <span className="ep-page-counter tabular">
@@ -290,11 +370,8 @@ export const ExhibitPage: React.FC<Props> = ({
               <button
                 type="button"
                 className="stage-nav-btn stage-next"
-                disabled={isSeries ? pageIdx === seriesItems.length - 1 : !neighborIds.next}
-                onClick={() => {
-                  if (isSeries) setPageIdx((i) => Math.min(seriesItems.length - 1, i + 1));
-                  else if (neighborIds.next) onOpenExhibitId(neighborIds.next);
-                }}
+                disabled={!canNext}
+                onClick={goNext}
                 aria-label={isSeries ? '下一页' : '下一件'}
               >
                 <ChevronRight size={24} />
@@ -319,7 +396,6 @@ export const ExhibitPage: React.FC<Props> = ({
             </div>
           )}
 
-          {/* 连读模式（桌面切换或手机多图自然竖滑，Pixiv 经典体验！） */}
           {isSeries && desktopMode === 'strip' && (
             <div className="strip-reader ep-strip-reader">
               {seriesItems.map((it, i) => (
@@ -327,6 +403,10 @@ export const ExhibitPage: React.FC<Props> = ({
                   <img
                     src={resolveAssetUrl(config, it.year, it.fullPath)}
                     alt={getDisplayTitle(it, i + 1)}
+                    onClick={() => {
+                      setPageIdx(i);
+                      setFullscreen(true);
+                    }}
                   />
                   <figcaption>
                     <span className="tabular">
@@ -339,41 +419,26 @@ export const ExhibitPage: React.FC<Props> = ({
             </div>
           )}
 
-          {/* 手机端多图 Pixiv 竖向预览提示（仅在手机端翻页模式下方便上下切换） */}
+          {/* 手机端 Pixiv 滑动提示与底栏翻页 */}
+          <div className="ep-swipe-hint">
+            ← 左右滑动切换{isSeries ? '页面' : '展品'} · 点击图片全屏查看 →
+          </div>
           <div className="ep-mobile-pager">
-            <button
-              type="button"
-              className="btn-ghost compact"
-              disabled={isSeries ? pageIdx === 0 : !neighborIds.prev}
-              onClick={() => {
-                if (isSeries) setPageIdx((i) => Math.max(0, i - 1));
-                else if (neighborIds.prev) onOpenExhibitId(neighborIds.prev);
-              }}
-            >
+            <button type="button" className="btn-ghost compact" disabled={!canPrev} onClick={goPrev}>
               <ChevronLeft size={15} />
-              {isSeries ? '上一页' : '上一件'}
+              {isSeries && pageIdx > 0 ? '上一页' : '上一件'}
             </button>
             <span className="tabular ep-mobile-pager-text">
               {isSeries ? `${pageIdx + 1} / ${seriesItems.length}` : `#${String(targetItem.order).padStart(3, '0')}`}
             </span>
-            <button
-              type="button"
-              className="btn-ghost compact"
-              disabled={isSeries ? pageIdx === seriesItems.length - 1 : !neighborIds.next}
-              onClick={() => {
-                if (isSeries) setPageIdx((i) => Math.min(seriesItems.length - 1, i + 1));
-                else if (neighborIds.next) onOpenExhibitId(neighborIds.next);
-              }}
-            >
-              {isSeries ? '下一页' : '下一件'}
+            <button type="button" className="btn-ghost compact" disabled={!canNext} onClick={goNext}>
+              {isSeries && pageIdx < seriesItems.length - 1 ? '下一页' : '下一件'}
               <ChevronRight size={15} />
             </button>
           </div>
         </section>
 
-        {/* 右侧（桌面 X 推文栏）/ 下方（手机 Pixiv 信息区） */}
         <aside className="ep-info-col">
-          {/* 标题区（类 X 帖子头部 / Pixiv 标题作者区） */}
           <div className="ep-post-head">
             <SealStamp text={isSeries ? '系列' : active.isTreasure ? '镇' : '藏'} size={36} />
             <div className="ep-post-head-text">
@@ -388,7 +453,6 @@ export const ExhibitPage: React.FC<Props> = ({
             </div>
           </div>
 
-          {/* 历史注记 / 正文（X 推文主体） */}
           <div className="ep-post-body">
             {isSeries && seriesObj?.caption && (
               <p className="dossier-note series-note">系列总注：{seriesObj.caption}</p>
@@ -399,23 +463,16 @@ export const ExhibitPage: React.FC<Props> = ({
             </p>
           </div>
 
-          {/* 关联专题关键词（Pixiv 标签区风格，点击进对应专题展厅） */}
           {linkedEvents.length > 0 && (
             <div className="ep-tags">
               {linkedEvents.map((ev) => (
-                <button
-                  key={ev.id}
-                  type="button"
-                  className="kw-btn"
-                  onClick={() => onOpenEvent(ev.id)}
-                >
+                <button key={ev.id} type="button" className="kw-btn" onClick={() => onOpenEvent(ev.id)}>
                   #{ev.title}
                 </button>
               ))}
             </div>
           )}
 
-          {/* 操作条 */}
           <div className="ep-actions">
             <button type="button" className="btn-primary compact" onClick={handleExport} disabled={exporting}>
               <Download size={15} />
@@ -432,7 +489,6 @@ export const ExhibitPage: React.FC<Props> = ({
           </div>
           {feedback && <p className="dossier-feedback">{feedback}</p>}
 
-          {/* 紧凑馆藏文物登记卡 */}
           <section className="ep-dossier-card">
             <h2 className="dossier-subtitle">馆藏文物登记卡</h2>
             <dl className="dossier-table">
@@ -465,10 +521,8 @@ export const ExhibitPage: React.FC<Props> = ({
             </dl>
           </section>
 
-          {/* 评论区（Giscus，X 回复流） */}
           <GiscusPanel config={config} term={discussionTerm} theme={theme} />
 
-          {/* 手机/桌面底部同月相邻展品（Pixiv 相关作品） */}
           {relatedItems.length > 0 && (
             <section className="ep-related">
               <h2 className="dossier-subtitle">同月相邻切片</h2>
@@ -493,6 +547,33 @@ export const ExhibitPage: React.FC<Props> = ({
           )}
         </aside>
       </div>
+
+      {/* Pixiv 式全屏纯图沉浸预览（同样支持左右滑切换 + 点击退出） */}
+      {fullscreen && (
+        <div
+          className="ep-fullscreen-overlay"
+          role="dialog"
+          aria-modal="true"
+          onTouchStart={onTouchStart}
+          onTouchMove={onTouchMove}
+          onTouchEnd={onTouchEnd}
+        >
+          <span className="ep-fs-counter tabular">
+            {isSeries ? `${pageIdx + 1} / ${seriesItems.length}` : active.catalogNo}
+          </span>
+          <button
+            type="button"
+            className="ep-fs-close"
+            onClick={() => setFullscreen(false)}
+            aria-label="退出全屏"
+          >
+            <X size={20} />
+          </button>
+          <div className="ep-fs-img-wrap" onClick={() => setFullscreen(false)}>
+            <img src={fullImgUrl} alt={title} style={imgStyle} onClick={(e) => e.stopPropagation()} />
+          </div>
+        </div>
+      )}
     </div>
   );
 };

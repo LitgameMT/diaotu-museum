@@ -1013,6 +1013,8 @@ a {
   grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
   gap: 24px 20px;
   align-items: start;
+  width: 100%;
+  min-width: 0;
 }
 
 .exhibit-card {
@@ -1023,6 +1025,8 @@ a {
   border: none;
   padding: 0;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   color: inherit;
 }
 
@@ -1135,13 +1139,16 @@ a {
 
 .exhibit-plate {
   padding: 9px 2px 0;
+  width: 100%;
+  min-width: 0;
 }
 
 .exhibit-plate-top {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
+  min-width: 0;
 }
 
 .exhibit-no {
@@ -1150,6 +1157,9 @@ a {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   flex-shrink: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .exhibit-event-hint {
@@ -1158,6 +1168,7 @@ a {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-width: 0;
 }
 
 .exhibit-caption-preview {
@@ -2082,7 +2093,7 @@ a {
  * 桌面端参照 X 双栏媒体视图 · 手机端参照 Pixiv 竖向作品流
  * ===================================================================== */
 .exhibit-page {
-  min-height: 100dvh;
+  min-height: calc(100dvh - 68px);
   display: flex;
   flex-direction: column;
   background: var(--bg);
@@ -2090,9 +2101,9 @@ a {
 
 .ep-topbar {
   position: sticky;
-  top: 0;
+  top: 68px;
   z-index: 30;
-  height: 54px;
+  height: 46px;
   padding: 0 18px;
   background: color-mix(in srgb, var(--surface-card) 94%, transparent);
   backdrop-filter: blur(8px);
@@ -2135,8 +2146,8 @@ a {
   flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 410px;
-  height: calc(100dvh - 54px);
-  min-height: 540px;
+  height: calc(100dvh - 114px);
+  min-height: 500px;
 }
 
 .ep-media-col {
@@ -2186,6 +2197,73 @@ a {
   object-fit: contain;
   display: block;
   box-shadow: var(--shadow-soft);
+  cursor: zoom-in;
+  user-select: none;
+  -webkit-user-drag: none;
+  touch-action: pan-y pinch-zoom;
+}
+
+.ep-swipe-hint {
+  display: none;
+}
+
+/* Pixiv 式全屏纯图沉浸预览 */
+.ep-fullscreen-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(10, 9, 8, 0.96);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+
+.ep-fs-close {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 122;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(20, 17, 14, 0.72);
+  color: #f6f1e7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ep-fs-counter {
+  position: fixed;
+  top: 18px;
+  left: 16px;
+  z-index: 122;
+  color: rgba(246, 241, 231, 0.9);
+  font-size: var(--text-sm);
+  padding: 4px 10px;
+  background: rgba(20, 17, 14, 0.65);
+  border-radius: var(--radius-sm);
+}
+
+.ep-fs-img-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  overflow: auto;
+}
+
+.ep-fs-img-wrap img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
 }
 
 .ep-page-counter {
@@ -2308,6 +2386,13 @@ a {
 }
 
 /* 手机端：参照 Pixiv 手机版满宽自然比例流 */
+@media (max-width: 600px) {
+  .ep-topbar {
+    top: 58px;
+    padding: 0 12px;
+  }
+}
+
 @media (max-width: 960px) {
   .ep-layout {
     grid-template-columns: 1fr;
@@ -2356,9 +2441,19 @@ a {
     width: 100%;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 16px;
+    padding: 10px 14px;
     border-bottom: 1px solid var(--border);
     background: var(--surface-card);
+  }
+
+  .ep-swipe-hint {
+    display: block;
+    text-align: center;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+    padding: 6px 12px;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border);
   }
 
   .ep-mobile-pager-text {
@@ -2626,9 +2721,32 @@ a {
 }
 
 @media (max-width: 600px) {
-  .container,
   .header-inner {
-    padding: 0 16px;
+    padding: 0 12px;
+    height: 58px;
+    gap: 8px;
+  }
+  .brand-btn {
+    gap: 7px;
+    min-width: 0;
+  }
+  .brand-name {
+    font-size: 1.16rem;
+    letter-spacing: 0.02em;
+  }
+  .header-actions {
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .header-tool-btn,
+  .header-icon-btn {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+  .container {
+    padding: 0 12px;
   }
   .hero-plaque {
     padding: 20px 16px 20px;
@@ -2645,8 +2763,18 @@ a {
     gap: 8px;
   }
   .exhibit-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 10px;
+  }
+  .exhibit-frame {
+    padding: 5px;
+  }
+  .exhibit-event-hint {
+    display: none;
+  }
+  .hall-summary-meta {
+    gap: 12px;
+    flex-wrap: wrap;
   }
   .modal-backdrop {
     padding: 8px;
