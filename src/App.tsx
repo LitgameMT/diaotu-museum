@@ -12,17 +12,18 @@ import type {
 import { loadBootstrapData, loadMonthItems } from './lib/data';
 import { SealStamp } from './components/MuseumIcons';
 import { SearchModal } from './components/SearchModal';
-import { ExhibitLightbox } from './components/ExhibitLightbox';
 import { HomePage } from './pages/HomePage';
 import { TimelinePage } from './pages/TimelinePage';
 import { EventsPage } from './pages/EventsPage';
 import { CuratePage } from './pages/CuratePage';
 import { ContributePage } from './pages/ContributePage';
+import { ExhibitPage } from './pages/ExhibitPage';
 
 type Route =
   | { page: 'home' }
   | { page: 'timeline'; ym?: string }
   | { page: 'events'; eventId?: string }
+  | { page: 'exhibit'; id: string }
   | { page: 'contribute' }
   | { page: 'curate' };
 
@@ -32,6 +33,7 @@ function parseHash(): Route {
   const parts = hash.split('/').filter(Boolean);
   if (parts[0] === 'timeline') return { page: 'timeline', ym: parts[1] };
   if (parts[0] === 'events') return { page: 'events', eventId: parts[1] };
+  if (parts[0] === 'exhibit' && parts[1]) return { page: 'exhibit', id: decodeURIComponent(parts[1]) };
   if (parts[0] === 'contribute') return { page: 'contribute' };
   if (parts[0] === 'curate') return { page: 'curate' };
   return { page: 'home' };
@@ -60,12 +62,6 @@ export const App: React.FC = () => {
   const [activeYm, setActiveYm] = useState('');
   const [monthCache, setMonthCache] = useState<Record<string, ExhibitItem[]>>({});
   const [monthLoading, setMonthLoading] = useState(false);
-
-  const [lightbox, setLightbox] = useState<{
-    items: ExhibitItem[];
-    series: ExhibitSeries | null;
-    initialIndex: number;
-  } | null>(null);
 
   useEffect(() => {
     loadBootstrapData()
@@ -127,6 +123,18 @@ export const App: React.FC = () => {
     setMobileOpen(false);
   }, []);
 
+  const openExhibitById = useCallback((id: string) => {
+    navigate(`/exhibit/${encodeURIComponent(id)}`);
+  }, [navigate]);
+
+  const handleBackFromExhibit = useCallback(() => {
+    if (window.history.length > 1) {
+      window.history.back();
+    } else {
+      navigate(`/timeline/${activeYm || months[months.length - 1]?.key || ''}`);
+    }
+  }, [activeYm, months, navigate]);
+
   // 按需加载月份展品
   useEffect(() => {
     if (!activeYm || monthCache[activeYm]) return;
@@ -146,33 +154,15 @@ export const App: React.FC = () => {
     };
   }, [activeYm, monthCache]);
 
-  const openEntry = useCallback(
-    async (entry: SearchEntry) => {
-      const list = monthCache[entry.ym] || (await loadMonthItems(entry.ym));
-      if (!monthCache[entry.ym]) {
-        setMonthCache((prev) => ({ ...prev, [entry.ym]: list }));
-      }
-      const target = list.find((it) => it.id === entry.id);
-      if (!target) return;
-      if (target.seriesId) {
-        const group = list
-          .filter((it) => it.seriesId === target.seriesId)
-          .sort((a, b) => (a.seriesOrder ?? a.order) - (b.seriesOrder ?? b.order));
-        const idx = Math.max(0, group.findIndex((x) => x.id === target.id));
-        const sr = seriesList.find((s) => s.id === target.seriesId) || null;
-        setLightbox({ items: group, series: sr, initialIndex: idx });
-      } else {
-        setLightbox({ items: [target], series: null, initialIndex: 0 });
-      }
-    },
-    [monthCache, seriesList]
-  );
+  const handleCacheMonth = useCallback((ym: string, items: ExhibitItem[]) => {
+    setMonthCache((prev) => (prev[ym] ? prev : { ...prev, [ym]: items }));
+  }, []);
 
   const handleRandomVisit = useCallback(() => {
     if (searchIndex.length === 0) return;
     const pick = searchIndex[Math.floor(Math.random() * searchIndex.length)];
-    void openEntry(pick);
-  }, [searchIndex, openEntry]);
+    openExhibitById(pick.id);
+  }, [searchIndex, openExhibitById]);
 
   if (loadError) {
     return (
@@ -193,6 +183,8 @@ export const App: React.FC = () => {
     );
   }
 
+  const isExhibitView = route.page === 'exhibit';
+
   const navItems: { label: string; active: boolean; onClick: () => void }[] = [
     { label: '大殿', active: route.page === 'home', onClick: () => navigate('/') },
     {
@@ -208,92 +200,94 @@ export const App: React.FC = () => {
   ];
 
   return (
-    <div className="app-shell">
-      <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
-        <div className="header-inner">
-          <button type="button" className="brand-btn" onClick={() => navigate('/')}>
-            <SealStamp text="弔" size={30} />
-            <span className="brand-name">弔图博物馆</span>
-          </button>
+    <div className={`app-shell ${isExhibitView ? 'is-exhibit-route' : ''}`}>
+      {!isExhibitView && (
+        <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
+          <div className="header-inner">
+            <button type="button" className="brand-btn" onClick={() => navigate('/')}>
+              <SealStamp text="弔" size={30} />
+              <span className="brand-name">弔图博物馆</span>
+            </button>
 
-          <nav className="desktop-nav" aria-label="主导航">
-            {navItems.map((n) => (
+            <nav className="desktop-nav" aria-label="主导航">
+              {navItems.map((n) => (
+                <button
+                  key={n.label}
+                  type="button"
+                  className={`nav-link ${n.active ? 'active' : ''}`}
+                  onClick={n.onClick}
+                >
+                  {n.label}
+                </button>
+              ))}
+              <a className="nav-link nav-external" href={config.blogUrl} target="_blank" rel="noopener">
+                白玖博客
+              </a>
+            </nav>
+
+            <div className="header-actions">
               <button
-                key={n.label}
                 type="button"
-                className={`nav-link ${n.active ? 'active' : ''}`}
-                onClick={n.onClick}
+                className="header-tool-btn"
+                onClick={handleRandomVisit}
+                title="随机抽一张馆藏老图"
+                aria-label="随机逛展"
               >
-                {n.label}
+                <Shuffle size={16} />
+                <span className="tool-label">随缘看图</span>
               </button>
-            ))}
-            <a className="nav-link nav-external" href={config.blogUrl} target="_blank" rel="noopener">
-              白玖博客
-            </a>
-          </nav>
 
-          <div className="header-actions">
-            <button
-              type="button"
-              className="header-tool-btn"
-              onClick={handleRandomVisit}
-              title="随机抽一张馆藏老图"
-              aria-label="随机逛展"
-            >
-              <Shuffle size={16} />
-              <span className="tool-label">随缘看图</span>
-            </button>
-
-            <button
-              type="button"
-              className="header-tool-btn"
-              onClick={() => setSearchOpen(true)}
-              aria-label="馆藏检索"
-              title="馆藏检索 (Ctrl+K)"
-            >
-              <Search size={16} />
-              <span className="tool-label">检索</span>
-            </button>
-
-            <button
-              type="button"
-              className="header-icon-btn"
-              onClick={toggleTheme}
-              aria-label={theme === 'light' ? '切换为玄墨夜展模式' : '切换为宣纸亮色模式'}
-              title={theme === 'light' ? '玄墨夜展' : '宣纸亮色'}
-            >
-              {theme === 'light' ? <Moon size={17} /> : <Sun size={17} />}
-            </button>
-
-            <button
-              type="button"
-              className="header-icon-btn mobile-menu-btn"
-              onClick={() => setMobileOpen((o) => !o)}
-              aria-label="展开导航"
-            >
-              {mobileOpen ? <X size={18} /> : <Menu size={18} />}
-            </button>
-          </div>
-        </div>
-
-        {mobileOpen && (
-          <div className="mobile-drawer">
-            {navItems.map((n) => (
               <button
-                key={n.label}
                 type="button"
-                className={`mobile-nav-link ${n.active ? 'active' : ''}`}
-                onClick={n.onClick}
+                className="header-tool-btn"
+                onClick={() => setSearchOpen(true)}
+                aria-label="馆藏检索"
+                title="馆藏检索 (Ctrl+K)"
               >
-                {n.label}
+                <Search size={16} />
+                <span className="tool-label">检索</span>
               </button>
-            ))}
-            <a className="mobile-nav-link" href={config.blogUrl} target="_blank" rel="noopener">
-              返回白玖博客
-            </a>
+
+              <button
+                type="button"
+                className="header-icon-btn"
+                onClick={toggleTheme}
+                aria-label={theme === 'light' ? '切换为玄墨夜展模式' : '切换为宣纸亮色模式'}
+                title={theme === 'light' ? '玄墨夜展' : '宣纸亮色'}
+              >
+                {theme === 'light' ? <Moon size={17} /> : <Sun size={17} />}
+              </button>
+
+              <button
+                type="button"
+                className="header-icon-btn mobile-menu-btn"
+                onClick={() => setMobileOpen((o) => !o)}
+                aria-label="展开导航"
+              >
+                {mobileOpen ? <X size={18} /> : <Menu size={18} />}
+              </button>
+            </div>
           </div>
-        )}
-      </header>
+
+          {mobileOpen && (
+            <div className="mobile-drawer">
+              {navItems.map((n) => (
+                <button
+                  key={n.label}
+                  type="button"
+                  className={`mobile-nav-link ${n.active ? 'active' : ''}`}
+                  onClick={n.onClick}
+                >
+                  {n.label}
+                </button>
+              ))}
+              <a className="mobile-nav-link" href={config.blogUrl} target="_blank" rel="noopener">
+                返回白玖博客
+              </a>
+            </div>
+          )}
+        </header>
+      )}
 
       <div className="page-body">
         {route.page === 'home' && (
@@ -308,7 +302,7 @@ export const App: React.FC = () => {
               navigate(`/timeline/${target}`);
             }}
             onOpenEvents={(eid) => navigate(eid ? `/events/${eid}` : '/events')}
-            onPickEntry={(entry) => void openEntry(entry)}
+            onPickEntry={(entry) => openExhibitById(entry.id)}
             onRandomVisit={handleRandomVisit}
           />
         )}
@@ -326,7 +320,7 @@ export const App: React.FC = () => {
               setActiveYm(ym);
               navigate(`/timeline/${ym}`);
             }}
-            onOpenUnit={(items, series, idx = 0) => setLightbox({ items, series, initialIndex: idx })}
+            onOpenExhibit={(item) => openExhibitById(item.id)}
             onOpenEvent={(eid) => navigate(`/events/${eid}`)}
           />
         )}
@@ -340,8 +334,28 @@ export const App: React.FC = () => {
             searchIndex={searchIndex}
             activeEventId={route.eventId || null}
             onSelectEvent={(eid) => navigate(eid ? `/events/${eid}` : '/events')}
-            onOpenUnit={(items, series, idx = 0) => setLightbox({ items, series, initialIndex: idx })}
+            onOpenExhibit={(item) => openExhibitById(item.id)}
             onGoCurate={() => navigate('/curate')}
+          />
+        )}
+
+        {route.page === 'exhibit' && (
+          <ExhibitPage
+            exhibitId={route.id}
+            config={config}
+            events={events}
+            seriesList={seriesList}
+            monthCache={monthCache}
+            onCacheMonth={handleCacheMonth}
+            theme={theme}
+            onBack={handleBackFromExhibit}
+            onOpenMonth={(ym) => {
+              setActiveYm(ym);
+              navigate(`/timeline/${ym}`);
+            }}
+            onOpenEvent={(eid) => navigate(`/events/${eid}`)}
+            onOpenExhibitId={openExhibitById}
+            onRandomNext={handleRandomVisit}
           />
         )}
 
@@ -367,28 +381,30 @@ export const App: React.FC = () => {
         )}
       </div>
 
-      <footer className="site-footer">
-        <div className="container footer-inner">
-          <div className="footer-brand">
-            <SealStamp text="藏" size={24} variant="outline" />
-            <span>弔图博物馆 · 由 {config.curator} 维护典藏</span>
+      {!isExhibitView && (
+        <footer className="site-footer">
+          <div className="container footer-inner">
+            <div className="footer-brand">
+              <SealStamp text="藏" size={24} variant="outline" />
+              <span>弔图博物馆 · 由 {config.curator} 维护典藏</span>
+            </div>
+            <div className="footer-links">
+              <button type="button" className="footer-link-btn" onClick={() => navigate('/timeline/' + activeYm)}>
+                基本陈列
+              </button>
+              <button type="button" className="footer-link-btn" onClick={() => navigate('/events')}>
+                专题展厅
+              </button>
+              <a href={config.blogUrl} target="_blank" rel="noopener">
+                白玖博客
+              </a>
+              <a href={`https://github.com/${config.repoOwner}/${config.repoName}`} target="_blank" rel="noopener">
+                GitHub 仓库
+              </a>
+            </div>
           </div>
-          <div className="footer-links">
-            <button type="button" className="footer-link-btn" onClick={() => navigate('/timeline/' + activeYm)}>
-              基本陈列
-            </button>
-            <button type="button" className="footer-link-btn" onClick={() => navigate('/events')}>
-              专题展厅
-            </button>
-            <a href={config.blogUrl} target="_blank" rel="noopener">
-              白玖博客
-            </a>
-            <a href={`https://github.com/${config.repoOwner}/${config.repoName}`} target="_blank" rel="noopener">
-              GitHub 仓库
-            </a>
-          </div>
-        </div>
-      </footer>
+        </footer>
+      )}
 
       <SearchModal
         open={searchOpen}
@@ -396,27 +412,9 @@ export const App: React.FC = () => {
         searchIndex={searchIndex}
         events={events}
         config={config}
-        onPickExhibit={(entry) => void openEntry(entry)}
+        onPickExhibit={(entry) => openExhibitById(entry.id)}
         onPickEvent={(eid) => navigate(`/events/${eid}`)}
       />
-
-      {lightbox && (
-        <ExhibitLightbox
-          items={lightbox.items}
-          series={lightbox.series}
-          initialIndex={lightbox.initialIndex}
-          config={config}
-          events={events}
-          theme={theme}
-          onClose={() => setLightbox(null)}
-          onOpenEvent={(eid) => navigate(`/events/${eid}`)}
-          onOpenMonth={(ym) => {
-            setActiveYm(ym);
-            navigate(`/timeline/${ym}`);
-          }}
-          onRandomNext={handleRandomVisit}
-        />
-      )}
     </div>
   );
 };

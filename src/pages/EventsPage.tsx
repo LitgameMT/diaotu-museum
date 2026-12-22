@@ -21,7 +21,7 @@ interface Props {
   searchIndex: SearchEntry[];
   activeEventId: string | null;
   onSelectEvent: (eventId: string | null) => void;
-  onOpenUnit: (items: ExhibitItem[], series: ExhibitSeries | null, idx?: number) => void;
+  onOpenExhibit: (item: ExhibitItem) => void;
   onGoCurate: () => void;
 }
 
@@ -38,7 +38,7 @@ export const EventsPage: React.FC<Props> = ({
   searchIndex,
   activeEventId,
   onSelectEvent,
-  onOpenUnit,
+  onOpenExhibit,
   onGoCurate,
 }) => {
   const [catFilter, setCatFilter] = useState<'all' | EventCategory>('all');
@@ -126,7 +126,7 @@ export const EventsPage: React.FC<Props> = ({
                   series={u.series}
                   config={config}
                   events={events}
-                  onClick={() => onOpenUnit(u.items, u.series, 0)}
+                  onClick={() => onOpenExhibit(u.items[0])}
                 />
               ) : (
                 <SingleExhibitCard
@@ -134,7 +134,7 @@ export const EventsPage: React.FC<Props> = ({
                   item={u.item}
                   config={config}
                   events={events}
-                  onClick={() => onOpenUnit([u.item], null, 0)}
+                  onClick={() => onOpenExhibit(u.item)}
                 />
               )
             )}

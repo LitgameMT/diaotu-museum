@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { ArrowDownWideNarrow, ArrowUpNarrowWide, CalendarRange, Layers } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowDownWideNarrow, ArrowUpNarrowWide, Calendar, Layers } from 'lucide-react';
 import type { ExhibitItem, ExhibitSeries, HistoricalEvent, MonthMeta, MuseumConfig } from '../types';
 import { groupIntoUnits, resolveAssetUrl } from '../lib/data';
 import { SeriesExhibitCard, SingleExhibitCard } from '../components/GalleryCard';
@@ -14,7 +14,7 @@ interface Props {
   seriesList: ExhibitSeries[];
   events: HistoricalEvent[];
   onSelectMonth: (ym: string) => void;
-  onOpenUnit: (items: ExhibitItem[], series: ExhibitSeries | null, idx?: number) => void;
+  onOpenExhibit: (item: ExhibitItem) => void;
   onOpenEvent: (eventId: string) => void;
 }
 
@@ -27,7 +27,7 @@ export const TimelinePage: React.FC<Props> = ({
   seriesList,
   events,
   onSelectMonth,
-  onOpenUnit,
+  onOpenExhibit,
   onOpenEvent,
 }) => {
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
@@ -37,9 +37,14 @@ export const TimelinePage: React.FC<Props> = ({
   const years = useMemo(() => Array.from(new Set(months.map((m) => m.year))).sort((a, b) => a - b), [months]);
   const activeMonth = useMemo(() => months.find((m) => m.key === activeYm) || months[0], [months, activeYm]);
   const activeYear = activeMonth?.year || years[0];
+  const activeYearRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    activeYearRef.current?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  }, [activeYear]);
   const monthsInYear = useMemo(() => months.filter((m) => m.year === activeYear), [months, activeYear]);
 
-  // 该月关联到的所有历史事件（用于展厅顶部策展条与筛选）
+  // 该月关联到的高频专题关键词（按件数倒序）
   const monthEvents = useMemo(() => {
     const idCount = new Map<string, number>();
     for (const it of items) {
@@ -52,8 +57,14 @@ export const TimelinePage: React.FC<Props> = ({
         const ev = events.find((e) => e.id === eid);
         return ev ? { ev, count } : null;
       })
-      .filter((x): x is { ev: HistoricalEvent; count: number } => Boolean(x));
+      .filter((x): x is { ev: HistoricalEvent; count: number } => Boolean(x))
+      .sort((a, b) => b.count - a.count);
   }, [items, events]);
+
+  const annotatedCount = useMemo(
+    () => items.filter((it) => it.caption?.trim() || it.title?.trim()).length,
+    [items]
+  );
 
   const filteredItems = useMemo(() => {
     if (eventFilter === 'all') return items;
@@ -94,60 +105,81 @@ export const TimelinePage: React.FC<Props> = ({
         )}
       </div>
 
-      {/* 年 / 月 两级导航条 */}
+      {/* 年份分段条（手机端可完整横滑，不裁切） + 本月高频关键词 */}
       <div className="chronology-bar">
-        <div className="segmented-toggle" role="tablist" aria-label="年份选择">
-          {years.map((y) => (
-            <button
-              key={y}
-              type="button"
-              role="tab"
-              aria-selected={y === activeYear}
-              className={y === activeYear ? 'active' : ''}
-              onClick={() => {
-                const first = months.find((m) => m.year === y);
-                if (first) {
-                  setEventFilter('all');
-                  onSelectMonth(first.key);
-                }
-              }}
-            >
-              <span className="tabular">{y} 年</span>
-            </button>
-          ))}
+        <div className="year-scroll-wrap">
+          <div className="segmented-toggle year-toggle" role="tablist" aria-label="年份选择">
+            {years.map((y) => (
+              <button
+                key={y}
+                ref={y === activeYear ? activeYearRef : undefined}
+                type="button"
+                role="tab"
+                aria-selected={y === activeYear}
+                className={y === activeYear ? 'active' : ''}
+                onClick={() => {
+                  const first = months.find((m) => m.year === y);
+                  if (first) {
+                    setEventFilter('all');
+                    onSelectMonth(first.key);
+                  }
+                }}
+              >
+                <span className="tabular">{y} 年</span>
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="month-tabs" role="tablist" aria-label="月份选择">
-          {monthsInYear.map((m) => (
+        {(monthEvents.length > 0 || annotatedCount > 0) && (
+          <div className="keyword-bar" aria-label="本月高频专题关键词">
             <button
-              key={m.key}
               type="button"
-              role="tab"
-              aria-selected={m.key === activeYm}
-              className={m.key === activeYm ? 'active' : ''}
-              onClick={() => {
-                setEventFilter('all');
-                onSelectMonth(m.key);
-              }}
+              className={`kw-btn ${eventFilter === 'all' ? 'active' : ''}`}
+              onClick={() => setEventFilter('all')}
             >
-              <span className="tabular">{m.shortLabel}</span>
-              <span className="month-tab-count tabular">{m.count}</span>
+              全部 <span className="tabular">{items.length}</span>
             </button>
-          ))}
-        </div>
+            {annotatedCount > 0 && (
+              <button
+                type="button"
+                className={`kw-btn ${eventFilter === 'annotated' ? 'active' : ''}`}
+                onClick={() => setEventFilter((f) => (f === 'annotated' ? 'all' : 'annotated'))}
+              >
+                已注记 <span className="tabular">{annotatedCount}</span>
+              </button>
+            )}
+            {monthEvents.map(({ ev, count }) => (
+              <button
+                key={ev.id}
+                type="button"
+                className={`kw-btn ${eventFilter === ev.id ? 'active' : ''}`}
+                onClick={() => setEventFilter((f) => (f === ev.id ? 'all' : ev.id))}
+                title={`仅看本月「${ev.title}」`}
+              >
+                {ev.title} <span className="tabular">{count}</span>
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
-      {/* 工具控制栏 */}
+      {/* 工具控制栏：月份下拉（原「全部展品」位置）+ 仅看系列 + 排序 */}
       <div className="hall-toolbar">
         <div className="hall-toolbar-left">
-          <label className="select-wrap">
-            <CalendarRange size={15} />
-            <select value={eventFilter} onChange={(e) => setEventFilter(e.target.value)} aria-label="按历史事件筛选">
-              <option value="all">全部展品</option>
-              <option value="annotated">仅看已注记</option>
-              {monthEvents.map(({ ev, count }) => (
-                <option key={ev.id} value={ev.id}>
-                  事件：{ev.title}（{count} 件）
+          <label className="select-wrap month-select-wrap">
+            <Calendar size={15} />
+            <select
+              value={activeYm}
+              onChange={(e) => {
+                setEventFilter('all');
+                onSelectMonth(e.target.value);
+              }}
+              aria-label="选择月份"
+            >
+              {monthsInYear.map((m) => (
+                <option key={m.key} value={m.key}>
+                  {m.shortLabel}（{m.count} 件）
                 </option>
               ))}
             </select>
@@ -170,39 +202,35 @@ export const TimelinePage: React.FC<Props> = ({
         </button>
       </div>
 
-      {/* 历史事件策展条（集体标注的一大类图） */}
-      {monthEvents.length > 0 && (
-        <div className="event-curate-strip" aria-label="本月关联历史事件">
-          {monthEvents.map(({ ev, count }) => (
-            <div key={ev.id} className="event-strip-item">
+      {/* 当前选中专题的直达提示条 */}
+      {eventFilter !== 'all' && eventFilter !== 'annotated' && (() => {
+        const hit = monthEvents.find((x) => x.ev.id === eventFilter);
+        if (!hit) return null;
+        return (
+          <div className="event-curate-strip">
+            <div className="event-strip-item">
               <div className="event-strip-text">
-                <strong>{ev.title}</strong>
-                <span>
-                  本月共标注 {count} 件 · {ev.subtitle || ev.description}
-                </span>
+                <strong>{hit.ev.title}</strong>
+                <span>本月命中 {hit.count} 件 · {hit.ev.subtitle || hit.ev.description}</span>
               </div>
               <div className="event-strip-actions">
-                <button
-                  type="button"
-                  className="inline-link-btn"
-                  onClick={() => setEventFilter((f) => (f === ev.id ? 'all' : ev.id))}
-                >
-                  {eventFilter === ev.id ? '取消筛选' : '仅看此事件'}
+                <button type="button" className="inline-link-btn" onClick={() => setEventFilter('all')}>
+                  查看本月全部
                 </button>
-                <button type="button" className="inline-link-btn" onClick={() => onOpenEvent(ev.id)}>
+                <button type="button" className="inline-link-btn" onClick={() => onOpenEvent(hit.ev.id)}>
                   进入专题展厅
                 </button>
               </div>
             </div>
-          ))}
-        </div>
-      )}
+          </div>
+        );
+      })()}
 
       {/* 展墙网格 */}
       {loading ? (
         <div className="hall-loading">正在布展中，请稍候...</div>
       ) : units.length === 0 ? (
-        <div className="hall-empty">当前筛选条件下没有匹配展品，可切换至「全部展品」。</div>
+        <div className="hall-empty">当前筛选条件下没有匹配展品，可切换至「全部」。</div>
       ) : (
         <div className="exhibit-grid">
           {units.map((u) =>
@@ -213,7 +241,7 @@ export const TimelinePage: React.FC<Props> = ({
                 series={u.series}
                 config={config}
                 events={events}
-                onClick={() => onOpenUnit(u.items, u.series, 0)}
+                onClick={() => onOpenExhibit(u.items[0])}
               />
             ) : (
               <SingleExhibitCard
@@ -221,7 +249,7 @@ export const TimelinePage: React.FC<Props> = ({
                 item={u.item}
                 config={config}
                 events={events}
-                onClick={() => onOpenUnit([u.item], null, 0)}
+                onClick={() => onOpenExhibit(u.item)}
               />
             )
           )}
@@ -257,7 +285,6 @@ export const TimelinePage: React.FC<Props> = ({
         </div>
       )}
 
-      {/* 隐式预取邻居月份的第一张图加速体验 */}
       <div hidden>
         {activeMonth?.coverThumb && (
           <img src={resolveAssetUrl(config, activeMonth.year, activeMonth.coverThumb)} alt="" />
