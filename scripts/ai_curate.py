@@ -127,21 +127,25 @@ def call_longcat_batch(
     ym: str,
     batch_items: list[dict[str, Any]],
     ocr_map: dict[str, str],
-    known_events: list[str],
+    existing_events: list[dict[str, Any]],
     prev_hint: str,
 ) -> dict[str, Any] | None:
-    event_hint = "、".join(known_events[-24:]) if known_events else "（暂无，请按常见中文互联网历史事件/游戏/动漫/社会热点简洁命名）"
+    event_entries = [
+        f"{e['title']}（{('IP梗' if e.get('category')=='ip' else '重大事件')}，别名：{'/'.join(e.get('aliases', [])[:6])}）"
+        for e in existing_events
+    ]
+    event_hint = "；".join(event_entries) if event_entries else "（暂无，请按影响力广泛的重大事件或知名 IP 梗命名）"
     lines = [
         f"你是「弔图博物馆」的策展编目员，风格要求：乍一看像国家博物馆一样庄重严谨，细读却轻松幽默。",
         f"本批展品属于【{ym}】展厅，按互联网保存时间顺序紧邻排列（序号 0 ~ {len(batch_items)-1}）。",
         f"注意规律：同一连续系列（如连续聊天记录、多页条漫、同事件连环截图）通常在本批中紧挨着。",
-        f"已有历史事件词表（能复用就尽量复用，避免同义词分裂）：{event_hint}",
+        f"常设专题词表（只有真正属于下列重大社会事件或知名 IP 梗，才填入 event；能复用词表名就必须复用词表标准名）：\n{event_hint}",
     ]
     if prev_hint:
         lines.append(f"上一批最后一张参考：{prev_hint}")
     lines.append(
         "请结合每张图画面与附带的 OCR 文字，完成两件事：\n"
-        "1) 为每张图生成 6~14 字标题、所属历史事件/大类标签（event，优先填写确实反映具体历史事件/热梗/游戏/动漫/社会话题的简洁名，若纯零散无特定事件可填“日常乐子”或空串）、以及 18~55 字一本正经又幽默的馆藏历史注记（caption）。\n"
+        "1) 为每张图生成 6~14 字标题、专题归类（event：仅当明确属于影响力广泛的重大现实事件如俄乌冲突/高考/AI浪潮/疫情，或明确属于某个知名 IP 的梗如原神/黑神话：悟空/宫崎英高笑话/MyGO/星铁等时才填写；普通日常段子或单张散图必须留空字符串 \"\"，严禁编造细碎标签）、以及 18~55 字一本正经又幽默的馆藏历史注记（caption）。\n"
         "2) 判断本批中**相邻的**哪几张明确属于同一连续系列（seriesGroups），如连续对话/分镜/同组套图。不确定就不要硬合并！\n"
         "严格只输出以下纯 JSON（不要 markdown 代码块，不要多余解释）：\n"
         '{"items":[{"index":0,"title":"","event":"","caption":"","isTreasure":false,"confidence":0.8}],"seriesGroups":[{"indices":[1,2],"title":"","caption":"","confidence":0.9}]}'
@@ -237,6 +241,11 @@ def main() -> None:
     events: list[dict[str, Any]] = load_json(DATA_DIR / "events.json", [])
     series_list: list[dict[str, Any]] = load_json(DATA_DIR / "series.json", [])
     event_by_title = {e["title"]: e for e in events}
+    alias_to_event: dict[str, dict[str, Any]] = {}
+    for e in events:
+        alias_to_event[e["title"].lower()] = e
+        for a in e.get("aliases") or []:
+            alias_to_event[str(a).lower()] = e
     known_events = list(event_by_title.keys())
 
     for ym in target_months:
@@ -285,13 +294,13 @@ def main() -> None:
                 continue
 
             print(f"[LONGCAT] {ym} batch {start+1}-{start+len(batch)} / {len(target_items)}...", flush=True)
-            res = call_longcat_batch(env, ym, batch, ocr_map, known_events, prev_hint)
+            res = call_longcat_batch(env, ym, batch, ocr_map, events, prev_hint)
             # 遇到内容审核拦截时，自动降级为单张逐个识别，隔离敏感图而不丢掉同批正常图片
             if res and res.get("__security_blocked__") and len(batch) > 1:
                 print(f"  [FALLBACK] batch hit security audit, splitting into single calls...", flush=True)
                 merged_items: list[dict[str, Any]] = []
                 for sub_idx, single_it in enumerate(batch):
-                    sub_res = call_longcat_batch(env, ym, [single_it], ocr_map, known_events, prev_hint)
+                    sub_res = call_longcat_batch(env, ym, [single_it], ocr_map, events, prev_hint)
                     if sub_res and sub_res.get("__security_blocked__"):
                         print(f"  [BLOCKED] {single_it['catalogNo']} skipped by API audit", flush=True)
                         ai_cache["items"][single_it["id"]] = {
@@ -377,25 +386,18 @@ def main() -> None:
                     it["isTreasure"] = True
                 ev_name = draft.get("event", "").strip()
                 if ev_name and ev_name not in ("无", "其他", "未知", "日常乐子"):
-                    if ev_name not in event_by_title:
-                        ev_id = f"EV-AI-{len(events)+1:03d}"
-                        ev_obj = {
-                            "id": ev_id,
-                            "title": ev_name,
-                            "subtitle": f"AI 策展归类 · 首发于 {ym}",
-                            "period": ym.replace("-", "."),
-                            "description": f"由 LongCat-2.5 视觉模型与 GLM-OCR 自动初筛归集的「{ev_name}」相关梗图与时代切片，待馆长审校。",
-                            "coverId": it["id"],
-                            "accent": "#b43326",
-                            "itemIds": [],
-                        }
-                        events.append(ev_obj)
-                        event_by_title[ev_name] = ev_obj
-                    ev_obj = event_by_title[ev_name]
-                    if ev_obj["id"] not in it["eventIds"]:
-                        it["eventIds"].append(ev_obj["id"])
-                    if it["id"] not in ev_obj["itemIds"]:
-                        ev_obj["itemIds"].append(it["id"])
+                    # 优先通过标准名或 aliases 精确归一到已有常设专题
+                    matched_ev = event_by_title.get(ev_name) or alias_to_event.get(ev_name.lower())
+                    if not matched_ev:
+                        for k_alias, ev_candidate in alias_to_event.items():
+                            if k_alias and len(k_alias) >= 2 and k_alias in ev_name.lower():
+                                matched_ev = ev_candidate
+                                break
+                    if matched_ev:
+                        if matched_ev["id"] not in it["eventIds"]:
+                            it["eventIds"].append(matched_ev["id"])
+                        if it["id"] not in matched_ev["itemIds"]:
+                            matched_ev["itemIds"].append(it["id"])
 
         if args.apply:
             existing_series_ids = {s["id"] for s in series_list}

@@ -1204,6 +1204,82 @@ a {
   max-width: 65ch;
 }
 
+.event-aliases-line {
+  margin: 10px 0 0;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.event-groups-wrap {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.event-group-section .section-head {
+  margin-bottom: 20px;
+}
+
+.event-planned-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.event-planned-card {
+  text-align: left;
+  padding: 16px 18px;
+  background: var(--surface-card);
+  border: 1px dashed var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.event-planned-card:hover {
+  border-color: var(--accent);
+  border-style: solid;
+  background: var(--surface-hover);
+}
+
+.event-planned-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.event-planned-head strong {
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  color: var(--ink);
+}
+
+.event-planned-head span {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.event-planned-card p {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.event-planned-meta {
+  font-size: var(--text-sm);
+  color: var(--gold);
+  margin-top: 2px;
+}
+
 /* =====================================================================
  * 展品详情灯箱（文物登记卡 + 左右翻页/竖排连读 + Giscus）
  * ===================================================================== */

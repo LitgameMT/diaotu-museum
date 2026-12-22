@@ -194,12 +194,16 @@ export const HomePage: React.FC<Props> = ({
         </div>
       </section>
 
-      {/* 专题展厅：跨月历史事件 */}
+      {/* 专题展厅：重大事件 & IP 与圈层梗 */}
       <section className="home-section container">
         <div className="section-head">
           <h2>专题展厅</h2>
           <p className="section-desc">
-            将分散于不同月份的同主题梗图汇集一室，以集体策展注记勾勒历史事件脉络。
+            专收影响力广泛的重大事件（如俄乌冲突、高考）与知名 IP 梗（如原神、黑神话：悟空、宫崎英高笑话）。
+            {' '}
+            <button type="button" className="inline-link-btn" onClick={() => onOpenEvents()}>
+              浏览全部 {events.length} 个专题
+            </button>
           </p>
         </div>
 
@@ -208,43 +212,47 @@ export const HomePage: React.FC<Props> = ({
             <CuratorChibi size={48} />
             <div>
               <strong>首批专题展厅正在筹备策展</strong>
-              <p>馆长可在「策展台」批量勾选一组图片挂接历史事件，此处将自动开放专题入口。</p>
+              <p>馆长可在「策展台」批量勾选一组图片挂接重大事件或 IP 专题，此处将自动开放专题入口。</p>
             </div>
           </div>
         ) : (
           <div className="event-showcase-grid">
-            {events.map((ev) => {
-              const coverEntry = searchIndex.find((x) => x.id === ev.coverId);
-              return (
-                <button
-                  key={ev.id}
-                  type="button"
-                  className="event-banner-card"
-                  onClick={() => onOpenEvents(ev.id)}
-                >
-                  <div className="event-banner-media">
-                    {coverEntry ? (
-                      <img
-                        src={resolveAssetUrl(config, coverEntry.year, coverEntry.thumbPath)}
-                        alt={ev.title}
-                        loading="lazy"
-                      />
-                    ) : (
-                      <div className="event-banner-placeholder">
-                        <SealStamp text="特" size={40} variant="outline" />
-                      </div>
-                    )}
-                  </div>
-                  <div className="event-banner-body">
-                    <h3>{ev.title}</h3>
-                    <span className="event-period tabular">
-                      {ev.period} · 汇集 {ev.itemIds.length} 件展品
-                    </span>
-                    <p>{ev.description || ev.subtitle}</p>
-                  </div>
-                </button>
-              );
-            })}
+            {[...events]
+              .sort((a, b) => b.itemIds.length - a.itemIds.length)
+              .slice(0, 6)
+              .map((ev) => {
+                const coverEntry = searchIndex.find((x) => x.id === ev.coverId);
+                return (
+                  <button
+                    key={ev.id}
+                    type="button"
+                    className="event-banner-card"
+                    onClick={() => onOpenEvents(ev.id)}
+                  >
+                    <div className="event-banner-media">
+                      {coverEntry ? (
+                        <img
+                          src={resolveAssetUrl(config, coverEntry.year, coverEntry.thumbPath)}
+                          alt={ev.title}
+                          loading="lazy"
+                        />
+                      ) : (
+                        <div className="event-banner-placeholder">
+                          <SealStamp text={ev.category === 'ip' ? '梗' : '事'} size={40} variant="outline" />
+                        </div>
+                      )}
+                    </div>
+                    <div className="event-banner-body">
+                      <h3>{ev.title}</h3>
+                      <span className="event-period tabular">
+                        {ev.category === 'ip' ? 'IP 与圈层梗' : '重大事件'} · {ev.period} ·{' '}
+                        {ev.itemIds.length > 0 ? `${ev.itemIds.length} 件展品` : '筹备中'}
+                      </span>
+                      <p>{ev.description || ev.subtitle}</p>
+                    </div>
+                  </button>
+                );
+              })}
           </div>
         )}
       </section>

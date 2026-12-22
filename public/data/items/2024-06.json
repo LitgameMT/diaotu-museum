@@ -26,7 +26,9 @@
     "condition": "馆藏级原画，纤毫毕现",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": true,
     "aiDraft": {
       "suggestedTitle": "云海孤椅静坐观测",
@@ -63,10 +65,7 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [
-      "EV-DEMO-ARCHIVE",
-      "EV-AI-006"
-    ],
+    "eventIds": [],
     "isTreasure": false,
     "aiDraft": {
       "suggestedTitle": "演化许愿翻车现场",
@@ -103,10 +102,7 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [
-      "EV-DEMO-ARCHIVE",
-      "EV-AI-006"
-    ],
+    "eventIds": [],
     "isTreasure": false,
     "aiDraft": {
       "suggestedTitle": "演化许愿酿酒御敌",
@@ -143,7 +139,9 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": true,
     "aiDraft": {
       "suggestedTitle": "复活旧团不惜代价",
@@ -255,7 +253,7 @@
     "seriesId": "SR-AI-202406-001",
     "seriesOrder": 1,
     "eventIds": [
-      "EV-AI-010"
+      "EV-EVT-GAOKAO"
     ],
     "isTreasure": false,
     "aiDraft": {
@@ -331,7 +329,7 @@
     "seriesId": "SR-AI-202406-001",
     "seriesOrder": 2,
     "eventIds": [
-      "EV-AI-010"
+      "EV-EVT-GAOKAO"
     ],
     "isTreasure": true,
     "aiDraft": {

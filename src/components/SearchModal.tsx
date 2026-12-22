@@ -50,7 +50,8 @@ export const SearchModal: React.FC<Props> = ({
         ev.title.toLowerCase().includes(q) ||
         ev.subtitle.toLowerCase().includes(q) ||
         ev.description.toLowerCase().includes(q) ||
-        ev.period.toLowerCase().includes(q)
+        ev.period.toLowerCase().includes(q) ||
+        (ev.aliases || []).some((a) => a.toLowerCase().includes(q))
     );
   }, [events, query]);
 

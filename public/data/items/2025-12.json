@@ -63,9 +63,7 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [
-      "EV-DEMO-ARCHIVE"
-    ],
+    "eventIds": [],
     "isTreasure": false,
     "aiDraft": {
       "suggestedTitle": "摇滚灵魂死于申论",
@@ -100,9 +98,11 @@
     "caption": "货架并置三部《黑魂》：初版沉郁、续作漫改、三代甲胄，买家惊问画风迁徙，实为同名撞车与封面错位考古。",
     "material": "电子包浆 JPG 图像",
     "condition": "包浆浓厚，历经多次转发",
-    "seriesId": "SR-202512-DEMO",
-    "seriesOrder": 1,
-    "eventIds": [],
+    "seriesId": null,
+    "seriesOrder": null,
+    "eventIds": [
+      "EV-IP-MIYAZAKI"
+    ],
     "isTreasure": false,
     "aiDraft": {
       "suggestedTitle": "黑魂三封面突变",
@@ -137,9 +137,11 @@
     "caption": "编目员核验订单：特雷森骑士配送胡萝卜汉堡肉，满意度量表旁提示偷餐风险，最终以“我爸”结案。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
-    "seriesId": "SR-202512-DEMO",
-    "seriesOrder": 2,
-    "eventIds": [],
+    "seriesId": null,
+    "seriesOrder": null,
+    "eventIds": [
+      "EV-IP-BOCCHI-UMA"
+    ],
     "isTreasure": false,
     "aiDraft": {
       "suggestedTitle": "马娘骑手配送汉堡肉",
@@ -174,9 +176,11 @@
     "caption": "喜多同学在收银台前宣布不用装袋，柜台震怒符号与待扫描商品沉默见证，后藤同学收获偏爱。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
-    "seriesId": "SR-202512-DEMO",
-    "seriesOrder": 3,
-    "eventIds": [],
+    "seriesId": null,
+    "seriesOrder": null,
+    "eventIds": [
+      "EV-IP-BOCCHI-UMA"
+    ],
     "isTreasure": true,
     "aiDraft": {
       "suggestedTitle": "便利店装袋豁免事件",
@@ -213,7 +217,9 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MC"
+    ],
     "isTreasure": false,
     "aiDraft": {
       "suggestedTitle": "玩MC吗好友死循环",

@@ -88,10 +88,14 @@ export interface ExhibitSeries {
   eventIds: string[];
 }
 
+export type EventCategory = 'event' | 'ip';
+
 export interface HistoricalEvent {
   id: string;
   title: string;
   subtitle: string;
+  category?: EventCategory; // 'event' = 重大事件, 'ip' = IP 与圈层梗
+  aliases?: string[];       // 同义词/触发关键词，供 AI 归类与检索复用
   period: string;
   description: string;
   coverId: string;

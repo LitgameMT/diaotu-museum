@@ -1,44 +1,288 @@
 [
   {
-    "id": "EV-DEMO-ARCHIVE",
-    "title": "岁末年中群像（示例专题）",
-    "subtitle": "2022 至 2025 跨月样本合集",
-    "period": "2022.12 至 2025.12",
-    "description": "本专题为示范「一大类图集体标注历史事件」的效果：它不同于「同系列重叠合并」，可以把分散在不同月份的图归入同一历史事件展厅。随时可在策展台修改或删除。",
-    "coverId": "DT-202512-002",
+    "id": "EV-EVT-RUUA",
+    "title": "俄乌冲突",
+    "category": "event",
+    "subtitle": "国际地缘政治事件与中文互联网二创记忆",
+    "period": "2022.02 至今",
+    "aliases": [
+      "俄罗斯",
+      "乌克兰",
+      "俄乌",
+      "鹅乌",
+      "普京",
+      "泽连斯基"
+    ],
+    "description": "收录自 2022 年 2 月以来围绕俄乌冲突产生的广泛传播新闻切片、表情包与幽默解构。",
+    "coverId": "",
+    "accent": "#b43326",
+    "itemIds": []
+  },
+  {
+    "id": "EV-EVT-PANDEMIC",
+    "title": "疫情时代记忆",
+    "category": "event",
+    "subtitle": "居家、校园通知与核酸日常的集体切片",
+    "period": "2020 至 2022",
+    "aliases": [
+      "疫情",
+      "核酸",
+      "健康码",
+      "封控",
+      "口罩",
+      "网课",
+      "阳了",
+      "校园通知"
+    ],
+    "description": "记录 2020 至 2022 年间人们用荒诞幽默消解现实压力的校园通知、居家与防疫梗图。",
+    "coverId": "DT-202212-007",
     "accent": "#b43326",
     "itemIds": [
-      "DT-202212-001",
-      "DT-202212-002",
-      "DT-202406-002",
-      "DT-202406-003",
-      "DT-202512-002"
+      "DT-202212-007"
     ]
   },
   {
-    "id": "EV-AI-006",
-    "title": "演化许愿",
-    "subtitle": "AI 策展归类 · 首发于 2024-06",
-    "period": "2024.06",
-    "description": "由 LongCat-2.5 视觉模型与 GLM-OCR 自动初筛归集的「演化许愿」相关梗图与时代切片，待馆长审校。",
-    "coverId": "DT-202406-002",
-    "accent": "#b43326",
-    "itemIds": [
-      "DT-202406-002",
-      "DT-202406-003"
-    ]
-  },
-  {
-    "id": "EV-AI-010",
+    "id": "EV-EVT-GAOKAO",
     "title": "高考",
-    "subtitle": "AI 策展归类 · 首发于 2024-06",
-    "period": "2024.06",
-    "description": "由 LongCat-2.5 视觉模型与 GLM-OCR 自动初筛归集的「高考」相关梗图与时代切片，待馆长审校。",
+    "category": "event",
+    "subtitle": "每逢盛夏必至的国民级考试与倒计时文化",
+    "period": "年度常设",
+    "aliases": [
+      "高考",
+      "倒计时",
+      "高三",
+      "高考作文",
+      "准考证"
+    ],
+    "description": "收录历年高考前后的倒计时打卡、考场心态自嘲与跨学科抽象数学/名宿填数梗图。",
     "coverId": "DT-202406-007",
     "accent": "#b43326",
     "itemIds": [
       "DT-202406-007",
       "DT-202406-009"
     ]
+  },
+  {
+    "id": "EV-EVT-AI",
+    "title": "AI 大模型浪潮",
+    "category": "event",
+    "subtitle": "生成式 AI 爆发后的惊叹、翻车与打工人自嘲",
+    "period": "2022.11 至今",
+    "aliases": [
+      "AI",
+      "ChatGPT",
+      "DeepSeek",
+      "Gemini",
+      "Claude",
+      "Sora",
+      "人工智能",
+      "大模型"
+    ],
+    "description": "记录从 ChatGPT 横空出世到各路大模型混战期间，AI 绘图翻车、一本正经胡说八道等时代梗。",
+    "coverId": "",
+    "accent": "#b43326",
+    "itemIds": []
+  },
+  {
+    "id": "EV-EVT-SPORTS",
+    "title": "体坛与大型赛事",
+    "category": "event",
+    "subtitle": "世界杯、奥运会与体坛名场面",
+    "period": "2021 至 2025",
+    "aliases": [
+      "世界杯",
+      "奥运会",
+      "梅西",
+      "C罗",
+      "NBA",
+      "科比",
+      "曼巴",
+      "国足"
+    ],
+    "description": "收录重大体育赛事期间刷屏全网的经典庆祝、反转与解构梗图。",
+    "coverId": "",
+    "accent": "#b43326",
+    "itemIds": []
+  },
+  {
+    "id": "EV-IP-GENSHIN",
+    "title": "原神",
+    "category": "ip",
+    "subtitle": "提瓦特大陆、二创切片与「启动」时代梗",
+    "period": "2020 至今",
+    "aliases": [
+      "原神",
+      "派蒙",
+      "钟离",
+      "芙宁娜",
+      "胡桃",
+      "提瓦特",
+      "启动",
+      "Genshin"
+    ],
+    "description": "汇集《原神》上线以来在中文互联网广泛流转的截图整活、角色二创与破圈名梗。",
+    "coverId": "DT-202406-001",
+    "accent": "#947236",
+    "itemIds": [
+      "DT-202406-001"
+    ]
+  },
+  {
+    "id": "EV-IP-BMWF",
+    "title": "黑神话：悟空",
+    "category": "ip",
+    "subtitle": "首款国产 3A 发售前后的全网狂欢",
+    "period": "2024.08 为峰",
+    "aliases": [
+      "黑神话",
+      "黑猴",
+      "悟空",
+      "天命人",
+      "虎先锋",
+      "广智",
+      "游科",
+      "八戒",
+      "杨奇"
+    ],
+    "description": "集中陈列 2024 年 8 月《黑神话：悟空》发售引爆全网期间的攻略调侃、二创截图与破圈梗。",
+    "coverId": "",
+    "accent": "#947236",
+    "itemIds": []
+  },
+  {
+    "id": "EV-IP-MIYAZAKI",
+    "title": "宫崎英高笑话",
+    "category": "ip",
+    "subtitle": "魂系受苦美学、毒沼泽与「跌落摔死」",
+    "period": "魂系长期",
+    "aliases": [
+      "宫崎英高",
+      "老贼",
+      "黑魂",
+      "黑暗之魂",
+      "艾尔登法环",
+      "老头环",
+      "只狼",
+      "血源",
+      "魂系",
+      "DARK SOULS"
+    ],
+    "description": "收录《黑暗之魂》《艾尔登法环》《只狼》及各类魂学混淆、宫崎英高恶意关卡设计的笑话。",
+    "coverId": "DT-202512-003",
+    "accent": "#947236",
+    "itemIds": [
+      "DT-202512-003"
+    ]
+  },
+  {
+    "id": "EV-IP-MYGO",
+    "title": "MyGO / 邦邦二创",
+    "category": "ip",
+    "subtitle": "乐队青春与无尽的「春日影」台词再加工",
+    "period": "2023 至今",
+    "aliases": [
+      "MyGO",
+      "CRYCHIC",
+      "春日影",
+      "素世",
+      "爱音",
+      "祥子",
+      "立希",
+      "Ave Mujica",
+      "邦邦"
+    ],
+    "description": "收录《BanG Dream! It's MyGO!!!!!》及其衍生企划在中文互联网催生的高密度台词二创梗图。",
+    "coverId": "DT-202406-004",
+    "accent": "#947236",
+    "itemIds": [
+      "DT-202406-004"
+    ]
+  },
+  {
+    "id": "EV-IP-STARRAIL",
+    "title": "崩坏：星穹铁道",
+    "category": "ip",
+    "subtitle": "列车组冒险、玩梗文案与角色二创",
+    "period": "2023 至今",
+    "aliases": [
+      "星穹铁道",
+      "星铁",
+      "流萤",
+      "砂金",
+      "卡芙卡",
+      "垃圾桶",
+      "开拓者"
+    ],
+    "description": "收录《崩坏：星穹铁道》官方玩梗与玩家社区二次创作的代表性表情包与截图。",
+    "coverId": "",
+    "accent": "#947236",
+    "itemIds": []
+  },
+  {
+    "id": "EV-IP-BOCCHI-UMA",
+    "title": "赛马娘与音乐番二创",
+    "category": "ip",
+    "subtitle": "赛马娘、孤独摇滚等高频二创动画 IP",
+    "period": "2021 至今",
+    "aliases": [
+      "赛马娘",
+      "孤独摇滚",
+      "波奇",
+      "喜多",
+      "特雷森",
+      "后藤一里",
+      "马娘"
+    ],
+    "description": "收录《赛马娘》《孤独摇滚》等极具表情包生产力的二次元动画二创切片。",
+    "coverId": "DT-202512-004",
+    "accent": "#947236",
+    "itemIds": [
+      "DT-202512-004",
+      "DT-202512-005"
+    ]
+  },
+  {
+    "id": "EV-IP-MC",
+    "title": "Minecraft（我的世界）",
+    "category": "ip",
+    "subtitle": "方块宇宙、联机邀约与跨时代常青梗",
+    "period": "长期常设",
+    "aliases": [
+      "Minecraft",
+      "我的世界",
+      "玩MC",
+      "苦力怕",
+      "史蒂夫"
+    ],
+    "description": "收录围绕《我的世界》联机邀约、模组整活与方块建筑的经典对话与截图梗。",
+    "coverId": "DT-202512-006",
+    "accent": "#947236",
+    "itemIds": [
+      "DT-202512-006"
+    ]
+  },
+  {
+    "id": "EV-IP-LOL",
+    "title": "英雄联盟与电竞",
+    "category": "ip",
+    "subtitle": "LPL/LCK 赛事名场面与电竞圣经语录",
+    "period": "长期常设",
+    "aliases": [
+      "英雄联盟",
+      "LOL",
+      "LPL",
+      "LCK",
+      "Faker",
+      "Uzi",
+      "TheShy",
+      "T1",
+      "BLG",
+      "EDG",
+      "RNG"
+    ],
+    "description": "收录重大电竞比赛爆冷、夺冠、采访圣经与选手二创表情包。",
+    "coverId": "",
+    "accent": "#947236",
+    "itemIds": []
   }
 ]

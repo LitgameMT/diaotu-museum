@@ -1,6 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
-import type { ExhibitItem, ExhibitSeries, HistoricalEvent, MonthMeta, MuseumConfig, SearchEntry } from '../types';
+import type {
+  EventCategory,
+  ExhibitItem,
+  ExhibitSeries,
+  HistoricalEvent,
+  MonthMeta,
+  MuseumConfig,
+  SearchEntry,
+} from '../types';
 import { groupIntoUnits, loadMonthItems, resolveAssetUrl } from '../lib/data';
 import { SeriesExhibitCard, SingleExhibitCard } from '../components/GalleryCard';
 import { CuratorChibi, SealStamp } from '../components/MuseumIcons';
@@ -17,6 +25,11 @@ interface Props {
   onGoCurate: () => void;
 }
 
+const CATEGORY_LABEL: Record<EventCategory, string> = {
+  event: '重大事件',
+  ip: 'IP 与圈层梗',
+};
+
 export const EventsPage: React.FC<Props> = ({
   config,
   events,
@@ -28,6 +41,7 @@ export const EventsPage: React.FC<Props> = ({
   onOpenUnit,
   onGoCurate,
 }) => {
+  const [catFilter, setCatFilter] = useState<'all' | EventCategory>('all');
   const activeEvent = activeEventId ? events.find((e) => e.id === activeEventId) || null : null;
   const [loadedItems, setLoadedItems] = useState<ExhibitItem[]>([]);
   const [loading, setLoading] = useState(false);
@@ -43,8 +57,12 @@ export const EventsPage: React.FC<Props> = ({
     const neededMonths = Array.from(
       new Set(searchIndex.filter((s) => idSet.has(s.id)).map((s) => s.ym))
     );
-    const fallbackMonths = neededMonths.length > 0 ? neededMonths : months.map((m) => m.key);
-    Promise.all(fallbackMonths.map((ym) => loadMonthItems(ym).catch(() => [])))
+    if (neededMonths.length === 0) {
+      setLoadedItems([]);
+      setLoading(false);
+      return;
+    }
+    Promise.all(neededMonths.map((ym) => loadMonthItems(ym).catch(() => [])))
       .then((chunks) => {
         if (cancelled) return;
         const flat = chunks.flat().filter((it) => idSet.has(it.id) || (it.eventIds || []).includes(activeEvent.id));
@@ -59,8 +77,12 @@ export const EventsPage: React.FC<Props> = ({
     };
   }, [activeEvent, searchIndex, months]);
 
+  const majorEvents = useMemo(() => events.filter((e) => (e.category || 'event') === 'event'), [events]);
+  const ipEvents = useMemo(() => events.filter((e) => e.category === 'ip'), [events]);
+
   if (activeEvent) {
     const units = groupIntoUnits(loadedItems, seriesList, 'asc');
+    const cat = activeEvent.category || 'event';
     return (
       <main className="container hall-main">
         <button type="button" className="back-link-btn" onClick={() => onSelectEvent(null)}>
@@ -70,23 +92,30 @@ export const EventsPage: React.FC<Props> = ({
 
         <div className="event-hero-sheet">
           <div className="event-hero-head">
-            <SealStamp text="特" size={40} />
+            <SealStamp text={cat === 'ip' ? '梗' : '事'} size={40} />
             <div>
               <h1>{activeEvent.title}</h1>
               <p className="hall-subtitle tabular">
-                {activeEvent.period} · 跨月汇集 {loadedItems.length} 件展品
+                {CATEGORY_LABEL[cat]} · {activeEvent.period} · 跨月汇集 {loadedItems.length} 件展品
               </p>
             </div>
           </div>
           <p className="event-hero-desc">
-            {activeEvent.description || activeEvent.subtitle || '本专题汇集了反映同一历史事件的多时期互联网切片。'}
+            {activeEvent.description || activeEvent.subtitle || '本专题汇集了反映同一重大事件或 IP 谱系的多时期切片。'}
           </p>
+          {activeEvent.aliases && activeEvent.aliases.length > 0 && (
+            <p className="event-aliases-line">
+              收录关键词：{activeEvent.aliases.join('、')}
+            </p>
+          )}
         </div>
 
         {loading ? (
           <div className="hall-loading">正在跨馆调阅文物...</div>
         ) : units.length === 0 ? (
-          <div className="hall-empty">该专题下暂无已关联展品，可在「策展台」批量勾选图片归入本专题。</div>
+          <div className="hall-empty">
+            本专题已设立展厅，暂未批量归入展品。你可在「策展台」勾选对应梗图归入，或用 AI 策展脚本按关键词自动归集。
+          </div>
         ) : (
           <div className="exhibit-grid">
             {units.map((u) =>
@@ -115,6 +144,76 @@ export const EventsPage: React.FC<Props> = ({
     );
   }
 
+  const renderGroup = (title: string, subtitle: string, list: HistoricalEvent[]) => {
+    const populated = list.filter((ev) => ev.itemIds.length > 0);
+    const planned = list.filter((ev) => ev.itemIds.length === 0);
+    return (
+      <section className="event-group-section">
+        <div className="section-head">
+          <h2>{title}</h2>
+          <p className="section-desc">{subtitle}</p>
+        </div>
+
+        {populated.length > 0 && (
+          <div className="event-showcase-grid">
+            {populated.map((ev) => {
+              const cover = searchIndex.find((x) => x.id === ev.coverId);
+              return (
+                <button
+                  key={ev.id}
+                  type="button"
+                  className="event-banner-card"
+                  onClick={() => onSelectEvent(ev.id)}
+                >
+                  <div className="event-banner-media">
+                    {cover ? (
+                      <img
+                        src={resolveAssetUrl(config, cover.year, cover.thumbPath)}
+                        alt={ev.title}
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="event-banner-placeholder">
+                        <SealStamp text={ev.category === 'ip' ? '梗' : '事'} size={40} variant="outline" />
+                      </div>
+                    )}
+                  </div>
+                  <div className="event-banner-body">
+                    <h3>{ev.title}</h3>
+                    <span className="event-period tabular">
+                      {ev.period} · 汇集 {ev.itemIds.length} 件展品
+                    </span>
+                    <p>{ev.description || ev.subtitle}</p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {planned.length > 0 && (
+          <div className="event-planned-grid" style={{ marginTop: populated.length > 0 ? 18 : 0 }}>
+            {planned.map((ev) => (
+              <button
+                key={ev.id}
+                type="button"
+                className="event-planned-card"
+                onClick={() => onSelectEvent(ev.id)}
+              >
+                <div className="event-planned-head">
+                  <strong>{ev.title}</strong>
+                  <span className="tabular">{ev.period}</span>
+                </div>
+                <p>{ev.description || ev.subtitle}</p>
+                <span className="event-planned-meta">常设筹备中 · 待归档入馆</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </section>
+    );
+  };
+
   return (
     <main className="container hall-main">
       <div className="hall-header">
@@ -123,59 +222,67 @@ export const EventsPage: React.FC<Props> = ({
           <div>
             <h1>专题展厅</h1>
             <p className="hall-subtitle">
-              超越单月时间线，对反映同一历史事件或网络热潮的一大类梗图进行集体标注与跨月汇总。
+              专收影响力广泛的重大现实事件与长期演化的 IP 梗图谱系，区别于单月时间线与连续组图。
             </p>
           </div>
+        </div>
+
+        <div className="segmented-toggle" role="tablist" aria-label="专题分类">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={catFilter === 'all'}
+            className={catFilter === 'all' ? 'active' : ''}
+            onClick={() => setCatFilter('all')}
+          >
+            全部（{events.length}）
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={catFilter === 'event'}
+            className={catFilter === 'event' ? 'active' : ''}
+            onClick={() => setCatFilter('event')}
+          >
+            重大事件（{majorEvents.length}）
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={catFilter === 'ip'}
+            className={catFilter === 'ip' ? 'active' : ''}
+            onClick={() => setCatFilter('ip')}
+          >
+            IP 与圈层梗（{ipEvents.length}）
+          </button>
         </div>
       </div>
 
       {events.length === 0 ? (
-        <div className="empty-hall-banner">
+        <div className="empty-hall-banner" style={{ marginTop: 24 }}>
           <CuratorChibi size={54} />
           <div>
             <strong>暂无已开放的专题展厅</strong>
-            <p>
-              在「策展台」新建历史事件专题并批量勾选相关梗图后，系统会自动在此处陈列。
-            </p>
+            <p>在「策展台」新建重大事件或 IP 专题后，系统会自动在此处陈列。</p>
             <button type="button" className="btn-primary compact" style={{ marginTop: 12 }} onClick={onGoCurate}>
               前往策展台建展
             </button>
           </div>
         </div>
       ) : (
-        <div className="event-showcase-grid">
-          {events.map((ev) => {
-            const cover = searchIndex.find((x) => x.id === ev.coverId);
-            return (
-              <button
-                key={ev.id}
-                type="button"
-                className="event-banner-card"
-                onClick={() => onSelectEvent(ev.id)}
-              >
-                <div className="event-banner-media">
-                  {cover ? (
-                    <img
-                      src={resolveAssetUrl(config, cover.year, cover.thumbPath)}
-                      alt={ev.title}
-                      loading="lazy"
-                    />
-                  ) : (
-                    <div className="event-banner-placeholder">
-                      <SealStamp text="特" size={40} variant="outline" />
-                    </div>
-                  )}
-                </div>
-                <div className="event-banner-body">
-                  <h3>{ev.title}</h3>
-                  <span className="event-period tabular">
-                    {ev.period} · 汇集 {ev.itemIds.length} 件展品
-                  </span>
-                  <p>{ev.description || ev.subtitle}</p>
-                </div>
-              </button>
-            );
-          })}
+        <div className="event-groups-wrap">
+          {(catFilter === 'all' || catFilter === 'event') &&
+            renderGroup(
+              '重大事件展区',
+              '跨越平台与圈层、具有广泛公共记忆的时代事件切片，如俄乌冲突、高考、AI 大模型浪潮等。',
+              majorEvents
+            )}
+          {(catFilter === 'all' || catFilter === 'ip') &&
+            renderGroup(
+              'IP 与圈层梗展区',
+              '围绕经典游戏、动漫、创作者或电竞生态持续演化的二创模因，如原神、黑神话：悟空、宫崎英高笑话等。',
+              ipEvents
+            )}
         </div>
       )}
     </main>

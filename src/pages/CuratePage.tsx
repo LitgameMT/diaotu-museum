@@ -62,6 +62,8 @@ export const CuratePage: React.FC<Props> = ({
 
   // 新建/编辑事件
   const [newEvTitle, setNewEvTitle] = useState('');
+  const [newEvCategory, setNewEvCategory] = useState<'event' | 'ip'>('event');
+  const [newEvAliases, setNewEvAliases] = useState('');
   const [newEvPeriod, setNewEvPeriod] = useState('');
   const [newEvDesc, setNewEvDesc] = useState('');
   const [batchEventId, setBatchEventId] = useState('');
@@ -178,6 +180,11 @@ export const CuratePage: React.FC<Props> = ({
     const ev: HistoricalEvent = {
       id,
       title: newEvTitle.trim(),
+      category: newEvCategory,
+      aliases: newEvAliases
+        .split(/[,，、]/)
+        .map((s) => s.trim())
+        .filter(Boolean),
       subtitle: newEvPeriod.trim() || selectedYm,
       period: newEvPeriod.trim() || selectedYm,
       description: newEvDesc.trim(),
@@ -198,9 +205,10 @@ export const CuratePage: React.FC<Props> = ({
     }
     setBatchEventId(id);
     setNewEvTitle('');
+    setNewEvAliases('');
     setNewEvPeriod('');
     setNewEvDesc('');
-    setModeNote(`已创建历史事件专题「${ev.title}」，记得点击「保存并同步」。`);
+    setModeNote(`已创建${newEvCategory === 'ip' ? ' IP 梗' : '重大事件'}专题「${ev.title}」，记得点击「保存并同步」。`);
   };
 
   // 批量把选中图片挂接到已有历史事件（集体标注）
@@ -445,20 +453,34 @@ export const CuratePage: React.FC<Props> = ({
         <section className="curate-box">
           <h3>
             <Tag size={16} />
-            历史事件专题（集体标注）
+            专题展厅（重大事件 / IP 与圈层梗）
           </h3>
           <div className="curate-event-form">
             <input
               type="text"
               value={newEvTitle}
               onChange={(e) => setNewEvTitle(e.target.value)}
-              placeholder="新建事件名称，如：2024 某游戏开服"
+              placeholder="如：俄乌冲突 / 原神 / 黑神话：悟空 / 宫崎英高笑话"
             />
+            <select
+              value={newEvCategory}
+              onChange={(e) => setNewEvCategory(e.target.value as 'event' | 'ip')}
+              aria-label="专题类型"
+            >
+              <option value="event">重大事件</option>
+              <option value="ip">IP 与圈层梗</option>
+            </select>
             <input
               type="text"
               value={newEvPeriod}
               onChange={(e) => setNewEvPeriod(e.target.value)}
-              placeholder="时期，如 2024.06"
+              placeholder="时期，如 2024.08 或 2022.02 至今"
+            />
+            <input
+              type="text"
+              value={newEvAliases}
+              onChange={(e) => setNewEvAliases(e.target.value)}
+              placeholder="别名/关键词（逗号分隔，供 AI 匹配）"
             />
             <input
               type="text"
@@ -476,7 +498,7 @@ export const CuratePage: React.FC<Props> = ({
               {events.map((ev) => (
                 <div key={ev.id} className="curate-event-chip">
                   <span>
-                    {ev.title}（{ev.itemIds.length}）
+                    {ev.category === 'ip' ? 'IP' : '事件'} · {ev.title}（{ev.itemIds.length}）
                   </span>
                   <button type="button" onClick={() => handleDeleteEvent(ev.id)} aria-label="删除专题">
                     <Trash2 size={13} />

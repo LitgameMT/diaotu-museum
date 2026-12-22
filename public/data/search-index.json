@@ -14551,9 +14551,7 @@
     "ym": "2022-12",
     "title": "显卡牌飞机餐，请张嘴",
     "caption": "后矿潮时代，高价显卡无处安放，竟化身“飞机餐”直送口中。本馆视此为硬件圈为矿难余波开具的消化处方，据称富含算力与膳食纤维。",
-    "eventIds": [
-      "EV-DEMO-ARCHIVE"
-    ],
+    "eventIds": [],
     "seriesId": null,
     "thumbPath": "thumb/2022-12/001-caf11ca98a.webp",
     "year": 2022,
@@ -14567,9 +14565,7 @@
     "ym": "2022-12",
     "title": "",
     "caption": "",
-    "eventIds": [
-      "EV-DEMO-ARCHIVE"
-    ],
+    "eventIds": [],
     "seriesId": null,
     "thumbPath": "thumb/2022-12/002-d1368fa7f7.webp",
     "year": 2022,
@@ -14639,7 +14635,9 @@
     "ym": "2022-12",
     "title": "学校出手本次疫情取消",
     "caption": "2022年末某高校以课程考试为由宣布“本次疫情取消”，网友赞其语言艺术令人窒息，校方出手果然不凡。",
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "seriesId": null,
     "thumbPath": "thumb/2022-12/007-39c97e66aa.webp",
     "year": 2022,
@@ -63947,7 +63945,9 @@
     "ym": "2024-06",
     "title": "馆藏演示 · 盛夏切片一号",
     "caption": "示例注释：跨年份对比可以看到不同时期群聊表情包和构图风格的演进。",
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "seriesId": null,
     "thumbPath": "thumb/2024-06/001-74aaddb375.webp",
     "year": 2024,
@@ -63961,10 +63961,7 @@
     "ym": "2024-06",
     "title": "演化许愿翻车现场",
     "caption": "信众祈愿足部加宽、指节缩短，以优化直立行走；演化回赠巨型足掌一枚并附“牛牛硬硬”批注，已按流程封存。",
-    "eventIds": [
-      "EV-DEMO-ARCHIVE",
-      "EV-AI-006"
-    ],
+    "eventIds": [],
     "seriesId": null,
     "thumbPath": "thumb/2024-06/002-18443ff0f0.webp",
     "year": 2024,
@@ -63978,10 +63975,7 @@
     "ym": "2024-06",
     "title": "演化许愿酿酒御敌",
     "caption": "谷物上奏：愿使捕食者眩晕。演化准奏，特化酵母菌助其醉倒；臣民高举啤酒欢呼，“脑袋晕晕”实为御敌新战略。",
-    "eventIds": [
-      "EV-DEMO-ARCHIVE",
-      "EV-AI-006"
-    ],
+    "eventIds": [],
     "seriesId": null,
     "thumbPath": "thumb/2024-06/003-a5391db61e.webp",
     "year": 2024,
@@ -63995,7 +63989,9 @@
     "ym": "2024-06",
     "title": "复活旧团不惜代价",
     "caption": "邦邦少女为复活旧团开出惊天价码，现任乐队瞬间沦为祭品，队友当场死机。",
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "seriesId": null,
     "thumbPath": "thumb/2024-06/004-6549b34da9.webp",
     "year": 2024,
@@ -64038,7 +64034,7 @@
     "title": "紫金名宿填补高考倒计时",
     "caption": "本馆所见数字排布精巧：以湖人二十四号之肖像充任数位，庄重官宣高考临近，同时暗含对曼巴精神的致敬。",
     "eventIds": [
-      "EV-AI-010"
+      "EV-EVT-GAOKAO"
     ],
     "seriesId": "SR-AI-202406-001",
     "thumbPath": "thumb/2024-06/007-879a9c33cc.webp",
@@ -64068,7 +64064,7 @@
     "title": "定积分版高考倒计时",
     "caption": "本件将剩余天数写成多重积分与三角复合式，分子分母俱含曼巴头像，观者须先修完高数方可入场读数，备考价值极高。",
     "eventIds": [
-      "EV-AI-010"
+      "EV-EVT-GAOKAO"
     ],
     "seriesId": "SR-AI-202406-001",
     "thumbPath": "thumb/2024-06/009-80866f45d8.webp",
@@ -112775,9 +112771,7 @@
     "ym": "2025-12",
     "title": "摇滚灵魂死于申论",
     "caption": "馆藏吉他课堂口述史：热血教师立誓二十七岁前殉摇滚，次年灵魂虽死、面有得色，终审披露系母命难违、公务员上岸。",
-    "eventIds": [
-      "EV-DEMO-ARCHIVE"
-    ],
+    "eventIds": [],
     "seriesId": null,
     "thumbPath": "thumb/2025-12/002-5f156cda40.webp",
     "year": 2025,
@@ -112791,8 +112785,10 @@
     "ym": "2025-12",
     "title": "黑魂三封面突变",
     "caption": "货架并置三部《黑魂》：初版沉郁、续作漫改、三代甲胄，买家惊问画风迁徙，实为同名撞车与封面错位考古。",
-    "eventIds": [],
-    "seriesId": "SR-202512-DEMO",
+    "eventIds": [
+      "EV-IP-MIYAZAKI"
+    ],
+    "seriesId": null,
     "thumbPath": "thumb/2025-12/003-46bd750706.webp",
     "year": 2025,
     "month": 12,
@@ -112805,8 +112801,10 @@
     "ym": "2025-12",
     "title": "马娘骑手配送汉堡肉",
     "caption": "编目员核验订单：特雷森骑士配送胡萝卜汉堡肉，满意度量表旁提示偷餐风险，最终以“我爸”结案。",
-    "eventIds": [],
-    "seriesId": "SR-202512-DEMO",
+    "eventIds": [
+      "EV-IP-BOCCHI-UMA"
+    ],
+    "seriesId": null,
     "thumbPath": "thumb/2025-12/004-a6b9756732.webp",
     "year": 2025,
     "month": 12,
@@ -112819,8 +112817,10 @@
     "ym": "2025-12",
     "title": "便利店装袋豁免事件",
     "caption": "喜多同学在收银台前宣布不用装袋，柜台震怒符号与待扫描商品沉默见证，后藤同学收获偏爱。",
-    "eventIds": [],
-    "seriesId": "SR-202512-DEMO",
+    "eventIds": [
+      "EV-IP-BOCCHI-UMA"
+    ],
+    "seriesId": null,
     "thumbPath": "thumb/2025-12/005-e771492be6.webp",
     "year": 2025,
     "month": 12,
@@ -112833,7 +112833,9 @@
     "ym": "2025-12",
     "title": "玩MC吗好友死循环",
     "caption": "一次MC邀约在好友申请处原地转向，反问与确认彼此抵消，档案显示当事人仍在添加好友。",
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MC"
+    ],
     "seriesId": null,
     "thumbPath": "thumb/2025-12/006-91168025a1.webp",
     "year": 2025,
