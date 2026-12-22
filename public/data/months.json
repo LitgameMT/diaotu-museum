@@ -1,0 +1,53 @@
+[
+  {
+    "key": "2022-12",
+    "year": 2022,
+    "month": 12,
+    "label": "2022 年 12 月",
+    "shortLabel": "12 月",
+    "folderName": "弔图 22年12月",
+    "count": 111,
+    "animatedCount": 2,
+    "origMB": 22.99,
+    "thumbMB": 1.98,
+    "fullMB": 6.5,
+    "coverThumb": "thumb/2022-12/001-caf11ca98a.webp",
+    "coverId": "DT-202212-001",
+    "eraTitle": "岁末大迁徙",
+    "eraSubtitle": "首批跨年测试馆藏（含 2 幅 GIF 动图）"
+  },
+  {
+    "key": "2024-06",
+    "year": 2024,
+    "month": 6,
+    "label": "2024 年 6 月",
+    "shortLabel": "6 月",
+    "folderName": "弔图 24年6月",
+    "count": 96,
+    "animatedCount": 0,
+    "origMB": 21.29,
+    "thumbMB": 1.87,
+    "fullMB": 5.66,
+    "coverThumb": "thumb/2024-06/001-74aaddb375.webp",
+    "coverId": "DT-202406-001",
+    "eraTitle": "盛夏切片录",
+    "eraSubtitle": "第二批跨年测试馆藏"
+  },
+  {
+    "key": "2025-12",
+    "year": 2025,
+    "month": 12,
+    "label": "2025 年 12 月",
+    "shortLabel": "12 月",
+    "folderName": "弔图 25年12月",
+    "count": 110,
+    "animatedCount": 0,
+    "origMB": 19.01,
+    "thumbMB": 2.28,
+    "fullMB": 7.45,
+    "coverThumb": "thumb/2025-12/001-b5d3937cf3.webp",
+    "coverId": "DT-202512-001",
+    "eraTitle": "年末新藏卷",
+    "eraSubtitle": "第三批跨年测试馆藏（含 WebP 与高保真截图）"
+  }
+]

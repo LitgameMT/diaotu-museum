@@ -1,0 +1,414 @@
+import React, { useCallback, useEffect, useState } from 'react';
+import { Menu, Moon, Search, Shuffle, Sun, X } from 'lucide-react';
+import type {
+  ExhibitItem,
+  ExhibitSeries,
+  HistoricalEvent,
+  MonthMeta,
+  MuseumConfig,
+  SearchEntry,
+  ThemeMode,
+} from './types';
+import { loadBootstrapData, loadMonthItems } from './lib/data';
+import { SealStamp } from './components/MuseumIcons';
+import { SearchModal } from './components/SearchModal';
+import { ExhibitLightbox } from './components/ExhibitLightbox';
+import { HomePage } from './pages/HomePage';
+import { TimelinePage } from './pages/TimelinePage';
+import { EventsPage } from './pages/EventsPage';
+import { CuratePage } from './pages/CuratePage';
+
+type Route =
+  | { page: 'home' }
+  | { page: 'timeline'; ym?: string }
+  | { page: 'events'; eventId?: string }
+  | { page: 'curate' };
+
+function parseHash(): Route {
+  const hash = window.location.hash.replace(/^#\/?/, '').trim();
+  if (!hash) return { page: 'home' };
+  const parts = hash.split('/').filter(Boolean);
+  if (parts[0] === 'timeline') return { page: 'timeline', ym: parts[1] };
+  if (parts[0] === 'events') return { page: 'events', eventId: parts[1] };
+  if (parts[0] === 'curate') return { page: 'curate' };
+  return { page: 'home' };
+}
+
+export const App: React.FC = () => {
+  const [theme, setTheme] = useState<ThemeMode>(() => {
+    try {
+      return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
+  const [route, setRoute] = useState<Route>(parseHash);
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  const [config, setConfig] = useState<MuseumConfig | null>(null);
+  const [months, setMonths] = useState<MonthMeta[]>([]);
+  const [events, setEvents] = useState<HistoricalEvent[]>([]);
+  const [seriesList, setSeriesList] = useState<ExhibitSeries[]>([]);
+  const [searchIndex, setSearchIndex] = useState<SearchEntry[]>([]);
+  const [loadError, setLoadError] = useState('');
+
+  const [activeYm, setActiveYm] = useState('');
+  const [monthCache, setMonthCache] = useState<Record<string, ExhibitItem[]>>({});
+  const [monthLoading, setMonthLoading] = useState(false);
+
+  const [lightbox, setLightbox] = useState<{
+    items: ExhibitItem[];
+    series: ExhibitSeries | null;
+    initialIndex: number;
+  } | null>(null);
+
+  useEffect(() => {
+    loadBootstrapData()
+      .then((data) => {
+        setConfig(data.config);
+        setMonths(data.months);
+        setEvents(data.events);
+        setSeriesList(data.series);
+        setSearchIndex(data.searchIndex);
+        const initialYm = data.months[data.months.length - 1]?.key || '';
+        setActiveYm((prev) => prev || initialYm);
+      })
+      .catch((err) => setLoadError(String(err?.message || err)));
+  }, []);
+
+  useEffect(() => {
+    const onHash = () => {
+      const next = parseHash();
+      setRoute(next);
+      if (next.page === 'timeline' && next.ym) {
+        setActiveYm(next.ym);
+      }
+      setMobileOpen(false);
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    };
+    window.addEventListener('hashchange', onHash);
+    if (route.page === 'timeline' && route.ym) setActiveYm(route.ym);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const toggleTheme = () => {
+    const next: ThemeMode = theme === 'light' ? 'dark' : 'light';
+    setTheme(next);
+    document.documentElement.setAttribute('data-theme', next);
+    try {
+      localStorage.setItem('diaotu-theme', next);
+    } catch {}
+  };
+
+  const navigate = useCallback((hash: string) => {
+    window.location.hash = hash;
+    setMobileOpen(false);
+  }, []);
+
+  // 按需加载月份展品
+  useEffect(() => {
+    if (!activeYm || monthCache[activeYm]) return;
+    let cancelled = false;
+    setMonthLoading(true);
+    loadMonthItems(activeYm)
+      .then((list) => {
+        if (!cancelled) {
+          setMonthCache((prev) => ({ ...prev, [activeYm]: list }));
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setMonthLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeYm, monthCache]);
+
+  const openEntry = useCallback(
+    async (entry: SearchEntry) => {
+      const list = monthCache[entry.ym] || (await loadMonthItems(entry.ym));
+      if (!monthCache[entry.ym]) {
+        setMonthCache((prev) => ({ ...prev, [entry.ym]: list }));
+      }
+      const target = list.find((it) => it.id === entry.id);
+      if (!target) return;
+      if (target.seriesId) {
+        const group = list
+          .filter((it) => it.seriesId === target.seriesId)
+          .sort((a, b) => (a.seriesOrder ?? a.order) - (b.seriesOrder ?? b.order));
+        const idx = Math.max(0, group.findIndex((x) => x.id === target.id));
+        const sr = seriesList.find((s) => s.id === target.seriesId) || null;
+        setLightbox({ items: group, series: sr, initialIndex: idx });
+      } else {
+        setLightbox({ items: [target], series: null, initialIndex: 0 });
+      }
+    },
+    [monthCache, seriesList]
+  );
+
+  const handleRandomVisit = useCallback(() => {
+    if (searchIndex.length === 0) return;
+    const pick = searchIndex[Math.floor(Math.random() * searchIndex.length)];
+    void openEntry(pick);
+  }, [searchIndex, openEntry]);
+
+  if (loadError) {
+    return (
+      <div className="fatal-state">
+        <SealStamp text="误" size={44} />
+        <h1>开馆失败</h1>
+        <p>{loadError}</p>
+      </div>
+    );
+  }
+
+  if (!config) {
+    return (
+      <div className="fatal-state">
+        <SealStamp text="弔" size={44} />
+        <p>正在开启展馆大门...</p>
+      </div>
+    );
+  }
+
+  const navItems: { label: string; active: boolean; onClick: () => void }[] = [
+    { label: '大殿', active: route.page === 'home', onClick: () => navigate('/') },
+    {
+      label: '基本陈列',
+      active: route.page === 'timeline',
+      onClick: () => navigate(`/timeline/${activeYm || months[months.length - 1]?.key || ''}`),
+    },
+    { label: '专题展厅', active: route.page === 'events', onClick: () => navigate('/events') },
+    { label: '策展台', active: route.page === 'curate', onClick: () => navigate('/curate') },
+  ];
+
+  return (
+    <div className="app-shell">
+      <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
+        <div className="header-inner">
+          <button type="button" className="brand-btn" onClick={() => navigate('/')}>
+            <SealStamp text="弔" size={30} />
+            <span className="brand-name">弔图博物馆</span>
+          </button>
+
+          <nav className="desktop-nav" aria-label="主导航">
+            {navItems.map((n) => (
+              <button
+                key={n.label}
+                type="button"
+                className={`nav-link ${n.active ? 'active' : ''}`}
+                onClick={n.onClick}
+              >
+                {n.label}
+              </button>
+            ))}
+            <a className="nav-link nav-external" href={config.blogUrl} target="_blank" rel="noopener">
+              白玖博客
+            </a>
+          </nav>
+
+          <div className="header-actions">
+            <button
+              type="button"
+              className="header-tool-btn"
+              onClick={handleRandomVisit}
+              title="随机抽一张馆藏老图"
+              aria-label="随机逛展"
+            >
+              <Shuffle size={16} />
+              <span className="tool-label">随缘看图</span>
+            </button>
+
+            <button
+              type="button"
+              className="header-tool-btn"
+              onClick={() => setSearchOpen(true)}
+              aria-label="馆藏检索"
+              title="馆藏检索 (Ctrl+K)"
+            >
+              <Search size={16} />
+              <span className="tool-label">检索</span>
+            </button>
+
+            <button
+              type="button"
+              className="header-icon-btn"
+              onClick={toggleTheme}
+              aria-label={theme === 'light' ? '切换为玄墨夜展模式' : '切换为宣纸亮色模式'}
+              title={theme === 'light' ? '玄墨夜展' : '宣纸亮色'}
+            >
+              {theme === 'light' ? <Moon size={17} /> : <Sun size={17} />}
+            </button>
+
+            <button
+              type="button"
+              className="header-icon-btn mobile-menu-btn"
+              onClick={() => setMobileOpen((o) => !o)}
+              aria-label="展开导航"
+            >
+              {mobileOpen ? <X size={18} /> : <Menu size={18} />}
+            </button>
+          </div>
+        </div>
+
+        {mobileOpen && (
+          <div className="mobile-drawer">
+            {navItems.map((n) => (
+              <button
+                key={n.label}
+                type="button"
+                className={`mobile-nav-link ${n.active ? 'active' : ''}`}
+                onClick={n.onClick}
+              >
+                {n.label}
+              </button>
+            ))}
+            <a className="mobile-nav-link" href={config.blogUrl} target="_blank" rel="noopener">
+              返回白玖博客
+            </a>
+          </div>
+        )}
+      </header>
+
+      <div className="page-body">
+        {route.page === 'home' && (
+          <HomePage
+            config={config}
+            months={months}
+            events={events}
+            searchIndex={searchIndex}
+            onEnterTimeline={(ym) => {
+              const target = ym || months[months.length - 1]?.key || '';
+              setActiveYm(target);
+              navigate(`/timeline/${target}`);
+            }}
+            onOpenEvents={(eid) => navigate(eid ? `/events/${eid}` : '/events')}
+            onPickEntry={(entry) => void openEntry(entry)}
+            onRandomVisit={handleRandomVisit}
+          />
+        )}
+
+        {route.page === 'timeline' && (
+          <TimelinePage
+            config={config}
+            months={months}
+            activeYm={activeYm}
+            items={monthCache[activeYm] || []}
+            loading={monthLoading && !monthCache[activeYm]}
+            seriesList={seriesList}
+            events={events}
+            onSelectMonth={(ym) => {
+              setActiveYm(ym);
+              navigate(`/timeline/${ym}`);
+            }}
+            onOpenUnit={(items, series, idx = 0) => setLightbox({ items, series, initialIndex: idx })}
+            onOpenEvent={(eid) => navigate(`/events/${eid}`)}
+          />
+        )}
+
+        {route.page === 'events' && (
+          <EventsPage
+            config={config}
+            events={events}
+            months={months}
+            seriesList={seriesList}
+            searchIndex={searchIndex}
+            activeEventId={route.eventId || null}
+            onSelectEvent={(eid) => navigate(eid ? `/events/${eid}` : '/events')}
+            onOpenUnit={(items, series, idx = 0) => setLightbox({ items, series, initialIndex: idx })}
+            onGoCurate={() => navigate('/curate')}
+          />
+        )}
+
+        {route.page === 'curate' && (
+          <CuratePage
+            config={config}
+            months={months}
+            events={events}
+            seriesList={seriesList}
+            onDataUpdated={(next) => {
+              if (next.months) setMonths(next.months);
+              if (next.events) setEvents(next.events);
+              if (next.series) setSeriesList(next.series);
+              if (next.ym && next.items) {
+                setMonthCache((prev) => ({ ...prev, [next.ym!]: next.items! }));
+              }
+            }}
+          />
+        )}
+      </div>
+
+      <footer className="site-footer">
+        <div className="container footer-inner">
+          <div className="footer-brand">
+            <SealStamp text="藏" size={24} variant="outline" />
+            <span>弔图博物馆 · 由 {config.curator} 维护典藏</span>
+          </div>
+          <div className="footer-links">
+            <button type="button" className="footer-link-btn" onClick={() => navigate('/timeline/' + activeYm)}>
+              基本陈列
+            </button>
+            <button type="button" className="footer-link-btn" onClick={() => navigate('/events')}>
+              专题展厅
+            </button>
+            <a href={config.blogUrl} target="_blank" rel="noopener">
+              白玖博客
+            </a>
+            <a href={`https://github.com/${config.repoOwner}/${config.repoName}`} target="_blank" rel="noopener">
+              GitHub 仓库
+            </a>
+          </div>
+        </div>
+      </footer>
+
+      <SearchModal
+        open={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        searchIndex={searchIndex}
+        events={events}
+        config={config}
+        onPickExhibit={(entry) => void openEntry(entry)}
+        onPickEvent={(eid) => navigate(`/events/${eid}`)}
+      />
+
+      {lightbox && (
+        <ExhibitLightbox
+          items={lightbox.items}
+          series={lightbox.series}
+          initialIndex={lightbox.initialIndex}
+          config={config}
+          events={events}
+          theme={theme}
+          onClose={() => setLightbox(null)}
+          onOpenEvent={(eid) => navigate(`/events/${eid}`)}
+          onOpenMonth={(ym) => {
+            setActiveYm(ym);
+            navigate(`/timeline/${ym}`);
+          }}
+          onRandomNext={handleRandomVisit}
+        />
+      )}
+    </div>
+  );
+};
+
+export default App;

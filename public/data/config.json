@@ -1,0 +1,29 @@
+{
+  "museumTitle": "弔图博物馆",
+  "museumSubtitle": "新世代电子史书 · 模因与梗图编年馆藏",
+  "curator": "白玖",
+  "repoOwner": "LitgameMT",
+  "repoName": "diaotu-museum",
+  "repoBranch": "main",
+  "blogUrl": "https://litgamemt.github.io/",
+  "assetMode": "per-year-pages",
+  "assetBases": {
+    "2022": "https://litgamemt.github.io/diaotu-assets-2022/",
+    "2024": "https://litgamemt.github.io/diaotu-assets-2024/",
+    "2025": "https://litgamemt.github.io/diaotu-assets-2025/"
+  },
+  "giscus": {
+    "repo": "LitgameMT/LitgameMT.github.io",
+    "repoId": "R_kgDOWPMXAg",
+    "category": "Announcements",
+    "categoryId": "DIC_kwDOWPMXAs4DNMyQ",
+    "lang": "zh-CN"
+  },
+  "supabase": {
+    "enabled": false,
+    "url": "",
+    "anonKey": "",
+    "bucket": "pending-submissions"
+  },
+  "updatedAt": "2026-12-22 18:01:13"
+}

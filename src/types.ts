@@ -1,0 +1,124 @@
+export interface MuseumConfig {
+  museumTitle: string;
+  museumSubtitle: string;
+  curator: string;
+  repoOwner: string;
+  repoName: string;
+  repoBranch: string;
+  blogUrl: string;
+  assetMode: 'per-year-pages' | 'single' | 'custom';
+  assetBases: Record<string, string>;
+  giscus: {
+    repo: string;
+    repoId: string;
+    category: string;
+    categoryId: string;
+    lang: string;
+  };
+  supabase: {
+    enabled: boolean;
+    url: string;
+    anonKey: string;
+    bucket: string;
+  };
+  updatedAt?: string;
+}
+
+export interface MonthMeta {
+  key: string; // YYYY-MM
+  year: number;
+  month: number;
+  label: string;
+  shortLabel: string;
+  folderName: string;
+  count: number;
+  animatedCount: number;
+  origMB: number;
+  thumbMB: number;
+  fullMB: number;
+  coverThumb: string;
+  coverId: string;
+  eraTitle: string;
+  eraSubtitle: string;
+}
+
+export interface ExhibitItem {
+  id: string;
+  catalogNo: string;
+  year: number;
+  month: number;
+  ym: string;
+  order: number;
+  sha1: string;
+  originalName: string;
+  origExt: string;
+  thumbPath: string;
+  fullPath: string;
+  fullExt: string;
+  width: number;
+  height: number;
+  animated: boolean;
+  origBytes: number;
+  thumbBytes: number;
+  fullBytes: number;
+  capturedAt: string;
+  sortTs: number;
+  title: string;
+  caption: string;
+  material: string;
+  condition: string;
+  seriesId: string | null;
+  seriesOrder: number | null;
+  eventIds: string[];
+  isTreasure: boolean;
+  aiDraft: {
+    suggestedTitle?: string;
+    suggestedEvent?: string;
+    suggestedSeriesGroup?: string;
+    confidence?: number;
+  } | null;
+}
+
+export interface ExhibitSeries {
+  id: string;
+  title: string;
+  caption: string;
+  ym: string;
+  itemIds: string[];
+  eventIds: string[];
+}
+
+export interface HistoricalEvent {
+  id: string;
+  title: string;
+  subtitle: string;
+  period: string;
+  description: string;
+  coverId: string;
+  coverYm?: string;
+  coverThumb?: string;
+  accent: string;
+  itemIds: string[];
+}
+
+export interface SearchEntry {
+  id: string;
+  catalogNo: string;
+  ym: string;
+  title: string;
+  caption: string;
+  eventIds: string[];
+  seriesId: string | null;
+  thumbPath: string;
+  year: number;
+  month: number;
+  animated: boolean;
+  isTreasure: boolean;
+}
+
+/** 展示单元: 单张展品 或 连续同系列折叠卡 */
+export type GalleryUnit =
+  | { kind: 'single'; item: ExhibitItem }
+  | { kind: 'series'; seriesId: string; series: ExhibitSeries | null; items: ExhibitItem[] };
+
+export type ThemeMode = 'light' | 'dark';
