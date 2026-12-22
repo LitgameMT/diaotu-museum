@@ -79,6 +79,36 @@ async function putRepoFile(
   }
 }
 
+export async function putBinaryAssetToYearRepo(
+  token: string,
+  owner: string,
+  year: number,
+  repoPath: string,
+  base64Content: string,
+  commitMessage: string
+): Promise<void> {
+  const repoName = `diaotu-assets-${year}`;
+  const url = `https://api.github.com/repos/${owner}/${repoName}/contents/${repoPath}`;
+  const headers = {
+    Authorization: `Bearer ${token.trim()}`,
+    Accept: 'application/vnd.github+json',
+    'Content-Type': 'application/json',
+  };
+  let sha: string | undefined;
+  const getRes = await fetch(`${url}?ref=main`, { headers });
+  if (getRes.ok) {
+    const existing = await getRes.json();
+    sha = existing.sha;
+  }
+  const body: Record<string, string> = { message: commitMessage, content: base64Content, branch: 'main' };
+  if (sha) body.sha = sha;
+  const putRes = await fetch(url, { method: 'PUT', headers, body: JSON.stringify(body) });
+  if (!putRes.ok) {
+    const errText = await putRes.text();
+    throw new Error(`上传至 ${repoName}/${repoPath} 失败 (${putRes.status}): ${errText.slice(0, 180)}`);
+  }
+}
+
 export async function commitCuratedMonthToGitHub(
   token: string,
   config: MuseumConfig,

@@ -28,7 +28,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": true,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "云海孤椅静坐观测",
+      "suggestedEvent": "原神",
+      "suggestedCaption": "二〇二四年五月，玩家于海拔三千七百米处取出高脚座椅，背对云海入定，身旁长杖疑似测量仪器，文献价值极高。",
+      "confidence": 0.72,
+      "ocrExcerpt": ""
+    }
   },
   {
     "id": "DT-202406-002",
@@ -51,17 +57,24 @@
     "fullBytes": 101014,
     "capturedAt": "2024-05-27 00:25:01",
     "sortTs": 1716740701.871,
-    "title": "",
-    "caption": "",
+    "title": "演化许愿翻车现场",
+    "caption": "信众祈愿足部加宽、指节缩短，以优化直立行走；演化回赠巨型足掌一枚并附“牛牛硬硬”批注，已按流程封存。",
     "material": "电子包浆 JPG 图像",
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [
-      "EV-DEMO-ARCHIVE"
+      "EV-DEMO-ARCHIVE",
+      "EV-AI-006"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "演化许愿翻车现场",
+      "suggestedEvent": "演化许愿",
+      "suggestedCaption": "信众祈愿足部加宽、指节缩短，以优化直立行走；演化回赠巨型足掌一枚并附“牛牛硬硬”批注，已按流程封存。",
+      "confidence": 0.9,
+      "ocrExcerpt": "<table><tr><td>演化啊，让我的足部更宽大，指节更短吧</td><td>为了直立行走，更充分利用上肢?</td></tr><tr><td>没错，这就是我想要的!</td><td>牛牛硬硬 HSO</td></tr><tr><td colspan=\"2\">这他妈是怎么回事！！！</td></tr></table>"
+    }
   },
   {
     "id": "DT-202406-003",
@@ -84,17 +97,24 @@
     "fullBytes": 100964,
     "capturedAt": "2024-05-27 00:25:18",
     "sortTs": 1716740718.235,
-    "title": "",
-    "caption": "",
+    "title": "演化许愿酿酒御敌",
+    "caption": "谷物上奏：愿使捕食者眩晕。演化准奏，特化酵母菌助其醉倒；臣民高举啤酒欢呼，“脑袋晕晕”实为御敌新战略。",
     "material": "电子包浆 JPG 图像",
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [
-      "EV-DEMO-ARCHIVE"
+      "EV-DEMO-ARCHIVE",
+      "EV-AI-006"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "演化许愿酿酒御敌",
+      "suggestedEvent": "演化许愿",
+      "suggestedCaption": "谷物上奏：愿使捕食者眩晕。演化准奏，特化酵母菌助其醉倒；臣民高举啤酒欢呼，“脑袋晕晕”实为御敌新战略。",
+      "confidence": 0.88,
+      "ocrExcerpt": "希望我变得可以让捕食者晕倒 想让捕食者晕倒？ 是的，我就是要将捕食者醉得迷迷糊糊的 不是，搞毛啊？"
+    }
   },
   {
     "id": "DT-202406-004",
@@ -117,15 +137,21 @@
     "fullBytes": 69854,
     "capturedAt": "2024-05-27 00:25:26",
     "sortTs": 1716740726.251,
-    "title": "",
-    "caption": "",
+    "title": "复活旧团不惜代价",
+    "caption": "邦邦少女为复活旧团开出惊天价码，现任乐队瞬间沦为祭品，队友当场死机。",
     "material": "电子包浆 JPG 图像",
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
-    "isTreasure": false,
-    "aiDraft": null
+    "isTreasure": true,
+    "aiDraft": {
+      "suggestedTitle": "复活旧团不惜代价",
+      "suggestedEvent": "CRYCHIC复活",
+      "suggestedCaption": "邦邦少女为复活旧团开出惊天价码，现任乐队瞬间沦为祭品，队友当场死机。",
+      "confidence": 0.9,
+      "ocrExcerpt": "我想要复活crychic，不惜一切代价 不惜一切代价？ 没错，我会毫无留恋地结束现在这个乐队 等等什么鬼 这他妈是怎样啦？！"
+    }
   },
   {
     "id": "DT-202406-005",
@@ -148,15 +174,21 @@
     "fullBytes": 77290,
     "capturedAt": "2024-06-01 10:07:37",
     "sortTs": 1717207657.958,
-    "title": "",
-    "caption": "",
+    "title": "贴脸会谈突发扁平化",
+    "caption": "蓝发史莱姆与白发精灵举行贴鼻峰会，议程尚未公开，代表面部已先完成二维化。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "贴脸会谈突发扁平化",
+      "suggestedEvent": "利姆鲁×芙莉莲二创",
+      "suggestedCaption": "蓝发史莱姆与白发精灵举行贴鼻峰会，议程尚未公开，代表面部已先完成二维化。",
+      "confidence": 0.75,
+      "ocrExcerpt": ""
+    }
   },
   {
     "id": "DT-202406-006",
@@ -179,15 +211,21 @@
     "fullBytes": 105408,
     "capturedAt": "2024-06-01 10:11:14",
     "sortTs": 1717207874.258,
-    "title": "",
-    "caption": "",
+    "title": "二年级老成年人求礼",
+    "caption": "儿童节前夜，一名潜伏多年的二年级生公开道歉，并用注音密码向哥哥姐姐征集礼物。",
     "material": "电子包浆 JPG 图像",
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
-    "isTreasure": false,
-    "aiDraft": null
+    "isTreasure": true,
+    "aiDraft": {
+      "suggestedTitle": "二年级老成年人求礼",
+      "suggestedEvent": "六一儿童节",
+      "suggestedCaption": "儿童节前夜，一名潜伏多年的二年级生公开道歉，并用注音密码向哥哥姐姐征集礼物。",
+      "confidence": 0.85,
+      "ocrExcerpt": "duì不起哥哥姐姐 mēn. 其实 wǒ才2年级 周末的六一，可以 shān 到哥哥姐姐的11物吗? Piàn大 jiā zhè么久我 是成年人很抱 qiàn呀 非常想要小笛! xiè xie 哥哥姐姐 mēn啦!"
+    }
   },
   {
     "id": "DT-202406-007",
@@ -210,15 +248,23 @@
     "fullBytes": 18842,
     "capturedAt": "2024-06-01 19:51:02",
     "sortTs": 1717242662.722,
-    "title": "",
-    "caption": "",
+    "title": "紫金名宿填补高考倒计时",
+    "caption": "本馆所见数字排布精巧：以湖人二十四号之肖像充任数位，庄重官宣高考临近，同时暗含对曼巴精神的致敬。",
     "material": "电子包浆 JPG 图像",
     "condition": "包浆浓厚，历经多次转发",
-    "seriesId": null,
-    "seriesOrder": null,
-    "eventIds": [],
+    "seriesId": "SR-AI-202406-001",
+    "seriesOrder": 1,
+    "eventIds": [
+      "EV-AI-010"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "紫金名宿填补高考倒计时",
+      "suggestedEvent": "高考",
+      "suggestedCaption": "本馆所见数字排布精巧：以湖人二十四号之肖像充任数位，庄重官宣高考临近，同时暗含对曼巴精神的致敬。",
+      "confidence": 0.85,
+      "ocrExcerpt": "距 届高考还有"
+    }
   },
   {
     "id": "DT-202406-008",
@@ -241,15 +287,21 @@
     "fullBytes": 66790,
     "capturedAt": "2024-06-02 14:26:39",
     "sortTs": 1717309599.173,
-    "title": "",
-    "caption": "",
+    "title": "84消毒液摆出饮料气势",
+    "caption": "展柜再现某卖场神级陈列：以功能饮料文案推销环境消毒剂，价格亲民，视觉上主打一口闷的勇气，请勿模仿。",
     "material": "电子包浆 JPG 图像",
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "84消毒液摆出饮料气势",
+      "suggestedEvent": "84消毒液",
+      "suggestedCaption": "展柜再现某卖场神级陈列：以功能饮料文案推销环境消毒剂，价格亲民，视觉上主打一口闷的勇气，请勿模仿。",
+      "confidence": 0.8,
+      "ocrExcerpt": "抖音号：86559925878"
+    }
   },
   {
     "id": "DT-202406-009",
@@ -272,15 +324,23 @@
     "fullBytes": 30836,
     "capturedAt": "2024-06-03 13:26:15",
     "sortTs": 1717392375.274,
-    "title": "",
-    "caption": "",
+    "title": "定积分版高考倒计时",
+    "caption": "本件将剩余天数写成多重积分与三角复合式，分子分母俱含曼巴头像，观者须先修完高数方可入场读数，备考价值极高。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
-    "seriesId": null,
-    "seriesOrder": null,
-    "eventIds": [],
-    "isTreasure": false,
-    "aiDraft": null
+    "seriesId": "SR-AI-202406-001",
+    "seriesOrder": 2,
+    "eventIds": [
+      "EV-AI-010"
+    ],
+    "isTreasure": true,
+    "aiDraft": {
+      "suggestedTitle": "定积分版高考倒计时",
+      "suggestedEvent": "高考",
+      "suggestedCaption": "本件将剩余天数写成多重积分与三角复合式，分子分母俱含曼巴头像，观者须先修完高数方可入场读数，备考价值极高。",
+      "confidence": 0.85,
+      "ocrExcerpt": "距 ## 届高考还有 $$ \\left| \\left(+ + \\right) \\left(\\frac {\\frac {\\pi}{d} \\int_ {- \\frac {\\pi}{d}} ^ {\\frac {\\pi}{d}} \\cos^ {2} d \\bullet}{\\int_ {- \\frac {\\pi}{d}} ^ {\\frac {\\pi}{d}} \\sin^ {2} d \\bullet}\\rig"
+    }
   },
   {
     "id": "DT-202406-010",

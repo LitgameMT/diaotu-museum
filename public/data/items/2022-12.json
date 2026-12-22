@@ -20,8 +20,8 @@
     "fullBytes": 29796,
     "capturedAt": "2022-12-01 13:48:31",
     "sortTs": 1669873711.0,
-    "title": "",
-    "caption": "",
+    "title": "显卡牌飞机餐，请张嘴",
+    "caption": "后矿潮时代，高价显卡无处安放，竟化身“飞机餐”直送口中。本馆视此为硬件圈为矿难余波开具的消化处方，据称富含算力与膳食纤维。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
@@ -30,7 +30,13 @@
       "EV-DEMO-ARCHIVE"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "显卡牌飞机餐，请张嘴",
+      "suggestedEvent": "显卡降价潮",
+      "suggestedCaption": "后矿潮时代，高价显卡无处安放，竟化身“飞机餐”直送口中。本馆视此为硬件圈为矿难余波开具的消化处方，据称富含算力与膳食纤维。",
+      "confidence": 0.7,
+      "ocrExcerpt": "Alright, open wide. Here comes the airplane.好了，嘴巴张大，飞机来了小姐姐小惠"
+    }
   },
   {
     "id": "DT-202212-002",
@@ -63,7 +69,13 @@
       "EV-DEMO-ARCHIVE"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "",
+      "suggestedCaption": "",
+      "confidence": 0.0,
+      "ocrExcerpt": "【添水】绿色的金熊 ## 微博热搜 新闻·读书·社交 推荐 热能 文娱 新闻 视频 阅读 请注意，为外接屏 1 泫雅金皖钟宣布分手 出射瞬间 2 江泽民同态在上海逝世享年96岁 当当阅读 3 告全党全军全国各族人民书 【话吓】若茶什么都不会，真的 “下辈子买热搜注意点”"
+    }
   },
   {
     "id": "DT-202212-003",
@@ -86,15 +98,21 @@
     "fullBytes": 32914,
     "capturedAt": "2022-12-01 15:31:07",
     "sortTs": 1669879867.0,
-    "title": "",
-    "caption": "",
+    "title": "跨物种护爱行为对照图谱",
+    "caption": "并置犬类亲热之姿与动画角色贴腿之态，揭示“保护”话语在跨物种语境下的语义滑移，观者慎入。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "跨物种护爱行为对照图谱",
+      "suggestedEvent": "日常乐子",
+      "suggestedCaption": "并置犬类亲热之姿与动画角色贴腿之态，揭示“保护”话语在跨物种语境下的语义滑移，观者慎入。",
+      "confidence": 0.85,
+      "ocrExcerpt": "为了保护最心爱的人 为了保护喜爱的人.jpg"
+    }
   },
   {
     "id": "DT-202212-004",
@@ -117,15 +135,21 @@
     "fullBytes": 42714,
     "capturedAt": "2022-12-02 08:42:19",
     "sortTs": 1669941739.0,
-    "title": "",
-    "caption": "",
+    "title": "充值八折的经济学解释",
+    "caption": "运营事故截图：充值八折仅到账八十，组长反问有何问题，经考定为公司反向盈利之定向故障。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "充值八折的经济学解释",
+      "suggestedEvent": "日常乐子",
+      "suggestedCaption": "运营事故截图：充值八折仅到账八十，组长反问有何问题，经考定为公司反向盈利之定向故障。",
+      "confidence": 0.85,
+      "ocrExcerpt": "看沙隧视频减Qbilibili 组长 17:31 小周，快回来一下 又有新bug？ 嗯嗯，挺严重的 不可能，上线前我测试了二十多遍 真的，销售部电话都被打爆了 那个充值8折的优惠活动 玩家充100实际到账80 有什么问题？ 我也等过了花开和花落"
+    }
   },
   {
     "id": "DT-202212-005",
@@ -148,15 +172,21 @@
     "fullBytes": 23048,
     "capturedAt": "2022-12-02 14:26:24",
     "sortTs": 1669962384.0,
-    "title": "",
-    "caption": "",
+    "title": "牛头人画家因出轨改画纯爱",
+    "caption": "以画牛头人闻名的画师遭女友出轨后改画纯爱，配日文不知风雨焉知宁静，实为现身说法的题材转型研究。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "牛头人画家因出轨改画纯爱",
+      "suggestedEvent": "牛头人画家改画纯爱",
+      "suggestedCaption": "以画牛头人闻名的画师遭女友出轨后改画纯爱，配日文不知风雨焉知宁静，实为现身说法的题材转型研究。",
+      "confidence": 0.9,
+      "ocrExcerpt": "<div align=\"center\"> # 牛头人画家因女友出轨悲痛欲绝改画纯爱 </div> 不体会风雨，哪知道宁静風と雨がわかりません"
+    }
   },
   {
     "id": "DT-202212-006",
@@ -179,15 +209,21 @@
     "fullBytes": 34500,
     "capturedAt": "2022-12-02 17:37:17",
     "sortTs": 1669973837.0,
-    "title": "",
-    "caption": "",
+    "title": "黑白验证码考颜色辨识",
+    "caption": "验证界面要求点选与黄色物体同形的绿色物品，然全图为黑白灰，馆员反复比对未见绿黄，疑系调色盘越狱所致。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "黑白验证码考颜色辨识",
+      "suggestedEvent": "日常乐子",
+      "suggestedCaption": "验证界面要求点选与黄色物体同形的绿色物品，然全图为黑白灰，馆员反复比对未见绿黄，疑系调色盘越狱所致。",
+      "confidence": 0.85,
+      "ocrExcerpt": "请点击与黄色物体有相同形状的绿色物品。"
+    }
   },
   {
     "id": "DT-202212-007",
@@ -210,15 +246,21 @@
     "fullBytes": 26108,
     "capturedAt": "2022-12-02 22:25:37",
     "sortTs": 1669991137.0,
-    "title": "",
-    "caption": "",
+    "title": "学校出手本次疫情取消",
+    "caption": "2022年末某高校以课程考试为由宣布“本次疫情取消”，网友赞其语言艺术令人窒息，校方出手果然不凡。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "学校出手本次疫情取消",
+      "suggestedEvent": "疫情校园通知",
+      "suggestedCaption": "2022年末某高校以课程考试为由宣布“本次疫情取消”，网友赞其语言艺术令人窒息，校方出手果然不凡。",
+      "confidence": 0.8,
+      "ocrExcerpt": "令人窒息的语言艺术：学校：无所谓，我会出手 现接到教务处通知：因受课程以及考试安排影响，本次疫情取消"
+    }
   },
   {
     "id": "DT-202212-008",
@@ -241,15 +283,21 @@
     "fullBytes": 29326,
     "capturedAt": "2022-12-03 11:09:16",
     "sortTs": 1670036956.0,
-    "title": "",
-    "caption": "",
+    "title": "妈妈才三十岁",
+    "caption": "经典对话：十五岁女儿被叮嘱用保险套，惊呼自己才十五岁，母亲却答“我才三十岁”，瞬间完成年龄闭环。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "妈妈才三十岁",
+      "suggestedEvent": "日常乐子",
+      "suggestedCaption": "经典对话：十五岁女儿被叮嘱用保险套，惊呼自己才十五岁，母亲却答“我才三十岁”，瞬间完成年龄闭环。",
+      "confidence": 0.85,
+      "ocrExcerpt": "女兒：媽 今天晚上我要在我男友家過夜 媽媽：記得用保險套 女兒：媽拜託 我才十五歲耶 媽媽：我才三十歲"
+    }
   },
   {
     "id": "DT-202212-009",
@@ -272,15 +320,21 @@
     "fullBytes": 138852,
     "capturedAt": "2022-12-03 12:53:44",
     "sortTs": 1670043224.0,
-    "title": "",
-    "caption": "",
+    "title": "老师可以体验恋爱吗",
+    "caption": "某高校心理健康课匿名问卷惊现告白：“老师可以和你体验一下恋爱吗”，追问“南通可以吗”，老师羞涩应答，满座哄然。",
     "material": "高保真截图 PNG",
     "condition": "馆藏级原画，纤毫毕现",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "老师可以体验恋爱吗",
+      "suggestedEvent": "日常乐子",
+      "suggestedCaption": "某高校心理健康课匿名问卷惊现告白：“老师可以和你体验一下恋爱吗”，追问“南通可以吗”，老师羞涩应答，满座哄然。",
+      "confidence": 0.85,
+      "ocrExcerpt": "取消 $ \\textcircled{2} $大学生心理健康教... (90) 老师可以和你体验一下恋爱吗 有胆子就不要匿名 南通可以吗 老师可是赵括成了大秦战神诶 站出来说话 老师人家很羞涩啦 通臂猿 12:22 南通可以吗 问卷里有同性恋选择哦"
+    }
   },
   {
     "id": "DT-202212-010",

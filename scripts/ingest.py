@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
 """
-弔图博物馆 · 图库导入与压缩脚本 (方案 C: 主仓库存 JSON, 按年拆分图库仓库)
-用法示例:
-  python scripts/ingest.py --months 2022-12,2024-06,2025-12
-  python scripts/ingest.py --all-from 2022-01
-  python scripts/ingest.py --months 2026-01 --incremental
+弔图博物馆 · 图库全量/增量导入与压缩脚本 (方案 C: 主仓库存 JSON, 按年拆分图库仓库)
+支持: HEIC 伪装 png 自动解码 (pillow-heif) + 多线程并发压图 + 保留动图 + 兼容 2020-2026 所有文件夹
 """
 from __future__ import annotations
 
@@ -14,11 +11,19 @@ import json
 import os
 import re
 import shutil
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 from PIL import Image, ImageOps, ImageSequence
+
+try:
+    import pillow_heif
+    pillow_heif.register_heif_opener()
+    HEIF_ENABLED = True
+except ImportError:
+    HEIF_ENABLED = False
 
 ARCHIVE_ROOT = Path(r"E:\弔图博物馆")
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -26,63 +31,67 @@ DATA_DIR = PROJECT_ROOT / "public" / "data"
 ITEMS_DIR = DATA_DIR / "items"
 ASSETS_PARENT = PROJECT_ROOT.parent  # G:\ai-study
 
-SUPPORTED_EXTS = {".jpg", ".jpeg", ".png", ".gif", ".webp"}
+SUPPORTED_EXTS = {".jpg", ".jpeg", ".png", ".gif", ".webp", ".heic", ".heif"}
 THUMB_MAX = 560
 FULL_MAX = 1440
 THUMB_QUALITY = 76
 FULL_QUALITY = 82
 
-# 有趣的馆藏文物材质映射（一本正经的冷幽默编目）
 MATERIAL_MAP = {
     ".jpg": "电子包浆 JPG 图像",
     ".jpeg": "高频流转 JPEG 图像",
     ".png": "高保真截图 PNG",
     ".gif": "循环动态 GIF 影画",
     ".webp": "现代压缩 WebP 图像",
+    ".heic": "果系高效率 HEIC 图像",
+}
+
+SPECIAL_FOLDERS: dict[str, tuple[int, int, str, str, str]] = {
+    "弔图 20年": (2020, 12, "2020-12", "2020 年合集", "合集"),
+    "弔图 21年1-5月": (2021, 1, "2021-01", "2021 年 1-5 月", "1-5 月"),
+    "弔图 21年6月": (2021, 6, "2021-06", "2021 年 6 月", "6 月"),
+    "弔图 21年7月": (2021, 7, "2021-07", "2021 年 7 月", "7 月"),
+    "弔图 21年8月至年底": (2021, 8, "2021-08", "2021 年 8-12 月", "8-12 月"),
 }
 
 
-def parse_folder_ym(folder_name: str) -> tuple[int, int, str] | None:
-    """容错解析文件夹名, 如 '弔图 22年12月', '弔图 23年 1月'"""
-    m = re.match(r"^弔图\s*(\d{2})\s*年\s*(\d{1,2})\s*月$", folder_name.strip())
+def parse_folder_meta(folder_name: str) -> tuple[int, int, str, str, str] | None:
+    """容错解析文件夹名 -> (year, month, ymKey, label, shortLabel)"""
+    name = folder_name.strip()
+    if name in SPECIAL_FOLDERS:
+        return SPECIAL_FOLDERS[name]
+    m = re.match(r"^弔图\s*(\d{2})\s*年\s*(\d{1,2})\s*月$", name)
     if not m:
         return None
     year = 2000 + int(m.group(1))
     month = int(m.group(2))
     if 1 <= month <= 12:
-        return year, month, f"{year}-{month:02d}"
+        return year, month, f"{year}-{month:02d}", f"{year} 年 {month} 月", f"{month} 月"
     return None
 
 
-def extract_timestamp_from_name(name: str, fallback_ts: float) -> tuple[float, str]:
-    """尝试从微信/QQ/小红书/相机文件名提取时间戳，用于保持连续保存顺序"""
-    # 1) YYYYMMDD_HHMMSS
+def extract_timestamp_from_name(name: str, fallback_ts: float) -> float:
     m = re.search(r"(20\d{2})(\d{2})(\d{2})[_-](\d{2})(\d{2})(\d{2})", name)
     if m:
         try:
-            dt = datetime(*map(int, m.groups()))
-            return dt.timestamp(), "filename-datetime"
+            return datetime(*map(int, m.groups())).timestamp()
         except ValueError:
             pass
-    # 2) Screenshot_2025-12-11-15-26-22
     m = re.search(r"(20\d{2})-(\d{2})-(\d{2})-(\d{2})-(\d{2})-(\d{2})", name)
     if m:
         try:
-            dt = datetime(*map(int, m.groups()))
-            return dt.timestamp(), "filename-datetime"
+            return datetime(*map(int, m.groups())).timestamp()
         except ValueError:
             pass
-    # 3) 13位毫秒时间戳 (2018-2035)
     for m in re.finditer(r"(?<!\d)(1[5-9]\d{11}|20\d{11})(?!\d)", name):
         ms = int(m.group(1))
         if 1514764800000 <= ms <= 2051222400000:
-            return ms / 1000.0, "filename-epoch-ms"
-    # 4) 10位秒级时间戳
+            return ms / 1000.0
     for m in re.finditer(r"(?<!\d)(1[5-9]\d{8}|20\d{8})(?!\d)", name):
         sec = int(m.group(1))
         if 1514764800 <= sec <= 2051222400:
-            return float(sec), "filename-epoch-s"
-    return fallback_ts, "file-mtime"
+            return float(sec)
+    return fallback_ts
 
 
 def file_sha1_short(path: Path) -> str:
@@ -112,8 +121,7 @@ def resize_fit(img: Image.Image, max_side: int) -> Image.Image:
     if max(w, h) <= max_side:
         return img
     scale = max_side / float(max(w, h))
-    new_size = (max(1, int(round(w * scale))), max(1, int(round(h * scale))))
-    return img.resize(new_size, Image.Resampling.LANCZOS)
+    return img.resize((max(1, int(round(w * scale))), max(1, int(round(h * scale)))), Image.Resampling.LANCZOS)
 
 
 def to_rgb_or_rgba(img: Image.Image) -> Image.Image:
@@ -122,55 +130,104 @@ def to_rgb_or_rgba(img: Image.Image) -> Image.Image:
     return img.convert("RGB")
 
 
-def process_image(src: Path, thumb_out: Path, full_out_stem: Path) -> dict[str, Any]:
-    """压缩生成缩略图 + 浏览图（动图保留原动画格式）"""
-    orig_bytes = src.stat().st_size
-    ext = src.suffix.lower()
+def process_one(args: tuple[int, int, str, int, float, Path, Path, dict[str, Any], bool]) -> dict[str, Any] | None:
+    year, month, ym, idx, sort_ts, src, asset_repo, old, force = args
+    sha1 = file_sha1_short(src)
+    ext = src.suffix.lower() or ".jpg"
+    item_id = f"DT-{year}{month:02d}-{idx:03d}"
+    file_slug = f"{idx:03d}-{sha1}"
+    thumb_rel = f"thumb/{ym}/{file_slug}.webp"
+    thumb_out = asset_repo / thumb_rel
+    full_stem = asset_repo / "full" / ym / file_slug
     thumb_out.parent.mkdir(parents=True, exist_ok=True)
-    full_out_stem.parent.mkdir(parents=True, exist_ok=True)
+    full_stem.parent.mkdir(parents=True, exist_ok=True)
 
-    with Image.open(src) as im:
-        is_animated = bool(getattr(im, "is_animated", False)) and getattr(im, "n_frames", 1) > 1
-        if is_animated:
-            # 动图保留原文件以不丢帧动画，缩略图取首帧 webp
-            full_path = full_out_stem.with_suffix(ext)
-            shutil.copy2(src, full_path)
-            first_frame = next(ImageSequence.Iterator(im)).copy()
-            first_frame = to_rgb_or_rgba(first_frame)
-            w, h = first_frame.size
-            thumb_im = resize_fit(first_frame, THUMB_MAX)
-            thumb_im.save(thumb_out, "WEBP", quality=THUMB_QUALITY, method=4)
-            return {
-                "width": w,
-                "height": h,
-                "animated": True,
-                "fullExt": ext,
+    orig_bytes = src.stat().st_size
+    need_process = force or not thumb_out.exists() or not any(
+        full_stem.with_suffix(e).exists() for e in (".webp", ".gif", ".png", ".jpg", ".jpeg")
+    )
+
+    try:
+        if not need_process and old and "fullExt" in old:
+            fext = old["fullExt"]
+            full_path = full_stem.with_suffix(fext)
+            meta = {
+                "width": old.get("width", 0),
+                "height": old.get("height", 0),
+                "animated": old.get("animated", False),
+                "fullExt": fext,
                 "thumbBytes": thumb_out.stat().st_size,
-                "fullBytes": full_path.stat().st_size,
-                "origBytes": orig_bytes,
+                "fullBytes": full_path.stat().st_size if full_path.exists() else 0,
             }
+        else:
+            with Image.open(src) as im:
+                is_animated = bool(getattr(im, "is_animated", False)) and getattr(im, "n_frames", 1) > 1
+                if is_animated and ext in (".gif", ".webp"):
+                    full_path = full_stem.with_suffix(ext)
+                    shutil.copy2(src, full_path)
+                    first_frame = to_rgb_or_rgba(next(ImageSequence.Iterator(im)).copy())
+                    w, h = first_frame.size
+                    resize_fit(first_frame, THUMB_MAX).save(thumb_out, "WEBP", quality=THUMB_QUALITY, method=3)
+                    meta = {
+                        "width": w,
+                        "height": h,
+                        "animated": True,
+                        "fullExt": ext,
+                        "thumbBytes": thumb_out.stat().st_size,
+                        "fullBytes": full_path.stat().st_size,
+                    }
+                else:
+                    im = ImageOps.exif_transpose(im)
+                    im = to_rgb_or_rgba(im)
+                    w, h = im.size
+                    resize_fit(im, THUMB_MAX).save(thumb_out, "WEBP", quality=THUMB_QUALITY, method=3)
+                    full_path = full_stem.with_suffix(".webp")
+                    resize_fit(im, FULL_MAX).save(full_path, "WEBP", quality=FULL_QUALITY, method=3)
+                    meta = {
+                        "width": w,
+                        "height": h,
+                        "animated": False,
+                        "fullExt": ".webp",
+                        "thumbBytes": thumb_out.stat().st_size,
+                        "fullBytes": full_path.stat().st_size,
+                    }
+    except Exception as exc:
+        print(f"[SKIP] {ym}/{src.name}: {exc}", flush=True)
+        return None
 
-        # 静态图: EXIF 方向纠偏 + 双尺寸 WebP
-        im = ImageOps.exif_transpose(im)
-        im = to_rgb_or_rgba(im)
-        w, h = im.size
-
-        thumb_im = resize_fit(im, THUMB_MAX)
-        thumb_im.save(thumb_out, "WEBP", quality=THUMB_QUALITY, method=4)
-
-        full_im = resize_fit(im, FULL_MAX)
-        full_path = full_out_stem.with_suffix(".webp")
-        full_im.save(full_path, "WEBP", quality=FULL_QUALITY, method=4)
-
-        return {
-            "width": w,
-            "height": h,
-            "animated": False,
-            "fullExt": ".webp",
-            "thumbBytes": thumb_out.stat().st_size,
-            "fullBytes": full_path.stat().st_size,
-            "origBytes": orig_bytes,
-        }
+    full_rel = f"full/{ym}/{file_slug}{meta['fullExt']}"
+    dt_str = datetime.fromtimestamp(sort_ts).strftime("%Y-%m-%d %H:%M:%S")
+    return {
+        "id": old.get("id", item_id),
+        "catalogNo": old.get("catalogNo", item_id),
+        "year": year,
+        "month": month,
+        "ym": ym,
+        "order": idx,
+        "sha1": sha1,
+        "originalName": src.name,
+        "origExt": ext,
+        "thumbPath": thumb_rel,
+        "fullPath": full_rel,
+        "fullExt": meta["fullExt"],
+        "width": meta["width"],
+        "height": meta["height"],
+        "animated": meta["animated"],
+        "origBytes": orig_bytes,
+        "thumbBytes": meta["thumbBytes"],
+        "fullBytes": meta["fullBytes"],
+        "capturedAt": old.get("capturedAt", dt_str),
+        "sortTs": sort_ts,
+        "title": old.get("title", ""),
+        "caption": old.get("caption", ""),
+        "material": old.get("material", MATERIAL_MAP.get(ext, "数字图像")),
+        "condition": old.get("condition", infer_condition(orig_bytes, meta["width"], meta["height"], meta["animated"])),
+        "seriesId": old.get("seriesId", None),
+        "seriesOrder": old.get("seriesOrder", None),
+        "eventIds": old.get("eventIds", []),
+        "isTreasure": old.get("isTreasure", False),
+        "aiDraft": old.get("aiDraft", None),
+    }
 
 
 def load_json(path: Path, default: Any) -> Any:
@@ -185,38 +242,33 @@ def save_json(path: Path, data: Any) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Import and compress meme archive into museum datasets.")
-    parser.add_argument("--months", type=str, default="", help="Comma separated YYYY-MM, e.g. 2022-12,2024-06,2025-12")
-    parser.add_argument("--all-from", type=str, default="", help="Import all months from YYYY-MM onward")
-    parser.add_argument("--force", action="store_true", help="Recompress even if target files exist")
+    parser = argparse.ArgumentParser(description="Import and compress meme archive.")
+    parser.add_argument("--months", type=str, default="", help="Comma separated YYYY-MM")
+    parser.add_argument("--all", action="store_true", help="Import all folders (2020-2026)")
+    parser.add_argument("--all-from", type=str, default="", help="Import all folders from YYYY-MM onward")
+    parser.add_argument("--workers", type=int, default=6, help="Thread pool workers")
+    parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
 
-    if not ARCHIVE_ROOT.exists():
-        raise SystemExit(f"Archive root not found: {ARCHIVE_ROOT}")
-
+    print(f"HEIF_ENABLED={HEIF_ENABLED}, workers={args.workers}", flush=True)
     target_months = {m.strip() for m in args.months.split(",") if m.strip()}
-    all_from = args.all_from.strip()
-
-    folders: list[tuple[int, int, str, Path]] = []
+    folders = []
     for entry in sorted(ARCHIVE_ROOT.iterdir()):
         if not entry.is_dir():
             continue
-        parsed = parse_folder_ym(entry.name)
+        parsed = parse_folder_meta(entry.name)
         if not parsed:
             continue
-        year, month, ym = parsed
+        year, month, ym, label, short_label = parsed
         if target_months and ym not in target_months:
             continue
-        if all_from and ym < all_from:
+        if args.all_from and ym < args.all_from:
             continue
-        if not target_months and not all_from:
+        if not args.all and not target_months and not args.all_from:
             continue
-        folders.append((year, month, ym, entry))
+        folders.append((year, month, ym, label, short_label, entry))
 
-    folders.sort(key=lambda x: (x[0], x[1]))
-    if not folders:
-        raise SystemExit("No matching month folders found.")
-
+    folders.sort(key=lambda x: x[2])
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     ITEMS_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -224,195 +276,96 @@ def main() -> None:
         m["key"]: m for m in load_json(DATA_DIR / "months.json", [])
     }
 
-    total_new = 0
-    total_skipped_video = 0
-    total_orig_bytes = 0
-    total_thumb_bytes = 0
-    total_full_bytes = 0
-    touched_years: set[int] = set()
+    total_items = 0
+    total_videos = 0
+    total_orig = 0
+    total_thumb = 0
+    total_full = 0
 
-    for year, month, ym, folder in folders:
-        touched_years.add(year)
+    for year, month, ym, label, short_label, folder in folders:
         asset_repo = ASSETS_PARENT / f"diaotu-assets-{year}"
         asset_repo.mkdir(parents=True, exist_ok=True)
-
-        # 保留现有已策展条目（按 sha1 关联）
         month_json_path = ITEMS_DIR / f"{ym}.json"
         old_items = load_json(month_json_path, [])
-        old_by_hash: dict[str, dict[str, Any]] = {
-            it["sha1"]: it for it in old_items if "sha1" in it
-        }
+        old_by_hash = {it["sha1"]: it for it in old_items if "sha1" in it}
 
-        raw_files: list[tuple[float, str, Path]] = []
+        raw_files = []
         for f in folder.iterdir():
             if not f.is_file():
                 continue
             ext = f.suffix.lower()
             if ext == ".mp4":
-                total_skipped_video += 1
+                total_videos += 1
                 continue
-            if ext not in SUPPORTED_EXTS:
+            if ext not in SUPPORTED_EXTS and ext != "":
                 continue
-            st = f.stat()
-            sort_ts, ts_source = extract_timestamp_from_name(f.name, st.st_mtime)
+            sort_ts = extract_timestamp_from_name(f.name, f.stat().st_mtime)
             raw_files.append((sort_ts, f.name.lower(), f))
-
-        # 按提取的时间戳升序（确保连续保存的图片挨在一起）
         raw_files.sort(key=lambda x: (x[0], x[1]))
 
-        items: list[dict[str, Any]] = []
-        month_orig = 0
-        month_thumb = 0
-        month_full = 0
-
+        tasks = []
         for idx, (sort_ts, _, src) in enumerate(raw_files, start=1):
-            sha1 = file_sha1_short(src)
-            ext = src.suffix.lower()
-            item_id = f"DT-{year}{month:02d}-{idx:03d}"
-            file_slug = f"{idx:03d}-{sha1}"
-            thumb_rel = f"thumb/{ym}/{file_slug}.webp"
-            thumb_out = asset_repo / thumb_rel
-            full_stem = asset_repo / "full" / ym / file_slug
+            sha1_peek = file_sha1_short(src)
+            old = old_by_hash.get(sha1_peek, {})
+            tasks.append((year, month, ym, idx, sort_ts, src, asset_repo, old, args.force))
 
-            need_process = args.force or not thumb_out.exists() or not any(
-                (full_stem.with_suffix(e)).exists() for e in (".webp", ".gif", ".png", ".jpg", ".jpeg")
-            )
-            try:
-                if need_process:
-                    meta = process_image(src, thumb_out, full_stem)
-                else:
-                    # 复用已压缩产物信息
-                    existing_old = old_by_hash.get(sha1)
-                    if existing_old and "fullExt" in existing_old:
-                        fext = existing_old["fullExt"]
-                        full_path = full_stem.with_suffix(fext)
-                        meta = {
-                            "width": existing_old.get("width", 0),
-                            "height": existing_old.get("height", 0),
-                            "animated": existing_old.get("animated", False),
-                            "fullExt": fext,
-                            "thumbBytes": thumb_out.stat().st_size,
-                            "fullBytes": full_path.stat().st_size if full_path.exists() else 0,
-                            "origBytes": src.stat().st_size,
-                        }
-                    else:
-                        meta = process_image(src, thumb_out, full_stem)
-            except Exception as exc:
-                print(f"[SKIP] {src.name}: {exc}")
-                continue
+        items: list[dict[str, Any]] = []
+        with ThreadPoolExecutor(max_workers=args.workers) as ex:
+            futs = [ex.submit(process_one, t) for t in tasks]
+            for fut in as_completed(futs):
+                rec = fut.result()
+                if rec:
+                    items.append(rec)
 
-            full_rel = f"full/{ym}/{file_slug}{meta['fullExt']}"
-            dt_str = datetime.fromtimestamp(sort_ts).strftime("%Y-%m-%d %H:%M:%S")
-            old = old_by_hash.get(sha1, {})
-
-            record: dict[str, Any] = {
-                "id": old.get("id", item_id),
-                "catalogNo": old.get("catalogNo", item_id),
-                "year": year,
-                "month": month,
-                "ym": ym,
-                "order": idx,
-                "sha1": sha1,
-                "originalName": src.name,
-                "origExt": ext,
-                "thumbPath": thumb_rel,
-                "fullPath": full_rel,
-                "fullExt": meta["fullExt"],
-                "width": meta["width"],
-                "height": meta["height"],
-                "animated": meta["animated"],
-                "origBytes": meta["origBytes"],
-                "thumbBytes": meta["thumbBytes"],
-                "fullBytes": meta["fullBytes"],
-                "capturedAt": old.get("capturedAt", dt_str),
-                "sortTs": sort_ts,
-                # 以下为人工/未来 AI 策展字段，增量重跑时保留
-                "title": old.get("title", ""),
-                "caption": old.get("caption", ""),
-                "material": old.get("material", MATERIAL_MAP.get(ext, "数字图像")),
-                "condition": old.get("condition", infer_condition(meta["origBytes"], meta["width"], meta["height"], meta["animated"])),
-                "seriesId": old.get("seriesId", None),
-                "seriesOrder": old.get("seriesOrder", None),
-                "eventIds": old.get("eventIds", []),
-                "isTreasure": old.get("isTreasure", False),
-                "aiDraft": old.get("aiDraft", None),
-            }
-            items.append(record)
-            month_orig += meta["origBytes"]
-            month_thumb += meta["thumbBytes"]
-            month_full += meta["fullBytes"]
-
+        items.sort(key=lambda x: x["order"])
         save_json(month_json_path, items)
 
-        prev_month = existing_months.get(ym, {})
+        m_orig = sum(x["origBytes"] for x in items)
+        m_thumb = sum(x["thumbBytes"] for x in items)
+        m_full = sum(x["fullBytes"] for x in items)
+        prev_m = existing_months.get(ym, {})
         existing_months[ym] = {
             "key": ym,
             "year": year,
             "month": month,
-            "label": f"{year} 年 {month} 月",
-            "shortLabel": f"{month} 月",
+            "label": label,
+            "shortLabel": short_label,
             "folderName": folder.name,
             "count": len(items),
             "animatedCount": sum(1 for x in items if x["animated"]),
-            "origMB": round(month_orig / 1024 / 1024, 2),
-            "thumbMB": round(month_thumb / 1024 / 1024, 2),
-            "fullMB": round(month_full / 1024 / 1024, 2),
-            "coverThumb": prev_month.get("coverThumb") or (items[0]["thumbPath"] if items else ""),
-            "coverId": prev_month.get("coverId") or (items[0]["id"] if items else ""),
-            "eraTitle": prev_month.get("eraTitle", ""),
-            "eraSubtitle": prev_month.get("eraSubtitle", ""),
+            "origMB": round(m_orig / 1024 / 1024, 2),
+            "thumbMB": round(m_thumb / 1024 / 1024, 2),
+            "fullMB": round(m_full / 1024 / 1024, 2),
+            "coverThumb": prev_m.get("coverThumb") or (items[0]["thumbPath"] if items else ""),
+            "coverId": prev_m.get("coverId") or (items[0]["id"] if items else ""),
+            "eraTitle": prev_m.get("eraTitle", ""),
+            "eraSubtitle": prev_m.get("eraSubtitle", ""),
         }
-        total_new += len(items)
-        total_orig_bytes += month_orig
-        total_thumb_bytes += month_thumb
-        total_full_bytes += month_full
+        total_items += len(items)
+        total_orig += m_orig
+        total_thumb += m_thumb
+        total_full += m_full
         print(
             f"[OK] {ym} ({folder.name}): {len(items)} items | "
-            f"orig={month_orig/1024/1024:.1f}MB -> thumb={month_thumb/1024/1024:.1f}MB + full={month_full/1024/1024:.1f}MB"
+            f"orig={m_orig/1024/1024:.1f}MB -> thumb={m_thumb/1024/1024:.1f}MB + full={m_full/1024/1024:.1f}MB",
+            flush=True,
         )
 
-    # 更新 months.json（按时间倒序或正序，前端自由切）
     months_list = sorted(existing_months.values(), key=lambda x: x["key"])
     save_json(DATA_DIR / "months.json", months_list)
 
-    # 初始化/更新 config.json
     config = load_json(DATA_DIR / "config.json", {})
     asset_bases = config.get("assetBases", {})
-    for y in sorted(touched_years | {m["year"] for m in months_list}):
+    for y in sorted({m["year"] for m in months_list}):
         asset_bases[str(y)] = f"https://litgamemt.github.io/diaotu-assets-{y}/"
-    config = {
-        "museumTitle": "弔图博物馆",
-        "museumSubtitle": "新世代电子史书 · 模因与梗图编年馆藏",
-        "curator": "白玖",
-        "repoOwner": "LitgameMT",
-        "repoName": "diaotu-museum",
-        "repoBranch": "main",
-        "blogUrl": "https://litgamemt.github.io/",
-        "assetMode": "per-year-pages",
-        "assetBases": asset_bases,
-        "giscus": {
-            "repo": "LitgameMT/LitgameMT.github.io",
-            "repoId": "R_kgDOWPMXAg",
-            "category": "Announcements",
-            "categoryId": "DIC_kwDOWPMXAs4DNMyQ",
-            "lang": "zh-CN",
-        },
-        "supabase": config.get("supabase", {"enabled": False, "url": "", "anonKey": "", "bucket": "pending-submissions"}),
-        "updatedAt": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-    }
+    config["assetBases"] = asset_bases
+    config["updatedAt"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     save_json(DATA_DIR / "config.json", config)
-
-    # 初始化空的 events.json 与 series.json（如果尚不存在）
-    if not (DATA_DIR / "events.json").exists():
-        save_json(DATA_DIR / "events.json", [])
-    if not (DATA_DIR / "series.json").exists():
-        save_json(DATA_DIR / "series.json", [])
 
     # 重建轻量 search-index.json
     search_index = []
     for m in months_list:
-        m_items = load_json(ITEMS_DIR / f"{m['key']}.json", [])
-        for it in m_items:
+        for it in load_json(ITEMS_DIR / f"{m['key']}.json", []):
             search_index.append({
                 "id": it["id"],
                 "catalogNo": it["catalogNo"],
@@ -430,8 +383,9 @@ def main() -> None:
     save_json(DATA_DIR / "search-index.json", search_index)
 
     print(
-        f"\nSUMMARY: {total_new} items processed | videos skipped: {total_skipped_video} | "
-        f"orig: {total_orig_bytes/1024/1024:.1f}MB -> thumb: {total_thumb_bytes/1024/1024:.1f}MB + full: {total_full_bytes/1024/1024:.1f}MB"
+        f"\nTOTAL: {total_items} items | videos skipped: {total_videos} | "
+        f"orig={total_orig/1024/1024:.1f}MB -> thumb={total_thumb/1024/1024:.1f}MB + full={total_full/1024/1024:.1f}MB",
+        flush=True,
     )
 
 

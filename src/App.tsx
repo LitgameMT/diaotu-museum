@@ -17,11 +17,13 @@ import { HomePage } from './pages/HomePage';
 import { TimelinePage } from './pages/TimelinePage';
 import { EventsPage } from './pages/EventsPage';
 import { CuratePage } from './pages/CuratePage';
+import { ContributePage } from './pages/ContributePage';
 
 type Route =
   | { page: 'home' }
   | { page: 'timeline'; ym?: string }
   | { page: 'events'; eventId?: string }
+  | { page: 'contribute' }
   | { page: 'curate' };
 
 function parseHash(): Route {
@@ -30,6 +32,7 @@ function parseHash(): Route {
   const parts = hash.split('/').filter(Boolean);
   if (parts[0] === 'timeline') return { page: 'timeline', ym: parts[1] };
   if (parts[0] === 'events') return { page: 'events', eventId: parts[1] };
+  if (parts[0] === 'contribute') return { page: 'contribute' };
   if (parts[0] === 'curate') return { page: 'curate' };
   return { page: 'home' };
 }
@@ -198,6 +201,9 @@ export const App: React.FC = () => {
       onClick: () => navigate(`/timeline/${activeYm || months[months.length - 1]?.key || ''}`),
     },
     { label: '专题展厅', active: route.page === 'events', onClick: () => navigate('/events') },
+    ...(config.supabase?.enabled
+      ? [{ label: '馆外征集', active: route.page === 'contribute', onClick: () => navigate('/contribute') }]
+      : []),
     { label: '策展台', active: route.page === 'curate', onClick: () => navigate('/curate') },
   ];
 
@@ -337,6 +343,10 @@ export const App: React.FC = () => {
             onOpenUnit={(items, series, idx = 0) => setLightbox({ items, series, initialIndex: idx })}
             onGoCurate={() => navigate('/curate')}
           />
+        )}
+
+        {route.page === 'contribute' && (
+          <ContributePage config={config} months={months} events={events} />
         )}
 
         {route.page === 'curate' && (

@@ -1974,6 +1974,205 @@ a {
 }
 
 /* =====================================================================
+ * 馆外征集（Supabase 投稿）与馆长审核队列
+ * ===================================================================== */
+.contribute-layout {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.auth-form,
+.contribute-form,
+.auth-signed-in {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-form label,
+.contribute-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.auth-form input,
+.contribute-form input[type='text'],
+.contribute-form input:not([type]),
+.contribute-form select,
+.contribute-form textarea,
+.review-login-row input {
+  padding: 8px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--text-sm);
+}
+
+.contribute-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.upload-dropzone {
+  position: relative;
+  align-items: center !important;
+  justify-content: center;
+  min-height: 150px;
+  border: 1px dashed var(--border-strong);
+  background: var(--bg);
+  cursor: pointer;
+  padding: 14px;
+  text-align: center;
+}
+
+.upload-dropzone input[type='file'] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.upload-preview-img {
+  max-height: 240px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.submission-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.submission-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.submission-card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  background: var(--bg-subtle);
+  display: block;
+}
+
+.submission-body {
+  padding: 12px 14px;
+}
+
+.submission-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.sub-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.status-pending { color: var(--gold); }
+.status-approved { color: #2b6e44; }
+.status-rejected { color: var(--accent); }
+
+.submission-caption {
+  margin: 6px 0 0;
+  font-size: var(--text-sm);
+  color: var(--ink);
+}
+
+.submission-note {
+  margin: 8px 0 0;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+  font-size: var(--text-sm);
+  color: var(--accent);
+}
+
+.review-queue-box {
+  margin-top: 18px;
+}
+
+.review-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.review-login-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.review-item {
+  display: grid;
+  grid-template-columns: 88px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.review-item img {
+  width: 88px;
+  height: 88px;
+  object-fit: cover;
+  display: block;
+}
+
+.review-meta strong {
+  display: block;
+  font-family: var(--font-display);
+}
+
+.review-meta span {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.review-meta p {
+  margin: 4px 0 0;
+  font-size: var(--text-sm);
+}
+
+.review-actions {
+  display: flex;
+  gap: 8px;
+}
+
+@media (max-width: 960px) {
+  .contribute-layout,
+  .contribute-row-2,
+  .review-item {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =====================================================================
  * 响应式（平板与 390px 手机）
  * ===================================================================== */
 @media (max-width: 960px) {

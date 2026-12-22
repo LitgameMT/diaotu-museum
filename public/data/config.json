@@ -10,7 +10,11 @@
   "assetBases": {
     "2022": "https://litgamemt.github.io/diaotu-assets-2022/",
     "2024": "https://litgamemt.github.io/diaotu-assets-2024/",
-    "2025": "https://litgamemt.github.io/diaotu-assets-2025/"
+    "2025": "https://litgamemt.github.io/diaotu-assets-2025/",
+    "2020": "https://litgamemt.github.io/diaotu-assets-2020/",
+    "2021": "https://litgamemt.github.io/diaotu-assets-2021/",
+    "2023": "https://litgamemt.github.io/diaotu-assets-2023/",
+    "2026": "https://litgamemt.github.io/diaotu-assets-2026/"
   },
   "giscus": {
     "repo": "LitgameMT/LitgameMT.github.io",
@@ -20,10 +24,10 @@
     "lang": "zh-CN"
   },
   "supabase": {
-    "enabled": false,
-    "url": "",
-    "anonKey": "",
+    "enabled": true,
+    "url": "https://njnslzdlpiekfhalwzln.supabase.co",
+    "anonKey": "sb_publishable_4SgY8ZusI8GRsr19h5H0mg_c36HgI5n",
     "bucket": "pending-submissions"
   },
-  "updatedAt": "2026-12-22 18:01:13"
+  "updatedAt": "2026-12-22 18:34:38"
 }

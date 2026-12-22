@@ -28,7 +28,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": true,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "楼顶借日拼名",
+      "suggestedEvent": "日常乐子",
+      "suggestedCaption": "居民楼两字符借昏日临时拼合，仿账号评论区认亲，编者以“我没有那么暗”收束，定名为北方谐音摄影。",
+      "confidence": 0.66,
+      "ocrExcerpt": "く 屓る スレッド 1.1万图表示 yingjiangus 4時開 这...这是... @real_kimjong_eun 982 27 66 トップ 我没有那麼暗。 返借专追加..."
+    }
   },
   {
     "id": "DT-202512-002",
@@ -51,8 +57,8 @@
     "fullBytes": 44058,
     "capturedAt": "2025-12-01 01:29:00",
     "sortTs": 1764523740.0,
-    "title": "",
-    "caption": "",
+    "title": "摇滚灵魂死于申论",
+    "caption": "馆藏吉他课堂口述史：热血教师立誓二十七岁前殉摇滚，次年灵魂虽死、面有得色，终审披露系母命难违、公务员上岸。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
@@ -61,7 +67,13 @@
       "EV-DEMO-ARCHIVE"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "摇滚灵魂死于申论",
+      "suggestedEvent": "27 Club考公",
+      "suggestedCaption": "馆藏吉他课堂口述史：热血教师立誓二十七岁前殉摇滚，次年灵魂虽死、面有得色，终审披露系母命难违、公务员上岸。",
+      "confidence": 0.94,
+      "ocrExcerpt": "当初学吉他的时候我的吉他老师是个热血傻逼天天跟我说搞摇滚的一定要在27岁前自杀他说他26了已经准备好为了摇滚乐去死了听得我特别激动掐着指头算他还有多长时间可以活第二年我再见到他的时候他还是活的好好的他说自己的灵魂已经死了连带着他的热血他的少年心气一块都死了但是看他的面相却是一脸志得意满一问才知道原来是他妈逼的考上公务员了"
+    }
   },
   {
     "id": "DT-202512-003",
@@ -84,15 +96,21 @@
     "fullBytes": 63414,
     "capturedAt": "2025-12-01 10:26:45",
     "sortTs": 1764556005.0,
-    "title": "",
-    "caption": "",
+    "title": "黑魂三封面突变",
+    "caption": "货架并置三部《黑魂》：初版沉郁、续作漫改、三代甲胄，买家惊问画风迁徙，实为同名撞车与封面错位考古。",
     "material": "电子包浆 JPG 图像",
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": "SR-202512-DEMO",
     "seriesOrder": 1,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "黑魂三封面突变",
+      "suggestedEvent": "黑暗之魂三",
+      "suggestedCaption": "货架并置三部《黑魂》：初版沉郁、续作漫改、三代甲胄，买家惊问画风迁徙，实为同名撞车与封面错位考古。",
+      "confidence": 0.9,
+      "ocrExcerpt": "玩家69272278 Lv.7 + 关注 刚买完这个第三部画风怎么变这么多？"
+    }
   },
   {
     "id": "DT-202512-004",
@@ -115,15 +133,21 @@
     "fullBytes": 73216,
     "capturedAt": "2025-12-01 10:56:37",
     "sortTs": 1764557797.0,
-    "title": "",
-    "caption": "",
+    "title": "马娘骑手配送汉堡肉",
+    "caption": "编目员核验订单：特雷森骑士配送胡萝卜汉堡肉，满意度量表旁提示偷餐风险，最终以“我爸”结案。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": "SR-202512-DEMO",
     "seriesOrder": 2,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "马娘骑手配送汉堡肉",
+      "suggestedEvent": "赛马娘",
+      "suggestedCaption": "编目员核验订单：特雷森骑士配送胡萝卜汉堡肉，满意度量表旁提示偷餐风险，最终以“我爸”结案。",
+      "confidence": 0.86,
+      "ocrExcerpt": "骑士正在为你送货胡萝卜汉堡肉（特雷森···） 预计10:00-10:20送达 ## 您对本次外卖服务满意吗？ 很不满 不满 还可以 满意 很满意 你快点出来拿吧，我感觉这个死老头子要偷餐"
+    }
   },
   {
     "id": "DT-202512-005",
@@ -146,15 +170,21 @@
     "fullBytes": 182018,
     "capturedAt": "2025-12-01 11:36:21",
     "sortTs": 1764560181.0,
-    "title": "",
-    "caption": "",
+    "title": "便利店装袋豁免事件",
+    "caption": "喜多同学在收银台前宣布不用装袋，柜台震怒符号与待扫描商品沉默见证，后藤同学收获偏爱。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": "SR-202512-DEMO",
     "seriesOrder": 3,
     "eventIds": [],
-    "isTreasure": false,
-    "aiDraft": null
+    "isTreasure": true,
+    "aiDraft": {
+      "suggestedTitle": "便利店装袋豁免事件",
+      "suggestedEvent": "孤独摇滚",
+      "suggestedCaption": "喜多同学在收银台前宣布不用装袋，柜台震怒符号与待扫描商品沉默见证，后藤同学收获偏爱。",
+      "confidence": 0.88,
+      "ocrExcerpt": "喜多同学...好大胆... 不用装袋了，马上就用 后藤同学... 最喜欢了..."
+    }
   },
   {
     "id": "DT-202512-006",
@@ -177,15 +207,21 @@
     "fullBytes": 26162,
     "capturedAt": "2025-12-01 11:45:24",
     "sortTs": 1764560724.0,
-    "title": "",
-    "caption": "",
+    "title": "玩MC吗好友死循环",
+    "caption": "一次MC邀约在好友申请处原地转向，反问与确认彼此抵消，档案显示当事人仍在添加好友。",
     "material": "现代压缩 WebP 图像",
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "玩MC吗好友死循环",
+      "suggestedEvent": "Minecraft",
+      "suggestedCaption": "一次MC邀约在好友申请处原地转向，反问与确认彼此抵消，档案显示当事人仍在添加好友。",
+      "confidence": 0.9,
+      "ocrExcerpt": "玩mc吗 对方还不是我的好友，点击添加好友 玩吗 能加个好友吗 ????? 不是你问我玩不玩 MC？ 嗯 现在玩吗 ! 龙腾猫跃"
+    }
   },
   {
     "id": "DT-202512-007",
@@ -208,15 +244,21 @@
     "fullBytes": 187696,
     "capturedAt": "2025-12-01 13:30:17",
     "sortTs": 1764567017.0,
-    "title": "",
-    "caption": "",
+    "title": "东瀛游客游华米瓜见闻录",
+    "caption": "馆藏条漫一篇，以东瀛游客视角记录华夏米瓜物价之低廉与服务态度之微妙，兼论历史反思，双向观感差异尽在格中。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "东瀛游客游华米瓜见闻录",
+      "suggestedEvent": "中日民间情绪",
+      "suggestedCaption": "馆藏条漫一篇，以东瀛游客视角记录华夏米瓜物价之低廉与服务态度之微妙，兼论历史反思，双向观感差异尽在格中。",
+      "confidence": 0.85,
+      "ocrExcerpt": "我操，中国的大米和西瓜怎么那么便宜 这是农业科技的胜利，而不是把落后生产力吹成工匠精神 本店不接待日本人 但是中国人好像对我们不太友善 谁让你们日本人不反思二战，我读国人怎么没觉得被不友善对待"
+    }
   },
   {
     "id": "DT-202512-008",
@@ -239,15 +281,21 @@
     "fullBytes": 103104,
     "capturedAt": "2025-12-01 13:32:50",
     "sortTs": 1764567170.0,
-    "title": "",
-    "caption": "",
+    "title": "跨番撞脸似曾相识图鉴",
+    "caption": "本图为多番角色群像拼贴，配以'擦肩而过'台词，观众需自行分辨谁与谁曾在平行世界对视，眼科挂号量显著上升。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "跨番撞脸似曾相识图鉴",
+      "suggestedEvent": "日常乐子",
+      "suggestedCaption": "本图为多番角色群像拼贴，配以'擦肩而过'台词，观众需自行分辨谁与谁曾在平行世界对视，眼科挂号量显著上升。",
+      "confidence": 0.6,
+      "ocrExcerpt": "我们也许曾经在哪擦肩而过呢 とこかですれ違ってたも"
+    }
   },
   {
     "id": "DT-202512-009",
@@ -270,15 +318,21 @@
     "fullBytes": 31590,
     "capturedAt": "2025-12-01 14:20:53",
     "sortTs": 1764570053.0,
-    "title": "",
-    "caption": "",
+    "title": "福瑞控包场动物城2",
+    "caption": "《疯狂动物城2》公映引发福瑞控跨城包场，评论称已秘密占据影院边角座位，为兽迷迁徙研究提供一手田野样本。",
     "material": "高保真截图 PNG",
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "福瑞控包场动物城2",
+      "suggestedEvent": "疯狂动物城2",
+      "suggestedCaption": "《疯狂动物城2》公映引发福瑞控跨城包场，评论称已秘密占据影院边角座位，为兽迷迁徙研究提供一手田野样本。",
+      "confidence": 0.9,
+      "ocrExcerpt": "## 福瑞控都去看疯狂动物城2了 Sunday 大家都在搜：疯狂动物城2° X ## 151条评论 丸源笙万德 不开玩笑，我特意挑了后面边角的座位，偷偷设在电影院里了 3小时前·辽宁 回复"
+    }
   },
   {
     "id": "DT-202512-010",
@@ -1955,6 +2009,37 @@
     "aiDraft": null
   },
   {
+    "id": "DT-202512-064",
+    "catalogNo": "DT-202512-064",
+    "year": 2025,
+    "month": 12,
+    "ym": "2025-12",
+    "order": 64,
+    "sha1": "1268840e9b",
+    "originalName": "comment_c8f38c0e49db8b7063c545676e008949.png",
+    "origExt": ".png",
+    "thumbPath": "thumb/2025-12/064-1268840e9b.webp",
+    "fullPath": "full/2025-12/064-1268840e9b.webp",
+    "fullExt": ".webp",
+    "width": 888,
+    "height": 1664,
+    "animated": false,
+    "origBytes": 85974,
+    "thumbBytes": 20410,
+    "fullBytes": 77716,
+    "capturedAt": "2025-12-17 10:36:13",
+    "sortTs": 1765938973.0,
+    "title": "",
+    "caption": "",
+    "material": "高保真截图 PNG",
+    "condition": "包浆浓厚，历经多次转发",
+    "seriesId": null,
+    "seriesOrder": null,
+    "eventIds": [],
+    "isTreasure": false,
+    "aiDraft": null
+  },
+  {
     "id": "DT-202512-065",
     "catalogNo": "DT-202512-065",
     "year": 2025,
@@ -2754,6 +2839,68 @@
     "caption": "",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
+    "seriesId": null,
+    "seriesOrder": null,
+    "eventIds": [],
+    "isTreasure": false,
+    "aiDraft": null
+  },
+  {
+    "id": "DT-202512-091",
+    "catalogNo": "DT-202512-091",
+    "year": 2025,
+    "month": 12,
+    "ym": "2025-12",
+    "order": 91,
+    "sha1": "9542dbcf63",
+    "originalName": "comment_86103f4f1063b05fa1bc9b86294b2e7a.png",
+    "origExt": ".png",
+    "thumbPath": "thumb/2025-12/091-9542dbcf63.webp",
+    "fullPath": "full/2025-12/091-9542dbcf63.webp",
+    "fullExt": ".webp",
+    "width": 1180,
+    "height": 864,
+    "animated": false,
+    "origBytes": 100543,
+    "thumbBytes": 29164,
+    "fullBytes": 99842,
+    "capturedAt": "2025-12-25 08:48:18",
+    "sortTs": 1766623698.0,
+    "title": "",
+    "caption": "",
+    "material": "高保真截图 PNG",
+    "condition": "品相端正，轻微压缩痕",
+    "seriesId": null,
+    "seriesOrder": null,
+    "eventIds": [],
+    "isTreasure": false,
+    "aiDraft": null
+  },
+  {
+    "id": "DT-202512-092",
+    "catalogNo": "DT-202512-092",
+    "year": 2025,
+    "month": 12,
+    "ym": "2025-12",
+    "order": 92,
+    "sha1": "8a2367e4db",
+    "originalName": "comment_37c18d6dd11561e04a5b147f2cee8682.png",
+    "origExt": ".png",
+    "thumbPath": "thumb/2025-12/092-8a2367e4db.webp",
+    "fullPath": "full/2025-12/092-8a2367e4db.webp",
+    "fullExt": ".webp",
+    "width": 1080,
+    "height": 1028,
+    "animated": false,
+    "origBytes": 39717,
+    "thumbBytes": 21450,
+    "fullBytes": 51914,
+    "capturedAt": "2025-12-25 10:02:17",
+    "sortTs": 1766628137.0,
+    "title": "",
+    "caption": "",
+    "material": "高保真截图 PNG",
+    "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],

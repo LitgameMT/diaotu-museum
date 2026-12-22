@@ -15,6 +15,7 @@ import type { ExhibitItem, ExhibitSeries, HistoricalEvent, MonthMeta, MuseumConf
 import { loadMonthItems, resolveAssetUrl } from '../lib/data';
 import { commitCuratedMonthToGitHub, getSavedGhToken, saveGhToken, verifyGhToken } from '../lib/githubApi';
 import { SealStamp } from '../components/MuseumIcons';
+import { ReviewQueuePanel } from '../components/ReviewQueuePanel';
 
 interface Props {
   config: MuseumConfig;
@@ -382,6 +383,15 @@ export const CuratePage: React.FC<Props> = ({
       </div>
 
       {modeNote && <div className="curate-notice">{modeNote}</div>}
+
+      <ReviewQueuePanel
+        config={config}
+        months={months}
+        events={events}
+        ghToken={ghToken}
+        ghCanPush={Boolean(ghUser?.canPush)}
+        onApprovedHint={(msg) => setModeNote(msg)}
+      />
 
       {/* 连接模式面板：本地增量导入 或 线上 GitHub Token */}
       <div className="curate-top-panels">
