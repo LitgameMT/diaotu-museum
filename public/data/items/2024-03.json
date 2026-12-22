@@ -243,9 +243,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "“高三8班有同学体育课玩跳 蛋被遣送回家” 昨天 晚上10:43 这是我 但是事情并不是这样的 真正的事情是 我跳远把蛋跳伤了，请假回 家 我真的没有偷偷玩跳蛋 真的",
+      "matchedKeywords": [
+        "高三"
+      ]
+    }
   },
   {
     "id": "DT-202403-009",
@@ -1142,9 +1151,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-STARRAIL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "崩坏：星穹铁道",
+      "ocrExcerpt": "三姨 星期日18:14 姨找到个符合李婷标准的，哈哈 姨，你从哪找的 厉害吧，男方说，看了女方照片，一眼就相中了 独眼龙啊 ```markdown ``` 别胡说八道 1 分词 2 ABC 3 DEF × 4 GHI 5 JKL 6 MNO 重输 7 PQRS 8 TUV 9 WXYZ 0 符 123 中",
+      "matchedKeywords": [
+        "星期日"
+      ]
+    }
   },
   {
     "id": "DT-202403-038",
@@ -2227,9 +2245,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "攻击一下吧// 不需要个大比值// // 转发提醒列表在妇女节这天做宣发真是鬼才// // 转发死谁/买这个真的会笑你// // // 转发提醒列表// // 1//1// // 卧槽还有这事// 看得我有点恶心//公开表示不需要女玩家以及公开辱女，疑问及时不做任何辩词表示继续保持原观点。祝好死// 我草真假// 啊哈// 人死人死，谁到时候这个我吧// 说自己不需要女玩家，祝死死// 人死人游戏",
+      "matchedKeywords": [
+        "黑神话",
+        "黑神话悟空"
+      ]
+    }
   },
   {
     "id": "DT-202403-073",
@@ -3994,9 +4022,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "名子 我 哥们明天去剃个头 脸抹黑点 开个直播 BGM就放视频里的这个 喝个冰红茶就在那坐着 时不时对着镜头肘击几下 保证这辈子不愁吃不愁喝了 2-19·广东 回复 5.7万 作者赞过 展开 i405紫回复",
+      "matchedKeywords": [
+        "冰红茶"
+      ]
+    }
   },
   {
     "id": "DT-202403-130",
@@ -4428,9 +4465,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "关闭 脱单挑战模拟器 李瑶 理测 9100 好感 10/100 ## 背景&目标 背景：你在大学门口遇到了一见钟情的地。她花费很大功夫要到了她的微信。但她一直对你爱答不理。 目标：让她喜欢你 饿，还有事吗 我是厦门大学的学生，你还爱我吗？ 你是哪个学校的不重要，重要的是你会不会拍照。 理智-4 好感+5 骗你的，其实我是福州大学的 哦。 理智+1 好感-5 规则 结局 请提供对方青蛙，回复出AI生",
+      "matchedKeywords": [
+        "ai生成"
+      ]
+    }
   },
   {
     "id": "DT-202403-144",
@@ -4738,9 +4784,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "## < 美利坚第一好血血钱，我前天开始让美国留学的朋友买我看了电子版。配合翻译软件我看了一大半已经看完了。 中国在里面简直是三体人来看看里面的神论： 中国人颠覆美国的战略计划由神秘的特工将军乔良提出，计划名为《超限战》 新鸦片战争。霍英东运送芬太尼，拜登被收买加入竹联帮和白狼一起贩毒。 TUKTOK让美国青少年放宽白痴。中国自己抖音天天给青天给科普科学爱国。TUKTOK天天让美国青少年放宽马桶。",
+      "matchedKeywords": [
+        "原神",
+        "米哈游"
+      ]
+    }
   },
   {
     "id": "DT-202403-154",
@@ -6257,9 +6313,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "微博热搜 俄罗斯已进入战争状态 爆 王者荣耀称将严肃回击 新",
+      "matchedKeywords": [
+        "俄罗斯"
+      ]
+    }
   },
   {
     "id": "DT-202403-203",
@@ -6629,9 +6694,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "正文 评论 关注 这里为什么会有一个白色塑料椅出现在这吗？ 直播会议 沙雕日常 A. 近 B. 远 评论114 器形（2） 努力上班的鸽子 Rox2A同学，这份助教工作是我做了好几年录像课才努力考上的题，如果不是因为你每节课都在解题，开导和说明日方舟，你早就知道过了 青大人，屈膝用力上提你的手；一个月改不了名了？（无误） 正确 闪耀之光M76 四核 智力上等的孩子：孩子老师推荐 ☑ 推荐 七七國 ",
+      "matchedKeywords": [
+        "七七"
+      ]
+    }
   },
   {
     "id": "DT-202403-215",
@@ -7745,8 +7819,17 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "俄罗斯监管当局宣布，已将同性恋、双性恋与跨性别者（LGBT）运动列入恐怖分子和极端分子名单。 ## 别惹我 ## 我群友全是",
+      "matchedKeywords": [
+        "俄罗斯"
+      ]
+    }
   }
 ]

@@ -460,9 +460,18 @@
     "condition": "馆藏级原画，纤毫毕现",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "ぶっちゃけ中国は水産物輸入を禁止するより原神崩壊アークナイツを公開停止した方が日本にダメージを与えられる気がする #彼は狂っていた 说实话，中国停止原神崩坏明日方舟的服务比停止进口海鲜更能给日本造成伤害 は狂っていた #彼",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202512-014",
@@ -491,9 +500,20 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN",
+      "EV-IP-STARRAIL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "中国と断交して原神、スタレ、センゼロetcほよばゲー禁止とかなったら泣く ゲームとグッズの輸入だけはほんとお願いします許して 由 Google 翻译自日语 如果和中国断交了导致原神，星铁，绝区零之类米哈游的游戏被禁止了的话我真的会哭的 游戏和周边的输入真的饶了我吧！ 25年11月20日，9:00上午·122查看",
+      "matchedKeywords": [
+        "原神",
+        "米哈游"
+      ]
+    }
   },
   {
     "id": "DT-202512-015",
@@ -522,9 +542,18 @@
     "condition": "馆藏级原画，纤毫毕现",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "もし日本と中国の関系が悪化して中国側が日本国内の原神の運営を停止し、全ての日本人プレイヤが原神をプレイできなくなったら、日本中の原神プレイヤに首相官邸に火をつけるよう呼びかけます。 如果日本和中国的关系恶化，中国方面停止原神在日本的运营，所有日本玩家都无法玩原神，我会号召全日本的原神玩家去首相官邱放火。",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202512-016",
@@ -1514,9 +1543,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "## 当代丰川祥子应该怎样才能找到自己的若叶瞳？ 知乎·7个回答·7个关注） 带西几七梅发怒 是女装男孩子来着，至于别的俺. 已关注 4 人赞同了该回答〉 听内容 先找一个沉默寡言，原生家庭不幸福的女孩，然后以乐观开朗，善解人意的形象接近她，等你们两个互相知根知底，她对你产生依赖之后，这么做： - 你说话的时候就让她别插嘴； - 她说话的时候你就扯开话题； - 你难过的时候就找她倾泻负能量； - ",
+      "matchedKeywords": [
+        "丰川祥子",
+        "若叶睦"
+      ]
+    }
   },
   {
     "id": "DT-202512-048",
@@ -1607,9 +1646,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "圣诞节派对， 绝对要戴圣诞帽 才对味！ 圣诞帽： 是必须的吗？ 哇！白色圣诞节雪好大！灯怎么还没来？ tomorin' 不管怎样快把那玩意摘下来！！！ 因为外面是白色圣诞节，所以我做了白色的圣诞帽。",
+      "matchedKeywords": [
+        "tomori"
+      ]
+    }
   },
   {
     "id": "DT-202512-051",
@@ -1855,9 +1903,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "## 王楚钦 ## 我想跟作者聊聊天 想个名字hei麻烦：简简单单的八个字就能看出头哥强压下的怒火 小狮子一如既往：哈哈哈哈，发除去卡 共74条回复>",
+      "matchedKeywords": [
+        "王楚钦"
+      ]
+    }
   },
   {
     "id": "DT-202512-059",
@@ -2227,9 +2284,21 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "这是谁 这是科比·布莱恩特（Kobe Bryant），美国职业篮球运动员，司职得分后卫，被认为是NBA历史上最伟大的球员之一。 ## 核心信息 1. 职业生涯：1996年以高中生身份进入NBA，整个20年职业生涯都效力于洛杉矶湖人队，身穿8号和24号球衣。 2. 荣誉成就：5次NA总冠军、18次NA全明星、1次常规赛MVP、2次总决赛MVP，还曾获得北京奥运会和伦敦奥运会男篮金牌。",
+      "matchedKeywords": [
+        "奥运会",
+        "奥运",
+        "科比",
+        "nba"
+      ]
+    }
   },
   {
     "id": "DT-202512-071",
@@ -2258,9 +2327,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BOCCHI-UMA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "赛马娘与音乐番二创",
+      "ocrExcerpt": "辉夜大小姐想让... steam打折 广州发现大规模... 赛马娘",
+      "matchedKeywords": [
+        "赛马娘"
+      ]
+    }
   },
   {
     "id": "DT-202512-072",
@@ -2320,9 +2398,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "猫娇圭平的聊天记录 一名高三生学习压力过大 在朋友圈发布了一条动态 高考在即还欺玩游戏？",
+      "matchedKeywords": [
+        "高考",
+        "高三"
+      ]
+    }
   },
   {
     "id": "DT-202512-074",
@@ -2475,9 +2563,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "## 墙投稿 大家好，我是驴，我也不知道我怎么从非洲跑出来的，可能是有人在森林里放火，也有可能是有byd老是灭森林里的火 但与此同时好莱坞的人也要跑光了，因为有 sora 和豆包ai，我们可以来重新定义美，但不管怎么样跑的时候听听广播总是好的，看看书是更好的，至少你看了书就不会像某些美国红脖子一样变成绝望的科学文盲，然后你就可以造出来非常高级的养老机器人，也许还可以给养老机器人加上写中文的家庭信",
+      "matchedKeywords": [
+        "sora",
+        "豆包"
+      ]
+    }
   },
   {
     "id": "DT-202512-079",
@@ -3250,9 +3348,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "10:34 ... ares-M ## 玩旮旯给木被女朋友嘲笑了呜呜 （前情要提：一不小心说错了一句话） 她：你都玩昏旯给木了为什么那么不会说话 我：但是日常里也不会有三个选项跪出来让我三选一啊 她：没关系反正说错话也不会掉好感哦 相关搜索：原神好感度怎么提升 去搜索 > 情投一盒 炸关2110上海 评论136 临门 海盐奶油布丁 122 昨天21:13 上海 但是不好好吃饭绝对会掉好感哟——作者",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202512-104",

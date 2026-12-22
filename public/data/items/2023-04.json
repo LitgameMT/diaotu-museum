@@ -26,9 +26,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "世卫呼吁中国分享新冠数据？中方回应下午8:28 世卫呼吁中国透明分享新冠数据，外交部：希望世卫摒弃政治化干扰，到美国进行溯源>>",
+      "matchedKeywords": [
+        "新冠"
+      ]
+    }
   },
   {
     "id": "DT-202304-002",
@@ -584,9 +593,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "谷爱凌吃白象用5G牙膏 [有新帖]才羽毛毛イ:[图片] 上午10:02",
+      "matchedKeywords": [
+        "谷爱凌"
+      ]
+    }
   },
   {
     "id": "DT-202304-020",
@@ -1204,9 +1222,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "关注 热榜 综合 赛事 来日全新福利版本！上线100抽还有666 立即下载 孔集汇 說繼的鰓猫 12小時前 突发！日直升机侦察山东舰后坠海，机上陆自中将师团长被宣告失踪 神罗天征易筋经： @Michael山东队的初战中，将一名当你的时候，它们以两名士兵失踪为借口开战当你爱上了它们了死死要至不至不及你爱上了 去看50频亮回复> 步行街主干道",
+      "matchedKeywords": [
+        "直升机"
+      ]
+    }
   },
   {
     "id": "DT-202304-040",
@@ -1297,9 +1324,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "12:30 # 英语阅读 评论详情 探花在睡觉么 昨天00:37 户属地：安徽 ## 转了，回去查一下，原神月卡这东西断了会出事的 相关回复共31条 下次一丁 昨天 00:38 来源：山东 我去，太好了。谢谢你。 下次一丁 昨天 00:38 中寓培：山东 我微信里的前怎么都没了？你是不是黑客？ 发一条友善的评论",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202304-043",
@@ -1638,9 +1674,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MIYAZAKI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "宫崎英高笑话",
+      "ocrExcerpt": "# 我在玩一款缝合怪游戏，太难了 9小时前 4702人浏览 AC36714604 威集喳一隔远老公 结合了一部分嘀的设定，没有地图显示，也没有新手引导。 结合了一部分仁王的设定，怪物有弱点，但是看不出来，只能一个一个去试。 储备了一部分只狼的设定，怪有架势的概念，但是架势条不显示。 第一部分 AMO 的介绍，下级版本不能唤醒才开始，冰藏开机的可选选项 (C0) 不能马上更换才开始。另外部分 AMO",
+      "matchedKeywords": [
+        "只狼"
+      ]
+    }
   },
   {
     "id": "DT-202304-054",
@@ -1731,9 +1776,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "# 日本失踪直升机再传好消息 goldlance:003 姓名:宇佳 编号:1 头发:11521 小小贴贴 属开全筋附件[2] yi_xiao 邮箱:江云 邮箱:11 发帖:640 2段 今日地狱笑话 好消息：舱门找到了 坏消息：舱门不在飞机上",
+      "matchedKeywords": [
+        "直升机"
+      ]
+    }
   },
   {
     "id": "DT-202304-057",
@@ -2165,9 +2219,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "## 搜索智能精选 ## 玩原神,犯罪吗？ ## 犯法 诋毁原神犯法。组织网络水军煽动舆论，根据2013年《关于办理利用信息网络实施诽谤等刑事案件适用法律若干问题的解释》的规定，明知是编造的虚假信息，在信息网络上散布，或者组织、指使人员在信息网络上… 查看更多 >",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202304-071",
@@ -2320,9 +2383,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-LOL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "英雄联盟与电竞",
+      "ocrExcerpt": "网传易烊千玺将主演网剧《英雄联盟》，为什么不用本来就是深度玩家的王俊凯呢？ 两老儿辩日，《王者荣耀》全国大赛优秀创作者 我昨天看到《英雄联盟》即将开拍的时候，脑海中就在想“不会是易烊千玺吧？”，结果。。 想实际想老想用易拜千蟹也很好理解的，他作为一个「Q、W、E、R」都不会的导演，如果用了王俊凯，李佳航叫《小强家好玩家拍的话，肯定是会产生不合的心情》。 ## 举个栗子吧： 比如老谋子想拍一个找方 ",
+      "matchedKeywords": [
+        "英雄联盟"
+      ]
+    }
   },
   {
     "id": "DT-202304-076",
@@ -3715,9 +3787,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "## 文心一言 ## + = 诸葛亮七擒孟获，是不是通过标志 诸葛亮七擒孟获，是不是通过标志重捕法，实验验证了巴蜀地区盛产孟获 是的，诸葛亮七擒孟获时使用了标志重捕法。标志重捕法是一种有效的方法，它通过将某种动物施以标记后，放回到相同的环境中，经过一段时间，等待标记动物出现，再次将其捕获，如此反复进行，最终可以大量捕获该动物。在孟获被擒获的过程中，诸葛亮就使用了标志重捕法来验证巴蜀地区盛产孟获。",
+      "matchedKeywords": [
+        "文心一言"
+      ]
+    }
   },
   {
     "id": "DT-202304-121",
@@ -4025,9 +4106,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "## $ \\textcircled{1} $ jw.scut.edu.cn/dist/#/detail/index?i 教务处 Academic Affairs Office 后台登录 当前位置：网站首页 > 教学通知 > 注册中心 > 正文 ## 关于2023年五一节放假期间要求的通知 星期时间：2023-04-19 星期 深夜 红 字样：大 中 小 ## 各学校、教学单位： 分享制： 根据教育",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202304-131",
@@ -4924,9 +5014,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "这个AI生成的视频有点离谱的，我猛的一下居然没有看出来抖动，仔细看了一下才看出来。这么长的视频要达到这个效果我的 4070ti可能得一晚上。 Nazuna @challi...・23小时 AI TikToker かわいいね😊 显示此主题帖",
+      "matchedKeywords": [
+        "ai生成"
+      ]
+    }
   },
   {
     "id": "DT-202304-160",
@@ -4955,9 +5054,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BOCCHI-UMA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "赛马娘与音乐番二创",
+      "ocrExcerpt": "[理の超越]结束乐队也要打古战场！ 找角色打暗团的时候偶然发现，好像有几个角色放一起看着挺眼熟的： 红黄蓝加社恐...我超，结束乐队！遂P之 拿结乐队来队一个古战场的打！结乐队也要打古战场！ https://www.bilibili.com/vB/1V1_M4y187p7z/7xshare=source *copy web&dource=",
+      "matchedKeywords": [
+        "结束乐队"
+      ]
+    }
   },
   {
     "id": "DT-202304-161",
@@ -5327,9 +5435,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN",
+      "EV-IP-BOCCHI-UMA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "## 纯换皮 fgo的抽卡+原的圣遗物养成+原的不可跳过 6-剧情+粥的不可扫荡录像+战双的专武辅助机拆分角色+崩三tnl外服特供运营+仙嘉菌菌事化管理自费饭圈公关群体 ## = 铁道 13小时前 波奇酱：什么五毒俱全 墨语晴川：还有原的六个命座加崩三的专武， ## 五毒俱全了属于是 露娜SAMA：养蛊是吧 - 氨木刀：加原的抽石块命座 查看全部39条回复",
+      "matchedKeywords": [
+        "圣遗物"
+      ]
+    }
   },
   {
     "id": "DT-202304-173",
@@ -5854,9 +5972,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "现在讨厌原神了吗",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202304-190",
@@ -5947,9 +6074,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "## AI绘图光谱图 守序 你不知道任何人AI 来模仿你的风潮 AI又文又文来模仿AI中不文 我们发现的是AI技术 是逼真AI力 我们正在正向AI中模仿的 AI 举报！我的事情分身 AI会企会我工作 的AI 我在不文AI中我工作 现在在不文AI中我工作 OpenAI 要效效为什么不文 要效效为什么不文 我要效效为什么不文 我要效效为什么不文",
+      "matchedKeywords": [
+        "openai"
+      ]
+    }
   },
   {
     "id": "DT-202304-193",

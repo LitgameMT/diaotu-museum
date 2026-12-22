@@ -119,9 +119,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "少爷，两个崽子刮了您的战车！可，他们跟您长得一模一样！ 咔咪 广告 立即查看",
+      "matchedKeywords": [
+        "一模"
+      ]
+    }
   },
   {
     "id": "DT-202201-005",
@@ -367,9 +376,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "## 你有理由死吗？ 今天去医院验核酸 一位广州本地医生，用正宗的广普问我，你有理由死吗？还是没有理由死？听到这个问题，我默了，我想了很多，想了家人，想了朋友，想了还没实现的梦想…… 最后我坚定的回答：没有理由死！ 医生听到我的回答，提笔就写了：没有旅游史",
+      "matchedKeywords": [
+        "核酸"
+      ]
+    }
   },
   {
     "id": "DT-202201-013",
@@ -1080,9 +1098,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "关注 推荐 视频 游戏 二次元领域Yo主 关注 让我来你家里避避雨吗？前辈 二次元日常 请先出示健康码 瑞笑传媒Yo主 我的",
+      "matchedKeywords": [
+        "健康码"
+      ]
+    }
   },
   {
     "id": "DT-202201-036",
@@ -2196,9 +2223,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "## LV100管理园 某日，一美国人在白宫门口大骂“特明普是白痴”，很快被警察逮捕。后来判了5年，1年因为试图闯入白宫，4年因为泄露国家机密。 草 草 经典 ## LV100 管理员 不过，他很快就被释放了，因为在特朗普处理疫情过后，这就不再是国家机密了",
+      "matchedKeywords": [
+        "疫情"
+      ]
+    }
   },
   {
     "id": "DT-202201-072",
@@ -3901,9 +3937,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "压迫劳动力摘棉花 还有什么重要的话题吗 大范围疫情算么",
+      "matchedKeywords": [
+        "疫情"
+      ]
+    }
   },
   {
     "id": "DT-202201-127",

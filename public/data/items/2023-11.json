@@ -305,9 +305,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "完蛋！我被牢大包围了",
+      "matchedKeywords": [
+        "牢大"
+      ]
+    }
   },
   {
     "id": "DT-202311-011",
@@ -584,9 +593,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "老师说：“多考一分，干掉千人”高考状元：",
+      "matchedKeywords": [
+        "高考"
+      ]
+    }
   },
   {
     "id": "DT-202311-020",
@@ -832,9 +850,20 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-LOL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "英雄联盟与电竞",
+      "ocrExcerpt": "# [媒体微博][胡乱汇]这也太逆天了 垫底 附店 配餐 1 配送:92 近日，日本知名片商S1社社长在推特上发表一封写给前RNG俱乐部选手UZI的公开信以下是这封信的具体内容 亲密的Usi选手，我们S社的伙伴，我们想告诉你，我们看见了在你比赛中的表现，在你日本也相当有人气，我们认为你在日本表现非常不错，我们认为你在日本表现非常不错。 这我们开出的码贴：如果你需要一册名为“RIM”R220-29女",
+      "matchedKeywords": [
+        "uzi",
+        "rng",
+        "乌兹"
+      ]
+    }
   },
   {
     "id": "DT-202311-028",
@@ -1793,9 +1822,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-LOL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "英雄联盟与电竞",
+      "ocrExcerpt": "HongKongDoll 187条推文 关注 推文 推文与回复 媒体 喜欢 下班下班不习惯视频了今晚继续看LOL哈小零食都准备好看了，但DG VSTI怎么意思？这并没有没有问题，我们帮你们提票，投票在评论区，你们投哪个投哪个投哪个 ## HongKongDoll @MyHongKon... 3小时下好了 群众的选择 **冲**",
+      "matchedKeywords": [
+        "lol"
+      ]
+    }
   },
   {
     "id": "DT-202311-059",
@@ -1824,9 +1862,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "如果你穿越到新石器时代，如何对考古学家造成最大的困扰？九天娱魔大人 刻个二维码，21世纪的人扫描之后会自动下载原神 $ ^{ \\circ} $ 发布于2023-11-0814:42 ★ 赞同870 19条评论 分享 收藏 喜欢",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202311-060",
@@ -1855,9 +1902,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-LOL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "英雄联盟与电竞",
+      "ocrExcerpt": "## 三项挖掘机 Lv.7 声音远播 虎莉莲，你要用自己的一生去欺骗LCK，总有一天会达到能够击败魔王的高度吧。听好了，虎莉莲，不要想着名留青史，要活得不起眼。你杀死魔王的时候，就是你名留青史之时。 2分钟前 江苏",
+      "matchedKeywords": [
+        "lck"
+      ]
+    }
   },
   {
     "id": "DT-202311-061",
@@ -2413,9 +2469,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-LOL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "英雄联盟与电竞",
+      "ocrExcerpt": "## WBG世界赛所选英雄 站吧:简野sama、虎扑:郭野",
+      "matchedKeywords": [
+        "wbg"
+      ]
+    }
   },
   {
     "id": "DT-202311-079",
@@ -2444,9 +2509,21 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-LOL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "英雄联盟与电竞",
+      "ocrExcerpt": "# [国际赛事]这次不仅会3-0，而且可能faker三把MVP DawwonGaming 级别:学徒 威望:1 发帖:Z309 关注 坏，无限怒火的大魔王 11:48 454K/s $ ^{4 G} $ $ ^{5 G} $ 68 粉蒸肉夹馍昨天15:26 恩静19号在中心医院产子，相赫你确定你不去看看吗 #faker #总决赛 #lpl #lol #s13全球总决赛",
+      "matchedKeywords": [
+        "lol",
+        "lpl",
+        "faker",
+        "全球总决赛"
+      ]
+    }
   },
   {
     "id": "DT-202311-080",
@@ -2816,9 +2893,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-LOL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "英雄联盟与电竞",
+      "ocrExcerpt": "## 2分钟前 个人认为，小虎和faker各有优劣， faker的实力更强，但小虎的中文水平更好 faker专打天才少年，但小虎不是天才，也不是少年，甚至有时也不是中单嚯嚯！回复 逻辑清晰",
+      "matchedKeywords": [
+        "faker"
+      ]
+    }
   },
   {
     "id": "DT-202311-092",
@@ -3157,9 +3243,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "高达 很像呢 配色确实 只是 颜色有点 路边 扎古 很象的话... 可要中真的 主人 可可梦 是 扎古玛 =4 =4 吉恩号 什么啊 喂喂 一模一样呢 等一下！ 才不像的说！ 不亏她凯靠大人！",
+      "matchedKeywords": [
+        "一模"
+      ]
+    }
   },
   {
     "id": "DT-202311-103",
@@ -3219,9 +3314,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "我才不会听你的话呢 我们换个话题吧。 你知道你是怎么死的吗 我坐直升机出过一次事故，但我知道你是怎么死的 你被我的肘击打的脑袋开花了",
+      "matchedKeywords": [
+        "直升机"
+      ]
+    }
   },
   {
     "id": "DT-202311-105",
@@ -3250,9 +3354,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-LOL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "英雄联盟与电竞",
+      "ocrExcerpt": "## 不要❌❌啪 快走 7 惊喜一言 最终大boss：飞魔兽 飞魔兽，又名LCK终极怪兽。 特点：全身上下都不对称的。它一个身体，同时具有五个暗影护法的技能。统一由大脑faker魔王控制。 致命缺点：砍掉头颅并阻止伤口恢复，使其与躯干分离。 剩余四个护法的力量将不足为惧 第63楼 5小桥街 伊奥地西川 已麻疹：玩真要 抱起腿：进天 伟大的胸手：！ 兴趣不要失去自己 查看全部 6条回复 暂无更多",
+      "matchedKeywords": [
+        "lck",
+        "faker"
+      ]
+    }
   },
   {
     "id": "DT-202311-106",
@@ -3405,9 +3519,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "为什么任天堂做不出《原神》？？日本手游凉凉！游戏策划深度分析！ 不会写恋爱的策划八云·11-12",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202311-111",
@@ -3529,9 +3652,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "1. 以下你更喜欢 强强POWER 独行 勘探的目的 B13 2. 以下你更喜欢 泵浦产河源 04 基础巧 7 题 四 3. 以下你更喜欢 共青团 201 来自港澳地区 4. 以下你更喜欢 记录小结 第1页 梅湾十里 渔村 5. 以下你更喜欢 6. 以下你更喜欢 大正七七 7. 以下你更喜欢 第10章 4.40 8. 以下你更喜欢 枫柏藏罗蜜 2/3 测试答案 D型：你是那童萌",
+      "matchedKeywords": [
+        "七七"
+      ]
+    }
   },
   {
     "id": "DT-202311-115",
@@ -3560,9 +3692,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "Ai 玩到63级了才告诉我这是什么最终幻想14，不是原神。。感觉天都塌了",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202311-116",
@@ -3932,9 +4073,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "不是，真的有人看不起原神吗？ 我自己本来是刺客信条玩家 因为育碧游戏太罐头了就跑去玩原神 我觉得这种现象很普遍啊 我们原神玩家到底怎么你了 笑点解析：育碧+放弃+原神+我们 ubi+quit+O+us ubiquitous adj.十分普遍的",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202311-128",
@@ -4025,9 +4175,20 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-LOL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "英雄联盟与电竞",
+      "ocrExcerpt": "请把“恭喜WBG”刚在评论区！从无人看好的四号种子，一路逆袭夺冠。祝贺WBG问鼎英雄联盟S13全球总决赛！ 评论100 赞和鲜鱼75 最新评论 自务ScarletChief 顾问 地址：宁波市广济 ？？？你是不是别的宇宙穿戴了 北仪理的操作系统 北京 仪器所 江西 😊 😊 ```markdown ``` 点租复印",
+      "matchedKeywords": [
+        "英雄联盟",
+        "wbg",
+        "全球总决赛"
+      ]
+    }
   },
   {
     "id": "DT-202311-131",
@@ -4149,9 +4310,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "QQ用户 阿根廷这个新总统，竞选的时候喜欢挥舞一把电锯，象征锯掉公共开支 QQ用户 然后为了形象温和，不拿出电锯了，改拿一个你们想象不到的东西 QQ用户",
+      "matchedKeywords": [
+        "阿根廷"
+      ]
+    }
   },
   {
     "id": "DT-202311-135",
@@ -4180,9 +4350,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "海舟名 LV6+ 别把阿根廷整分裂就行，不然国足排名又要下降 2023-11-22 17:19 637 回复 热评",
+      "matchedKeywords": [
+        "阿根廷",
+        "国足"
+      ]
+    }
   },
   {
     "id": "DT-202311-136",
@@ -4273,9 +4453,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "正文 大学生第一接触到PC，用不习惯 之前在手机上原神时只要三根手指就能完成 各种复杂动作，很舒适，到了PC时wasd按键操作一大堆，像弹钢琴一样基本按不过来。很想知道你们是怎么适应了这种恶心操作的，有点后悔买PC了。。。 盒友杂谈 赞2 评论28 指热门 时机已到今日戒色 inproud 回复 时机已到今日戒色: 好骂 7分钟前: 董 某不科学的笛子考 回复 时机已到今日戒色:中肯的 3分钟江苏",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202311-139",
@@ -4397,9 +4586,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "嘿兄弟醒醒！你睡了好久 FB：快用你那無敗的水力口想想游法啊 全球疫情？烏俄戰爭？ 更沒有什麼P主去世好嗎 現在是2010年 你說的好像後年的世界末日成真一樣 你聽這首新歌 深海少女 最近超红的！ @意大利肉酱隔饭",
+      "matchedKeywords": [
+        "疫情"
+      ]
+    }
   },
   {
     "id": "DT-202311-143",
@@ -4676,9 +4874,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "1卢布目前价值约0.011美元，与此同时，美服原神购买最高优惠礼包是99.99刀 8080原石，即1原石价值约0.0124美元，卢布价值已不如原石 23年11月26日，20:26·1,199查看 9转帖 1引用 52喜欢 1书签",
+      "matchedKeywords": [
+        "原神",
+        "原石"
+      ]
+    }
   },
   {
     "id": "DT-202311-152",

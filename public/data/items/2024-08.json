@@ -150,9 +150,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-STARRAIL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "崩坏：星穹铁道",
+      "ocrExcerpt": "彦卿 将军之前也同我说过，让我学剑的时候，不能挑剔老师，友人... 实不相瞒，彦卿就曾被桂乃芬小姐吞过宝剑，那确实是金 云璃 三月七 现在，三月觉得自己有几分胜算了？ 选项 三分、四分？ 这次你好像没有上次那么自信？ 三月七 这说明我的剑术理解加深了，已经会估算实力了。 顺带一提，幻戏里大侠在开战之前都会隐藏实力的。 选项 毕竟一般说「会赢的」都输了。 三月七 哎，这就是经验之谈啊。",
+      "matchedKeywords": [
+        "三月七"
+      ]
+    }
   },
   {
     "id": "DT-202408-006",
@@ -305,9 +314,20 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "今天是日本时间2024年8月3日。 历史上的今天，“我什么都会做的”一周年。 2023年8月3日，《BanG Dream! It's MyGO!!!!》第8集开播。在末尾，长崎素世说出了这句惊世骇俗之语，更是做出了下跪的举世瞩目的行为。二编：怎么😊了大家一定要好好go一辈子啊!!!!",
+      "matchedKeywords": [
+        "mygo",
+        "长崎素世",
+        "bang dream"
+      ]
+    }
   },
   {
     "id": "DT-202408-011",
@@ -336,9 +356,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "## 简介 穿越 穿书 路明非是一个心素，在现实世界和大世界中来回切换。现实世界中，他从小被叔叔嫉妒收养，有一个叫林七夜的挚友，他在高三毕业前夕被圣尔学院录取，才发现自己的挚友林七夜居然有另一层身份。大闹世界，他叫古方万里，有一个叫古方正月的弟，一次在和弟弟出来玩的过程中，被一个叫丹阳子的弟子头道士抓住。来回穿越的过程中，他认诺了宝隐、白灵隐、心慈，请诸葛，风天语。他的实力越来越强，却也越来越痛苦",
+      "matchedKeywords": [
+        "高三"
+      ]
+    }
   },
   {
     "id": "DT-202408-012",
@@ -1514,9 +1543,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-LOL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "英雄联盟与电竞",
+      "ocrExcerpt": "4. 如图是一个飞机杯。 在现代社会压力大的情况下，飞机杯有利于缓解发泄男性欲望，不歧视使用飞机杯的情况，但是也不盲目夸大飞机杯的作用。不存在保健增粗的功效，仅跟手淫一样缓解个人欲望，所以在使用上还请尽量节制小观小巧，像个可乐杯，模仿三种交欢通道，由于内置结构的高仿真，所以用起来逼真度很高。 小明在房间内使用飞机杯，融兴地大喊：“小飞机来咯！”导致父亲破门而入，发现了这个羞耻的秘密，父亲一怒之下小",
+      "matchedKeywords": [
+        "大飞"
+      ]
+    }
   },
   {
     "id": "DT-202408-050",
@@ -1700,9 +1738,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN",
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "大家都在搜：黑神话悟空 $ ^{a} $ X 552条评论 1分钟前：安娜 回复 会有预下载吗，抢个UID 10小时前 河北 回复 98 川虎二龙 串子想三天都不如米学长随口一句 6小时前·重庆 回复 87 多送的一个闪耀星辰祝你天天开心骗傻子..不像演的",
+      "matchedKeywords": [
+        "米学长"
+      ]
+    }
   },
   {
     "id": "DT-202408-056",
@@ -1731,9 +1779,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "## 沾点原神的屎其实也不一定全是坏处 哥们儿曾经打游戏状态不好或者技术差距打的稀碎的时候，队友骂我总是让我失去双亲。 但是当我把所有游戏昵称改成“原神，启动！” 后，队友骂我都变成了： “原神哥，行不行啊” “原神哥，少玩点原神吧” “这操作诗人握持，你玩原神玩的大脑萎缩了？” “快滚回去玩你的原神吧” 哪怕骂的再难听，我也不会再生气了，因为都是攻击我本人，我保住了自己的双亲 。 你看，沾上原神",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202408-057",
@@ -1793,9 +1850,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "A fun fact: the US Olympic shooting team is all white, while the US Olympic track team is all black. 由 Google 翻译自英语 619629743 有趣的事实：美国奥运射击队全是白人，而美国奥运田径队全是黑人。",
+      "matchedKeywords": [
+        "奥运"
+      ]
+    }
   },
   {
     "id": "DT-202408-059",
@@ -2413,9 +2479,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "打开这个雪碧 to crack open this sprite 庆祝奥运会 and celebrate the Olympics 北京2008 不要喝北京2008雪碧 （在医院中） DO NOT DRINK THE BEIJING 2008 SPRITE 点击推荐给朋友> 点击推荐给朋友>",
+      "matchedKeywords": [
+        "奥运会",
+        "奥运"
+      ]
+    }
   },
   {
     "id": "DT-202408-079",
@@ -2444,9 +2520,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BOCCHI-UMA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "赛马娘与音乐番二创",
+      "ocrExcerpt": "正文 ## 米浴厨 8-11 12:37 北京 iPhone 15 Pro Max 啊这 ## U. P. 知道乒乓球这项运动的收入来自哪里吗？ 可以说没有你口中的“班班”，就没有乒乓球这项运动了 1000中中 温度0℃~4℃ 大了了很热 6:10 2100 来自江江 小红书 照着@小红书中字，当然比你们一分钱都不花的真的惊啊 转发8 评论46 赞136 按热度排序 切换 真的可以不卡手么 今天1",
+      "matchedKeywords": [
+        "米浴"
+      ]
+    }
   },
   {
     "id": "DT-202408-080",
@@ -2630,9 +2715,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "微博正文 spaceboli 👑 发布于 福建 德国外援 大家都在搜 #德国阵容 #德国进球 # 德國男篮战胜希勒男篮 # 马龙向德国传奇波尔致意 赞赏金额100%捐赠给山凤凰关爱基金项目 飞猪旅行-伴你行 来源 优量汇 转发 立即查看 评论",
+      "matchedKeywords": [
+        "马龙"
+      ]
+    }
   },
   {
     "id": "DT-202408-086",
@@ -2754,9 +2848,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI",
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "日本孩子玩东方Project比中国孩子玩原神更聪明 《日本孩子玩东方Project比中国孩子玩原神更聪明？》 有一天，我在日本的一所小学里遇到了几位正在玩游戏的孩子。他们围在一起，专注地盯着屏幕，不时发出惊叹声。我好奇地凑过去，发现他们正在玩的一款叫做“东方Project”的弹幕射击游戏。 孩子们的手指在屏幕上飞速移动，躲避着密集的弹幕，同时还不忘讨论角色设定和游戏背景的种种细节。我不禁感叹他们的",
+      "matchedKeywords": [
+        "chatgpt"
+      ]
+    }
   },
   {
     "id": "DT-202408-090",
@@ -2785,9 +2889,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "## 意林体生成器 琪露诺用将两杯50度的水倒在一起，得到一杯一百度的开水的故事 ## 《琪露诺的“完美”物理实验》 在幻想乡的一个夏日午后，冰之妖精琪露诺决定展示她“聪明”的一面。她听说在100度时会沸腾，于是发奇想，想要用自己的方式“创造”一杯100的开水。 琪露诺找来了两杯温水，每杯水的温度都恰好是50度。她想，如果将两杯50度的水倒在一起，那加起来岂不是正好100度？她为自己的想法感到得意",
+      "matchedKeywords": [
+        "chatgpt"
+      ]
+    }
   },
   {
     "id": "DT-202408-091",
@@ -3157,9 +3270,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA",
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "就乌克兰那战斗力 我一十四四岁的学生干两三个士兵也没啥问题 2 相关回复共5条 三 按时间 九六年开驾校 LVS 44分钟前 ## 等你长到16岁应该能干翻二三十个了 叫我山弟吧 LUS 23分钟前 回复 @九六年开驾校：我预计高三时候加入俄，然后胜利就在俄平淡淡过一辈子 这边读书压力太大 查看对话 叫我山弟吧 LWS 22分钟倒 ## 回复 @九六年开驾校：那不至于 查看对话",
+      "matchedKeywords": [
+        "乌克兰"
+      ]
+    }
   },
   {
     "id": "DT-202408-103",
@@ -3746,9 +3869,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "一名佛罗里达男子被捕在视频中使用武士刀来对抗独轮 一名前顾刺有魔鬼角的佛罗里达男子被捕。男人的口袋 东方妖妖梦 一名佛罗里达男子在保和法庭出庭期间试图调戏法官。 一名佛罗里达男子在送报时开枪 东方永夜抄 东方花映家佛罗里达男子威胁海岸用“核攻击”来守卫 一名佛罗里达男子发现藏在风铃中躲避飓风的隐形青蛙 一名佛罗里达男子捕到 350磅重的大鱼 佛罗里达男子利用莎莉飓风碎片建造巨型海盗船 佛罗里达男子",
+      "matchedKeywords": [
+        "俄罗斯"
+      ]
+    }
   },
   {
     "id": "DT-202408-122",
@@ -3808,9 +3940,19 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "时间是长脚的妖怪 ## 兄弟们，我黑神话悟空已经打到南天门了 时间是长脚的妖怪",
+      "matchedKeywords": [
+        "黑神话",
+        "黑神话悟空"
+      ]
+    }
   },
   {
     "id": "DT-202408-124",
@@ -3870,9 +4012,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "正文 评论 今年第8号台风“悟空”在西太平洋生成 新闻杂谈BOT 47分钟前 北京 十关注 盒友杂谈 中央气象台，今年8月登台风“悟空”‘带风暴级，英文名称：Wukong；名字来源：中国；名字意义：孙悟空）今天下午在北太平洋洋面生成。未来它会逐渐向右以东洋面靠近，之后在日本以东洋面逐渐减弱消散，未来对我国海域无影响。 ## 台风快讯 2024年总391期 中国气象局中央气象台 08月13日15时5",
+      "matchedKeywords": [
+        "wukong"
+      ]
+    }
   },
   {
     "id": "DT-202408-126",
@@ -4118,9 +4269,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "显示比例： 25%，双击查看原图 绝区零联手黑神话肘击日本",
+      "matchedKeywords": [
+        "黑神话"
+      ]
+    }
   },
   {
     "id": "DT-202408-134",
@@ -4304,9 +4464,19 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "## ```markdown ``` ## QQ用户 ## 永久会员准备就绪，坐等黑神话悟空",
+      "matchedKeywords": [
+        "黑神话",
+        "黑神话悟空"
+      ]
+    }
   },
   {
     "id": "DT-202408-140",
@@ -4459,9 +4629,21 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN",
+      "EV-IP-MC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "阿库娅 不知火舞 乔纳森乔斯达 龙玉涛 蔡徐坤 曲林静树 洛天依 友利奈绪 史蒂夫 (Minecraft) DIO 温迪 石鬼面制造人 伊蕾娜 雾雨魔理沙 巴麻美 蓝蓝路 八重神子 令古河渚怨恨的存在 嘉然 雷电将军 贾玲 班尼特福迪 (Bannet Foody) 古手梨花 东风谷早苗 纯狐",
+      "matchedKeywords": [
+        "雷电将军",
+        "温迪",
+        "八重神子"
+      ]
+    }
   },
   {
     "id": "DT-202408-145",
@@ -4707,9 +4889,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "## 通知 中国驻俄罗斯大使馆 2024年08月14日 21:55北京 因技术原因，驻俄罗斯使馆领侨处2024年8月20日（周二）不对外办公。特此通知。 中国驻俄罗斯大使馆 2024年8月13日",
+      "matchedKeywords": [
+        "俄罗斯"
+      ]
+    }
   },
   {
     "id": "DT-202408-153",
@@ -4800,9 +4991,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-LOL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "英雄联盟与电竞",
+      "ocrExcerpt": "枫之夏夜 獭羊羊 T天睛口 冰糖雪 那天抵 段总好 不是说换件T1 WD40 好一个w 开业大吉 8月15日，小桀和他朋友们的装机店即开业，此时距离超级小桀命运齿轮的转动还有1天。只可惜当超级小桀春风得意扬言打击奸商时，并不认识衣服上的英文。",
+      "matchedKeywords": [
+        "t1"
+      ]
+    }
   },
   {
     "id": "DT-202408-156",
@@ -4831,9 +5031,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "汉语第三人称单数人称代词未来趋势预测 人称代词 使用群体 他 男性/顺性别男/女转男 她 女性/顺性别女/男转女 靶 非二元性别 靶 流动性别 靶 顺性别/未定性别 靶 特异性别Xenogender 靶 双性人 靶 中性性别/未认定 靶 沃尔玛购物袋 靶 武装直升机",
+      "matchedKeywords": [
+        "直升机"
+      ]
+    }
   },
   {
     "id": "DT-202408-157",
@@ -5234,9 +5443,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "推荐视频 喜欢小然的攻击性吗 今年业务 551万 20 立即播放 重播分享 评论详情 地球巨人盖亚板块 2022年9月19日 IP地址：天津 我虽然每个月只有1000块收入，但是我们源神每个月可以几万亿的流水，就凭这点我就很自豪 25 相关图复共7张 牛sir兰陵君 2022年9月19日 IP地址：陕西 ## 我去你是我员工，1000块的收入就是我给的 巡猎赢然 [DVD] 2022年9月20日 ",
+      "matchedKeywords": [
+        "原神",
+        "米哈游"
+      ]
+    }
   },
   {
     "id": "DT-202408-170",
@@ -5327,9 +5546,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "地狱笑话吧 有忧思和 63>41，理论上已经强于人类科比 美国旧金山动物园6月6日宣布美国最年长的黑猩猴“科比”在该动物园去世，终年63岁。 炒掌 505 全部回复 只看楼主 热门 正序 倒序 Kumled 力马科技 《科比：影逝二度》 15分钟 解读 聊天我：我换驴你的才华 贴吧用户_D6QBUJB：😊 桌皮半弯落～：啊？😊 木桶呢？😊 查看全部12条回复",
+      "matchedKeywords": [
+        "科比"
+      ]
+    }
   },
   {
     "id": "DT-202408-173",
@@ -5606,9 +5834,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN",
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "## LV2群主 原肌球蛋白受体激酶 ## @长崎素世 你玩原神吗 ## 长崎素世 @原肌球蛋白受体激酶（眼神中透露出一丝兴趣）原神啊，我偶尔会玩一下，感觉挺有意思的。 LV2群主 原肌球蛋白受体激酶 ## 破案了",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202408-182",
@@ -6970,9 +7208,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MIYAZAKI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "宫崎英高笑话",
+      "ocrExcerpt": "## 拳打年度 英特尔处理器支持中文文字显示环境支持。英特尔处理器支持的 90% 以上的认证环境支持，但没有统一的一套。不同英特尔处理器支持，其中英特尔处理器支持的一款的人机界面是英特尔处理器。梅塞德斯爱好几款的人机界面是英特尔处理器。 ## Steam助手 还记得你，电竞为你的游戏，了今天要玩车……，你知道电脑可以显示真正的光照吗？电脑可以显示游戏的画面了。这是为了支持游戏（basket）在一台",
+      "matchedKeywords": [
+        "英高"
+      ]
+    }
   },
   {
     "id": "DT-202408-226",
@@ -7497,9 +7744,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "痴牵联名黑神... 附搜TOP26 luckincoffee網享嚴喯 ◎ 異种话信盒 [+ 活動 語 24-0-14 10:00 芒娜海 8月19日，直面天命！ # 贴单联名鼠标适配空# #鼠标适配空# #鼠标适配空适配 Luckin coffee Broadway Theatre New York, NY 泰国一猴子喝过量咖啡中毒致昏迷10小时 【苹果杯杯状杯】就是《电白白鹅》17岁儿童款，表面",
+      "matchedKeywords": [
+        "直面天命"
+      ]
+    }
   },
   {
     "id": "DT-202408-243",
@@ -7559,9 +7815,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "媒体泄露，勿外传。 孙悟空取回元神从老猴子变回齐天大圣，天命人赶到花果山山顶部，让孙悟空交出金箍棒，它随心所欲的日子到头了，孙悟空说如果你想要它，你就自己来拿它，",
+      "matchedKeywords": [
+        "天命人"
+      ]
+    }
   },
   {
     "id": "DT-202408-245",
@@ -7807,9 +8072,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF",
+      "EV-IP-BOCCHI-UMA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "赛马娘吧 蓝润 (Ranhiroi) 8 今天 00:32 · 来自广西 黑神话20号发售，马娘大感谢祭30号发售。 那不就是当10天齐天大圣直接回去当粥马温了？",
+      "matchedKeywords": [
+        "黑神话"
+      ]
+    }
   },
   {
     "id": "DT-202408-253",
@@ -8024,9 +8299,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "《黑神话：悟空》深度玩家时间安排表 时间 安排 备注 今日21点-22点 2020-2024的PV复盘 晚上少餐，避免积食 今日22点-23点 三界四洲等音乐欣赏 不要激动，避免无法入睡 今日23-24点 培养睡意 入睡 入睡+做梦，不做梦也行 明日8点30分 醒来 醒来千万别玩手机，是因为要把感官细胞的情结基准调整为0 明日8点30-9点 洗漱+打扫卫生+清理桌面+吃早餐 (少碳水，防止大脑供血",
+      "matchedKeywords": [
+        "黑神话"
+      ]
+    }
   },
   {
     "id": "DT-202408-260",
@@ -8117,9 +8401,20 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "黑神话悟空有段剧情有点难蚌 先行泄露，请勿外传 先是天命人在与四大天王的战斗中被持国天王用琵琶弹奏了一首三字曲子强制剧情杀，然后败回到流沙河找到沙僧，让沙僧带他去找孙悟空，希望孙悟空可以重新组齐西游时取经的团队。当沙僧带他在晚上重新找到孙悟空的时，他立刻上前说“如果没有大圣的话，我就...”并且跪下求孙悟空重新集合团队且表示愿意为了这件事付出一切。即便这样孙悟空还是拒绝了他，并告诉他取经团已经不存",
+      "matchedKeywords": [
+        "黑神话",
+        "天命人",
+        "黑神话悟空"
+      ]
+    }
   },
   {
     "id": "DT-202408-263",
@@ -8241,9 +8536,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "## 该他妈醒了天命人让我们把天宫烧成灰",
+      "matchedKeywords": [
+        "天命人"
+      ]
+    }
   },
   {
     "id": "DT-202408-267",
@@ -8489,9 +8793,19 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "为黑神话悟空提供技术支持的腾讯cdd部门的boss光芒今日于b站直播游玩，在磁盘空间不足以解压的情况下试图转移文件腾挪空间时发现13900K+4090的设备竟然配置的是机械硬盘而急到红温，直言以后设备采购配置单必须过他审批，触目惊心，敲响警钟",
+      "matchedKeywords": [
+        "黑神话",
+        "黑神话悟空"
+      ]
+    }
   },
   {
     "id": "DT-202408-275",
@@ -8520,9 +8834,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "黑神话：悟空 黑神话：悟空 黑神话：悟空 黑神话：悟空 黑神话：悟空 黑神话：悟空",
+      "matchedKeywords": [
+        "黑神话"
+      ]
+    }
   },
   {
     "id": "DT-202408-276",
@@ -8551,9 +8874,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "助力黑神话悟空预下载 现在卸载魔兽世界立即获得",
+      "matchedKeywords": [
+        "黑神话",
+        "黑神话悟空"
+      ]
+    }
   },
   {
     "id": "DT-202408-277",
@@ -8675,9 +9008,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "第一章：猴王出世 第二章：虎先锋三拳干碎大圣梦 第三章：斜月三星洞，风灵月影宗 第四章：大圣归来",
+      "matchedKeywords": [
+        "虎先锋"
+      ]
+    }
   },
   {
     "id": "DT-202408-281",
@@ -8737,9 +9079,20 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "黑神话悟空有段剧情有点难蚌 先行泄露，请勿外传 先是天命人在与四大天王的战斗中被持国天王用琵琶弹奏了一首三字曲子强制剧情杀，然后败回到流沙河找到沙僧，让沙僧带他去找孙悟空，希望孙悟空可以重新组齐西游时取经的团队。当沙僧带他在晚上重新找到孙悟空的时，他立刻上前说“如果没有大圣的话，我就...”并且跪下求孙悟空重新集合团队且表示愿意为了这件事付出一切。即便这样孙悟空还是拒绝了他，并告诉他取经团已经不存",
+      "matchedKeywords": [
+        "黑神话",
+        "天命人",
+        "黑神话悟空"
+      ]
+    }
   },
   {
     "id": "DT-202408-283",
@@ -8861,9 +9214,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "吴承恩 正在玩 黑神话：悟空",
+      "matchedKeywords": [
+        "黑神话"
+      ]
+    }
   },
   {
     "id": "DT-202408-287",
@@ -9016,9 +9378,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "## 推荐 过去2周0.2小时/总时数0.2小时 发布于：8月20日上午10:44 如果你买正版，大圣会很高兴，因为你一直支持他； 如果你开修改器，大圣也很开心，因为这是大圣原有的本领； 如果你没买游戏，大圣也开心，因为大圣知道你还有更重要的赚等你去做； 如果你玩盗版，大圣也不会怪你，因为每个人都有自己的八十一难； 如果你玩盗版还玩腻正版玩家，大圣会很生气，因为你像六耳猕猴一样惹大圣讨厌； 如果你",
+      "matchedKeywords": [
+        "八十一难"
+      ]
+    }
   },
   {
     "id": "DT-202408-292",
@@ -9078,9 +9449,19 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "全白摄影 找男朋友一定要找这两天玩黑神话悟空的 注意：一定要是玩PC （steam）版的!!! PS5版本的不一定完全符合！仅供参考！ ## 原因如下： 1. 能流畅运行这个游戏的电脑，配下来至少要1W5！能买得起这样的电脑，经济能力一定不会差！ 2. 家家开发团队数百人，耗费几年，花了几个亿研发出来的游戏，他花200块就带回家玩很久。该省省该花 3. 要想买电脑的电脑就不吃水，他有大能可以自由支",
+      "matchedKeywords": [
+        "黑神话",
+        "黑神话悟空"
+      ]
+    }
   },
   {
     "id": "DT-202408-294",
@@ -9140,9 +9521,19 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "黑神话吧 > 全部回复 只看楼主 热门 正序 倒序 ## 风来飒爽 Lv.6 泼猴负山 就那个动画我也看不明白，金池长老是不是犹太人啊，一直问加沙在哪里 5小时前 云遮巫：回复 风来飒爽.载入史册 呃呃水：天才 三百斤大力士：没绷住 杀尽倭奴觅封侯：合影 查看全部10条回复",
+      "matchedKeywords": [
+        "黑神话",
+        "金池长老"
+      ]
+    }
   },
   {
     "id": "DT-202408-296",
@@ -9171,9 +9562,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "Minecraft（我的世界）",
+      "ocrExcerpt": "## 我的世界一直下雨我处理不好 01. 03 01:03 /weather clear 01. 03 我的世界作弊代码 01. 04 回复周周在努力： 我理解错了不好意思我直接登录你的我的世界帮你搞吧 确定不应该让一个女生去解决一个那么复杂的问题 滚",
+      "matchedKeywords": [
+        "我的世界"
+      ]
+    }
   },
   {
     "id": "DT-202408-297",
@@ -9357,9 +9757,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MIYAZAKI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "宫崎英高笑话",
+      "ocrExcerpt": "魂player 黑暗之魂3 ¥134 ¥268 购买 什么时候才能再史低啊！本地加dlc差不多两百块好贵啊！ 2024-03-14 · 黑暗之魂3 魂player 50分钟前·上海 理解，毕竟200多对于你们来说还是挺多的作者赞过 Peng_zy 作者 回复 魂player: 是呀 又不是大风 刮来的还是要争取一下的嘛 44分钟前：内蒙古 Peng_zy 作者 回复 魂player: 嗯嗯 还是要",
+      "matchedKeywords": [
+        "黑暗之魂"
+      ]
+    }
   },
   {
     "id": "DT-202408-303",
@@ -9543,9 +9952,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BOCCHI-UMA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "赛马娘与音乐番二创",
+      "ocrExcerpt": "## LV8史莱姆 诶！我有一记 ## LV8史莱姆 当不了齐天大圣的可以下载一个赛马娘当弼马温",
+      "matchedKeywords": [
+        "赛马娘"
+      ]
+    }
   },
   {
     "id": "DT-202408-309",
@@ -9605,9 +10023,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "不上班的少爷 黑神话：悟空 不上班的少爷 黑神话：悟空 不上班的少爷黑神话：悟空 不上班的少爷黑神话：悟空 黑神话：悟空 不上班的少爷黑神话：悟空 不上班的少爷*",
+      "matchedKeywords": [
+        "黑神话"
+      ]
+    }
   },
   {
     "id": "DT-202408-311",
@@ -9791,9 +10218,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "我已经退款了 MD我咋感觉打斗还不如ZZZ 为了下黑神话把ZZZ卸了 这下好了 都不用玩了",
+      "matchedKeywords": [
+        "黑神话"
+      ]
+    }
   },
   {
     "id": "DT-202408-317",
@@ -9822,9 +10258,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "## 大圣还有体力条设定 抄原神抄魔怔了",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202408-318",
@@ -9884,9 +10329,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "评论详情 老司机肯尼迪 UU王 9小时前 沪属地：山东 坐筋斗云小心点",
+      "matchedKeywords": [
+        "筋斗云"
+      ]
+    }
   },
   {
     "id": "DT-202408-320",
@@ -9946,9 +10400,19 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "回复给 @MISTERJADED_ 和 @Genki_JPN Everybody must've gotten a government warning that they must play black myth wukong or they will get publicly executed and that's how they are inflating player counts. 由",
+      "matchedKeywords": [
+        "wukong",
+        "black myth"
+      ]
+    }
   },
   {
     "id": "DT-202408-322",
@@ -10411,9 +10875,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "大家都在搜：黑神话公司员工疯狂_Q X 2253条评论 shyskysnow C96 堕落と囚われの虎バイオニア 2小时前·河南 回复 1302 modina 逆天 40分钟前·广东 回复 75 网态秀书 被录屏 ▶ modina 真有啊 35分钟前·山东 回复",
+      "matchedKeywords": [
+        "黑神话"
+      ]
+    }
   },
   {
     "id": "DT-202408-337",
@@ -10535,9 +11008,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MIYAZAKI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "宫崎英高笑话",
+      "ocrExcerpt": "## 50级输给4级哥布林 你到底多菜，技能点都加在哪里呢 124 934 汝火为何 没捡幽影树碎片导致的 贴吧用户：JEZUCV1：翠，宫崎英高小时候打不过葛布林屁吧 雪中舟： 人人都喜欢跳棋吧 咱们总是有各种好活 Victory 上班： 瞄准之二的棋架4级布林 大棒 棒舞强八周目拉运队 拼尽全力无法战胜 m 含12个回旋",
+      "matchedKeywords": [
+        "宫崎英高",
+        "英高"
+      ]
+    }
   },
   {
     "id": "DT-202408-341",
@@ -10721,9 +11204,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "## 威威猫 你说的对，但是三国杀官方有144.2W粉丝，黑神话悟空有108.2w粉丝，如果两边打起来的话，三国杀官方一个人就要打252.4w人 50分钟前·山东 回复 展开125条回复 三国杀 你开心就好 6小时前·浙江 回复",
+      "matchedKeywords": [
+        "黑神话",
+        "黑神话悟空"
+      ]
+    }
   },
   {
     "id": "DT-202408-347",
@@ -10876,9 +11369,20 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN",
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "# 孙悟空 元素：岩（5★） Sun wukong 武器：长柄武器 主要定位：主C 原神 主要流派：结晶 Lv.90基础属性 生命 攻击 防御 暴击伤害 15552 107 876 38.4% 能量需求：1▲ 抗打断需求：2▲ 天赋点法 元素爆发 (Q) 10/9 元素战技 (E) 10/9 普通攻击 (A) 10/9 备注：圣遗物为4追忆时可不点Q 制作：放牧愚者的倒吊人 ## 武器选择 制作：",
+      "matchedKeywords": [
+        "原神",
+        "圣遗物"
+      ]
+    }
   },
   {
     "id": "DT-202408-352",
@@ -11093,9 +11597,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MIYAZAKI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "宫崎英高笑话",
+      "ocrExcerpt": "大家都在搜：艾尔登法环 ## 2560景评论 ## 全程打人机，能玩下去的都是神人 3小时前 浙江 Blue Groupies ## @昵称未重置 @结庐在都市 新版本 1小时前 山西 串子一辈子想不出来 1小时前·山西 回复 ## 结庐在都市 Blue Groupies ## 新答案，到是新颖，从未见过 1小时前·山西 回复 ## 我先截个图 有爱评论，说点儿好听的~",
+      "matchedKeywords": [
+        "艾尔登法环"
+      ]
+    }
   },
   {
     "id": "DT-202408-359",
@@ -11310,9 +11823,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MIYAZAKI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "宫崎英高笑话",
+      "ocrExcerpt": "一定是那女人，她把拉塔恩将军打至跪地，可能是迫将军跟她回去做米凯拉的星努力呀！ 蓝咕咕泫漓 LOFTER ID:xuanli-492",
+      "matchedKeywords": [
+        "拉塔恩",
+        "米凯拉"
+      ]
+    }
   },
   {
     "id": "DT-202408-366",
@@ -11341,9 +11864,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "寄宿着灵魂的骨灰。 能召唤科比.布莱恩特的灵魂。 新生代机车族的作战能力远远不如猛兽族，甚至连狂野猩的手下金铁兽都有所不及。 然而，凭借对胜利的渴望，对失败的无畏，再加上自虐极限提升身体极限的意志力与执行力，科比成为了最伟大的军机族战士。 战士调零于卡拉巴萨斯郊外山坡之上。",
+      "matchedKeywords": [
+        "科比"
+      ]
+    }
   },
   {
     "id": "DT-202408-367",
@@ -11651,9 +12183,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "敢问路在何方的翻译 Where's my way to go?简称mygo 唐僧：你这人满脑子都是自己呢孙悟空：为什么要念紧箍咒猪八戒：我从来没有觉得取经开心过沙和尚：哈？白龙马：好想成为人类啊",
+      "matchedKeywords": [
+        "mygo"
+      ]
+    }
   },
   {
     "id": "DT-202408-377",
@@ -11682,9 +12223,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "洛恩佐Lorenzo LVE 19. 1万粉丝·239个视频 已关注 粉丝4群：993864475 合作微信：luoen 【黑神话】死一次送一份黑神话 洛恩佐Lorenzo LUE 22. 4万粉丝·239个视频 已关注 粉丝4群：993864475 合作微信：luoen... 【黑神话】死3次送一份黑神话 洛恩佐Lorenzo LVE 三已关注 23. 1万粉丝·239个视频 粉丝4群：9938",
+      "matchedKeywords": [
+        "黑神话"
+      ]
+    }
   },
   {
     "id": "DT-202408-378",
@@ -11744,9 +12294,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "不能和虎先锋做爱",
+      "matchedKeywords": [
+        "虎先锋"
+      ]
+    }
   },
   {
     "id": "DT-202408-380",
@@ -11775,9 +12334,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "## [讨论] 今天早会老板一直在吐槽黑神话 级别 警告等级1 敏感:-1 发站:1585 坐标国内某游戏大厂，周一早上倒行的公司早会然后某个项目制作人汇报进报的时候因为说了很多借鉴黑神诺的细节内容，比如用虚幻5做场景测试，雪地扔雪球的效果测试等等 老板听得不耐烦了，直接说： 不要老提黑神话，那是游戏吗？ 在我看来那就是看电影，哪叫游戏啊？ 你们要搞清楚游戏的本质，还是要以数值培养为核心，不要老是",
+      "matchedKeywords": [
+        "黑神话"
+      ]
+    }
   },
   {
     "id": "DT-202408-381",
@@ -11806,9 +12374,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "黑神话有哥们打了蒂法mod吗，我的头怎么换不了",
+      "matchedKeywords": [
+        "黑神话"
+      ]
+    }
   },
   {
     "id": "DT-202408-382",
@@ -12023,9 +12600,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "## 春江花月夜27 37分钟前 IP隔地：北京 我是主要玩手游的玩家，这几天因为热度太高就玩了黑神话悟空，折腾了好几天终于玩上了。说实话我完全能理解这种游戏为什么受众少。 1. 并不是所有人都有钱买高配电脑 2. 就算有钱买高配电脑，也未必愿意花这个钱。 3. 就算买了高配电脑，也未必能搞明白这个steam平台和乱七八糟的加速器怎么用 4. 就算搞明白了steam，把游戏装好了，也未必有能力同时",
+      "matchedKeywords": [
+        "黑神话",
+        "黑神话悟空"
+      ]
+    }
   },
   {
     "id": "DT-202408-389",
@@ -12271,9 +12858,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "微博正文 stage1st宅社区 👑 24:8-26 11:58 来自 微博网页版 发布于 腾讯 这个，老外管二郎神叫gay god... 背刀打拳的两百斤的猫 + 关注 我以为亢金龙殿，蜈蚣精铺，铁质公主殿这些会火，已被准备着看SD区接下来的产出了。万万没想到的是，二郎神居然先出了根本样子？ 62 38 353 点赞是美感，赞赏是鼓励 转发11 评论26 赞294 30天内，博主已拉假恶意评论用",
+      "matchedKeywords": [
+        "亢金龙"
+      ]
+    }
   },
   {
     "id": "DT-202408-397",
@@ -12333,9 +12929,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "不说哪个班了，反正高三的就是我们班一个女生（负责抓晚修说话的）给同班的一个男生表白，还写了情书。 那个男生欣喜若狂、抓着债书大喊恐爱她把她耙了，说什么高中禁止恋爱，如果不把他名字消掉就把倩书交给老师。 那个女生看着快辞了。 斯科特照进现实 ？逆天 说话说",
+      "matchedKeywords": [
+        "高三"
+      ]
+    }
   },
   {
     "id": "DT-202408-399",
@@ -12364,9 +12969,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "四妹是黑神花悟空里塑造最圆润的角色，绘梨衣是龙族里塑造最干瘪的角色 12:23 蕾贝卡是边缘行者塑造最扁平的角色",
+      "matchedKeywords": [
+        "四妹"
+      ]
+    }
   },
   {
     "id": "DT-202408-400",
@@ -12519,9 +13133,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "黄眉真想搞人性实验又要赢，不如找个寺庙在墙上开个洞，照着亢金星君变个妹子钻里面露出下半身，看着这些尚能守不能住道心。这种实验不是稳赢，金蝉子来了都得破戒，还搞那么麻烦，又发钱又治病又帮着捕鱼 哈哈嘎嘎嘎嘎 圆复 群山涌动的编织者; 哈哈哈 哈哈哈哈 9小时前 广东 Good 回复 群山涌动的编织者；甜菜。 小时前-江苏",
+      "matchedKeywords": [
+        "黄眉"
+      ]
+    }
   },
   {
     "id": "DT-202408-405",
@@ -12705,9 +13328,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "中午12:53 你一周目打完了吗？ 我看今天有的人二郎神都打完了 他们今天都开始探索三周目了 今天下午回来吃饭吧，帮我把这个虎先锋过了，爸打两天了，过不去 我也没打过呢 爸 你平时玩儿电脑玩儿出来个啥？ 一个虎先锋还让爸出去求人吗？",
+      "matchedKeywords": [
+        "虎先锋"
+      ]
+    }
   },
   {
     "id": "DT-202408-411",
@@ -12860,9 +13492,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MIYAZAKI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "宫崎英高笑话",
+      "ocrExcerpt": "## 一些人的心路历程 预告骗 $\\rightarrow$ 中国做不出3A游戏 $\\rightarrow$ 四年了项目大概率烂尾 $\\rightarrow$ 试玩一堆bug，垃圾 $\\rightarrow$ 哈哈评论区冲塔团建喽 $\\rightarrow$ 销量能过300万就烧高香吧 $\\rightarrow$ 到处媒体营销烦死了 $\\rightarrow$ 这就是游戏中的华为 $\\rightar",
+      "matchedKeywords": [
+        "老头环",
+        "只狼"
+      ]
+    }
   },
   {
     "id": "DT-202408-416",
@@ -12891,9 +13533,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "## 继续播放 简介 评论4997 纵橘乐土贝贝龙 WIFI 6小时前 IP漏洞：集庆 百分之九十的国产游戏志良连上桌资格都没有，这样说的话 ```markdown ``` 日光-SimplyLike 8小时前 IP属性：河海 擦开后耳并过话错过人雷他部分都算业内级了，也没说谁这个游戏质量差，作为一个游戏剧情党，跟碧箩ac，fc忠丝，我玩米游不到两年，我的感是米游文化输出这块就是内游戏厂的顶尖，单",
+      "matchedKeywords": [
+        "游科"
+      ]
+    }
   },
   {
     "id": "DT-202408-417",
@@ -12922,9 +13573,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "## 日光-SimplyLike 华夏大合欢 A339 5 逸一时，设一世，湖南农大等我！ P 离地：河南 浙江农林大学） 详情 主页 动态 投稿 追番 日光-SimplyLike 2天前 @一水遠夏 + 关注 【原神】文化让路？原神教你什么叫价值观输出 转发 评论 日光-SimplyLike",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202408-418",
@@ -12953,9 +13613,19 @@
     "condition": "馆藏级原画，纤毫毕现",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "继续播放 简介 评论3748 共八条回复> 点我发弹幕 ## 失忆少女SaSa 2天前 沪寓地：浙江 黑神看出一人，跑入那宫等“我们中国的游戏终于走出门了，出门游玩了。”黑神一心：“我心急，顾神不是早出去了，顾神破央视报道了多少次了，这群人是一点也看不见 我是徐俊大啊啊！原神出海真的非常成功。我们实验室的一个意大利人都听说过genshin impa...失忆少女SaSa；圆礁 @我是徐俊大啊啊！i",
+      "matchedKeywords": [
+        "原神",
+        "genshin"
+      ]
+    }
   },
   {
     "id": "DT-202408-419",
@@ -12984,9 +13654,18 @@
     "condition": "馆藏级原画，纤毫毕现",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "评论详情 yufuh 99 7月31日 伊属城 河北 米哈游能让你免费玩这么多游戏，不感谢还要阴阳怪气，白眼狼，急的到处做这种垃圾小视频 11 相关回复共2条 三段时间 爱吃耗子的饭团 7月31日 中國地 上海 所以以上游戏动漫应该给米哈游道歉！ yufuh 7月31日 IP寓地：河仓 回复 @爱吃耗子的饭团：还真是 查看对话 (3) 再怎么找也没有哦",
+      "matchedKeywords": [
+        "米哈游"
+      ]
+    }
   },
   {
     "id": "DT-202408-420",
@@ -13232,9 +13911,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "如何评价游戏《原神》又一40w... 写回答 太二 清醒者的归宿是装糊涂 +关注 你关注的 包含之野 暨四 再次强调一遍 原神不是逆水寒，地下城，一个氮佬一次氮几千万养着游戏 原神赢到头，也就是这个有钱人这种级别，40w，根本养不活游戏 养活原神的是一大批愿意充648的普通玩家，是稍微有点闲钱人民群众，不是这些有钱人 所以不要和我说什么要感谢这些弧佬，感谢个屁，又不把钱给我，我感谢他什么 强调完这",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202408-428",
@@ -13542,9 +14230,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "青春没有售价 四妹入口即化",
+      "matchedKeywords": [
+        "四妹"
+      ]
+    }
   },
   {
     "id": "DT-202408-438",
@@ -13728,9 +14425,19 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "## 腾讯新闻·获取全网一手热点 ## 打开 <首页新闻 无障碍 三 # 黑神话悟空# #网络游戏# #教育# 今日一款名为“黑神话悟空”的游戏爆红网络，但在游戏爆火的同时也产生了许多让人担忧的社会问题。家住江苏湖州的刘女士就像我们反映：自己是单亲妈妈独自抚养一个8岁的儿子。自己的儿子于一周前迷上了一款名为“黑神话悟空”的网络游戏后，整天抱着手机不撒手，不肯吃饭在玩上厕所在玩甚至半夜偷偷躲在被窝里",
+      "matchedKeywords": [
+        "黑神话",
+        "黑神话悟空"
+      ]
+    }
   },
   {
     "id": "DT-202408-444",

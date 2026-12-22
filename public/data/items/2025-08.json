@@ -2134,9 +2134,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "让娜达克 ECVT ## 黑神话钟馗助力家乡振兴 老家安家灵璧县的是，钟雄文化重要的源地，希望家乡可以住这波浪点，不求和山一样，至少让家乡们因此多赚点钱，毕竟不希望家乡更好呢！给县政府写了封信，希望他们可以积极回应这次的流量 也希望各位盒U有兴趣并且离得近可以来安徽灵璧体验钟馗文化 # 黑神话钟馗 3天前·浙江 评论394 赞和收藏1071",
+      "matchedKeywords": [
+        "黑神话"
+      ]
+    }
   },
   {
     "id": "DT-202508-070",
@@ -2258,9 +2267,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "感谢您对《明日方舟》的关注与支持。 由于不可抗力因素，本次预定的「明日方舟×Ave Mujica」联动将取消，为了补偿各位玩家，我们将该联动临时更改为「明日方舟×时代少年团」为表歉意，我们将直接向玩家账户免费发放全新的联动干员 马嘉祺」「丁程鑫」「宋亚轩」 「刘耀文」「贺峻霖」本次联动干员将直接添加到所有玩家的干员列表中，玩家无需手动领取，同时将开启五名干员的特别培训任务。只要玩家进行任意游戏内容",
+      "matchedKeywords": [
+        "ave mujica",
+        "mujica"
+      ]
+    }
   },
   {
     "id": "DT-202508-074",
@@ -2568,9 +2587,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "单向0608 1小时前 IP属地：上海 笔记 都长大啦 相关回复共2条 三 按时间 淋化子 EU5 47分钟前 IP属地：浙江 米哈游有投资这四款游戏吗，我没去了解过 单向0608 34分钟前 IP属地：上海 回复 @淋化子：和投资金钱无关，原神的游戏内容和动作打斗及剧情都是划时代的教师",
+      "matchedKeywords": [
+        "原神",
+        "米哈游"
+      ]
+    }
   },
   {
     "id": "DT-202508-084",

@@ -212,9 +212,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "游戏制作，从干掉少女前线开始 月夜 著 140. 0万字/连载中 点击1484.0万 #都市青春# 6247 月景 83614 检验员 11. 83万打赏 1503 刀补 2016年 2016年 米哈游的《环3》紧势待发。 金鹅公布了《蓝鲸盛宴》，网易官宣了《阴阳师》 西山惊露出了第二次的手游《女心咖啡馆》 B站商城拿下了《Erate/Grand Order》的代理，赚乘拿下了《盗少女》国服的版权",
+      "matchedKeywords": [
+        "米哈游"
+      ]
+    }
   },
   {
     "id": "DT-202409-008",
@@ -491,9 +500,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "上午11:59名 100 Compensate soyorin拍的 尼康真是虚焦的恰到好处#mygo#千早爱音#素颜 今天11:24上海 留下你的想法吧 说点什么... 17 收藏",
+      "matchedKeywords": [
+        "mygo",
+        "千早爱音"
+      ]
+    }
   },
   {
     "id": "DT-202409-017",
@@ -987,9 +1006,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "转学后会不会有一个身高155cm的弱气但是有着隐藏巨乳和美丽的琥珀色眼睛像个小动物一样可爱才15岁就超会写歌词喜欢石头昆虫但是特别温柔的灰色短发少女就坐在我前桌看到我受伤了用软软的但是听起来唱歌会忘词的声线问我要不要紧并给我温柔地贴上和她本人一样可爱的企鹅创可贴然后邀请我故学后去唱K并问我要不要组一辈子乐队",
+      "matchedKeywords": [
+        "组一辈子"
+      ]
+    }
   },
   {
     "id": "DT-202409-033",
@@ -1080,9 +1108,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "黄眉觊觑亢金龙的美色，又不知道该如何手。于是他抓来猪八戒问：“你说，我要怎么才能让金盔君恶堕？” 八戒答道：“这还不简单？众所周知亢金龙喜欢我大师兄，你只要变作大师兄的样子说要和她同修大道，她自然就答应了。” 黄眉深以为然，当晚就变作孙悟空的样子，找到亢金星君求爱。亢金星君一脸娇羞，欲拒迎还地问：“能不能从后面？” 黄眉急忙答应，狠狠地进攻星君的后门。 情到浓时他不禁大喊：“哈哈哈，你上当了 $ ",
+      "matchedKeywords": [
+        "亢金龙",
+        "黄眉"
+      ]
+    }
   },
   {
     "id": "DT-202409-036",
@@ -1204,9 +1242,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "# 日本队进七个球致敬七龙珠 中国队输得眼前一黑致敬黑神话悟空共28条回复>",
+      "matchedKeywords": [
+        "黑神话",
+        "黑神话悟空"
+      ]
+    }
   },
   {
     "id": "DT-202409-040",
@@ -1452,9 +1500,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "日本七分险胜暴露致命缺点，国足小败难掩王者风范 浏览102024年09月05日21:45北京",
+      "matchedKeywords": [
+        "国足"
+      ]
+    }
   },
   {
     "id": "DT-202409-048",
@@ -1886,9 +1943,20 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "黑神话悟空的动画设计稿已经公开。 大部分与游戏中的形象一致，首先是“大圣”与“天命人”的设计。 悟空的兵器是定海神针，游戏里的却是如意金箍棒，这一点很让人遗憾。",
+      "matchedKeywords": [
+        "黑神话",
+        "天命人",
+        "黑神话悟空"
+      ]
+    }
   },
   {
     "id": "DT-202409-062",
@@ -2041,9 +2109,19 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "现在是日本时间9月8日，是邦多利MyGO!!!吉他手千早爱音的生日，转发这条信息到5个群你就会收到一把吉他（非自愿），并且会被赠与爱音自用口红，试过是假的，不仅被邦批嘲笑了，还被其他人说邦p收收味，但是今天真的是千早爱音的生日，祝千早爱音生日快乐",
+      "matchedKeywords": [
+        "mygo",
+        "千早爱音"
+      ]
+    }
   },
   {
     "id": "DT-202409-067",
@@ -2320,9 +2398,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "黑神话吧 ## 9楼的回复 谁看见了周 书信网 无有因，经验加三何故？ 第9楼 09-08 ## 10条回复 annsafly 京东自营 无有因，水贴被封何故 09-09 无有因，循环十日何故 09-09 无有因，黄牌加身何故 09-09 甜野木棉季 速报贝山 无有因，升级太慢何故 ## 深井冰 1314 大漠朝天 ## 无有因，疯狂白嫖何故 22小时薪 发站千百度 文明第一步",
+      "matchedKeywords": [
+        "黑神话"
+      ]
+    }
   },
   {
     "id": "DT-202409-076",
@@ -2382,9 +2469,19 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "11小时前 大一新生，请问哪个科比较容易挂 #树洞 6044人围观 汉洽(17) ## 肘击王（直升机也干了） 还有哪个？ 今天09:34",
+      "matchedKeywords": [
+        "科比",
+        "直升机"
+      ]
+    }
   },
   {
     "id": "DT-202409-078",
@@ -2723,9 +2820,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "被疫情偷走的三年被延迟退休补回来了好暖查看翻译发布于重庆 ## 赞5 评论1 转发 30天内，博主已拉黑恶意评论用户15人，请谨慎评论 三 按热度",
+      "matchedKeywords": [
+        "疫情"
+      ]
+    }
   },
   {
     "id": "DT-202409-089",
@@ -2847,9 +2953,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "32人听过 姓名： 班级： 强 录取学校：杭州第二中学滨江校区 大家好，微荣幸可在这里分享学习经验。我学习的方法主要可以归纳为以下三个方面：为什么go之后，it's mygo，it's mygo。 “为什么Aqp”说在学习生活中，要定好一个明确的目标，然后为自己的目标之奋斗一定努力，正如一段白言所言：求求求，我怎么才能知道中途可以？求求求，我什么都能意思！ “还在go”是希望付诸实用的过程中，要孜",
+      "matchedKeywords": [
+        "mygo"
+      ]
+    }
   },
   {
     "id": "DT-202409-093",
@@ -3126,9 +3241,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "哎嘿，有人当铁驭保不住BT，当约翰保不住亚瑟，当V保不住杰克，当个码喽人家连嫁妆都给了还是保不住四妹，哎你说是谁呢。",
+      "matchedKeywords": [
+        "四妹"
+      ]
+    }
   },
   {
     "id": "DT-202409-102",
@@ -3250,9 +3374,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "该下不符不认了 最新的组织出版不出异常的迹象和研究证明 10 如果存在条件 $J$ 满足条件人，满足条件人又满足条件人 评论（121） 评论详情 深渊巨口古拉 LVS 18小时前 IP基地：河南 这下不得不和朋友比一下谁先到100了 534 相关回复共15条 三 搜时间 我吵元 LU5 18小时 IP网络：浙江 好好好，慢跑不跑能行吗？图不了真人突突突游戏儿 他既然这么做，我们就这么玩儿 67 诗",
+      "matchedKeywords": [
+        "深渊"
+      ]
+    }
   },
   {
     "id": "DT-202409-106",
@@ -4180,9 +4313,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MIYAZAKI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "宫崎英高笑话",
+      "ocrExcerpt": "<1 燈，爱音，樂奈，爽世，立希...(6) ## 爱音 哎呀，一不小心把自拍发群里了 ## 爱音 很多女孩都以为我爱养鱼，实际上我是单身，这我上哪儿说理去 ## 爱音 哈哈哈，群里怎么没人说话 “爱音”邀请“留英高材生”加入了群聊 ## 留英高材生 姐妹你这确实漂亮",
+      "matchedKeywords": [
+        "英高"
+      ]
+    }
   },
   {
     "id": "DT-202409-136",
@@ -4304,9 +4446,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "ハーフイルド594 ## 海老塚智 腰非常好，每次狩猎都会频繁使用黄金回旋、大回旋、超解、电锯等招。 对自己和团队的要求很高，虽然不说话但其实一直开着http 实力强劲的高手，背包常备鬼三件套，因为腰很好所以更喜欢崛起 的斩斧，但在世界，也是无回性吊打怪的斩斧天尊。 一直坚持TA规则刷片，曾经猎团的朋友由于受不了刷片的压力最后选择了退出。 私底下和MyGO!!!!的野猫关系很好，会互相刷对方题材的",
+      "matchedKeywords": [
+        "mygo"
+      ]
+    }
   },
   {
     "id": "DT-202409-140",
@@ -4428,9 +4579,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "短信 昨天 16:09 崩！坏！3！八！周！年！庆！ 【米哈游】游艇，舰长，这里有一个超棒的3月8周六庆假节，猜猜猜在向你发出邀请？是？我瞧，你可的薇塔～至于为什么要我，因为我琪亚嫁她已经无法——好奇了，那就来休作安着看她？丽娜和兰黛华尔进入了久眠系统，丽娜和兰黛华尔变成了笑言笑言的兰黛尔，变成了小小的可爱的、哎呀哦，不能再说她～差点忘记了50万册《坏3原画集V3.0海与海的现版》已放出，参与活动",
+      "matchedKeywords": [
+        "米哈游"
+      ]
+    }
   },
   {
     "id": "DT-202409-144",
@@ -4738,9 +4898,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "## <22025届高三（1）班家长微信群(73) 今天07:21 ## 韩佳璇娟娟 @班主任杨老师 林佳璐早上起来人有点难受，带她去看个病，早上会晚一些到，望批准 班主任杨老师 好的 ## 副主任杨老师 @所有人 学堂通知，请各位家长自下一年教的书有没带这个涉黄app，如有安装立即卸载（所出通知已发现我校有学生在使用）。",
+      "matchedKeywords": [
+        "高三"
+      ]
+    }
   },
   {
     "id": "DT-202409-154",
@@ -5482,9 +5651,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MIYAZAKI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "宫崎英高笑话",
+      "ocrExcerpt": "枪神 骗术师 剑圣 皇家护卫 请没玩过鬼泣的朋友将以上四人及其战斗风格连起来",
+      "matchedKeywords": [
+        "剑圣"
+      ]
+    }
   },
   {
     "id": "DT-202409-178",
@@ -5916,9 +6094,19 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN",
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "正文 评论 ## 评论424 非热门 杜子疼七七零 2017 1277 热评 4小时前-河南 机器人，你戴罪立功，眼睑一对绝地潜兵，你替天行道，耳朵拿去黄金数值影，你重振鼓鼓，鼻子收好FF7，你忍辱负重，舌头箔下星刃，你大义灭亲，最是不易，他的身子，就留给你了然而在不为人知的角落，星鸣特工悄悄藏着人的羞恨 作者赞过 中国boy超级大邢邢 回复 杜子疼七七零：添荣 4小时前 安装 纸叶轻摇 国复 杜",
+      "matchedKeywords": [
+        "七七"
+      ]
+    }
   },
   {
     "id": "DT-202409-192",
@@ -6226,9 +6414,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "Soyo ... 你觉得怎么样？ 果然还是不能没有键盘吧",
+      "matchedKeywords": [
+        "soyo"
+      ]
+    }
   },
   {
     "id": "DT-202409-202",
@@ -6257,9 +6454,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "哈哈哈哈哈哈哈哈//@花样作死:哈哈哈哈哈说的很对//@大大地地://@谷大白话:蚊学大师//@M大王叫我来巡山:最右笑得我后空翻 //@北极星Polaris_D:太草哈哈哈哈哈哈哈sos //@笋三十斤:关了灯比0还吵，开了灯比1难找 北极星 Polaris_D +关注 希望所有的蚊子都可以礼貌一点，我不反对你吸我的血，但你进食的时候可以不要吵到你的食物吗？ 4110 498 凸1万",
+      "matchedKeywords": [
+        "大白"
+      ]
+    }
   },
   {
     "id": "DT-202409-203",
@@ -6629,9 +6835,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "99@金牌客服saki 从厕所里面掏出来的Redmi Note 9 金牌客服saki 金牌客服saki 你这个人真的是满脑子都只想着自己呢 今天18:47",
+      "matchedKeywords": [
+        "saki"
+      ]
+    }
   },
   {
     "id": "DT-202409-215",

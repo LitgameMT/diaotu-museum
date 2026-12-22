@@ -26,9 +26,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "# 唐纳德·拉姆斯菲尔德美国国防部 文A ☆ Pencil 亨利·拉利斯蒂·菲尔德（Donald Henry Rumfelsd, 1932年7月2日—2016年4月10日）出生于美国伊利诺伊州，曾两度出任美国国旗领队。他一直被认为是最小什内阁中的著名雇主代表人物之一。 唐纳德·拉姆斯菲尔德 Donald Rumsfeld 朋友 这人曾经说过，只要我或者某党就活不过百年 朋友 然后昨天挂了 米哈游后",
+      "matchedKeywords": [
+        "米哈游"
+      ]
+    }
   },
   {
     "id": "DT-202107-002",
@@ -181,9 +190,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "STEAM 您的客服案件：商店国家/地区不正确关于：Steam 您于 6月27日上午10:54 回复的信息 [1小时 11分钟前 国家/地区：AR 我是阿根廷人，让我回国 @于6月27日上午11:16回复的信息|48分钟前 拜托了，我还没有买游戏。就把我弄到中国了，我可是土生土长的阿机班人。 更新我的客服案件 问题是否已解决？ 如果您不需要协助了，请点击这里",
+      "matchedKeywords": [
+        "阿根廷"
+      ]
+    }
   },
   {
     "id": "DT-202107-007",
@@ -894,9 +912,19 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "详情 深海哥你来喽 LU5 5-20 开幕式都敢投自制，难道奥运会是你办的？？？ 1. 6万 相关回复共86条 北京2022年冬奥会 LUE UP 5-20 不然呢 4828",
+      "matchedKeywords": [
+        "奥运会",
+        "奥运"
+      ]
+    }
   },
   {
     "id": "DT-202107-030",
@@ -1638,9 +1666,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "暑假作业电子文档A4双面打印，所有的作业集中按科目装订成一本，开学上交语文、物理、化学、生物电子文档，学生自行打印 ## 数学： ## 1、纸质试卷 2、研究全国卷1卷+全国卷甲乙卷，开学考类高考根据这几份高考题改编！ ## 英语： 1，维克多 unit44-unit48，相关的词汇及练习。 2，有能力的学生再加 unit1-unit5的相关词汇及练习。 3. 选择适合自己的阅读和完形进行限时训练",
+      "matchedKeywords": [
+        "高考"
+      ]
+    }
   },
   {
     "id": "DT-202107-054",
@@ -2134,9 +2171,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "- 家20岁一枪9.8环在奥运会拿冠军，你20岁在家玩一天Apex，一梭子r99打了11伤害",
+      "matchedKeywords": [
+        "奥运会",
+        "奥运"
+      ]
+    }
   },
   {
     "id": "DT-202107-070",
@@ -2258,9 +2305,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "## 在下小喵喵 真不敢相信，美国每天这么多枪击案，奥运步枪比赛却连一个铜牌都拿不到。。 你得换黑色人形靶 笑死我了 截图保存 我一年的笑点",
+      "matchedKeywords": [
+        "奥运"
+      ]
+    }
   },
   {
     "id": "DT-202107-074",
@@ -2506,9 +2562,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "两人帮他打开 一开 红码 三个一起抓起来了",
+      "matchedKeywords": [
+        "红码"
+      ]
+    }
   },
   {
     "id": "DT-202107-082",

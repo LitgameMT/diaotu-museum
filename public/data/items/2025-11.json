@@ -88,9 +88,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "苦命鸳鸯 关注 呜潮 ♥ 原神 可定制产品，定制品牌，定制服务，定制客户，定制工厂。 定制品牌，定制产品 具备消防保护、维护、施工、消防验收、消防演练、应急演练、消防培训、消防演练、消防培训、消防培训 山中居 Lv.8 雪吧十宿 41 库鸣原样 12小时前 山东 时晴e：可以成为新典了 袋装杯子蛋糕：甜菜 夜莺Nightgale 主持： 小羽QAQ：合影 查看全部7条回复",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202511-004",
@@ -522,9 +531,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "## - ## 高松灯（手机消息） 小爱，把个馒画……找审完了。胸口很难受。董卓先生……死了，吕布先生……哭了。 聪明……明明两人想要“一辈子”的。",
+      "matchedKeywords": [
+        "高松灯"
+      ]
+    }
   },
   {
     "id": "DT-202511-018",
@@ -1142,9 +1160,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-LOL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "英雄联盟与电竞",
+      "ocrExcerpt": "收留心碎LPL粉丝 切割LPL以后就看我吧~",
+      "matchedKeywords": [
+        "lpl"
+      ]
+    }
   },
   {
     "id": "DT-202511-038",
@@ -1390,9 +1417,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-STARRAIL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "崩坏：星穹铁道",
+      "ocrExcerpt": "功夫 + 关注 嚯，一句里面两个崩铁的角色，莫言老师这算十连双金，但是小保底歪了吗 深秋时分，芦苇苍黄，白露为霜，流萤在枯草中飞行，碧绿的磷火，在前方，贴着地皮，闪烁跳跃。 生死疲劳【中国诺奖得主代表作】莫言",
+      "matchedKeywords": [
+        "流萤"
+      ]
+    }
   },
   {
     "id": "DT-202511-046",
@@ -4335,9 +4371,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "## 18:56 11月15日星期六 当前音频输出设备 MY QASHQAI 7口头杀 ## 头条 10分钟育 王楚钦2比4击败樊振东 瑞泰人寿又失核心高管，总经理一职已... 44分钟前点击查看详情 头条 17:41 中银三星人寿24%股权寻买家 前三季度中国商业银行净利润1.9万亿元，...17:11前三季度中国商业银行累计实现净利润1.9万亿元",
+      "matchedKeywords": [
+        "王楚钦",
+        "樊振东"
+      ]
+    }
   },
   {
     "id": "DT-202511-141",
@@ -4521,9 +4567,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MIYAZAKI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "宫崎英高笑话",
+      "ocrExcerpt": "# 请选出下列图片中唯一一个不是烂裤裆的角色（ ） A、双马尾大小姐 B、客人篱下的女高中生 C、眼睛里长了朵花的白毛女 D、一个天使 E、戴眼镜的家庭主妇 F、头上长着两个不明物体的女武神",
+      "matchedKeywords": [
+        "女武神"
+      ]
+    }
   },
   {
     "id": "DT-202511-147",
@@ -5265,9 +5320,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "BanG Dream! Project MADE IN CHINA",
+      "matchedKeywords": [
+        "bang dream"
+      ]
+    }
   },
   {
     "id": "DT-202511-171",
@@ -5420,9 +5484,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "## 群主 常务副gOat 我忽然感到有些害怕，如果要是中国和日本真的打起来了，中国难道不怕米哈游直接禁止中国人玩原神？",
+      "matchedKeywords": [
+        "原神",
+        "米哈游"
+      ]
+    }
   },
   {
     "id": "DT-202511-176",
@@ -5482,9 +5556,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "普京看到克格勃送来的情报后：",
+      "matchedKeywords": [
+        "普京"
+      ]
+    }
   },
   {
     "id": "DT-202511-178",
@@ -5792,9 +5875,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "長頼(ながより)已转帖 由Grok翻译 显示原文 以前有机会和制作色情游戏的原画师聊天，当我提到那款游戏中最喜欢的孩子 （非攻略角色）时，对方回答说： 为了让玩家因为无法攻略而感到遗憾，我可是卯足了劲儿拼命设计了！ 当时就觉得对方没有人的心。 25年11月14日，4:22·287万查看",
+      "matchedKeywords": [
+        "grok"
+      ]
+    }
   },
   {
     "id": "DT-202511-188",
@@ -6226,9 +6318,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "#嘛渴 #WutheringWaves 中国朋友，请不要让鸣潮从日本搬涮...请原谅... ピンクの道 @gfdb.y - Nov 19 原神だけは何卒。できればスタレも。 只求原神，若能再得星露。",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202511-202",
@@ -7342,9 +7443,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "国服专供兔女郎舞蹈，腾子的大手发力！外网评论炸锅【胜利女神新的希望】 转发 7179 41 80 115 ## 评论 最热 最新 进来来和UP啱会嗑呗 @崩坏3 2025-11-22 22:55 园田琴梨_ 自己开的深渊自己打嗝 我先看了 2025-11-22 23:24 21 回复 木小猫_逆袭 自己开的个人卖自己打，我先投降 2025-11-22 23:59 9 回复 问候木顿青 我先口了 1",
+      "matchedKeywords": [
+        "深渊"
+      ]
+    }
   },
   {
     "id": "DT-202511-238",
@@ -7776,9 +7886,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BOCCHI-UMA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "赛马娘与音乐番二创",
+      "ocrExcerpt": "## 毕站用户最早来自贴吧 LU6 网友们真是把我害惨了今天约了一个妹子一米五小辫子挺可爱喜欢二次元赛马娘这些，我说我也喜欢赛马娘，她就送了我一个谷子，我指着谷子说这不哈基米吗？妹子脸一下就变了又拿出一个谷子问我，我说这是曼波，她说有机会再聊回家了发消息也不回我。后来我才原来这个人物不叫哈基米，网友啊真是害人匪浅收起 乌兰巴托的大火箭：哈哈哈，太好了，差点让你谈上了 331 天才美少女赤瞳：世界上",
+      "matchedKeywords": [
+        "赛马娘",
+        "曼波"
+      ]
+    }
   },
   {
     "id": "DT-202511-252",
@@ -7962,9 +8082,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "一条微博“胸部大的女生都是自癫，因为末梢神经坏死，把上边儿憋大了。”然后用大号关注了所有在下面骂他的女生。。 回复给 @Cldeop 堪比钟离假死的顶级智斗，看得我冷汗直流 25年11月17日，10:06下午·2.8万查看",
+      "matchedKeywords": [
+        "钟离"
+      ]
+    }
   },
   {
     "id": "DT-202511-258",
@@ -8241,9 +8370,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "国服专供兔女郎舞蹈，腾子的大手发力！外网评论炸锅【胜利女神新的希望】 UP主：桃乐白丝 3.0万 433 119 播放 点赞 弹幕 47 108 408 股市 收藏 评论 ## 热门评论 SsuHsuan可欢 读，我知道一款外服兔女郎特供的游戏[思考] 软语小褂 @崩坏3 花限干冬 @米哈游法务部 不管管腾讯？ 精神不文明从未迁毁，从未放弃，向企鹅帝国宣誓效忠（5毛一条 天凉 @喇坏3第一個像愛酱",
+      "matchedKeywords": [
+        "米哈游"
+      ]
+    }
   },
   {
     "id": "DT-202511-267",
@@ -8303,9 +8441,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "Minecraft（我的世界）",
+      "ocrExcerpt": "我的世界×MINECRAFT联动盛典 CROSSOVER EVENT 网易游戏 MOJANG",
+      "matchedKeywords": [
+        "minecraft",
+        "我的世界"
+      ]
+    }
   },
   {
     "id": "DT-202511-269",
@@ -9264,9 +9412,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "momo-不吃香菜版 MyGO我也看了 AveMujica都赤完了 祥子的cos我都出了 还有什么不懂的我可以慢慢了解 可以给我一个追求你的机会吗？ 我喜欢的是橘雪莉",
+      "matchedKeywords": [
+        "mygo",
+        "mujica"
+      ]
+    }
   },
   {
     "id": "DT-202511-300",
@@ -9357,9 +9515,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "那个……分手后我才发现千早爱音玩偶落在你家了...可以还给我吗？",
+      "matchedKeywords": [
+        "千早爱音"
+      ]
+    }
   },
   {
     "id": "DT-202511-303",

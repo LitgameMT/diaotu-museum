@@ -553,9 +553,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "你已经死了，由于你生前对fumo做出了初生行为，所以你进入了这里，这里是车万地狱 在这里，你的绀珠传永远低P循环，你的星莲船永远红红蓝 鬼形兽咆哮模式永远收集不了三个动物灵，六面永远都是9961 打完终符永远击破撞，残机和炸弹永远和你擦肩而过 Google play里面没有千夜帖也没有魔导录，更没有弹幕神乐和大炮弹，只有飞天小魔女 同时还有无数电视不断重复播放各种原神和车万的缝合低质量手书和音ma",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202209-019",
@@ -1979,9 +1988,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "女朋友跟画室的一个男孩子凌晨2.40去开了个房说打了一晚上原神，我应该相信她吗？ 我经常出差，回来在女朋友手机的美团消费记录里无意中发现的，她说原神找宝箱时间过得很快，她们六点就出去吃早饭了。",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202209-065",
@@ -2196,9 +2214,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "网友石武丈嗣本想用AI绘画出一副“世界上最危险的鳄梨”，但AI给出的答案似乎是另一个方向上的危险。 via twi _596_ 查看翻译 发布于 北京",
+      "matchedKeywords": [
+        "ai绘画"
+      ]
+    }
   },
   {
     "id": "DT-202209-072",
@@ -2723,9 +2750,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "## 你有多爱俄罗斯？ 厚颜无齿王撕图，不要吵了，大家一样烂jpg 3,842人赞同了该回答 我就这么跟你说吧： 如现在有一个按钮，按下去之后俄罗斯和乌克兰就会同归于尽，俄粉多半不愿意按这个按钮，而乌粉应当很乐意按下这个按钮。 像现在还有一个按钮，按下去之后原来斯美利和美坚就会间于尽，俄粉一定会不会及待按下按钮，而乌粉不仅可以按按钮，会却会怒斥按钮这个按钮红药和红义，脆膀招塔利据功。 发布于202",
+      "matchedKeywords": [
+        "乌克兰",
+        "俄罗斯"
+      ]
+    }
   },
   {
     "id": "DT-202209-089",
@@ -2971,9 +3008,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "中国电信 同济和百航就是最好的cp 同济在上海被复交压死，航专在百京被清北压死 同济果楠天天想着华师，百航郭楠也天天想着百师 同济土木威震天下，百航两航吹上西天 同济大类招生，百航大类招生 同济地处魔都，百航地处帝都 同济医学院被科ntr，百航合首医被清华直接阻止 同济和百航共处航开济一档，是华五人守门员 综上，同济与百航携手共进，争取早日突破华五人 发贴千百度，文明第...",
+      "matchedKeywords": [
+        "清北"
+      ]
+    }
   },
   {
     "id": "DT-202209-097",

@@ -212,9 +212,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "# 100米短跑提高0.1秒有多难？ 知乎·126个回答·1001关注> 苏炳添 中国短跑运动员 + 关注 亲自答及2项收录 4. 8万人赞同了该回答 那太难了。0.1秒可厉害啦，提高0.01秒都有点难。我从 9.99 $ ^{a} $ 到9.91（提高0.08秒）用了3年时间吧。 发布于2018-06-25·著作权归作者所有 ## Myron X 你就得劲吹吧，全世界除了黑人之外跑得最快也就9.",
+      "matchedKeywords": [
+        "苏炳添"
+      ]
+    }
   },
   {
     "id": "DT-202108-008",
@@ -274,9 +283,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC",
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "前，北京市海淀区单榆树派出所民警接获群众举报，反映单榆树地区某社区的一处出租房内，经常有形迹可疑的青年男女出入。 接到群众举报后，警方经过连日蹲守，摸排取证，于近日突击搜查了出租房。在接受记者采访时，办案民警回忆道：“我们叫开房门，发现大白天，屋内竟然拉着窗帘。一开灯，发现现场有一位中年男子，还有好几位神色慌张的青年男女，桌上摆放着纸张、直尺、圆规和橡皮等作案工具。” 警方当即将相关人员带回派出所",
+      "matchedKeywords": [
+        "大白"
+      ]
+    }
   },
   {
     "id": "DT-202108-010",
@@ -429,9 +448,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "？？//@风吹铃铛响叮叮：？//@刺客棉条：？//@老八厂长：？//@A岛-匿名版：( $ ^{\\circ} $ ∀。)？//@重工组长于彦舒：？//@邕尼西亚鸽布林：？//@鬼舅_debu：？//@Plum_翻译工人：？//@七一欧球：？//@安静地做一罐可乐：？//@黑猫大病毒：红色健康码 查看翻译 @加了大量冰块的汤力汽水二号：有什么比项圈和蒙眼布更能使人兴奋的配饰吗",
+      "matchedKeywords": [
+        "健康码"
+      ]
+    }
   },
   {
     "id": "DT-202108-015",
@@ -739,9 +767,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "# 今天做核酸的队长死了 怎么死的 yyeMzs8 2021/8/10 00:14 No.41147322 这个断句能力，至少拘留半个月（‘V’） Mwib019 2021/8/10 00:33 No.41148071 所以是怎么死的（ $ \\varDelta^{\\prime}\\equiv\\varDelta^{\\prime} $ ） Sm4bn4 2021/8/10 00:48 做核酸的队伍 长死",
+      "matchedKeywords": [
+        "核酸"
+      ]
+    }
   },
   {
     "id": "DT-202108-025",

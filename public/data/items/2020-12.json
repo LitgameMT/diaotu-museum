@@ -181,9 +181,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "## 人工智能“遇见”逆熵科技 时 间：10月29日（周二）10:00-12:00 地点：阅行交大东下院303 主持人：杨小康教授，人工智能研究院常务副院长 刘楠，米府路创始人，限任公司董事，业于上海大学，曾获“上海市优秀中國特色社会主义事业建设設置”、“上海市青年五四奖章”荣誉称号。 近年成人智能服的大幅扩大了人们追求问题的局限，米游游进科技探究院致于运用机智机智与数据驱动，推动动作戏、制作相关",
+      "matchedKeywords": [
+        "人工智能"
+      ]
+    }
   },
   {
     "id": "DT-202012-007",

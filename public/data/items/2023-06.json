@@ -336,9 +336,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "## 期中考优秀生 ## 高二（2）班 座右铭： 原神，启动。 ## 高二（3）班 ## 座右铭： 勇敢面对不一定成功，但你不面对就一定不成功。",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202306-013",
@@ -1049,9 +1058,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "# 微博热搜 的 热搜 文娱 同城 要闻 更多 实时热点，每分钟更新一次 寄希望于你们这一代 1 学术姐己 2373571 2 旱知道烂厂里了 583366 3 这群幕后航天人代码有着极致追求 527101 567是什么梗 4 肖战台词 剧集 495683 5 知道的以为你是追姑娘 475474 6 专家称不排除二阳后还会有三阳 402557 五月天王源合唱 音乐303757 金智秀新冠确诊 23",
+      "matchedKeywords": [
+        "新冠"
+      ]
+    }
   },
   {
     "id": "DT-202306-036",
@@ -1638,9 +1656,19 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO",
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "事关高考！刚刚，教育局重磅发布！原神将列入政策性加分，16级到50级加5分，50级到59级加10分，60级加15分！请还未玩原神的同学马上下载原神，争取考试前人人都达到16级以上！！！",
+      "matchedKeywords": [
+        "高考"
+      ]
+    }
   },
   {
     "id": "DT-202306-055",
@@ -1855,9 +1883,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "## 【2023·新高考1卷】 23. 作文（60分） 阅读材料，根据要求完成写作。 材料：庄子在《齐物论》中讲了一个有趣又值得深思的故事。这个故事就是周两问影。周两是影子的影子。一天，影子的影子诘问影子：“影子啊！你看你，一会儿动一动，一会儿又不动；一会儿坐着，一会儿又站着。你能不能有独立的操守啊？”影子若有所思，它也很疑惑。它回答说：“这是怎么回事呢？我是因为有所依赖才是这样的吗？那我有所依赖",
+      "matchedKeywords": [
+        "高考"
+      ]
+    }
   },
   {
     "id": "DT-202306-062",
@@ -1886,9 +1923,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "## 【2023·新高考1卷】 23. 作文（60分） 阅读材料，根据要求完成写作。 材料：庄子在《齐物论》中讲了一个有趣又值得深思的故事。这个故事就是周两问影。周两是影子的影子。一天，影子的影子诘问影子：“影子啊！你看你，一会儿动一动，一会儿又不动；一会儿坐着，一会儿又站着。你能不能有独立的操守啊？”影子若有所思，它也很疑惑。它回答说：“这是怎么回事呢？我是因为有所依赖才是这样的吗？那我有所依赖",
+      "matchedKeywords": [
+        "高考"
+      ]
+    }
   },
   {
     "id": "DT-202306-063",
@@ -1948,9 +1994,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "09:15 红墓市一考点外，两个半父亲也为自己的孩子，穿上了旗袍。",
+      "matchedKeywords": [
+        "考点"
+      ]
+    }
   },
   {
     "id": "DT-202306-065",
@@ -1979,9 +2034,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "1 高考作文 简单 3105541 2 受伤的只有22届 2548859",
+      "matchedKeywords": [
+        "高考",
+        "高考作文"
+      ]
+    }
   },
   {
     "id": "DT-202306-066",
@@ -2010,9 +2075,20 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO",
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "## 微博正文 差评君 23-6-7 12:16 来自 微博网页频 发布于 浙江 ## 比亚迪押中#高考作文# 北川羌族自治县永安镇汽东甲甲小学录取人的订购，并不销售记录装盒类赠！直接到人的脸，也不亲自送回你邮箱送！ 点赞是美照，赞赏是鼓励 ## # 原神#七国、万象、众生，跨越全世的探索之旅！ 原神 话题投票 ## 哪个省份作文题目最难？ 北京卷：“续航”和“亮相” 转发",
+      "matchedKeywords": [
+        "高考",
+        "高考作文"
+      ]
+    }
   },
   {
     "id": "DT-202306-067",
@@ -2041,9 +2117,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "首发帖，互动赢新人导师>> ## Lanzatanejo 建筑新人 刚刚 最后评论 来自iPhone客户端 全国一卷选择题最后一题sin（a-b）=1/3， cosasinb=1/6，求cos（2a+2b）浙江高考超话真的别太离谱浙江估计要一堆满分了#高考##全国一卷##高考数学##全国一卷数学# 转发",
+      "matchedKeywords": [
+        "高考",
+        "高考数学"
+      ]
+    }
   },
   {
     "id": "DT-202306-068",
@@ -2072,9 +2158,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "## 琪露諾 @證傣 我是最強的冰之妖精琪露露。我來自遊戲區！東方Project，作者是一個叫ZUN的人。總之，很高興認識你，歡迎來到幻想鄉！ ## kbs_threesome 2+2=5，3×3=8，同意嗎？ ## 琪露诺 人工智能 是 $2+2=4$ ， $3\\times 3=9$ ，傻逼！我數學没那麼差！ 鄭家宇 19小時",
+      "matchedKeywords": [
+        "人工智能"
+      ]
+    }
   },
   {
     "id": "DT-202306-069",
@@ -2103,9 +2198,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "下北泽2023年 高中阶段有资格招生考试 # 准考证 考生号：1145141919810 姓名：田雨洁二 面 咬：右脚食指 出生日期：1919年8月10日 身份证号：810321919810114514 应试外语：中文，希腊语，阿拉伯语 报名科类：文理综合 考场座位：高中部0114B5144 考点名称：下北识会员制男高 考点地址：东京都田谷区北条通丁丁 嘉洋招生办公室 考试时间 6月8日 6月8日",
+      "matchedKeywords": [
+        "准考证",
+        "考点"
+      ]
+    }
   },
   {
     "id": "DT-202306-070",
@@ -2599,9 +2704,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "## 今日话题#高考后先做的事情 春水煎茶、林开朗、林轩羽、薛文鑫、黄锦浩、学生会主席团）林志恒、林泽鸿、郑潇宇、何尚斌、陈舒阳、黄磊郑晨好、吴睿韬、何祺星、周祖锦等268人赞了",
+      "matchedKeywords": [
+        "高考"
+      ]
+    }
   },
   {
     "id": "DT-202306-086",
@@ -3002,9 +3116,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "## 如何看待北京政法职业学院校园暴力事件？ 知乎·261个回答·429关注> 老电竞人，老布尔什维克人 +关注 出事了我倒想看看这个学校的分到底有多低啊 先查了查我们山东，451分，还可以啊不算很低。 又查了查了所在地北京。 卧槽！ 最低分120！！！ 现在高考语数英0分，选科三科是赋分制 $ ^{\\circ} $最低40分，所以你交白卷就是120分。 也就是说京爷 只要去写个名字就能上这个学校",
+      "matchedKeywords": [
+        "高考"
+      ]
+    }
   },
   {
     "id": "DT-202306-099",
@@ -3715,9 +3838,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "## 避雷，千万不要信chatgpt找的参考文献 提交之前搜了一下，发现参考文献全是它自己编的，破大防 可以，越来越像人类了",
+      "matchedKeywords": [
+        "chatgpt"
+      ]
+    }
   },
   {
     "id": "DT-202306-122",
@@ -4955,9 +5087,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "## 通宵玩原神之后，感觉身心俱疲",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202306-162",
@@ -5327,9 +5468,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "## 一支猪头 我一亲戚给高考完的女儿订了个割双眼皮的手术，女儿高兴得跳起来。 亲戚转头向我吐槽： 这个暑假没作业没补习孩子们太闲，一定一帮人到处去浪，万一一时冲动，搞个外孙出来就不好办了，让她割个双眼皮在家呆着。 另一位妈妈受到了启发，立马给儿子预约了包皮手术。我被两位妈妈的智慧折服，母爱如山。 收起 1分钟前 狗子，一支猪头 狗子：哈哈哈哈哈哈哈哈哈哈",
+      "matchedKeywords": [
+        "高考"
+      ]
+    }
   },
   {
     "id": "DT-202306-174",
@@ -6567,9 +6717,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN",
+      "EV-IP-BOCCHI-UMA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "## C102摊位数TOP11的IP一览 排行 IP C102 C101 增长率 增长数 一 总体 21,059 20,156 4.480% 903 1 蔚蓝档案 894 446 100.448% 448 2 赛马娘 Pretty Derby 894 736 9.239% 68 3 Holive Production 690 620 11.290% 70 4 偶像大秀系列 688 858 19.8",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202306-214",
@@ -7249,9 +7409,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "我的高考…前一天下午爸妈一起失踪了，厨房还有中午加工了一半的鲫鱼汤，电话打不通，我哭着打了 110，告诉警察姐姐，我明天要高考了，爸妈失踪了，电话打了没人接，后来来了2个警察叔叔记录了我爸妈的基本信息就走了。那天晚上我没睡好，第二天自己打车去考场。 2514 该账号永久封禁中：总是被吞评论，长话短说，打麻将，进去5天。",
+      "matchedKeywords": [
+        "高考"
+      ]
+    }
   },
   {
     "id": "DT-202306-236",
@@ -7528,9 +7697,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "晚上11:05玩东方瑞 aa技 jj电存 真鼠 c太 玩东方 啊？ 原来你也玩《原神》！ [注册新广告] 1341万关注 简介 评论148 点拨友解事 热门评论 エタナルミーク U6 6月15日 沪闽海：福建 三 按热度 NO. 001428 笔记 p1：这是呋喃 p2：这是呋喃朵露 UP主自荐慢赞 雷的喳喳，人人就笑鬼泣大病，人人都在大病，你的下一个大病又必须会大病。エタオルニルミーク回。雷的喳",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202306-245",
@@ -7652,9 +7830,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "这下全国人民都知道湖南理科状元喜欢管了 大家都在搜：749分高考状元王端鹏 $ ^{\\circ} $ X 9056秦评论 版7TY版出疑 太厉害了😭😭😭不像我儿子就知道 罐😭😭 爱猫新编奇 巧者 哈哈哈哈哈我儿子也是，家里买一提纸不到一天就用完了",
+      "matchedKeywords": [
+        "高考"
+      ]
+    }
   },
   {
     "id": "DT-202306-249",
@@ -7838,9 +8025,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "补芙们吧 主邻回复 只看懂主 A11 五序 N12 若有人分QQ之阿 9 41090000 291 女生有时候不好意思说真话而已，你们这群啃子没有 好好解读一下就开始啃 那我来写你们好好解读一下吧 品味轩=会所 饱和舍友=doublefly 伞=t 什么时候会从透明变成深红色明显是戳上了 看不见路=找不到词！ 开车，还是接上了=还是做了 轻级擦伤=t破了 痛起来=状况激烈 肿了强调了了两次，一层意",
+      "matchedKeywords": [
+        "高考"
+      ]
+    }
   },
   {
     "id": "DT-202306-255",
@@ -7962,9 +8158,22 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "Plot twist: Prigozhin was approached by the US to do a coup in Russia for billions of dollars. He tells Putin about it, Putin agrees. They keep the money. 由 Google 翻译自英语 剧情转折：美国与普里戈任接洽，要求他以数十亿美元的价格在俄罗",
+      "matchedKeywords": [
+        "俄罗斯",
+        "普京",
+        "普里戈任",
+        "russia",
+        "putin"
+      ]
+    }
   },
   {
     "id": "DT-202306-259",
@@ -7993,9 +8202,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "活动 彻底结束！瓦格纳开始收拾装备，并和老百姓拥抱，合影留念。来自于罗斯托夫的即时镜头，整个城市洋溢着快乐的气息（已经有人拿着伏特加畅饮了） 9.4万 8 2023年6月25日 02:48 1000+人正在看 BV1sm4y1a7KS 未经作者授权禁止转载 彻底结束！ - 良相的扣扣收拾装备，并和老百姓拥抱，合影留念（外示）来自于罗斯托夫的即时镜头，整个城市洋溢着快乐的气息（已经有人拿着伏特加饮了",
+      "matchedKeywords": [
+        "瓦格纳"
+      ]
+    }
   },
   {
     "id": "DT-202306-260",
@@ -8024,9 +8242,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "09:09 洛杉矶时报：厨子真的拿了登子62亿刀！都浪费了！ 让我看看这世界 05:29 《洛杉矶时报》证实了Bregogen欺诈美国情报，以为抵账从口他们那里拿走了62亿美元 * 检测评分 Los Angeles Times WORLD & NATION Pentagon's accounting error means an extra $6.2 billion in aid for Ukra",
+      "matchedKeywords": [
+        "ukraine"
+      ]
+    }
   },
   {
     "id": "DT-202306-261",
@@ -8644,9 +8871,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "的胆大心细 “7天无理由退换货” 天无理由 完了我以前怕不是拍了一次 ¥0.99 琪露诺的脑子。拍下后自动长到你大脑上。尖过的都说好用。 推荐 帮拨选 分享 北京 快递 仓运费 智靓成片 图片一单变大片 现货，付款后48小时内发货 月销@7 709 卡其职高自太 +关注 135粉丝 女生自用九九新 5.2万播放 立即购买",
+      "matchedKeywords": [
+        "48小时"
+      ]
+    }
   },
   {
     "id": "DT-202306-281",
@@ -8799,9 +9035,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "邱是网页浏览器来云打扰，谢谢支持逆天 山 江 湖 河流 南京陪饰，云意打结，挺立垂款 阿弥陀佛，无意打扰，一时不知道是 为了等高考分数，我凌晨查 总分404，就是不晓得后面 那两个单词not found啥意 思，然后我安安心心去睡觉 不 今早一查咋变成217分 了，我要去复核 是坚定的马列主义者 +关注 183粉丝 关于高考分数从404分变成217分 40.1万播放 发弹幕",
+      "matchedKeywords": [
+        "高考"
+      ]
+    }
   },
   {
     "id": "DT-202306-286",

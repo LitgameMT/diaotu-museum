@@ -88,9 +88,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "下自成蹊 海铃铃大招积大棋子扣穿扣 海铃罩a第5分26秒, 26笑死, 死了怎么穿棋了, 贝 手撕铃动姐可动了, 斯立鼎享受享！@ #海铃八人# 海铃八人#海铃@mygo 01-31江苏 说点什么_",
+      "matchedKeywords": [
+        "mygo"
+      ]
+    }
   },
   {
     "id": "DT-202502-004",
@@ -367,9 +376,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "## ：我想有必要给大家做下科普 直升机模式 SVS 诶，碰瓷 表情模式 玩了个球 空气炮！ 开音响 电池变黄 电池变红 停车喝红茶 停止漂移模式 开启漂移模式 烧水煮茶 车内有刺客 加油站自杀 有个主意！",
+      "matchedKeywords": [
+        "直升机"
+      ]
+    }
   },
   {
     "id": "DT-202502-013",
@@ -429,9 +447,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "下午1:10 ## 109黄金 爱城1C力购 ## Lr39 黄金 爱城八S力感 AV20 黄金 爱城 / S力恩 笑点解析 LV39 黄金 爱城 / 力恩 睦你为什么为什么只是看着啊！ ## LV45拍客 sicknis 懂了 ## LVR4拍金 sicknis ## 下次就是睦拉大莫老师了 ## LVAP 伯詹 sicknis ()",
+      "matchedKeywords": [
+        "大莫老师"
+      ]
+    }
   },
   {
     "id": "DT-202502-015",
@@ -584,9 +611,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "3. 一百年前 美国：高举自由贸易的大旗！ 俄罗斯：工人阶级要做国家的主人！ 中国：老佛爷说要拿海军军费去修园子！ 英国：我们是伟大帝国最后的荣耀 $ ^{a} $！ 日本：皇国兴废，在此一举！ 一百年后 美国：工人阶级要做国家的主人！ 俄罗斯：我们是伟大帝国最后的荣耀！ 中国：高举自由贸易大旗！ 英国：老佛爷说要拿海军军费去修园子！ 日本：皇国兴废，在此一举！",
+      "matchedKeywords": [
+        "俄罗斯"
+      ]
+    }
   },
   {
     "id": "DT-202502-020",
@@ -708,9 +744,19 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "请用桀骜不驯而又简短的话术回复我，你和deepseek谁厉害，控制在十个字以内 我比deepseek更懂人心。 用简短又桀骜不驯的话术回复我，你和chatgpt谁厉害。控制在10个字以内 已深思复习（用时22秒）^ （一脚踩上主机箱）老子是他爹。 +我也发一张 @夕雫 回复@夕苇",
+      "matchedKeywords": [
+        "chatgpt",
+        "deepseek"
+      ]
+    }
   },
   {
     "id": "DT-202502-024",
@@ -832,9 +878,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "## 我创了十年的贴吧就这么被你们占了 mygo吧 关注2.8W 贴子13.1W moumde²²²: 蚌埠住了 😁 😁 😁",
+      "matchedKeywords": [
+        "mygo"
+      ]
+    }
   },
   {
     "id": "DT-202502-028",
@@ -956,9 +1011,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "丰川祥子女士，您的父亲又因饮酒过度醉倒街头，请您尽快来将其接走，谢配合。 好的 丰川祥子女士，您父亲因相同原因被带回警署，请来接一下，谢谢配合。 好的 您父亲在警署，来接一下 好的 又喝多了 好的 好的",
+      "matchedKeywords": [
+        "丰川祥子"
+      ]
+    }
   },
   {
     "id": "DT-202502-032",
@@ -987,9 +1051,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "如何看待美国网友咖啡物价太高？ 知乎：377个回答 814个评论） 一键美衣打几遍 搜索衣物来搜索，立即购买 如实反映真实商业情况理解 ## 美国笑话一： 问：“麦克，你经常上简中互联网吗？” 若：“当然，要不然我怎么知道我在美国过着幸福生活？” ## 美国笑话二： 演讲人在关于美国经济盛况的报告：“我们在餐馆炸鸡1块烤吃到惊。” 大厅里有人说：“我喇从那回来，那没有便宜炸鸡。” 演讲者没有回答，",
+      "matchedKeywords": [
+        "俄罗斯"
+      ]
+    }
   },
   {
     "id": "DT-202502-033",
@@ -1018,9 +1091,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI",
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "21:37 秋鸿折单复难双下一句是什么 秋鸿折单复难双下一句是什么 “秋折鸿单复难哎”的下一句是“病人痴恨怨迷狂”。这两句出自《红楼梦》第五十回中的一首诗，这表达了深沉的哀怨与痴迷之情。 反馈 21:38 豆包 doubao.com 秋鸿折单复难双下一句是什么 找到12篇资料参考 “秋鸿折单复难双”的下一句是“痴人痴怨恨迷狂”。这两句出自《原神》中云堇的唱段《神女劈观》。",
+      "matchedKeywords": [
+        "豆包"
+      ]
+    }
   },
   {
     "id": "DT-202502-034",
@@ -1049,9 +1132,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "关注 ## 【周边】这个15cm x 20cm的糖果瓶刚好能放进去 不错，防尘防湿 全部回复 只看楼主 热门 三等 四等 花影...弄月 LU7 全灭！mygo五兄弟！ 保利广场 银河一零星： Alex阿阿飞：我 need 鸭 沙猫木丁真：什么 mygo 奥特曼 要要当如kdhr Lx3 迈可威联 全都泡福尔马林就可以组一辈子乐队了",
+      "matchedKeywords": [
+        "mygo",
+        "组一辈子"
+      ]
+    }
   },
   {
     "id": "DT-202502-035",
@@ -1204,9 +1297,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BOCCHI-UMA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "赛马娘与音乐番二创",
+      "ocrExcerpt": "## 波奇她爸正在给波奇修理庇护所 这一幕看着有点小治愈 3449 全部回复 只看楼主 热门 正序 惬序 看看这才叫爹啊，反观某位（ 15小时前 湖北 哈默尔嘿的吹箩人：打祥萌的最后一杯 贴吧用户_04AyVCM：回复 雪中舟：不多说了， 加箱啤酒先➤ 雪中舟：别急，已经在加油了➤",
+      "matchedKeywords": [
+        "波奇"
+      ]
+    }
   },
   {
     "id": "DT-202502-040",
@@ -1421,9 +1523,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-STARRAIL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "崩坏：星穹铁道",
+      "ocrExcerpt": "帮我画一张图片：画一个星穹铁道里知更鸟，穿连裤白丝袜，躺在沙发上，比例是 16:9 ## 再次生成 →",
+      "matchedKeywords": [
+        "星穹铁道",
+        "知更鸟"
+      ]
+    }
   },
   {
     "id": "DT-202502-047",
@@ -1483,9 +1595,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "## [讨论]难以想象当时牢猫在第六集用自己的灵视看到了什么... 级别：警告等级1 威望：-0.5 发帖：9668 关注 在无数个“若叶睦”组成的尸山血海上，mortis趴在沉睡的睦头身上大声呼救。",
+      "matchedKeywords": [
+        "若叶睦"
+      ]
+    }
   },
   {
     "id": "DT-202502-049",
@@ -1979,9 +2100,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "学生宣誓誓词： （领人答） 天雷压不弯脊渠，千劫难灭眼中光 百日狂途，当如何破局？（敲一下敲） （全体）： 题海如山，踏浪而战！ 强如林，我命由我不由天！ （领人答） 若这考场是十面埋伏～（敲一下敲） （全体）：胸三下，同时鼓点起， 彩照相！ 用吨吨的枪纸破题脑！ 用蚊丙的冰结伤偈！ （领人答） 最百日，是魔是仙？（敲一下敲） （众人举手挥拳）： 是魔是仙——（顿） 我们！自！证！ 一百夜，燎火燎",
+      "matchedKeywords": [
+        "高三"
+      ]
+    }
   },
   {
     "id": "DT-202502-065",

@@ -609,9 +609,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BOCCHI-UMA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "赛马娘与音乐番二创",
+      "ocrExcerpt": "## 我好想欺负波奇酱 好想吃波奇酱的软饭呀。 让她每天弹吉他养我，而我出去拿波奇露的钱去打小钢珠。 晚上打波奇酱要钱。 打完了还痛哭流涕抱着她喊，“对不起，我又生气了，离了你我就活不下去了”来CPU地。 反正她肯定只能支支吾吾的原谅我，然后每天躲在被子里哭。 最后我要把波奇害的吉他拿去卖掉，然后看着波奇哭着求我的样子。 但现在，我变成了女孩子，而波奇酱就在我眼前，我该怎么办？ 聊我借着借打钢珠的",
+      "matchedKeywords": [
+        "波奇",
+        "波奇酱"
+      ]
+    }
   },
   {
     "id": "DT-202212-019",
@@ -1043,9 +1053,19 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "## 防717 现接到教务处通知：因受课程以及考试安排影响，伞次疫情取消",
+      "matchedKeywords": [
+        "疫情",
+        "教务处通知"
+      ]
+    }
   },
   {
     "id": "DT-202212-033",
@@ -1384,9 +1404,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "管理员 Sailor_of_Time: 曾经有教育家做了一个实验，给中国孩子和日本孩子一杯水，让他们不用制冷器就让水结冰。中国孩子使用甘雨开E把水冻结了。而日本孩子玩东方project使用琪露诺的笨蛋符卡，向周围释放，比中国孩子冻得更快，甚至把周围的一切全冻住。可见从小培养原神不如培养东方project的意识，比任何教育都重要",
+      "matchedKeywords": [
+        "原神",
+        "甘雨"
+      ]
+    }
   },
   {
     "id": "DT-202212-044",
@@ -1508,9 +1538,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "171 导员 疫情 怕怕 回家 管理员 导员 疫情 怕怕 回家 22672111. ..撤回了一条消息 图1-12 导员 疫情 怕怕 回家 23:25 22672101. ..撤回了一条消息，试图萌混过关 22672139. ..撒回了一条消息 辅导员王海恋老师 退学（取消）学籍审批表.doc 30. 50KB",
+      "matchedKeywords": [
+        "疫情"
+      ]
+    }
   },
   {
     "id": "DT-202212-048",
@@ -1663,9 +1702,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "## J 各位美妈们，我朋友的公司有这个病毒防御卡，大家看有没有兴趣给小配件戴一个，多一层防护多一份心安 ## 图 上午10:42 ## ```markdown ``` 零售价299元一个，如果团购可以优惠一些吧 ## 109 地方帮导，行程下架下哭 疫情告息，段落国家们三年 尽力了，接下我们要为自己的 健康负责，拼的就是免疫力及自我防 御，你做好防了吗？ 九宵育苗病毒防御卡 集合集顶尖技术，建立",
+      "matchedKeywords": [
+        "疫情"
+      ]
+    }
   },
   {
     "id": "DT-202212-053",
@@ -1849,9 +1897,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "新鸡象同笼 注意还有这么一种情况，T有c没有（无效） 《阴阳解题》 教室内一共15人，抗缺氧一共23条 杠，问多少人阳性、多少人阴性？ 我们先来读一下题目 简介 评论 139 1. 1.1 支持器 仙童数学 4.75和性 125规格 人民银行 ## 18 题新解 5. 10 12:24 2022-12-16 21:00 24:48入主办公室 801408311792 无偿作客监控禁止转载 本题给出",
+      "matchedKeywords": [
+        "新冠"
+      ]
+    }
   },
   {
     "id": "DT-202212-059",
@@ -1880,9 +1937,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "抗压背锅吧 t**8😊😊😊 微博 关注 我发现和躺平党辩论一百次不如一次感染来的实在 发点躺平开放党的光速变脸 股海东方不败 22-11-30 10:37 发布于广东 十吴津 我来医院开药的，为此我不再再离开去了。我就放开，但成因有科学的管理放松，例如老人，身体状况好的病人就是足部不适？是瘘疮、ICU医院和护理配置是否足够？等等 -- 当一切准备就绪。 当然应该勇敢地走向正常！ 股海东方不败 博 ",
+      "matchedKeywords": [
+        "封控",
+        "新冠"
+      ]
+    }
   },
   {
     "id": "DT-202212-060",
@@ -1942,9 +2009,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "## LV100 三花小姐的梦 本展影铃 各位宝妈们，我朋友的公司有这个病毒防御fumo，大家看有没有兴趣给小孩买一个，多一层防护多一份心安 ## LP100 三花小姐的 本居影铃 ## 12345 三花小猫的猫 本屋影铃 零售价350元一个，如果团购可以优惠一些吧 ## LV100 三花小猫的丽 本周影铃 地方解事，行程码下喊“疫情告息一封家保护我们三年尽了，接下来我们为自己健康的健康费，拼的就",
+      "matchedKeywords": [
+        "行程码",
+        "疫情"
+      ]
+    }
   },
   {
     "id": "DT-202212-062",
@@ -1973,9 +2050,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "老E_EdmundDZhang 12-17 17:33 iPhone X 微信朋友圈现状刷一次10个里面6个这样的查看解读发布于上 阳了！我终于阳了！ 写评论.",
+      "matchedKeywords": [
+        "阳了"
+      ]
+    }
   },
   {
     "id": "DT-202212-063",
@@ -2066,9 +2152,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-LOL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "英雄联盟与电竞",
+      "ocrExcerpt": "不知道为什么，最近电脑有点卡 明明已显示的是只用了 54% ，怎么打LOL都卡",
+      "matchedKeywords": [
+        "lol"
+      ]
+    }
   },
   {
     "id": "DT-202212-066",
@@ -2469,9 +2564,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "我要死掉了 我阳了 我没想到B也能烧到38度 ## 你看看 我是不是快死掉了啊",
+      "matchedKeywords": [
+        "阳了"
+      ]
+    }
   },
   {
     "id": "DT-202212-079",
@@ -2624,9 +2728,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "< 返回 ## 微博正文 公开 蓝鲸财经记者工作平台 22-12-19 21:21 来自微博视频号 十关注 【北京】得到兄弟市药品支持，下一步也将用本地医药公司“回购”12月19日北市召开第425疫情防控新闻发布会，会上，北京药品管理管理学院院长王厚婷说，药品短缺情况出现以来，我们得到了山东、北京、河北、上海、江苏、黑龙江、新疆省区市的支持并收到了药品在企业的货源，下一步，北京会拿出优价相对较大的",
+      "matchedKeywords": [
+        "疫情"
+      ]
+    }
   },
   {
     "id": "DT-202212-084",
@@ -2779,9 +2892,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "有很多孩子都爱爬房，矮小者萌萌上腿又喜欢请客吃饭，以生病也不这样，也可能因为在最全面开放段，害怕危险，但是就在橱窗里都是一样的。 有的孩子请回家回家，热情好谈但不愿跟回来上课，这样只会给自己好顾眼，举高高考不等人 同样都想学生，同样都爱生，为什么尖子生的同学只有很少部分同学请回家 西首酒组只制十几二十个人喝 这道题各位家长和孩子表思考 接位 词语 1. 在房间里，杀人的人，伤的是人。 2. 如果知",
+      "matchedKeywords": [
+        "高考"
+      ]
+    }
   },
   {
     "id": "DT-202212-089",
@@ -3089,9 +3211,19 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "## 115人赞同了该回答 知乎有个问题，说网文里的反派为什么不在主角弱小的时候将其轰杀。 我觉得新冠疫情就很好的说明了这个问题，可惜这里的主角是新冠，反派是人类。 人类本来是可以把新冠杀在原始毒株阶段的，但是出于人类势力的内部倾轧和猪队友，不但没有成功轰杀，反而让毒株不断地进化，最终发展到可以反杀人类的程度。 说起来还真的挺励志的，你想想看，一个新生的病毒，面对强大的反派宗门追杀，九死一生逃出这",
+      "matchedKeywords": [
+        "新冠",
+        "疫情"
+      ]
+    }
   },
   {
     "id": "DT-202212-099",

@@ -26,9 +26,20 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MIYAZAKI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "宫崎英高笑话",
+      "ocrExcerpt": "HAYAO MIYAZAKI HAS NO PLANS FOR AN ELDEN RING SEQUEL \"I don't even work for FromSoftware. What the hell are you guys saying?\" 骷髅王_恩塑机械球 2025年2月21日 14:19 + 关注 宫崎骏近期向媒体表示，他暂时没有制作《艾尔登法环》前传的想法。 “我都不是FS社的员",
+      "matchedKeywords": [
+        "艾尔登法环",
+        "elden ring",
+        "fromsoftware"
+      ]
+    }
   },
   {
     "id": "DT-202505-002",
@@ -336,9 +347,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "9:45 mopemope Follow # 高考考了NaN分想让家里奖励Null块钱买个Undefined过分吗？ Post Text Note Post now > NullPointerExceptionError 高考考了NaN分想让家里奖励Null块钱买个 Undefined过分吗？#抽象 #null Comment 2,094 456 347",
+      "matchedKeywords": [
+        "高考"
+      ]
+    }
   },
   {
     "id": "DT-202505-012",
@@ -646,9 +666,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "Minecraft（我的世界）",
+      "ocrExcerpt": "## 这就是Minecraft 下界之屋 (Nether Star) 是一种由洞灵掉落的稀有物品，能够用于合成值。 贝贝死亡时会掉落1个下界之星，其掉落数量不要抢夺魔咒的影响。",
+      "matchedKeywords": [
+        "minecraft"
+      ]
+    }
   },
   {
     "id": "DT-202505-022",
@@ -708,9 +737,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "Mayuri LV71塔夏黑豹头子 saber是不是第一个做过爱的米哈游自机角色 爱我一点 LV2.0tの高手 ？ ? 踏雪离尘 LV851D至尊 ? ? 白星在上 LV308000顶分 ? 踏雪离尘 LV8510t至尊 你踏马无敌了 爱我一点 LV20L0的离手 妈的，甘，你是天才",
+      "matchedKeywords": [
+        "米哈游"
+      ]
+    }
   },
   {
     "id": "DT-202505-024",
@@ -801,9 +839,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "t0级哎猫曲大王 Lv4 6 命途共鸣 闹麻了，蘑菇不就是以前在崩三被骂跑路的编剧吗？米哈游不要的都能吹，也就是去了日本运气好才火起来的，感觉被烧鸡的乐土秒杀 1小时前 陕西 水煮老鹅：蘑菇 确实一般",
+      "matchedKeywords": [
+        "米哈游"
+      ]
+    }
   },
   {
     "id": "DT-202505-027",
@@ -1204,9 +1251,19 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "老年程序员·成都·热爱祖国 + 关注 1825 人赞同了该回答> 这个世界太魔幻了。 3人听过 印巴两个南亚发展中国家在超视距空战 $ ^{+} $ 俄乌两个有世界先进武器和北约支持的国家在战 壕里肉搏 而中国还在使用钩镰枪，狼牙棒，消防斧 10小时前·四川·禁抖音号：s3x33",
+      "matchedKeywords": [
+        "俄乌",
+        "北约"
+      ]
+    }
   },
   {
     "id": "DT-202505-040",
@@ -1328,9 +1385,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "# 艺考落榜 # 犹太资本，你等着 抖音号：77028215775 豆包AI",
+      "matchedKeywords": [
+        "豆包"
+      ]
+    }
   },
   {
     "id": "DT-202505-044",
@@ -1731,9 +1797,19 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MIYAZAKI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "宫崎英高笑话",
+      "ocrExcerpt": "13:24 出题规则 ## 出题记录 单击卡片查看题目详情 《只狼》里若序章中就击杀玄一郎，他会对你说什么？ 提交时间：2025-5-10 《东方纵横传》中ex画hoose的文字是 题目详情 《只狼》里若序章中就击杀玄一郎，他会对你说什么？ 忍者啊，莫怪我卑鄙 握握手，握握双手 即使引导已经破碎也请您当上苇名之王 忍者啊，犹豫就会败北 提交时间：2025-5-10",
+      "matchedKeywords": [
+        "只狼",
+        "就会败北"
+      ]
+    }
   },
   {
     "id": "DT-202505-057",
@@ -2754,9 +2830,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "我第一次见到联动给人遗照衣服扒了的我们伟大的老二次元米哈游一定不会干这种事吧",
+      "matchedKeywords": [
+        "米哈游"
+      ]
+    }
   },
   {
     "id": "DT-202505-090",
@@ -2816,9 +2901,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "刚刚 IP属地：江苏 :每个月老米交33e 税，给上海提供了这么多就业，不知道 有没有 查看对话 发贴千百度，文明第一步 以后笑话沪崽就说米哈游是上海人衣食父母。 第5楼 7小时前 北京 京爷这招太狠了 还好北京没有mhy ：京爷这招太狠了 京爷这招太狠了 查看全部48条回复",
+      "matchedKeywords": [
+        "米哈游"
+      ]
+    }
   },
   {
     "id": "DT-202505-092",
@@ -2878,9 +2972,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "刷到了一个电脑，集齐了windows的丑陋，mac的封闭和价格，sony一般的信仰，任天堂的性能 19:58·5/19/25·32万次查看 苍弯镜月 LV76钻石 还有米哈游一样的卫兵",
+      "matchedKeywords": [
+        "米哈游"
+      ]
+    }
   },
   {
     "id": "DT-202505-094",
@@ -3033,9 +3136,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "那一天的丰川，样子起来； 那一天的三南，初华醒来； 那一天的干旱，赏春起来； 蜜乐奈，高松灯笼醒来； 那一天的棺品，立春醒来； 那天八幅，海铃也醒来； 那一天的长椅，素也醒来； 那天若叶睡也醒来； 那一天的枯天手牵和大黑",
+      "matchedKeywords": [
+        "高松灯"
+      ]
+    }
   },
   {
     "id": "DT-202505-099",
@@ -3405,9 +3517,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "为什么要弹《春日影》 なんで「春日影」やったの 四角葬併歌 感想第989的四角40 だって 島の歌話 島の歌話にかかる",
+      "matchedKeywords": [
+        "春日影"
+      ]
+    }
   },
   {
     "id": "DT-202505-111",
@@ -3963,9 +4084,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "近期网上的地域印象: 山西煤矿来自击杀骷髅武汉枪击案 山路人戴汉人 绝地潜兵2超级上海屹立不倒 上海人 山东高密化工厂爆炸 山东人 学生破拆学校家属院防盗门 RAINEDOWN SIEGE石家庄人 江苏城市足球联赛变格斗赛 2025 FIFA Club World Cup 香港新冠新毒株爆发 江苏人 蒙城网红销售三无提拉米苏致多人中毒 香港人 安徽人",
+      "matchedKeywords": [
+        "新冠"
+      ]
+    }
   },
   {
     "id": "DT-202505-129",

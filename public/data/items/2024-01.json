@@ -615,9 +615,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "AI判官 AI图像判官 你能否鉴别AI生成的图像 你的判断正确率为： 90% 其中： - 1个画师的作品被错误地归类为AI作品 - 0个AI作品成功地伪装了起来 评语： 光具备天赋不足以获得这样的分数，你在这个领域已然成为了一名佼佼者 再判一把 判断正确√ Pixiv Id: 114858926",
+      "matchedKeywords": [
+        "ai生成"
+      ]
+    }
   },
   {
     "id": "DT-202401-021",
@@ -1328,9 +1337,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "## 我想报警 可是梗图里的这个小孩现在真的在给hoyoverse工作啊啊啊啊 給我閉嘴！ 我爸為 muHoYo 工作所以他可以將你手機裡的原石和星穹",
+      "matchedKeywords": [
+        "原石"
+      ]
+    }
   },
   {
     "id": "DT-202401-044",
@@ -1514,9 +1532,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BOCCHI-UMA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "赛马娘与音乐番二创",
+      "ocrExcerpt": "我不是女同性恋 谈…？ 你刚才说什么？ 《归去来兮女士》 《突然的自我》 我既没有那种下流的性癌 也没说过波奇的 好大这样的话 我没有脚气 我也不竖中指 我只是有药而已仅此而已 我的胸部也不是一马平川 psc 这些都是小事你知道外面到处都在跟你的遗像么？ x: @armorgun1 汉化：读识怀竹 我到底被怎样看待着啊？",
+      "matchedKeywords": [
+        "波奇"
+      ]
+    }
   },
   {
     "id": "DT-202401-050",
@@ -1731,9 +1758,20 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN",
+      "EV-IP-LOL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "发帖 This is a dumb question I know but can Milhoy sue for character design? This looks sooo much like Faruzan from Genshin, I'm genuinely kind of worried. ## 由 Google 翻译自英语 我知道这是一个愚蠢的问题，但Mihoyo可以起诉角色设计",
+      "matchedKeywords": [
+        "原神",
+        "genshin"
+      ]
+    }
   },
   {
     "id": "DT-202401-057",
@@ -2103,9 +2141,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "会员购买的立牌到了 soyo的立牌都看得很连，和放在书架上后总算对味了",
+      "matchedKeywords": [
+        "soyo"
+      ]
+    }
   },
   {
     "id": "DT-202401-069",
@@ -2599,9 +2646,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "原神情报周刊 bilibili 这么多游戏只有原神送了纠缠，你们还不知足吗",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202401-085",
@@ -2630,9 +2686,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "3个彩球 = 480原石 = 48块钱 = 1.5张小月卡 = 4500原石 = 450块钱 = 15张月卡 = 45000原石 = 4500块钱 = 150张月卡 = 450000原石 = 45000块钱 = 1500张月卡 = 4500000原石 我们领了4500000原石这波雪赚啊",
+      "matchedKeywords": [
+        "原石"
+      ]
+    }
   },
   {
     "id": "DT-202401-086",
@@ -2909,9 +2974,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "## 新浪科技 24-1-23 09:28 TOP5 原神 来自 顾晔网页版 【# 【照册天数250万# # # # # 缘由日米哈斯的“活动动福利”，称“原来我们个个纠纠之缘”根据礼物的实际来源，来展示送礼的礼物数量达24亿元，但有网友总结说：“我们赢金了一年，你现大张张地说要回账给我们，结果我们给个便宜货……你就是回么回玩家的‘搬24A的原件，换来的只是万玩的玩耍”，此件在案件史上地图罕见，看",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202401-095",
@@ -3033,9 +3107,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "这是比赛快结束时，卡塔尔主教练“生无可恋”的表情，不知道的还以为生死战落后的的是他们。 评论区的画风 7小时前 河南 回复 熊猫租不到了，空间站上不去了，旅游的不来了，完了 7小时前 安顺 回复 ❤️❤️❤️❤️❤️❤️ 卡塔尔教练：完了，国王肯定要责罚我了，说了不准赢中国的 6小时前 浙江 回复",
+      "matchedKeywords": [
+        "卡塔尔"
+      ]
+    }
   },
   {
     "id": "DT-202401-099",
@@ -3281,9 +3364,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "# 路上抢了个女生的本子 路上看到一个短发女生感觉唯唯诺诺的好欺负，上去揍了一顿，抢了她的本子 抢的时候她还哭哭啼啼得说要用这本书来办live什么的，我翻了几页，就看懂上面就写了春日影，剩下的全是日文乱七八糟的玩意儿，等下就丢垃圾桶了",
+      "matchedKeywords": [
+        "春日影"
+      ]
+    }
   },
   {
     "id": "DT-202401-107",

@@ -88,9 +88,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "【基础语法表达形式】 【检查正确的避暑处、饮食等，比如冰块、比利时奶的公主，都不适宜主卧之中。】 [我想要证实。] 露表深意熟应设。 熊问源：“你一个武夫，连不如我这个铁匠， 我还打铁，你帮我这干嘛？” 两名记者接受工邮：【现场实录了，它们瞄见了满眼红光，然后自己眼睁睁看，赶紧目睹在人民头上作宣传。】 [它不再只是毛发，学会了妆容和文具，换了一种方式，把装饰带走交财和钱。] 经验宝藏：[英文的旁边",
+      "matchedKeywords": [
+        "疫情"
+      ]
+    }
   },
   {
     "id": "DT-202510-004",
@@ -181,9 +190,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "网红“爆飞机”直插肝区不幸身亡 家庭正处理后事 目前多部门已介入处理 简介 评论（1642） 科比飞犀环游记 LV5 希望不要拿死者开玩笑，让世间多点善意，多点尊重 3天前广东 回复 1. 3万 温婉如玉--：我还能说什 么 3133 _上琴一生推_：一般人说这话我很认 可，但是实在难蚌 2919 共360条回复> 科比牢大- LV5 这并不好笑",
+      "matchedKeywords": [
+        "科比",
+        "牢大"
+      ]
+    }
   },
   {
     "id": "DT-202510-007",
@@ -584,9 +603,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "车顶有直升机 请停车喝茶 进入赏月模式 前方有喷泉 请停车喝热茶 准备起飞 车内有刺客 车内有两个刺客",
+      "matchedKeywords": [
+        "直升机"
+      ]
+    }
   },
   {
     "id": "DT-202510-020",
@@ -832,9 +860,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "二用泖行動 2025年10月5日14:30 十关注 干员朋友们好： 近期收到大量干员反馈，部分对局中出现不公平对战的现象。 对此，我们将对部分地图撤离点机制、深蓝干员平衡性进行优化修改。 ## 【地图撒离点调整】 部分撒离点增加超载机制，每次仅能撤离5人。 当点内人数超过5人时，会根据进入撤离点范围的顺序进行撤离判定，超载无法撤离时会提示“撤离点超过5人负载，后进入无法撤离。” ## 涉及撤离点：",
+      "matchedKeywords": [
+        "直升机"
+      ]
+    }
   },
   {
     "id": "DT-202510-028",
@@ -1297,9 +1334,18 @@
     "condition": "馆藏级原画，纤毫毕现",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "## 提起高松灯 你应该想到： 星空、石头、生命 偏离、孤独、迷茫 不可思议女孩 音乐与诗歌才华 内心的呐喊 心灵的创可贴 勇气与成长 共鸣与救赎 迷茫中前行 ## 而不是： 企鹅 gugugaga",
+      "matchedKeywords": [
+        "高松灯"
+      ]
+    }
   },
   {
     "id": "DT-202510-043",
@@ -1483,9 +1529,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "世界上最严重的几个经济问题：1.原神多发原石导致美元贬值2.黑蛋拉盘一夜之间跑路三干变一百三.三角洲共享监狱导致物价膨胀4.2008全球金融危机 1小时前 40 回复",
+      "matchedKeywords": [
+        "原神",
+        "原石"
+      ]
+    }
   },
   {
     "id": "DT-202510-049",
@@ -1514,9 +1570,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "乌克兰打了两年仗人均gdp增加 30%",
+      "matchedKeywords": [
+        "乌克兰"
+      ]
+    }
   },
   {
     "id": "DT-202510-050",
@@ -2568,9 +2633,19 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "关注 ## 白那子 其实唐天丰川祥子 $^a$，因为他们都有一个暖暖的爸爸，爸爸早起的妈，牛逼的背景宗门，他们都戴过难绷的假面，而且他们都成为神明 2天前 上班 回复 白子湖 他们还都是蓝发 2天前 上班 回复 217 小丽包混 我求你了笑得我肚子疼 2天前 浙江 回复 30 鹊鹊 我不行了？想分享给朋友但身边无人 能懦好绝 2天前 广西 回复 24 小熊摸打毛绒 我上哪找又看斗罗又开mygo的朋",
+      "matchedKeywords": [
+        "mygo",
+        "丰川祥子"
+      ]
+    }
   },
   {
     "id": "DT-202510-084",
@@ -3653,9 +3728,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "某干部因痴迷「翻翻鸽」4年受贿95只，如何评价该干部这一行为？ 某十部因痴迷「翻翻鸽」4年安贿95只，如何评价该十部这一行吗？ 椎名立希，泉香而酒列，指小泉萌香喝了很烈的酒 847 人赞同了该回答 > 再过十年的知乎： 某干部沉迷「女子乐队」四年主动要求文旅部门开办95场演唱会。 某干部沉迷「奇石」四年受贿95颗。哦这个现在就有（） 某干部沉迷电子游戏「战争雷霆+」四年受贿高级载具95辆。 某干部",
+      "matchedKeywords": [
+        "椎名立希"
+      ]
+    }
   },
   {
     "id": "DT-202510-119",
@@ -4211,9 +4295,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "## HEAR ME OUT AI生成的儿童色情，不正是解决恋童癖的最佳方法吗？ HEAR ME OUT ...我看出问题在哪了",
+      "matchedKeywords": [
+        "ai生成"
+      ]
+    }
   },
   {
     "id": "DT-202510-137",
@@ -4335,9 +4428,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BOCCHI-UMA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "赛马娘与音乐番二创",
+      "ocrExcerpt": "## 赛马娘与佐贺偶像是传奇联动角色曝光",
+      "matchedKeywords": [
+        "赛马娘"
+      ]
+    }
   },
   {
     "id": "DT-202510-141",
@@ -4924,9 +5026,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "蹲一个看mygo的男友（つAc） 身高165体重95（有点肉肉，需要不介意我！iwq）wqw 可以出你喜欢mygo，还有玩一点cos，可以出你喜欢的角色，我还是爱音厨！希望有一个和我一样喜欢爱音的男友>w< 拜托拜托！！请和我交往吧！*T∇T 发言要友善，畅聊不引战",
+      "matchedKeywords": [
+        "mygo"
+      ]
+    }
   },
   {
     "id": "DT-202510-160",
@@ -5172,9 +5283,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "b 差点看成锑蚤市场了 枫杰玩匿个人赚 这倒是提醒到我 还以为是琳蚤市场第一网图跳卖市场。第二眼： zee1234008 bib bib 题目图文开头、图文串联的严谨。 内容上的作用，重要 1. 阅读课文，感受文章的严谨。 2. 上册上的课文，紧跟课文文字中心意思，表达了人际间的情感，表现了 3. 体会。 4. 拓展读，感受爱情的深情。 环境背景，奠定感情基调。 心，开华塔萧。 深时，留有余地。 ",
+      "matchedKeywords": [
+        "大白"
+      ]
+    }
   },
   {
     "id": "DT-202510-168",
@@ -5327,9 +5447,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "# 处分决定 与异形交往 同学记 高三（10）班 ___ 同学上学期在校照明与算形交往行为过于亲善，违反了学校校纪校规。 ___ 同学上学期处分。本学期10月13日课堂上违规使用，影响了班级学习氛围。破坏班级秩序，在班级中造成不良影响。根据《武汉一中学违纪处罚条例》的相关规定，报校长室批准。班级定给予 ___ 同学记大过处分，取消其本学期评优资格准备。请家长和校长加查，以后改学。 望读同学深刻反省",
+      "matchedKeywords": [
+        "高三"
+      ]
+    }
   },
   {
     "id": "DT-202510-173",
@@ -7218,9 +7347,19 @@
     "condition": "馆藏级原画，纤毫毕现",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "豆包AI生成",
+      "matchedKeywords": [
+        "ai生成",
+        "豆包"
+      ]
+    }
   },
   {
     "id": "DT-202510-234",
@@ -7280,9 +7419,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "为什么有那么多高知群体玩米游？ 为什么有那么多高知群体玩米游？ 我是大人类才开始裸露家游戏的，此前一直玩得都是王者荣耀这样的下里巴人的游戏。当初入坑的动漫家让我发现，当中国顶尖大学生知道网络游戏，在关注这个。从我入网群体来看，在关注这个。我确实感到原神玩家群体其他文化社交的区别。在原神家中，我碰到885，我确实学生的概率比其他游戏得得多得多，有时候还能遇见互联网大厂高管，nz干领。 为什么是大人类",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202510-236",

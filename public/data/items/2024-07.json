@@ -894,9 +894,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "俄罗斯总统普京昨天宣布，俄罗斯五一放假11天，其中有五一劳动节3天假期，胜利日4天假期，重点：中间隔的4天一并赠送了。 赠送的4天，以总统签署法令的形式，任何公司，团体不得违背。 ## Путин объявил выходными перiod с 1 по 11 мая Презентант P-В Видимірт.pyти обовява наводимому диммі пердім м",
+      "matchedKeywords": [
+        "俄罗斯",
+        "普京"
+      ]
+    }
   },
   {
     "id": "DT-202407-030",
@@ -1018,9 +1028,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "(mygo)偷摸零怎么变朱元璋了",
+      "matchedKeywords": [
+        "mygo"
+      ]
+    }
   },
   {
     "id": "DT-202407-034",
@@ -1173,9 +1192,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "Minecraft（我的世界）",
+      "ocrExcerpt": "过年的时候爸妈不让玩手机，气的嗷嗷大哭，这时上门拜年的小姨把手机给你玩两小时的王者荣耀，抱着你的头安慰你 第19楼 03-15 海南 steve71：好图配好文，截了 喵姬士郎：",
+      "matchedKeywords": [
+        "steve"
+      ]
+    }
   },
   {
     "id": "DT-202407-039",
@@ -1421,9 +1449,19 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MIYAZAKI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "宫崎英高笑话",
+      "ocrExcerpt": "03:22 正文 评论 ↑ 评论284 Cy 鼎腾门 zireael 14小时前 上海 宫崎骏女人的人仪式仪式典典，上映后展现现实场景，上表表演在校园大楼上，学校教学区回音未回为正，不为正打不开大门，下去下走不开回到宫殿直接送到了想要。想要必须从宫殿来到到宫殿上。 WWW.Warden 回复 zireach 浏览鬼 48 小时前 - 浏览 桃夏静鹰 回复 zireach 6 小时前 - 浏览 Xi",
+      "matchedKeywords": [
+        "宫崎英高",
+        "英高"
+      ]
+    }
   },
   {
     "id": "DT-202407-047",
@@ -1483,9 +1521,19 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "不玩原神，大致了解了事情经过。只能说，如果某天哪个sb来红警这边刷红警狗都不玩活该被冲 突然就死机了 LU5 11分钟前 建议你还是体验下原神，你会发现原神比红警不知道优秀到哪里去了。 回复 @突然就死机了：😭😭好吧是我的错，我不该同情原批",
+      "matchedKeywords": [
+        "原神",
+        "原批"
+      ]
+    }
   },
   {
     "id": "DT-202407-049",
@@ -1514,9 +1562,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "我要是有原神玩家淡定好了 宿舍又来一哥们 晚上10点下班，早上8点 回来还得清那个体力 下午5:25 怎么说 烙铁",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202407-050",
@@ -2010,9 +2067,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MIYAZAKI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "宫崎英高笑话",
+      "ocrExcerpt": "## 北京摄影菠萝啤（R··· 莅妮，你家真的养了一只狗嘛？ 是的 我可以去你家摸摸狗嘛？ 当然可以！ 所以…那只狗在哪呢？ PAREON.COM/ IdistrictEast 汪汪 诡计多端的菈妮 #艾尔登法环 今天19:48北京",
+      "matchedKeywords": [
+        "艾尔登法环"
+      ]
+    }
   },
   {
     "id": "DT-202407-066",
@@ -2165,9 +2231,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "孜然鲈 我发现他我不说话再叫孙悟空为空了 我变佛师们不应再叫孙悟空为孙悟空了，众 人都认为孙悟空为空，但孙悟空认为角 形名字孙悟空并不开术脸色亦是空。 所以我结合他的特性为其敲了一个可合 名的名字 1. 孙悟空不擅长水战，经常对观音里的妖怪说“你上来呀”，收取“吟河”之名。 2. 孙培早年历游求学，学成归来求职位，五丽山下求自由，西行路上求真经，欲取一个“求”字。 3. 孙悟空的武器是定海神珍珠，",
+      "matchedKeywords": [
+        "黑神话"
+      ]
+    }
   },
   {
     "id": "DT-202407-071",
@@ -2196,9 +2271,19 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MIYAZAKI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "宫崎英高笑话",
+      "ocrExcerpt": "## 金针骑士-雷妲 小队队长，纯血米孝子 知道队友团结靠魅惑忠诚不绝对=绝对不忠诚 ## 被米凯拉赐福 深度了解队友出身和动机魅惑解除，立即着手筹备青蒜 永远能找到并入侵队友疑似掌握某些开盒技术",
+      "matchedKeywords": [
+        "赐福",
+        "米凯拉"
+      ]
+    }
   },
   {
     "id": "DT-202407-072",
@@ -2444,9 +2529,21 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MIYAZAKI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "宫崎英高笑话",
+      "ocrExcerpt": "玩笑归玩笑，本人老头环558小时，只狼590小时，黑魂三230小时，很多动作游戏都玩过了，只有绝区零能给我一种刚接触动作游戏时候的感动 前职业选手 Eureka：问一下只狼和影逝二度哪个好入门一点啊刚下载staem 肘子妹妹 QwQ 回复 @前职业选手 Eureka：我不知道啊，感觉都差不多吧，总之就是很简单...",
+      "matchedKeywords": [
+        "老头环",
+        "黑魂",
+        "只狼",
+        "魂三"
+      ]
+    }
   },
   {
     "id": "DT-202407-080",
@@ -2630,9 +2727,19 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "感谢米哈游，我的青春其实全是由米哈游铸造的，从6年级开始玩崩2，初中玩崩3，高中玩原神，大学还能玩到崩铁和绝区零，给我带来了无数的快乐，米哈游像我生命中的太阳，恩情一辈子也还不完",
+      "matchedKeywords": [
+        "原神",
+        "米哈游"
+      ]
+    }
   },
   {
     "id": "DT-202407-086",
@@ -2754,9 +2861,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MIYAZAKI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "宫崎英高笑话",
+      "ocrExcerpt": "滴滴滴滴滴！ 探测到有人 对米凯拉 不忠诚！ 我要杀了你！ 金针骑士蕾妲，参上！",
+      "matchedKeywords": [
+        "米凯拉"
+      ]
+    }
   },
   {
     "id": "DT-202407-090",
@@ -2785,9 +2901,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MIYAZAKI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "宫崎英高笑话",
+      "ocrExcerpt": "## 常盘台御坂 不知道从什么时候起，大哥的记性就越来越差。 武器在哪儿，道具在哪儿，他刚刚吃过的肉丸，他都忘了 有一次，我带大哥去打boss，他看到 boss放大招竟然直接冲了上去。 褪色者：大哥，你干嘛呀？你猜大哥怎么说的？ 大哥：这是...保护褪色者的，我的褪色者最需要保护了。 ——他忘记了许多事，但他从没忘记过爱你 即使在DLC，它也永远是大... ## 小黑盒",
+      "matchedKeywords": [
+        "褪色者"
+      ]
+    }
   },
   {
     "id": "DT-202407-091",
@@ -2878,9 +3003,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "18群桃几（小号）？ 硬控朋友小技巧：在发送“绝区零”“米哈游”“艾莲”，即可弹出全屏广告硬控群",
+      "matchedKeywords": [
+        "米哈游"
+      ]
+    }
   },
   {
     "id": "DT-202407-094",
@@ -3002,9 +3136,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "现在在qq发米哈游、mhy或者绝区零，直接就能进qq里绝区零的下载页 4分钟前 IP属地：安徽 腾讯有点恶心了，是不是故意这样宣发破坏绝区零口碑，有人骂了 共1条回复>",
+      "matchedKeywords": [
+        "米哈游"
+      ]
+    }
   },
   {
     "id": "DT-202407-098",
@@ -3157,9 +3300,20 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN",
+      "EV-IP-STARRAIL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "我来个纯主观的客观评价：（bushi） Zenless Zone Zero is the best game in the world ever. 我一测时的感受就是：米哈游已经把女神异闻录6做出来了，阿特拉斯已经可以原地解散了。如果说原神星铁给的感觉是，国产游戏真的越来越强了，那绝区零就是国产游戏他宝贝的已经这么NB了？虽然很多人今不认可卡通渲染游戏也能做到顶尖，做官必称三环法大屠哥，还有只要沾",
+      "matchedKeywords": [
+        "原神",
+        "米哈游"
+      ]
+    }
   },
   {
     "id": "DT-202407-103",
@@ -3188,9 +3342,19 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN",
+      "EV-IP-MIYAZAKI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "117 KJ/s 云视听小电视 2/9 电视 直播 7天 热门评论 三 按热度 天蓝之夜凶 四月 6月26日 IP 地址：江西 磁球玩玩家素质这么低？本来想买dlc的，但是这么骂人谁还会买。 不会你的小帮人？米卫兵是米凯拉的卫兵，你是哪个帮人？ mizoresaikou：园@不会帆的小布鞋；二游神人梦人3 SquarraDiven：真是米凯拉的一条好狗呵 UR主领人2008 UP复护人 阿又w 1",
+      "matchedKeywords": [
+        "米卫兵"
+      ]
+    }
   },
   {
     "id": "DT-202407-104",
@@ -3219,9 +3383,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "100% 306 in 艾尼尔·伊利姆 简介 ```markdown ``` 评论354 点我发弹幕 不会帆的小布鞋 3897脸红 1045棕颜 3. 3万 25.2024年6月21日 12:46 1人正在看 532 不喜欢 27 59 123 拍同款|推荐宝藏游戏> 米黑大战米卫兵 JOY粥粥 米卫兵的丑态 新破 12.3万 41 “这次的DLC能遇上那个曾经意气风发的碎星将军吗？” 干点睛 小",
+      "matchedKeywords": [
+        "米卫兵"
+      ]
+    }
   },
   {
     "id": "DT-202407-105",
@@ -3436,9 +3609,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "# 春日影",
+      "matchedKeywords": [
+        "春日影"
+      ]
+    }
   },
   {
     "id": "DT-202407-112",
@@ -3467,9 +3649,18 @@
     "condition": "馆藏级原画，纤毫毕现",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "## MyGO!!!!×トゲナントゲアリ 「Avoid Note」 対バンライブが開催決定！ TOGENASHI TOGEARI 1 2 3 4 5 6 7 8 9 2025年1月12日（日） 開場 17:00/開演 18:00 TOKYO DOME CITY HALL",
+      "matchedKeywords": [
+        "mygo"
+      ]
+    }
   },
   {
     "id": "DT-202407-113",
@@ -3560,9 +3751,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "## 旧客 ## mygo拿什么赢 今天11:21 回复 得闲饮茶 学历 今天11:22",
+      "matchedKeywords": [
+        "mygo"
+      ]
+    }
   },
   {
     "id": "DT-202407-116",
@@ -3591,9 +3791,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "日本人惊闻mygo和刺团将要对邦 纷纷表示 mygo是什么？ 尨 @make_doggy·1分钟 てかMyGoってなに？ 1 23",
+      "matchedKeywords": [
+        "mygo"
+      ]
+    }
   },
   {
     "id": "DT-202407-117",
@@ -3653,9 +3862,20 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "笔记 告诉大家一个好消息，mygo团的贝斯已经获得了春日影作曲的授权了 若叶睦___：忘了说一句，当时我也在现场 ちそ",
+      "matchedKeywords": [
+        "mygo",
+        "春日影",
+        "若叶睦"
+      ]
+    }
   },
   {
     "id": "DT-202407-119",
@@ -3715,9 +3935,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "## 医生最大的职责不是治好所有的病 不用为我担心饿，派蒙，医生最大的责任不是治好所有的病，而是治好自己能治好的病。 凯尔希 首先讲好，哪怕一种恶疾在现下被人作绝症，在一个医生眼里那也绝非等同死亡。 凯尔希 “特效药还未面世，患者的生命依然受到严重的威胁”，仅此而已。 凯尔希 医生绝不会承认——哪怕所有人都如此确信，医生也不会承认一件事。 凯尔希 “这病无药可医。” 凯尔希 这是借口。这也绝不是医",
+      "matchedKeywords": [
+        "派蒙"
+      ]
+    }
   },
   {
     "id": "DT-202407-121",
@@ -4118,9 +4347,18 @@
     "condition": "馆藏级原画，纤毫毕现",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "祝你幸福 你听说了吗，隔壁班有人跳桥自杀了唉··· 好像是叫高松灯，明明像小动物一样可爱，为什么会想不开呢…… 东京都新闻 羽丘中学高一年级女生姨桥后楼 列车塌压身亡，现场留下一本沾 漏血的歌词本。原罪者安息。 阅读89万 精选内容 主裙夹伞锈没了 赶紧拿拉黑你！ 再也听不到mno0的歌了吗，尧好",
+      "matchedKeywords": [
+        "高松灯"
+      ]
+    }
   },
   {
     "id": "DT-202407-134",
@@ -4614,9 +4852,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "Minecraft（我的世界）",
+      "ocrExcerpt": "## 迷你世界 作者 为了感谢大家的陪伴与支持！我们勇敢的走出这一步！交朋友！我们是认真的！@我的世界Minecraft我们一起交朋友呀！置顶 3天前·广东 回复 7. 6万 元梦之星 1 元梦之星超话 24-7-413:43《元梦之星》官方微博 @蛋仔派对2024年了，很多玩家希望我们能成为朋友，为了感谢大家的陪伴与支持！我们勇敢走出这一步！交朋友！我们是认真的！",
+      "matchedKeywords": [
+        "minecraft",
+        "我的世界"
+      ]
+    }
   },
   {
     "id": "DT-202407-150",
@@ -4924,9 +5172,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "挑战 王牌对王牌 > 在尘埃的沙漠 昨天 23:22 IP地址：浙江 ## 但没人预料到绝区零a这么屎啊 相关回复共4条 三接时间 无名の戏梓1 NO.5 8小时前 印闽地：广西 3034 在尘暖的沙漠 5小时前 IP 现场：浙江 回复 ®无名の戏梓1:原神 2848 查看对话 @周潼 4170 王牌对王牌2#网友热评#你永远可以 相信网友的回复 #自古评论区... 展开 首页 朋友",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202407-160",
@@ -5234,9 +5491,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "Minecraft（我的世界）",
+      "ocrExcerpt": "04:40 父亲 16:06 选择死亡不掉落 你撤回了一条消息 重新编辑 然后要打架，妻冒险之前睡一觉 重生点设置 你说啥呢 我现在生存模式已经可以自己去地狱了 就是不要造房子了 我的意思是 因为通关是要求击败末影龙 你得先去地狱，找到地狱城堡 大哥你和谁说话呢 我发给孟帅的",
+      "matchedKeywords": [
+        "末影龙"
+      ]
+    }
   },
   {
     "id": "DT-202407-170",
@@ -5637,9 +5903,19 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "接连口误拜登误称副总统哈里斯为特朗普 02小时前 关键会议出现超级巨大口误！拜登竟错把泽连斯基说成普京 1月20日 16:05",
+      "matchedKeywords": [
+        "泽连斯基",
+        "普京"
+      ]
+    }
   },
   {
     "id": "DT-202407-183",
@@ -6133,9 +6409,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "# 致敬传奇莉可莉丝锦木千束 IP医检.辽宁 评论11 变和转发101 热门评论 神之天籁琴 6分钟制 IP现场：浙江 三级密度 有一头鼠丽金发√ 总是身处人群中心√ 喜欢大喊大叫√ 具有强大蛊感能力√ 能摆头躲子弹√ 18 18",
+      "matchedKeywords": [
+        "可莉"
+      ]
+    }
   },
   {
     "id": "DT-202407-199",
@@ -7187,9 +7472,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "# 之贵书 我死亡后所有财产捐给国家 在我的葬礼上我希望我的家人穿上原神cos来送葬，馆材由哈汐存定制，寿衣为钟离的神装cos，在火葬场烙完的骨衣制作成烟花，在外婆家的楼顶上由我的妹妹点燃，女权必须穿骨骼cos。",
+      "matchedKeywords": [
+        "原神",
+        "钟离"
+      ]
+    }
   },
   {
     "id": "DT-202407-233",
@@ -7404,9 +7699,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "爱素的LOFTER主标签投稿数已破4000，目前暂列LOFTER日本动画百合CP投稿数第6位（如果合并圆焰和焰圆则为第五）。 MYGO的增长从未止步，追番的时候真的不敢想能到这 水平。 ansy 参与话题 以下是前六名： 位次 CP主标签 投稿数 浏览量/W 1 圆焰 6972 121.7 2 迷宫组 5932 338 3 黑琴 5784 229.6 4 焰圆 5480 80.3 5 绘希 426",
+      "matchedKeywords": [
+        "mygo"
+      ]
+    }
   },
   {
     "id": "DT-202407-240",
@@ -7621,9 +7925,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MIYAZAKI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "宫崎英高笑话",
+      "ocrExcerpt": "热门评论 可以登录，禁用 “SSDP” & “Discovery” 这个服务功能，可以右键点此“电源”，管理”2 在左击地图选“服务”，找到“SSDP Discovery”，双击“3 出禁用”菜单，换系统状态，“启动型游戏”出禁用“4”。再游戏游戏，就现游戏游戏种卡都没了。录屏只狼，艾尔法环效环效。 hhhh笑不活了：有什么副作用吗？ 五月晴：真 有用。现在完全不卡了 233 共10条回复 前有爱",
+      "matchedKeywords": [
+        "只狼"
+      ]
+    }
   },
   {
     "id": "DT-202407-247",
@@ -7962,9 +8275,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "ff14的封号名单，欲言又止 铁拐李 龙巢神殿 汉钟离 龙巢神殿 张果老 龙巢神殿 吕洞宾 龙巢神殿 何仙姑 龙巢神殿 蓝采和 龙巢神殿 韩湘子 龙巢神殿 曹国舅 龙巢神殿",
+      "matchedKeywords": [
+        "钟离"
+      ]
+    }
   },
   {
     "id": "DT-202407-258",
@@ -8024,9 +8346,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "# 这下米卫兵打月球人了 第30楼 54分钟前 福建",
+      "matchedKeywords": [
+        "米卫兵"
+      ]
+    }
   },
   {
     "id": "DT-202407-260",
@@ -8148,9 +8479,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "我玩的是游戏，看的是数据，画的是爱好，代入的是故事 你玩的是社区，看的是寄托，写的是感情，代入的是自己 你说哥们绿帽癣，哥们打着游戏就过去了，哥们开着玩笑说你是不是被绿了 完了，你开始急了，一边说不是还一边怪哥们捅出来，然后自己还跑到各处生怕别人不知道你怎么样了这种人纯纯的二游玩多了成二痴 打个moba说为什么新出的朵诺有cp，卡莎进虚空万一里面有触手怎么办 看个西游记电视剧会说唐僧他妈被掳了喊爆",
+      "matchedKeywords": [
+        "大白"
+      ]
+    }
   },
   {
     "id": "DT-202407-264",
@@ -9171,9 +9511,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS",
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "@散兵 妮露润不润 ## 散兵 （突然用力将你拉进怀里，低头吻住了你的唇瓣）够了！ 散兵 不要再问这种无聊的问题了！ LV67 我爱说实话 彗星（直升机陪练） 你妈个逼",
+      "matchedKeywords": [
+        "直升机"
+      ]
+    }
   },
   {
     "id": "DT-202407-297",
@@ -9667,9 +10017,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "## @长崎爽世 我可以唱春日影吗 ## 长崎爽世 @别碰我的图片 当然可以，春日影是一首非常美丽的歌曲，希望你能唱得开心。",
+      "matchedKeywords": [
+        "春日影"
+      ]
+    }
   },
   {
     "id": "DT-202407-313",
@@ -9915,9 +10274,18 @@
     "condition": "馆藏级原画，纤毫毕现",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "## 琪富诺天斯基 ## 3天舱 本人在BB空间进行社会实验以验证导致对照组热度远超实验组，掌握知 是否花皱压热废，结果因为对照组使用了米哈游而触发了米哈特有的对米引航",
+      "matchedKeywords": [
+        "米哈游"
+      ]
+    }
   },
   {
     "id": "DT-202407-321",
@@ -10225,9 +10593,19 @@
     "condition": "馆藏级原画，纤毫毕现",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "难他天???//@-青鸟衔枝-:我真的有点服了老中人的幽默感了//@吾欲_:洪秀全在家族群里转发的//@七艺恩琴:奥委会以为删了视频就没事了，结果上帝翻墙看了央视没剪的原版 @里神楽：#巴黎停电# 奥运会开幕式后巴黎经历了全城大停电基督徒们宣称这是上帝的惩罚 1121",
+      "matchedKeywords": [
+        "奥运会",
+        "奥运"
+      ]
+    }
   },
   {
     "id": "DT-202407-331",
@@ -10535,9 +10913,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "一个玩了将近4年氪金30多万的老玩家送给原神4.8剧情编剧的亲切问候 20.6斤 3423 2024年7月23日 21:52 1000人正 BV1kz4217wn 未经作者授权禁止转载 原神4.8 原神4.8剧情 原神4,8编剧 妮窗 原神 散兵 up主放心，一会儿你充的钱就来评论区找你了 8 没细住",
+      "matchedKeywords": [
+        "原神",
+        "散兵"
+      ]
+    }
   },
   {
     "id": "DT-202407-341",
@@ -10845,9 +11233,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "## 评论1.7万 赞和转发9.6万 （复制的，把我笑飞了，转一下大伙乐乐。而且说真的，爷什么时候能好打架，总是躺板板。） 黄毛过完新手教程（蒙德），在璃月打赢了末席的公子，紧接着就又要单刷第八鹰的女士，打赢女士后又要打七执政之一的雷神。 先是末席执行官再是离席执行官，之后又是七执政，对手的不断变摇让黄毛意识到：原神匹配对手是有elo机制的。 所以过完相妻剧情后黄毛痛定思痛，决定采用鸡爪流玩法。 ",
+      "matchedKeywords": [
+        "原神",
+        "派蒙"
+      ]
+    }
   },
   {
     "id": "DT-202407-351",

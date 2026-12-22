@@ -491,9 +491,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "关注 # 觉得铁道垃圾的人，我想问你们平时都玩啥游戏 让你们这么飘 😁 😁 汤姆安德杰瑞@ Lv.7 50 玩原神啊，怎么了 第3楼 5小时前 IP网地山东 折棒子一：王牌对王牌 永不沾醋的泡面：玩原神玩的 神影依拿非利： きた いくよ：楼主沉默了 查看全部11条回复",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202308-017",
@@ -1886,9 +1895,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "## 望闻问切 望：看是不是原神头像 闻：从话里有没有嗅出dinner味 问：你玩原神吗？ 切：切换到主页看是否有原神成分 第12楼 1小时前 甘肃 巴啦.：新时代赛博中医 ForzaRS：神医！有能！ 活在人间：赛博华佗，强啊 合法的身份：神医！ 查看全部6条回复",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202308-062",
@@ -2289,9 +2307,20 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "[游戏科学]恭喜你被选中参与黑神话悟空线下试玩会活动，请于8月15日之前在heishenhuavme50.com网站中提交你的确认信息，并于8月20日上午五点前到达缅甸北部佤族特区思瓦酒店一楼展厅，希望您能妥善安排好行程",
+      "matchedKeywords": [
+        "黑神话",
+        "游戏科学",
+        "黑神话悟空"
+      ]
+    }
   },
   {
     "id": "DT-202308-075",
@@ -2754,9 +2783,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BOCCHI-UMA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "赛马娘与音乐番二创",
+      "ocrExcerpt": "波波为了帮波奇消除社恐，决定先消除社会",
+      "matchedKeywords": [
+        "波奇"
+      ]
+    }
   },
   {
     "id": "DT-202308-090",
@@ -3374,9 +3412,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "Hung Syuan · 11 小時 · ☒ !!! 醫國區原神：林屆PV反彈餢奏大!!! 鰏圖玩家艇似以四溪五盟的男住角色太多（以提納里閣開始，囊諾、數兵、艾爾海森、白朩導），畏堅九倔月没有新女角色，以及犊丹新角色依層男性，引起鰏圖男住秩序反蹿。 富林在在韓國公司發行，該液有將到號的反響。在PV鋼器裏來下很多器皿出射鏡像色的饮用水而爆發了，不如罐接級裝成為晶肉中鈾鋼環境一點的“一樣”方式。因為有",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202308-110",
@@ -4211,9 +4258,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "# 10.1.1.1.1.1 Hello. There is a new add. 10000000000 # 2023年高考语文真题解析 2023年高考语文真题解析",
+      "matchedKeywords": [
+        "高考"
+      ]
+    }
   },
   {
     "id": "DT-202308-137",
@@ -5017,9 +5073,21 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "# GENSHIN 2 6379 682 7. 6万 充电 十关注 ## 提瓦特人民公社 大盘房 饱踊娱乐，为架空世界，请勿当真。 详情 人为TA充电 主页 动态 投稿 收藏 播放全部 最新发布 [原神]社长开启了枫丹奇遇，快来看吧！ 请小姐姐 1953 0 [剪辑]唱响提瓦特大陆的《国际歌》！ 20小时前 1514 65 [讲解]温迪传说任务，你真的看懂了吗？ 8-17 U53 4 [萌辑] \"",
+      "matchedKeywords": [
+        "原神",
+        "温迪",
+        "提瓦特",
+        "genshin"
+      ]
+    }
   },
   {
     "id": "DT-202308-163",
@@ -5296,9 +5364,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "中国移动 3:36 Post 看蘸瓶比作蘸篆例，感觉与其藏啡打八十万钱金过去结果还是音信全无不如把八十万打瓦给瓦格纳 Translate 刻字 12:28 PM Aug 17, 2023 4,942 Views 2 Reposts 1 Quote 90 Likes 1 Bookmark Post your reply! Reply 80万给瓦格纳能不能请他们攻打缅北？ 可以建个大棋，联入人员家属集",
+      "matchedKeywords": [
+        "瓦格纳"
+      ]
+    }
   },
   {
     "id": "DT-202308-172",
@@ -5327,9 +5404,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "你说的对，而且美国Boeing-767重型巡飞弹是人类历史上最大的常规导弹，载有近百吨燃料装药，在和中东有关的一次特别军事行动中，一次出击摧毁两个巨型堡垒，毙敌2900多，击伤6200多。 第9题 23分钟前 1条回复 牙买袋衣裤 P 直播 直播 哪个堡垒藏这么多人？ 13分钟前 茅田株枫 请勿触摸 回复 牙买袋衣裤：双子塔",
+      "matchedKeywords": [
+        "特别军事行动"
+      ]
+    }
   },
   {
     "id": "DT-202308-173",
@@ -5513,9 +5599,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "主题详情 # 一张图总结今日黑神话悟空试玩 我，41 级别：学徒 威望：1 发帖：80 楼主 原来这血池里的血，全是用菜逼猴子的血灌满的虎哥真的吃不下了",
+      "matchedKeywords": [
+        "黑神话",
+        "黑神话悟空"
+      ]
+    }
   },
   {
     "id": "DT-202308-179",
@@ -5575,9 +5671,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "主题详情 # 一张图总结今日黑神话悟空试玩 我，41 级别：学徒 威望：1 发帖：80 楼主 原来这血池里的血，全是用菜逼猴子的血灌满的虎哥真的吃不下了",
+      "matchedKeywords": [
+        "黑神话",
+        "黑神话悟空"
+      ]
+    }
   },
   {
     "id": "DT-202308-181",
@@ -5668,9 +5774,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN",
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "国产游戏的画面表现媲美国外顶级3A大作。其根源在于美国团队研发的引擎虚幻 $5^{\\circ}$ 。多少有些讽刺。 为了假装自己很国产，特意套了层孙悟空的皮。和当年汉芯拿外国芯片印自己的logo区别很大么？ 编辑于8小时前·天津·禁止转载·访问原页面 赞同 ## 评论19 默认 最新 你说的对，但号称国产游戏的原神运行于 美国的好玩的unity3D引擎，美国编写的 windows，android或",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202308-184",
@@ -6071,9 +6187,20 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "NBA 2K14官方宣布《NBA 2K24》的封面量是已放运动员「科比·布莱恩特」，游戏将会推出Kobe Bryant Edition（科比·布莱恩特版本）和Black Mamba Edition（黑曼巴版本）。",
+      "matchedKeywords": [
+        "科比",
+        "曼巴",
+        "nba"
+      ]
+    }
   },
   {
     "id": "DT-202308-197",
@@ -6474,9 +6601,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "俄罗斯联邦英雄，顿涅茨克人民共和国英雄，卢甘斯克人民共和国英雄，阿特木斯克的解放者，瓦格纳雇佣兵头领，真正的爱国者，叶夫根尼·维克多罗维奇·普里戈津于2023年8月24日死于政敌的卑劣暗杀。 这下成为传奇咯。 Pracaarna Governo Banwacha Tabela Pocos",
+      "matchedKeywords": [
+        "俄罗斯",
+        "瓦格纳"
+      ]
+    }
   },
   {
     "id": "DT-202308-210",
@@ -6660,9 +6797,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "在得知普里戈津的专机起飞后，普京沉默了一会儿，说道：莫斯科的天要下雨，彼得堡的娘要嫁人",
+      "matchedKeywords": [
+        "普京"
+      ]
+    }
   },
   {
     "id": "DT-202308-216",
@@ -6722,9 +6868,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "科比·布莱恩特纪念日 8.24致敬永不落幕的传奇 ## 紫金24号永远的黑曼巴！ 8月24日被美国加州官方定为科比·布莱恩特纪念日，并声称：科比是一个篮球天才，一直激励着很多年轻人追求梦想，永不言弃。详情> 科比百科 热新品牌发布 精彩瞬间 职业生涯回顾",
+      "matchedKeywords": [
+        "科比",
+        "曼巴"
+      ]
+    }
   },
   {
     "id": "DT-202308-218",
@@ -7156,9 +7312,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "10:57 飞卢这书笑死我了 # 同文江溯 洁火少蒸 体温 9 to 6 2023-8-24 10:52 ## 上架第一天，老丈人没了 2023-6-24 10:53 ：2楼 ## 图呢？ 10:51 书籍详情 ## 我，普利戈琻女婿，军援瓦格纳！ 轻风浮云 13万字 | 37万阅读 068. 三国图杀姜云安，他死定了 2023-08-24 02时更新 1088 打赏 2万 鲜花 15 月康 催更",
+      "matchedKeywords": [
+        "瓦格纳"
+      ]
+    }
   },
   {
     "id": "DT-202308-232",
@@ -7187,9 +7352,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "全部回复 只看线上 热门 正序 侧序 ```markdown ``` 牛弹琴> 15日，轮到日本驻华大便垂秀夫。中国外交部长助理吴江浩出面，就日本拟排旅核废水提出严正交涉。 吴江浩也不客气，很严厉的一句话： 原来你也玩原神！ 立即下载 第39题 十分时量. 广东 布丁氟甲苯：什么味道谁送 & 孙载之：好好好，么么就是吧 一轮叭叭之下飞，破巢了 矮上爱谈，漫 发脑干高度瓦解第一步",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202308-233",
@@ -7466,9 +7640,18 @@
     "condition": "馆藏级原画，纤毫毕现",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "评论详情 masterOfGenshin 455 昨天 12:14: IP基地：山东 ## 小时候看这集被秦勒展开了 2096 相关回复共89条 三. 按时间 李摸鱼连环画 昨天 13:35 IP翼地 山东 ## 没被拉格朗日就不错了。 1437 MYoung 云天 昨天 13:53 IP 地址：福建江 ## 回复 @李摸鱼连环画：神tm拉格朗日 直看对话 SchwarzAstropoli WS ",
+      "matchedKeywords": [
+        "genshin"
+      ]
+    }
   },
   {
     "id": "DT-202308-242",
@@ -7559,9 +7742,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "11:33 stellaris吧 全部回复 只看楼主 格门 正序 例序 聊七七达 [x7] 暗物质茅台 发帖千百度、文明第一步",
+      "matchedKeywords": [
+        "七七"
+      ]
+    }
   },
   {
     "id": "DT-202308-245",
@@ -8241,9 +8433,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "## 如何评价NGA关于米哈游的卡池顺序是为了抽京城的龙脉，破坏中国国运的说法？ 知乎·108个回答·135关注>",
+      "matchedKeywords": [
+        "米哈游"
+      ]
+    }
   },
   {
     "id": "DT-202308-267",
@@ -8334,9 +8535,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "## 原神 闪耀！优俊少女 闪耀！优俊少女 闪耀！优俊少女 闪耀！优俊少女 闪耀！优俊少女 賽馬娘Pretty ... ウマ娘 우마무스메",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202308-270",

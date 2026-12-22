@@ -429,9 +429,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "人类 @whatasillyworld·1小时军队训练的时候一架直升机掉到山区了。司令找到当地土著老太太问“有没看到一只铁鸟掉下来”。老太太说“铁鸟没看见，但昨天有一架阿帕奇AH MK1改RTM322涡轮发动机掉到山那边了”",
+      "matchedKeywords": [
+        "直升机"
+      ]
+    }
   },
   {
     "id": "DT-202303-015",
@@ -460,9 +469,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "## 央视新闻V ## 3分钟前 来自 微博 weibo.com 【啃指啃总喂总不拿学生】 经本台记核核实，陈当午上日上午因手术失败不去世，死前被医生捕了五刀，握可握，医生是米哈游总奶的私人医生。",
+      "matchedKeywords": [
+        "米哈游"
+      ]
+    }
   },
   {
     "id": "DT-202303-016",
@@ -1235,9 +1253,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "我这把宝剑只砍怪物 那你10秒前刚砍的这个人怎么解释？ 他是世界上最可怕的怪物 10 SECONDS AGO: 我玩原神",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202303-041",
@@ -1576,9 +1603,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "程序员：每次听说ChatGPT要取代我的工作的时候我就想起这张图。（原图： reddit)",
+      "matchedKeywords": [
+        "chatgpt"
+      ]
+    }
   },
   {
     "id": "DT-202303-052",
@@ -2072,9 +2108,21 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN",
+      "EV-IP-MC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "阿库娅 不知火舞 乔纳森乔斯达 龙玉涛 蔡徐坤 曲林静树 洛天依 友利奈绪 史蒂夫 (Minecraft) DIO 温迪 石鬼面制造人 伊蕾娜 雾雨魔理沙 巴麻美 蓝蓝路 八重神子 令古河渚怨恨的存在 嘉然 雷电将军 贾玲 班尼特福迪 (Bannet Foody) 古手梨花 东风谷旱苗 纯狐",
+      "matchedKeywords": [
+        "雷电将军",
+        "温迪",
+        "八重神子"
+      ]
+    }
   },
   {
     "id": "DT-202303-068",
@@ -2382,9 +2430,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "没见过画师恨笔刷的//：没见过画师恨笔刷的//：没见过画师恨笔刷的//：没见过画师恨笔刷的//：没见过画师恨笔刷的 筱箬簦簽簽篁篓筚（呃呃：你在说什么啊??？ 画师厌恶ai绘画这样一想许多音乐制作者也是厌恶虚拟歌姬的吧 22分钟前",
+      "matchedKeywords": [
+        "ai绘画"
+      ]
+    }
   },
   {
     "id": "DT-202303-078",
@@ -3653,9 +3710,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI",
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "20:10 文心一言 文心一言 给我画一个车水马龙的街道 给我画一个车水马龙的街道 好的，根据你的需求，我为你创作了一幅画作。我的作画技能还在不断进化中，暂时还不支持对画作的修改和解释。",
+      "matchedKeywords": [
+        "文心一言"
+      ]
+    }
   },
   {
     "id": "DT-202303-119",
@@ -4087,9 +4154,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BOCCHI-UMA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "赛马娘与音乐番二创",
+      "ocrExcerpt": "1178378271 大和赤骧 戴瓦磊丽 玉藻十字 玉木克萝丝 好歌剧 欧佩拉 东海泰欧 东海缇欧 优秀素质 优屛 ## 1178378271 草上飞 黄金城 黄金船 无声铃鹿 1178378271 ## 这国服翻译直接芜湖 1094876535 ## 这是翻译？ 1094876535 一个也认不出来",
+      "matchedKeywords": [
+        "黄金船",
+        "无声铃鹿"
+      ]
+    }
   },
   {
     "id": "DT-202303-133",
@@ -4273,9 +4350,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BOCCHI-UMA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "赛马娘与音乐番二创",
+      "ocrExcerpt": "【小兵】梧桐-Demon 想玩赛马娘",
+      "matchedKeywords": [
+        "赛马娘"
+      ]
+    }
   },
   {
     "id": "DT-202303-139",
@@ -5172,9 +5258,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "热门评论 三核热度 悠の窩の天空 3-8 IP地: 江西 SO. 我做的甘甘相神雨！我来依农人接人管琴架琴架老人们。老人们请从我们桌上摆的桌上摆我无上的神吧，让我在数学题的时候再反面明知道点心思和数学学不下去啊啊啊啊啊！我要考后好工作，给我们开命题，天天保证去那里和我们玩，给你们最开 我去高考高中个月有看书（这次是复读），在家里一醒爸爸父母的时候，也不知道自己这么久没有碰过笔，还能考一本。 11 ",
+      "matchedKeywords": [
+        "高考"
+      ]
+    }
   },
   {
     "id": "DT-202303-168",
@@ -5606,9 +5701,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-STARRAIL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "崩坏：星穹铁道",
+      "ocrExcerpt": "#小心二次元# ## #小心二次元# 今日阅读3122.2万 今日讨论1330 详情> 主持人：二次元头号迷妹 热搜榜前45位 综合 实时 热门 图片 上网哪里有不发病的 3-26 来自 iPhone 13 关注 ## 小心二次元 なぜかいけれどもなぜなぜなぜなぜなぜ 不法分子对军用男们强食粮食大麻心酸心酸和欺欺的二次元角色骗话迷了。利用军用男们二次元色情的诱惑对军用男们诱惑，他们们欺骗的，军用男",
+      "matchedKeywords": [
+        "翡翠"
+      ]
+    }
   },
   {
     "id": "DT-202303-182",
@@ -5699,9 +5803,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "星球 死亡总人数 是否有原神 7 NO 120,315,672,896 NO 2 YES 2 NO 7 NO B NO B NO 7 NO [ ] NO 这是巧合吗？",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202303-185",
@@ -5823,9 +5936,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "最近老是刷到四中，四中是北京最卷的学校之一啊，舞会每个学校都有吧，我们学校还有成人舞会和情侣舞会两场，虽然晚场是学生主持所以最后都变正装蹦迪了……总之四中学生是我们公认的卷怪，甚至高三晚自习到八九点，早上七点就上课。我们在不同大学的高中同学都一致发现从四中来的就天天嗯卷，感觉都不会享受生活的样子（没有贬低四中学生的意思，家母就是从四中保送北师大的） 收起 3 limuuning：卧榻码，你没开口之",
+      "matchedKeywords": [
+        "高三"
+      ]
+    }
   },
   {
     "id": "DT-202303-189",
@@ -6319,9 +6441,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MIYAZAKI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "宫崎英高笑话",
+      "ocrExcerpt": "有一位生东郭先生，读死书、死读书，脑袋就是书的事情。一天，东郭先生骑着一头毛驴，带着一口袋书，到一个叫“中山国”的地方去谋求官职。突然，一只带伤的狼窜到的前面，哀求说：“先生，我现在正被一位猎人追捉，用箭射中了我，差点要了我的命，求求我把我藏在的口袋里，将来我会好好的答复您的。东郭先生当然知道狼是害人的，但他看到这只受伤的狼可怜，考虑了一下说：“我这样做会得罪猎人。不过，既然你求我，我就一定办法救",
+      "matchedKeywords": [
+        "只狼"
+      ]
+    }
   },
   {
     "id": "DT-202303-205",

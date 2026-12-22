@@ -336,9 +336,20 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "## 美院 双一流 985211 高考必胜 千万高三考生火热在线PK 风里雨里，李扬艺考支持你！ 考的全会蒙的全对人品爆发梦想成真 金榜题名 天王盖地虎全考985宝塔镇河妖全上211 猜题必中 不偏科 大内存题库 思路流畅不卡题 考神附体包你超常发挥 好运锦鲤 放松心态 沉着应对 相信自己 制霸考场 鲤鱼跳龙门 门门考高分 高考顺利！金榜题名 李勃戈虎 中国石油大学（北京） 2020状元走起 ms",
+      "matchedKeywords": [
+        "高考",
+        "准考证",
+        "高三"
+      ]
+    }
   },
   {
     "id": "DT-202106-012",
@@ -429,9 +440,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "## 【2021年上海高考语文作文题】 ## 三 写作 70分 25. 有人说，经过时间的沉淀，事物的价值才能被人们认识；也有人认为不尽如此，你怎么看？请写一篇文章，谈谈你的思考。 要求：（1）自拟题目；（2）不少于800字。 我刚出生时，爸爸买了五套房，那时很多人都笑他傻，经过了十八年时间，没有人再笑话他了，我想这就是时间的沉淀吧。",
+      "matchedKeywords": [
+        "高考"
+      ]
+    }
   },
   {
     "id": "DT-202106-015",
@@ -956,9 +976,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "“这样不好吧……和您结婚什么的……”我把水手服的领口向下扯，给对方看我平坦的胸口，又把项圈拆掉露出腺结，我真的不是年龄小发育晚，我其实是个男人……” 他还是不大相信，笑容温有礼，像看甜闹的小孩子。我一咬牙，把格子裙掀开往他眼前滚，辣到他的眼睛我也不了瞪了：“你看啊！你有的我也有！说不定还比你大呢！我怎么嫁给你！” 他笃定地抿了一口咖啡：“我需要一个不能生育的妻子。”他抬眼看看我，用甜品勺顺着我的腹",
+      "matchedKeywords": [
+        "深渊"
+      ]
+    }
   },
   {
     "id": "DT-202106-032",
@@ -1390,9 +1419,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "//@·好耶·...//@原装虎裤里:? //@狠胃://@都市怪诞录:草//@Emma古小月:好冷//@谢车夫:? 草//@这是一个很高冷的ID:? 草//@雪霏Sophia:? //@甜家一颗大白菜:...对不起//@野比大雄:哈哈哈哈//@只想躺平玩手机:艹好搞笑//@欢乐冲浪指南:哈哈哈哈哈艹//@小松糖奈:对仗工整//@快乐小毛2016:反得很严 @全是老梗:小猪从噩梦中惊醒，哭着对妈妈",
+      "matchedKeywords": [
+        "大白"
+      ]
+    }
   },
   {
     "id": "DT-202106-046",

@@ -274,9 +274,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "现在开始，我们就是命运共同体 命运啊～ 就这样，丰川祥子给自己的人生引来了个女鬼",
+      "matchedKeywords": [
+        "丰川祥子"
+      ]
+    }
   },
   {
     "id": "DT-202411-010",
@@ -553,9 +562,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "Monster Hunter Wilds Beta test 碧蓝档案第一人工智能普拉娜 Monster Hunter Wilds Beta test 霍长琦 Monster Hunter Wilds Beta test 伊地如夏 Monster Hunter Wilds Beta test 原野夜（工口人） Monster Hunter Wilds Beta test Dreamless Mon",
+      "matchedKeywords": [
+        "人工智能"
+      ]
+    }
   },
   {
     "id": "DT-202411-019",
@@ -1545,9 +1563,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "草//@宮野志保大护法:草 See Translation 发布于广东 @才8點：川普当总统了，守望先锋国服开服了，今年还有索尼的pro增强游戏机，明年任天堂新游戏机。我回到4年前了，这一次我一定要阻止科比上飞机 Reposts 4 Comments 2 Likes 13",
+      "matchedKeywords": [
+        "科比"
+      ]
+    }
   },
   {
     "id": "DT-202411-051",
@@ -1793,9 +1820,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-LOL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "英雄联盟与电竞",
+      "ocrExcerpt": "兄弟，我要怎麼分辨我買的喬丹是真的還是假的啊 11:33 PM 看logo啊 11:34 PM 等等，我傳給你 11:34 PM 课IG/三小帮友 正版 山寨版",
+      "matchedKeywords": [
+        "ig"
+      ]
+    }
   },
   {
     "id": "DT-202411-059",
@@ -1979,9 +2015,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "好想成为人类啊 #bang dream 花雨棠",
+      "matchedKeywords": [
+        "bang dream"
+      ]
+    }
   },
   {
     "id": "DT-202411-065",
@@ -2227,9 +2272,22 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "关注 ## 立希和爱音互踢屁股 🎃 🎃 ```bash #bangdream #mygo #千早爱音 #椎名立希 #anon #taki ``` 今天16:59山东 说点什么... 532",
+      "matchedKeywords": [
+        "mygo",
+        "千早爱音",
+        "椎名立希",
+        "anon",
+        "taki"
+      ]
+    }
   },
   {
     "id": "DT-202411-073",
@@ -2506,9 +2564,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "就这样，长崎素世的人生完全被毁了",
+      "matchedKeywords": [
+        "长崎素世"
+      ]
+    }
   },
   {
     "id": "DT-202411-082",
@@ -2692,9 +2759,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-STARRAIL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "崩坏：星穹铁道",
+      "ocrExcerpt": "# 赤坂明 新作将于2025年春连载开始 钙片片 刚刚·21回复 三月七的冒烟白丝 刚刚·5回复",
+      "matchedKeywords": [
+        "三月七"
+      ]
+    }
   },
   {
     "id": "DT-202411-088",
@@ -2723,9 +2799,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-LOL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "英雄联盟与电竞",
+      "ocrExcerpt": "## Post ## StarKnight @StarKnight 后端",
+      "matchedKeywords": [
+        "knight"
+      ]
+    }
   },
   {
     "id": "DT-202411-089",
@@ -2909,9 +2994,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "## 对话发现 ## 下次问你你回答双刀 好的，下次如果聊到物猫人，我一定从双刀开始说起，毕竟它速度快、击速爽，很多猫人都喜欢。你对双刀有什么特别的技巧或者心得吗？分享一下吧！ 以上由AI大模型生成，可能包含不准确的信息 ## 怪物猎人世界里让你选择一把武器你会选择什么 如果在《怪物猎人世界》中让我选择一把武器，我会选择太刀。以下是原因： 攻击灵活，太刀的击动较尖锐为灵活，在战斗中可以进行流畅的追",
+      "matchedKeywords": [
+        "大模型"
+      ]
+    }
   },
   {
     "id": "DT-202411-095",
@@ -3839,9 +3933,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "人之初 性本善 性相近 習相遠 壹雫空 迷星叫 名無声 音一会 影色舞 無路矢 詩超絆 春日影 歩拾道 明弦音 孤壊牢 霧周途 端程山 処救生 輪符雨 夜隠染 過惰幻 回層浮 砂寸奏 焚音打",
+      "matchedKeywords": [
+        "春日影"
+      ]
+    }
   },
   {
     "id": "DT-202411-125",
@@ -4118,9 +4221,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "在王者荣耀 你甚至可以看到柯南带着涂山红红和梅西去入侵冥王哈迪斯守护的野区 水冰月和库里也参与了战斗还能看到东方月初和神奇女侠大战关羽以及李小龙蹭怪盗基德兵线",
+      "matchedKeywords": [
+        "梅西",
+        "库里"
+      ]
+    }
   },
   {
     "id": "DT-202411-134",
@@ -4304,9 +4417,19 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "## #原神# ## 【致旅行者的批评信】 ## 可恶的旅行者： 在各位的不支持下，《原神》未获得TGA2024任何奖项提名 我们将于12月9日至12月12日，扣除各位旅行者游戏内1600原石以示警告。 ## *扣除说明： 扣除的1600原石将在各服务时间12月9日的00:00，通过直接扣除的方式进行，如果旅行者原石不足会被扣成负数。",
+      "matchedKeywords": [
+        "原神",
+        "原石"
+      ]
+    }
   },
   {
     "id": "DT-202411-140",
@@ -4490,9 +4613,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "7-23 数组-胡？福！ 分数100 全屏浏览 切换布局 作者 Fzu_C 单位 福州大学 “阿花！结果出来了！福州大学！我考上了！”阿翔一接到录取通知书，就给这红邮件拍了张照，还没来得及用美图秀修一修，就迫不及待上登QQ照片照发给了女票。阿翔心想，女票的分数比自己高了十分，自己被录取了，女票也必然是被录取了。阿翔展望着和女票同校的大学生活，心里美滋滋。这时，Nokia响了，眼见是阿花的来电，阿翔",
+      "matchedKeywords": [
+        "高考"
+      ]
+    }
   },
   {
     "id": "DT-202411-146",
@@ -4552,9 +4684,18 @@
     "condition": "馆藏级原画，纤毫毕现",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "在距离我仅有三十二米的跑道上，苏-57平稳地滑行，掀起一阵动气。充满暴力学的矢量推力发动机发出强烈而尖锐的轰鸣，吸引了所有人的目光，也刺激我的耳膜。由于还在出镜，我不得不提高音量，最后竟觉得咆嘶咚嘶。 几分钟后，苏-57稳稳地停住，舱盖打开，飞行员从雷达罩里探出头来，我知道他的名字——谢尔盖·博丹，俄罗斯传奇王牌飞行员。 一般战斗飞机飞行员最高役年限是50岁，而这个俄飞机“小老头”已经62高龄”，",
+      "matchedKeywords": [
+        "俄罗斯"
+      ]
+    }
   },
   {
     "id": "DT-202411-148",
@@ -5358,9 +5499,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "作为帮我取回自由的奖励我可以实现三个你的愿望 第一个： 给所有人 电脑上 下载原神 删除原神会自动下载360全家桶 …行？ 第二个 顾望是： 每删除一个 360软件 电脑上多一个原神 你这是有什么毛病啊?!",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202411-174",
@@ -5420,9 +5570,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "## 结束开发原神计算器 + 关注 很遗憾，因为诸多原因，目前计划中止神外神理养护开发。可可能已经发现了很没有手段，现在软软也下架下载苹果、网页网站，官配和配额库也未久后关闭，是时候一次再见了。 ## 理由包括 1开发者团队们对于原神的兴趣的持续低迷和到目前大部分已经退坑 目前智能手机在实际应用后到后期机 之后规模规模庞大，现实中则几乎消失殆尽，蛋壳一星就是为激发电量是如果用的人太少要开发便携者新",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202411-176",
@@ -5606,9 +5765,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "春日影",
+      "matchedKeywords": [
+        "春日影"
+      ]
+    }
   },
   {
     "id": "DT-202411-182",
@@ -5668,9 +5836,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MIYAZAKI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "宫崎英高笑话",
+      "ocrExcerpt": "是纯狐獭 2024年10月12日 06:55 我现在心情很不好，谁跳脸我直接杀 24浏览 IP直播：广东 评论1 赞和转发2 S14 有笑活动火热进行中，规管积分兑好礼>> 热门评论 三 酸热度 玉兔赐福 1小时前 IP限赔；浙江 开心点，兔免带着媒姨姐姐的祝福来看你啦，愿你越来越好 😊 👍 ⚡ ⚡ 点我发评论",
+      "matchedKeywords": [
+        "赐福"
+      ]
+    }
   },
   {
     "id": "DT-202411-184",
@@ -6071,9 +6248,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "mygo吧 ## 哈哈，刚刚去看了8u们说的那个什么迷途之子 现在看到荷鲁斯把帝皇打至跪地，请问那个木柜子乐队什么时候登场呢我请问了 简介 评论95 点我发弹幕 Warhammer战锤 16.9万册份 546视盘 ## 厄兆方舟|第十七章 迷途之子 1. 5万 17.2023年2月24日 23:10 0人正在看 BV1e44117BE 不良事件慢报禁止接触 一个迷路的孩子？但这可就是谁，又意味殷什",
+      "matchedKeywords": [
+        "mygo"
+      ]
+    }
   },
   {
     "id": "DT-202411-197",
@@ -6102,9 +6288,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "# 我和ChatGPT正在庆祝我们顺利度过了这一个学期： 我的痛苦怎么办 小姐，您的痛苦线都心疼，望为您解决。",
+      "matchedKeywords": [
+        "chatgpt"
+      ]
+    }
   },
   {
     "id": "DT-202411-198",
@@ -6133,8 +6328,17 @@
     "condition": "馆藏级原画，纤毫毕现",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "ipad新しくしたから原神入れ直した！アカウントは引き継いでる！原神なう！ 由 Google 翻譯自日语 我買了一台新iPad，所以我重新安装了原神！帳號已被接管！原神現在！ 24年11月29日19:23·3萬查看次数",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   }
 ]

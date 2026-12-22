@@ -57,9 +57,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "# 直升机死亡传闻被证不实科比即将复出！ 手助：新业测 | 2024-04-01 00:34:08 图示：10.2.1.1.1.1.1 中新网北新灯4日|电当、当地时间1日，据美国新闻媒体BBC报道，洛杉矶，2024年4月1日，今天，全球篮球界的重要新闻一个喜讯而欢贺鼓舞。传奇球赛科比·布莱恩特的虚骇死亡传闻被洛杉矶警方和官方确认为不实，他健康地活着。仍然与世界分界筹力和才华。",
+      "matchedKeywords": [
+        "科比",
+        "直升机"
+      ]
+    }
   },
   {
     "id": "DT-202404-003",
@@ -1855,9 +1865,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "# #BanG Dream! It's MyGO!!!!# 试试",
+      "matchedKeywords": [
+        "mygo",
+        "bang dream"
+      ]
+    }
   },
   {
     "id": "DT-202404-061",
@@ -2103,9 +2123,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BOCCHI-UMA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "赛马娘与音乐番二创",
+      "ocrExcerpt": "跟你讲一个特牛逼的事 想及时收到对方的回复，快去打开消息推送设置吧。 我书包上面背着灵梦的谷 昨天我后面有三个男的看到我说这是东海帝王 还在那里 曼波曼波 发送",
+      "matchedKeywords": [
+        "东海帝王",
+        "曼波"
+      ]
+    }
   },
   {
     "id": "DT-202404-069",
@@ -2878,9 +2908,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-LOL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "英雄联盟与电竞",
+      "ocrExcerpt": "模拟压力面试 杯牛奶倒入大海怎么拿回来从产品需求角度思考|产品经理面试题 重点：留学生、应届生、转行 -> 产品经理马力，18年互联网经验，在北京邮电大学研修生产经理真 当前挑战者： 7年C端产品经理 小飞老师模拟测试套武 马力 知新CEO 18年产品经验 阿娇 圆试观察员 擅长产品经理 天题 马刀任知辞 连表时间词序(详论区说自己的岗位+年限+领域 马力在知群：学生说自己专业年级目标岗位 变成乌",
+      "matchedKeywords": [
+        "乌兹"
+      ]
+    }
   },
   {
     "id": "DT-202404-094",
@@ -3529,9 +3568,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "@v白铃，不畏迷途，催勤行今日，戎松打在上海海读会上表明了要提班会议。会议上提帆，当我们坚决坚持以松松打思为基桩的时代邦多利学发展，采取深入发展，落实松松书记关于加强内各成员之间交流工作的重要意见，紧密团结在以myo为中心的一代邦多利学导班子周端，高松打出队，从crychic到myo，我们吸取了很多宝贵的经验和教训，令后应不畏迷途，盛硕扬行，为实现多利大伟大大不懈奋斗。本次会议出行的邦多利学颇有感",
+      "matchedKeywords": [
+        "crychic"
+      ]
+    }
   },
   {
     "id": "DT-202404-115",
@@ -3653,9 +3701,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "未名游戏> 江湖与唐堂： 武侠游戏的景观构建与再现 李苇（中国社会科学院大学） “扮假作真”何以可能？ ——“后宸游戏”及其想象生成机制 张毅（福建师范大学） 卢卡斯影业游戏史 ——失败背后的媒介进化启示 Bjarke Liboriussen（宁凌藩丁汉大学） Cinematic Videogame Adaptation: An Ecoqueer Perspective 青天鸿（西华大学） 拥抱沉",
+      "matchedKeywords": [
+        "米哈游"
+      ]
+    }
   },
   {
     "id": "DT-202404-119",
@@ -3715,9 +3772,21 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO",
+      "EV-IP-BOCCHI-UMA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "24-4-2110:26 来自微博网页版发布于上海 JK摇滚程度一览： GBC：主角高中中退，离开家跟社会人同居↓ 夜水母：4人组3个染发，一个长期不登校 ↓ 孤独摇滚：都有在上学，但主角玩乐队就是为了火了之后高中中退 ↓ Ave Mujica：家道中落每天打工组建乐队出道仍要坚持上学 mygo：连猫都有上学！ 点赞是美意，赞赏是鼓励",
+      "matchedKeywords": [
+        "mygo",
+        "ave mujica",
+        "mujica"
+      ]
+    }
   },
   {
     "id": "DT-202404-121",
@@ -3839,9 +3908,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-STARRAIL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "崩坏：星穹铁道",
+      "ocrExcerpt": "当你觉得自己很笨很没用时，想想这十个人 崩坏星穹铁道648元充值 ¥718 券后价 已售10件",
+      "matchedKeywords": [
+        "星穹铁道"
+      ]
+    }
   },
   {
     "id": "DT-202404-125",
@@ -4149,9 +4227,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "## 我拉个婊子进来 “长崎素世”邀请“千早爱音”加入了群聊 姐妹！！ 想你！",
+      "matchedKeywords": [
+        "千早爱音",
+        "长崎素世"
+      ]
+    }
   },
   {
     "id": "DT-202404-135",
@@ -4180,9 +4268,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "## LET PEOPLE MYGO!!!! ZO4IEsc 4/22 11:40 No.62123539 你是抱着多大的觉悟说出这句话的 maJQyKZ 4/22 11:41 No.62123544 我是来解散这个国家的 usqSSA7 4/22 11:42 No.62123549 过去强硬的我已经死了 9eKC0XK 4/22 11:43 No.62123554 我从来没有觉得轰炸加沙开心过.",
+      "matchedKeywords": [
+        "mygo"
+      ]
+    }
   },
   {
     "id": "DT-202404-136",
@@ -4273,9 +4370,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "贵州科比酒业 GUI ZHOU KEBI WINE 科比酱酒大师思酿 科比酱酒 KEBI WINE 曼巴精神 SPIRIT OF MAMBA",
+      "matchedKeywords": [
+        "科比",
+        "曼巴"
+      ]
+    }
   },
   {
     "id": "DT-202404-139",
@@ -4676,9 +4783,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "黄瓜 SVIP气泡 摇黄瓜挂件 LW56 澪灯 大家好，我是若叶睦",
+      "matchedKeywords": [
+        "若叶睦"
+      ]
+    }
   },
   {
     "id": "DT-202404-152",
@@ -5761,9 +5877,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "草//@快递员吴彦祖《努力了两次》//@公子雨书:淦//@凌宇涞：《意愿不高》//@使徒子：《意愿不高》//@重工组长于彦舒：《野比草>比雄：@风吹铃铛响叮;太地狱了//@俄罗斯甜园猫:草 废话达人 十关注 啊啊啊啊啊啊啊啊没憋住笑出了声，我行善积德一辈子攒的功德全笑没了",
+      "matchedKeywords": [
+        "俄罗斯"
+      ]
+    }
   },
   {
     "id": "DT-202404-187",
@@ -5885,9 +6010,18 @@
     "condition": "馆藏级原画，纤毫毕现",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "今天真是糟糕透了...根本没有人记得我的生日... 但是你没有忘记我的生日吧？我的ANON酱玩偶？ 当然没有！ 你是我最好的朋友 SOYORIN 你骗我！！ 你这被虚荣心填满的矮子，而且我们是情侣不是朋友，等着被我干到丧失理智吧，死鬼！",
+      "matchedKeywords": [
+        "anon"
+      ]
+    }
   },
   {
     "id": "DT-202404-191",
@@ -5947,9 +6081,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "剧情往下看一点就知道 她爷爷是fgo的御主 她妈是pcr的骑士菌 她爹是apex糕手 她自己原 你呢？你在家工 ## QQ用户 Pcr和apex高手就生下来个玩原批的玩意儿 家门不幸",
+      "matchedKeywords": [
+        "原批"
+      ]
+    }
   },
   {
     "id": "DT-202404-193",
@@ -6567,9 +6710,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "## 今日话题 爸爸拿我和“谷爱凌”比，我该怎么办？ ## 東一 真的服了这帮老六 458人赞同了该回答 谷就让你破防了？ 当年太爷爷跟我说周瑜十三岁挂帅，霍去病 18岁冠军侯 $ ^{a} $ ，项王26岁踏平天下。 哥们只能抗压。",
+      "matchedKeywords": [
+        "谷爱凌"
+      ]
+    }
   },
   {
     "id": "DT-202404-213",
@@ -6598,9 +6750,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "## 家母cos蕾米莉亚参加学校成人礼 遗憾的是高三领导开了五次大会，结果日期选了个大雨天 不过当家母出现在大众视野中时已经引起足够大的轰动了",
+      "matchedKeywords": [
+        "高三"
+      ]
+    }
   },
   {
     "id": "DT-202404-214",
@@ -6784,9 +6945,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "钢铁派大星 LV00 显示 7小时前 印属城广来 关注 奇怪了，长崎素世这么缺爱，为什么不下药把大祥绑回家？ 反正没人在乎大样不是吗？捆上胶带，加上素世娲曾经离家，长崎素世把大祥玩到生活不能自理都绰绰有余了 What can I say mygo吧 美速 4.7W 贴子 30.4W 造吧",
+      "matchedKeywords": [
+        "mygo",
+        "长崎素世"
+      ]
+    }
   },
   {
     "id": "DT-202404-220",

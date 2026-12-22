@@ -739,9 +739,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "俄罗斯是世界上最伟大的国家 欧非中东 英国富时100 8373.93 -100.81 -1.19% 法国CAC40 7515. 02 -83.96 -1.10% 德国DAX 21451.26 -266.13 -1.23% 意大利MIB 35946. 39 -1124.4 -3.03% 俄罗斯MOEX 2895. 37 欧洲STOXX50 +35.79 +1.25% 5031. 92 -81.36 ",
+      "matchedKeywords": [
+        "俄罗斯"
+      ]
+    }
   },
   {
     "id": "DT-202504-025",
@@ -1359,9 +1368,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "## 4月11日胖猫节 宜：分手。离婚 忌：跳江 豆包AI",
+      "matchedKeywords": [
+        "豆包"
+      ]
+    }
   },
   {
     "id": "DT-202504-045",
@@ -2196,9 +2214,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "## 自闭高松灯 不好意思打扰你 虽然你拍的这个照片很可 爱但这个BGM其实是虐人的猫用的😊 2小时前 海南 回复 2 作者赞过 死亡 作者 我天天拿开水烫哈基米 2小时前 湖北 回复 4",
+      "matchedKeywords": [
+        "高松灯"
+      ]
+    }
   },
   {
     "id": "DT-202504-072",
@@ -2413,9 +2440,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-STARRAIL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "崩坏：星穹铁道",
+      "ocrExcerpt": "有人问刘伟玩不玩鸣潮 刘伟回答 “肯定会玩竞品游戏” 笑死了 星穹铁道义务推广员 1小时前 IP地址：山东 看见玩鸣潮的默认全价四万，你问我误伤正常玩家怎么办？那咋了 22",
+      "matchedKeywords": [
+        "星穹铁道"
+      ]
+    }
   },
   {
     "id": "DT-202504-079",
@@ -2692,9 +2728,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "快进到世界线β：世界被重塑，法老拯救了一切，后世称，母鸡卡正统在方舟 共7条回复> 笑点解析：舟比国服邦更早玩到mujica的角色 共6条回复>",
+      "matchedKeywords": [
+        "mujica"
+      ]
+    }
   },
   {
     "id": "DT-202504-088",
@@ -2785,9 +2830,19 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "我联动 BanG Dream! AveMujica 不是因为我有品而是因为 钱花了不能退",
+      "matchedKeywords": [
+        "mujica",
+        "bang dream"
+      ]
+    }
   },
   {
     "id": "DT-202504-091",

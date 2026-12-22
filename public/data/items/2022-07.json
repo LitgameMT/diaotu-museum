@@ -956,9 +956,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BOCCHI-UMA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "赛马娘与音乐番二创",
+      "ocrExcerpt": "某大学跑步APP小心二次元 @ na ta ga na ge ku ta da no ni n je 美浦液雾 东海帝皇 3. 65km 里兄光绀 红理学院 6. 71km 电子 3. 45km 外国语学院 1021 6. 71km 14 美埔波索 红媒常线 3. 65km 5 10 黑光钻 力邀语学院 3. 45km 7 23 犯了个寂寞 生活常识 3. 21km 257 重-战-车 832粉丝",
+      "matchedKeywords": [
+        "赛马娘"
+      ]
+    }
   },
   {
     "id": "DT-202207-032",
@@ -1173,9 +1182,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "# 米哈游的海报被反邪教盖住了好好笑啊 🔑 嘴嘴辩证法 🔑 卡苏桑骏默梨、卷起来了 阿卡姆优秀毕业生、🔑 话、🔑 # include ( )、Cicyk 2人转发 ```cpp # include \"救命. 同问不能转发 # include \"转吧. 转吧哈哈 # include \"回复. 响答可能有权限不能转发 # include \"改了下权限. 再试试 # include \"好谢谢 阿卡卡优秀",
+      "matchedKeywords": [
+        "米哈游"
+      ]
+    }
   },
   {
     "id": "DT-202207-039",
@@ -1297,9 +1315,20 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN",
+      "EV-IP-MYGO",
+      "EV-IP-LOL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "## 群公告 牧魂人7月19日17:29 鉴于最近形势，群友对于建立群内种姓制度意愿强烈，特此通知： 婆罗门：主机玩家，APEX玩家，姐控 刹帝利：PC玩家，明日方舟玩家，战双帕弥什玩家，英雄联盟玩家 吠舍：波兰蠢驴玩家，音游狗 首陀罗：王者荣耀玩家，男同 达利特：hololive的DD，娱乐粉圈分子 ，米卫兵，粥卫兵，男娘痴，福瑞控，guro痴，邦邦痴，asoul畜，可可萝ntr痴子 附录：当出",
+      "matchedKeywords": [
+        "米卫兵"
+      ]
+    }
   },
   {
     "id": "DT-202207-043",
@@ -1421,9 +1450,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "Minecraft（我的世界）",
+      "ocrExcerpt": "我的世界改变了 我静静地看着她 被拉走一 夷人只配服着狗 有！ 这麋鹿狗就无缘 遇了！ 对不起 选这种极品尤物，真 是老谢亦窃呼！ 行灯啪啪！ 我家大老 老实买滚蛋！ 一段时间后 我收到了他寄过来的J盘。 家里是一个录像视频一",
+      "matchedKeywords": [
+        "我的世界"
+      ]
+    }
   },
   {
     "id": "DT-202207-047",
@@ -1824,9 +1862,20 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "## 贤雨斐 十关注 22-7-25 21:17 来自iPhone客户端发布于英国 #夏日祭##全网抵制原神2.8复刻宵宫##b站夏日祭#在这个节骨眼上出一个以烟花和祭典为主题的日本角色，都不敢想象抽到宵宫的南京人开大时一遍遍喊着祭典重现是一种什么感觉，mhy太可怕了。 仔细想想现在b站已经被米哈游控制了，夏日祭不会是米哈游控制b站组织的吧，不愧是精神日本公司太可怕了。",
+      "matchedKeywords": [
+        "原神",
+        "米哈游",
+        "宵宫"
+      ]
+    }
   },
   {
     "id": "DT-202207-060",
@@ -1917,9 +1966,21 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN",
+      "EV-IP-MC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "10:23 0:00 2019-01-28 194 十 关注 王道千哥 LUS 年度大会颁 腾讯音乐 沪寓地：上海 详情 主页 动态 投稿 收藏 追番 视频 专栏 指令基本演示 mcpe指令教··· 播放全部 最新发布 【原神】今！日！乳！刻！刻刻 老婆，你看看人家的低面板高… 7-21 1631 2 01:00 【mcep】我的世界反派主神权 系统，命令系统黑锂子装置制… 7-9 2125 2 ",
+      "matchedKeywords": [
+        "原神",
+        "刻晴",
+        "米哈游"
+      ]
+    }
   },
   {
     "id": "DT-202207-063",

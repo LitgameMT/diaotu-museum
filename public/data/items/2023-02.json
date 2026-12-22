@@ -1018,9 +1018,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "立即播放 评论详情 东京的鱼001 国图 2-8 IP地址：北京 ## 美国屠杀印第安人？你发明的历史 1 相关国复共6条 三 按时间 nkvd的哨兵 U5 2-9 伊丽娅：河南 ## 詹姆斯·麦迪逊了解一下 东京的鱼001 3D后 2-8 IP地址：北京 回复@nvdks兵而，且印第安不是人。他只型人型生物，不是政治人士的人。印第安人没有文明，没有国家，没有法法，过着菇毛血肉的兽群生活，杀他们杀",
+      "matchedKeywords": [
+        "詹姆斯"
+      ]
+    }
   },
   {
     "id": "DT-202302-034",
@@ -1669,9 +1678,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MIYAZAKI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "宫崎英高笑话",
+      "ocrExcerpt": "[1-4] 2472401017 你死了还能用，显卡坏了就坏了 你永远不知道人性有多黑暗 Никогда не знаешь, насколько т емна человекская натура",
+      "matchedKeywords": [
+        "你死了"
+      ]
+    }
   },
   {
     "id": "DT-202302-055",
@@ -1979,9 +1997,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "## 带带大师兄 昨天10:52来自iPhone7 各位伪装成原神玩家，去网暴别人，这条微博我待会儿马上删，不要传出去了 22 577 223",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202302-065",
@@ -2010,9 +2037,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "skni LvB 2小时前 IP尾端-四川 关注 春水10号求米官方降点价，18号米哈游 官方：春水初生 ## rt，这算是得到官方回复了吗？ 爱听杰伦的春水 7.7万粉丝 105.3万 1万 2-10 BV1qT411R7x8 系统作者权限禁止访问 评论646 星宇铁道小呜鸣 11.1万粉丝 11视频 2.8万 55 2023-2-18 12:00 393人正在看 BV11A11U7U6U 未作",
+      "matchedKeywords": [
+        "米哈游"
+      ]
+    }
   },
   {
     "id": "DT-202302-066",
@@ -2351,9 +2387,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "+ 关注 2648 人赞同了该回答 习题 2.4 2.5 本章小结 2.5.1 基本奏求 2.5.2 内容提要 2.6 习题 2 3.1 微分中值定理与导数的应用 3.1 微分中值定理 3.1.1 费马 (Fermat) 引理 3.1.2 泰勒 (Taylor) 公式 3.1.3 拉格朗日 (Lagrange) 中值定理 3.1.4 带凸 (Uospital) 法则 我关心的重点和数学系关心的重点",
+      "matchedKeywords": [
+        "高考"
+      ]
+    }
   },
   {
     "id": "DT-202302-077",

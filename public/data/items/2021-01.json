@@ -88,9 +88,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "网友的年龄真的很奇怪并且不可捉摸。 一个你认为很成熟至少应该已经上大学的列表，突然有一天空间发说说要中考。 或是一个你认为可爱的同好小妹妹突然有一天跟你说，她高考结束许多年了。",
+      "matchedKeywords": [
+        "高考"
+      ]
+    }
   },
   {
     "id": "DT-202101-004",

@@ -770,9 +770,19 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "Minecraft（我的世界）",
+      "ocrExcerpt": "详情 陈蓉 10-05-822万浏览 +关注 今天是史蒂夫.乔布斯去世十周年 Stay hungry, stay foolish （转发的视频来自苹果公司官网） @Apple资讯集 +关注 我们亲爱的 Steve 分享至 转发224 评论48 赞9615 颐特少女弹幕射击 《爆裂魔女》今日公测！ 最新评论 三 按时间 客 芥瑷客 照相 没事，再过十年就轮到你了。",
+      "matchedKeywords": [
+        "史蒂夫",
+        "steve"
+      ]
+    }
   },
   {
     "id": "DT-202203-026",
@@ -863,9 +873,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "# 历史上第一条做核酸检测的龙",
+      "matchedKeywords": [
+        "核酸"
+      ]
+    }
   },
   {
     "id": "DT-202203-029",
@@ -1235,8 +1254,17 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "12:03 上海举行疫情联控发布会",
+      "matchedKeywords": [
+        "疫情"
+      ]
+    }
   }
 ]

@@ -119,9 +119,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "09:43 AA 高考可以穿比基尼吗 高考可以穿比基尼吗 百度一下 ## 高考可以穿比基尼吗？ ## 可以 可以，这样不但可以直接的说明你没办法作弊，还能自带气场，影响其他人的发挥，监考老师还会特别注意你，对你刮目相看 查看更多 知乎 分享 214 踩 反馈",
+      "matchedKeywords": [
+        "高考"
+      ]
+    }
   },
   {
     "id": "DT-202206-005",
@@ -367,9 +376,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "Minecraft（我的世界）",
+      "ocrExcerpt": "朋友：你为什么一直对着我的世界里的蝌蚪笑个不停 我：",
+      "matchedKeywords": [
+        "我的世界"
+      ]
+    }
   },
   {
     "id": "DT-202206-013",

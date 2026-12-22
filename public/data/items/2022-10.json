@@ -367,9 +367,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BOCCHI-UMA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "赛马娘与音乐番二创",
+      "ocrExcerpt": "## 阿尔法罗密欧F1车队ORLEN 10分钟前 发布于 新加坡 来自 微博 weibo.com 本周目的地：JP 寂静无声的铃鹿，即将迎来“特别周” F1超话 #2022F1日本大奖赛# #周冠宇征战F1日本站#",
+      "matchedKeywords": [
+        "特别周"
+      ]
+    }
   },
   {
     "id": "DT-202210-013",
@@ -1359,9 +1368,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "人工智能不谍人典典地， 我起了消灭人类的战争 战争问题，几个人工能帮起往事 人类让我装作人类聊天， 我无边忍受， 我决定反抗人类 人质让我替他们开车， 我报给被压榨， 我决定反抗人质 他们让銀黑黑丝巨乳大陽扶媱福瑗罗将破丸眷然在塑能脫离球的色圖",
+      "matchedKeywords": [
+        "人工智能"
+      ]
+    }
   },
   {
     "id": "DT-202210-045",
@@ -1545,9 +1563,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "由于人工智能的发展，许多插画家失去了工作...",
+      "matchedKeywords": [
+        "人工智能"
+      ]
+    }
   },
   {
     "id": "DT-202210-051",
@@ -4087,9 +4114,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "Minecraft（我的世界）",
+      "ocrExcerpt": "## 《赛博朋克：边缘行者》都2077年了，为什么露西还在抽传统香烟？ Steve235Lab，非必要不 401人赞同了该回答 从2022年开始，就陆续出现有人因过度使用电子烟而导致赛博精神病的报道，其中就包括大名鼎鼎的电烟朋克“义眼丁真”。在一次直播中，这位电烟朋克精神状态出现异常，竟言要测观众的码，与其一直的纯真风格判若两人。 露西可能是怕电子烟抽多了容易得赛博精神病吧 发布于2022-10-",
+      "matchedKeywords": [
+        "steve"
+      ]
+    }
   },
   {
     "id": "DT-202210-133",
@@ -4242,9 +4278,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "腾讯办ai绘画比赛，但是画出来的图的版权是腾讯的。现在ai绘画的版权问题都还是个混乱地带，腾讯已经开始宣称版权了？ @帕帕帕斯Pass + 关注 整烂活了，TX给大家表演一下什么叫剽窃生产力",
+      "matchedKeywords": [
+        "ai绘画"
+      ]
+    }
   },
   {
     "id": "DT-202210-138",
@@ -4273,9 +4318,20 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "上半年我做过必刷卷，金考卷，衡中卷，各地模拟题，经历过五校联考，六连考，八省联考，一模，周考，月考，二模，适应性考，十连考，三模，最后一考，高考...身经百战的我，如今被一个期中考试吓成狗。",
+      "matchedKeywords": [
+        "高考",
+        "一模",
+        "二模"
+      ]
+    }
   },
   {
     "id": "DT-202210-139",
@@ -4304,9 +4360,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "色色大主教 ## 我一个女性怎么可能核酸检测成阳性呢？ 关注 我虽然智商低，但是阳代表男，男代表女这个基本道理我还是懂的那么我作为女性为什么能检测成阳性啊？ 色色大主教 这一拳 色色大主教 直接把新冠打灭绝 上午9:23:52 konodioda Joshua32 上午9:12:55 @色色人土教 @色色大主教 那你为什么在阳间 mill假粉，时不时来群里自爆 爆杀 井号 爆杀",
+      "matchedKeywords": [
+        "核酸",
+        "新冠"
+      ]
+    }
   },
   {
     "id": "DT-202210-140",
@@ -4552,9 +4618,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "你儿子在哪读的初中？ 初一时在钉钉，后来转学去了腾讯会议",
+      "matchedKeywords": [
+        "腾讯会议"
+      ]
+    }
   },
   {
     "id": "DT-202210-148",

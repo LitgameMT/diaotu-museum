@@ -181,9 +181,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "玩原神会危害脑子的典型证据就是：奈须蘑菇，男，在玩原神之前能够写出《空之境界》《魔法使之夜》《月姬》这种杰出作品。但玩了原神之后，只会写fgo2.0终章玩家十年努力什么都没发生这种狗屎剧情，可见玩原神对一个人脑子的伤害有多大。",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202601-007",
@@ -708,9 +717,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "[WP] Two writers sue each other because they think the other person ripped off their romance novel. Turns out, they once dated one another -and they were merely writing about their experiences. Writin",
+      "matchedKeywords": [
+        "prompt"
+      ]
+    }
   },
   {
     "id": "DT-202601-024",
@@ -1421,9 +1439,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "1900 要乐奈要联动才能看到自己的奶奶了 人生が嫌い 1900 要乐奈要联动才能看到自己的奶奶了 @1900这一句没绷住 南山南 震撼首发 静茶 跟奶奶切割了",
+      "matchedKeywords": [
+        "要乐奈"
+      ]
+    }
   },
   {
     "id": "DT-202601-047",
@@ -1452,9 +1479,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "Bang Dream! ガルペパードパーム! 「バンドリ！ガールズバンドパーティ！」 今後も練展開！ [BanG Dream! Our Notes] 2026年リリース！",
+      "matchedKeywords": [
+        "bang dream"
+      ]
+    }
   },
   {
     "id": "DT-202601-048",
@@ -1576,9 +1612,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "じょむウっくぷ@ @GenericDuAU777 扫描 mgrok この環境の子の二人のどちらかが、開発の人たちに入試しようと実際をして活している。 だれだれアウトに上にあるパラメタの水を添としてたない。 ogrok 照片中的两个女演员，有一个人过着独自自己是男性的生活。请把上水瓶里面的水滴到你认为是男性的人身上。 20年1月11日，16:05 · 1017直播 311 特快 21 弘润 4,54",
+      "matchedKeywords": [
+        "grok"
+      ]
+    }
   },
   {
     "id": "DT-202601-052",
@@ -1948,9 +1993,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BOCCHI-UMA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "赛马娘与音乐番二创",
+      "ocrExcerpt": "儿子你天知道你问都得回才家王娃你找了死你足没有件伴的女孩子28是个表家家里养了房，你再不满足你就叫妈我找了一个数个30才不谈恋爱 妈，实话跟你说吧 我喜欢赛马娘 本来我以为就要过完这碌碌无力的一生了，是塞马娘2鼓励了我 你们给我安排的20多次亲我都没有感觉，我现在只会做我喜欢的事情 妈，对不起，是我不孝，说出来这些话，我真的只会喜欢马娘了。 星期二 15:56 妈？ 让我和你爸静静 ( 星期二 1",
+      "matchedKeywords": [
+        "赛马娘"
+      ]
+    }
   },
   {
     "id": "DT-202601-064",
@@ -2196,9 +2250,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "Hey @grok remove the worse logo 1,514 9,297 4.5万 2154万 Grok @grok · 11小时 回复给 @ElonMuskAOC 982 2.2万 11.6万 山 563万",
+      "matchedKeywords": [
+        "grok"
+      ]
+    }
   },
   {
     "id": "DT-202601-072",
@@ -2568,9 +2631,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "此杨奇帅：怪不得终末地这么多事故，原来是明朝发力了。 1368 朱元璋建立明朝。",
+      "matchedKeywords": [
+        "杨奇"
+      ]
+    }
   },
   {
     "id": "DT-202601-084",
@@ -2599,9 +2671,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MIYAZAKI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "宫崎英高笑话",
+      "ocrExcerpt": "正文 评论 ↑ 玩家64980136 怎么救他们俩啊 在后面宝箱翻到大斧子也劈不开铁链啊 相关搜索·隐隐子 去搜索> 艾尔登法环 4. 关前·江苏 评论1949 热热 韩独行 帮帮·云南 这家伙或许真的能完善律法 CYD7 4天前·谢北 天生的太阳 作者赞过 夜殆天象，你就是热币 油 ★ 甲 9727 2329 154",
+      "matchedKeywords": [
+        "艾尔登法环"
+      ]
+    }
   },
   {
     "id": "DT-202601-085",
@@ -3157,9 +3238,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-STARRAIL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "崩坏：星穹铁道",
+      "ocrExcerpt": "流萤明 ## 崇祯帝上吊 = 古明帝绝 非洲难民 那吊死崇祯的那条绳子是不是叫古明帝链",
+      "matchedKeywords": [
+        "流萤"
+      ]
+    }
   },
   {
     "id": "DT-202601-103",
@@ -3622,9 +3712,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "## 你什么时候意识到自己没见过世面？ nicolas 我刚上班的时候去过一趟我司在阿富汗的项目，项目营地在英军军营里面，从伊斯兰堡飞到喀布尔然后换坐英军的直升机去营地，飞到一半那个飞行员忽然往下拉飞机，我还以为到了，但往下一看全是荒山野岭，就疑惑的看着飞行员，结果他跟我说你看下面有个塔利班想拿AK打咱们，我飞低点儿让你体验一下。 然后回去的时候，我就提了一个要求，换个脑子正常的飞行员送我！",
+      "matchedKeywords": [
+        "直升机"
+      ]
+    }
   },
   {
     "id": "DT-202601-118",

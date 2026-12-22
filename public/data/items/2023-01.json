@@ -553,9 +553,20 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BOCCHI-UMA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "赛马娘与音乐番二创",
+      "ocrExcerpt": "## 小红书 bilibili 贴 大家好啊 我们是结束乐队 红薯社交达人喜多，b站社恐二次元波奇，微博xnxn虹夏，贴吧抽象老哥屑凉 草 真就抽象结束乐队呗",
+      "matchedKeywords": [
+        "波奇",
+        "喜多",
+        "结束乐队"
+      ]
+    }
   },
   {
     "id": "DT-202301-019",
@@ -956,9 +967,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "Minecraft（我的世界）",
+      "ocrExcerpt": "UUUU 嘴巴和手都用上了呢 西园-MasterCreeperDY Amo",
+      "matchedKeywords": [
+        "creeper"
+      ]
+    }
   },
   {
     "id": "DT-202301-032",
@@ -1886,9 +1906,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "我爸给我900大洋让我吃一顿好的，我说好的心想900大洋如此款我先氮一个648先，反还正剩两百块，万一海森叔叔就这么滴的来了呢。于是老身不信邪的猛氮一笔648，5道邪器的基本佬紫光芒闪过我的眼前却就是带不来一个基佬，我已逐渐走进狂暴模式，再接着一个198下去，这下该出了吧，这时候发现我爸给的900大洋只54块钱，54块钱能吃一快顿餐，对原砒来说这已经是顶级皇粮了。于是198下去依旧是紫光乍现，我暴",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202301-062",
@@ -2289,9 +2318,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "23-1-22 01:17 数码博主 微博数码资... 发布于 广东 近几年最成功的创业故事，没有之一。 ## 卓笑天 8小时前·红彬投资管理有限公司 我一个朋友，前几年想创业，于是把房子卖了，手上立马有了1600万。 正准备开公司，突然疫情来了，封了一个月，他感觉风险太大，于是就放弃了创业的想法，这几年啥也没干，在家躺平了两年。 后来他路过中介，无意中看到了之前卖掉的房子，居然降到了1100万，",
+      "matchedKeywords": [
+        "疫情"
+      ]
+    }
   },
   {
     "id": "DT-202301-075",

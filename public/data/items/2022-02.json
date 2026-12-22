@@ -956,9 +956,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "## 乌克兰玩家 一天没登STEAM，看看有什么变化 ## 变成俄区了",
+      "matchedKeywords": [
+        "乌克兰"
+      ]
+    }
   },
   {
     "id": "DT-202202-032",
@@ -987,9 +996,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "# 当你在乌克兰打CSGO手枪局听到有AK枪声时",
+      "matchedKeywords": [
+        "乌克兰"
+      ]
+    }
   },
   {
     "id": "DT-202202-033",
@@ -1018,9 +1036,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "## 由阿道夫.希特勒先生保持的4小时速通记录被弗拉基米尔.普京刷新为1小时22分",
+      "matchedKeywords": [
+        "普京"
+      ]
+    }
   },
   {
     "id": "DT-202202-034",
@@ -1049,9 +1076,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "## 无你题 乌克身穿的几个键板都被俄罗斯损坏而咬着，根本无力反抗。现在乌克在被中俄俄罗斯轻松的锁在店内，她又又伸手在俄蒙面前们户大开。俄罗斯冷笑一声，留下身子 “哈哈哈，我谢谢你的钱！”美国笑着和法国德国以及几十位欧盟成员一起从俄罗斯的后身走了出来，只是提醒脸色非常难看。 \"你们_都在看着我被_这样吗\"乌克兰的眼泪流了下来，顺着掺红的脸颊打湿了皱皱巴巴的床单_ 美国公民们中，欧洲人苦苦不言，其实",
+      "matchedKeywords": [
+        "乌克兰",
+        "俄罗斯"
+      ]
+    }
   },
   {
     "id": "DT-202202-035",
@@ -1173,9 +1210,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "孩子，明天是你生日 我给你拿下了基辅 可是瓜游明天才更新啊 等等，你说的是舰娘？ 对啊不然你拿下的是什么呢",
+      "matchedKeywords": [
+        "基辅"
+      ]
+    }
   },
   {
     "id": "DT-202202-039",
@@ -1204,9 +1250,22 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "首页 音乐决定在顿巴斯... 公开 新浪军事 22-2-24 12:16 来自微博发布平台专... 十关注 【#俄主持有关俄乌冲突安理会会议#】正在联合国召开的安理会会议上出现了奇怪的一幕，因为俄罗斯是轮值主席，所以俄罗斯在主持这场乌克兰关于俄罗斯入侵的紧急会议。 （来源：@卢旭宁）#普京决定在顿巴斯进行特别军事行动# 普京决定在顿巴···最近上榜 转发",
+      "matchedKeywords": [
+        "俄乌",
+        "乌克兰",
+        "俄罗斯",
+        "普京",
+        "顿巴斯"
+      ]
+    }
   },
   {
     "id": "DT-202202-040",
@@ -1235,9 +1294,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA",
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "☆ … 军武菌 2-23 23:21 微博 weibo.com 关注 # 聊聊军事图# TMD，欧盟怎么成了这个样子 会表谅 O 费713 评论39 转发140 三 按热度 军武菌 博主 12小时前 2 B @王玉的觀桥 @喵花櫇 @尤金少将 @探索月球 @地球镜头 A @北方机械制造生产联合体 @霹圣殿聖 第一届摸鱼大赛冠军 378 12小时前 欧盟：由于疫情原因，本次防御俄罗斯行动改为线上防御",
+      "matchedKeywords": [
+        "俄罗斯"
+      ]
+    }
   },
   {
     "id": "DT-202202-041",
@@ -1266,9 +1335,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "即時通訊 重點即時通訊 4.5K ## X 中時新聞網 ✓ 慢鸟街突持鐘升温：《#中時新聞... B站关注刀Queen QTPC YTLS 注意注册，注意注册， 10. 57 Paste Vk_Alwen B 关注意力 Queen 1122 haims dimitris 现在在乌克兰可以自救的方式就是全国玩神赛，好歹也是国际一流沪，我们玩神玩家一个人能也说两句事就过去了。 13.57 阿卡 ❤️❤",
+      "matchedKeywords": [
+        "乌克兰"
+      ]
+    }
   },
   {
     "id": "DT-202202-042",
@@ -1297,8 +1375,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "# @New_Wind新风制作组：我真是没想到2022年还能亲眼看到举着这俩旗帜的部队交战 转发381|评论43|赞246 inian armed forces reportedly forced the flag of the anir Third Reich from their position in the Donbass, rding to surveillance footage fr",
+      "matchedKeywords": [
+        "乌克兰",
+        "顿巴斯"
+      ]
+    }
   }
 ]

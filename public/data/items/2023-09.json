@@ -88,9 +88,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "啊？你告诉我这是那个穿甘雨痛衣喊欧哈哟学妹的m字刘海？？？？？",
+      "matchedKeywords": [
+        "甘雨"
+      ]
+    }
   },
   {
     "id": "DT-202309-004",
@@ -336,9 +345,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BOCCHI-UMA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "赛马娘与音乐番二创",
+      "ocrExcerpt": "波奇酱太孤单了，我给她找了两个朋友，希望她不要再自闭了 波奇酱太孤单了，我给她找了两个朋友，希望她不要再自闭了",
+      "matchedKeywords": [
+        "波奇",
+        "波奇酱"
+      ]
+    }
   },
   {
     "id": "DT-202309-012",
@@ -863,9 +882,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "康师傅冰红茶 16-4-14 14:39 来自专业版陈博 十关注 傅丽冰傅红冰敬科比 # KH202 # 敬科比上场 42分，50次出手，拿到手4个篮板，3个助攻，曾经联盟的第一个，告别了自己热爱爱的赛场，时间停在了最后的41分，现场高呼着科比的全名，和小茶小一起，一个时代告别…一分钟傅丽冰傅红冰力茶十足！痛快！ ~#ThankYouKobe# 转发214 评论100 赞353 佩韦Boy转发微博",
+      "matchedKeywords": [
+        "科比",
+        "冰红茶"
+      ]
+    }
   },
   {
     "id": "DT-202309-029",
@@ -1638,9 +1667,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "## 因應全國三級防疫警戒，孩子停課在家 美術老師為了挖掘孩子的觀察力及繪畫天份，出了作份書，請學生畫出來，題目是 #爸爸媽媽專心做事的樣子。 全班繳交作業後，老師發現有個男生非常有潛力，未來有望成為漫畫家。 是男孩的作品。",
+      "matchedKeywords": [
+        "防疫"
+      ]
+    }
   },
   {
     "id": "DT-202309-054",
@@ -1793,9 +1831,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "俄军已失去击沉乌军大型舰艇的能力 级剂：学徒 威望：1 发帖：167 关注 [跟进报道：俄军摧毁乌海军最后一艘战舰-哔哩哔哩] h ttps://b23.tv/Bycc9og 16 你是懂标题的··· 2楼 明天来uc报道",
+      "matchedKeywords": [
+        "乌军",
+        "俄军"
+      ]
+    }
   },
   {
     "id": "DT-202309-059",
@@ -2816,9 +2864,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "## 玩原神玩的",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202309-092",
@@ -3126,9 +3183,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "点数器 热门评论 三. 按热度 ## Kobe-Bryant- L95 33分钟前 印集地:浙江 虚式筋膜破腹成像急救了突救把我五把斩了。就好像科比在坐之前轻轻松胸了只了只要腿去就破硬活结腿踢了在上身已经拉住巴拉裤拉回裹后支破硬的腿踢在上身已经拉住巴拉裤拉回裹直的腿兜的大衣完全没有用全身力地地地地撑的样感觉没有巴拉裤自己困在自己去活自己活不了能和佐巴羊一起直升机 我好高兴啊 收起 17 李荤焕的逗",
+      "matchedKeywords": [
+        "科比",
+        "直升机"
+      ]
+    }
   },
   {
     "id": "DT-202309-102",
@@ -5234,9 +5301,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "## 我突然想到 ## 星辉边境 今天00:25来自江苏 这张图是不是可以被叫做bang dream it's my go 而且主角是爱音斯坦以及后面的东西的确与长崎有不解之缘 ## 回复19 全部 只看楼主 ## 河边上了公交 有点地狱了 第2楼 今天00:27来自北京 贅",
+      "matchedKeywords": [
+        "bang dream"
+      ]
+    }
   },
   {
     "id": "DT-202309-170",
@@ -5327,9 +5403,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-LOL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "英雄联盟与电竞",
+      "ocrExcerpt": "# 英雄联盟 微博热搜 锦城LOL 十关注 23-9-29 23:52 来自微博 weibo.com发布于云南 LOL决赛舞台的月饼特效原本是为中国 vs 中国台北准备的 这下能躺着为什么把班会是中半决赛相遇了。们是东道主吗，而且游戏主办方帮我们，而且抽了没又交开袋布，理论是我的抽签肯定定内的，那么个会内会中上半区，中台会下半区？据底袋联珠摸决原本是10.1国庆节，后来改成了中秋节，政治意义很明显",
+      "matchedKeywords": [
+        "英雄联盟",
+        "lol"
+      ]
+    }
   },
   {
     "id": "DT-202309-173",
@@ -5420,9 +5506,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-LOL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "英雄联盟与电竞",
+      "ocrExcerpt": "## 小丑演進史 1940 GOLDEN AGE 1966 AUT x 19 SANDW 1986 DARK KNIGHT RETURNS 1988 KELLY JENN 1989 1992 JAMMER TER SERIES 1997 NEW BATMAN ADVENTURES 1999 ALEN MOSS 2004 INDUSTRY SERIES 2008 THE BANK & THE BOL",
+      "matchedKeywords": [
+        "knight"
+      ]
+    }
   },
   {
     "id": "DT-202309-176",
@@ -5451,9 +5546,20 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA",
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "## 美国干涉他国内政！前 nba 巨星涉嫌其中！ 在几天前的乌克兰，本社记者发现了一名体形相貌极似前 nba 著名已故球星科比布莱恩特的男子。面对记者的采访，该男子透露了美国暗中干涉乌克兰局势的实情。男子首先向记者表明了身份，令人意想不到是，此人正是科比布莱恩特。接着男子透露了美国的计划，美方一手造成了科比的假死并派其前往乌克兰，不久将和北约国家自愿支援乌克兰的志愿者们组成联合国军。科比表示，选",
+      "matchedKeywords": [
+        "乌克兰",
+        "北约"
+      ]
+    }
   },
   {
     "id": "DT-202309-177",
@@ -5513,8 +5619,17 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "## [散爆]少前2PC端5分钟扫一次用户进程 级别：警击等级1 威望：-1 发帖：1043 又又又上分了，这次是被爆客户端频繁扫盘，小瓜。 [讨论] 请问追放没事在那边扫别人进程干啥？就我电脑里就这破玩意平均5分钟一次 羽中你干啥呢？想找出我硬盘里的原神然后删除顺便格式化吗？",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   }
 ]

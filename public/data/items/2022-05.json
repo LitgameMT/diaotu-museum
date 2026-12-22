@@ -119,9 +119,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "在德克萨斯州的休斯顿，一名名叫Rashaad的19岁男孩在玩俄罗斯轮盘赌时用半自动手枪而不是左轮手枪身亡。 那个男孩： 我把这个游戏叫做美国轮盘 头条 @驿城经网",
+      "matchedKeywords": [
+        "俄罗斯"
+      ]
+    }
   },
   {
     "id": "DT-202205-005",
@@ -274,9 +283,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "11:06 ## 实锤了，丑国有死灵法师 五档仙人球 级别：学绩 跟望：1 发帖：1125 XII 00:04 Wi-Fi < 首页 微博正文 公开 湖海你 22-5-18 10:14 发布于 广西 +关注 美国洛杉矶卫生健康局局长芭芭拉·菲勒，她掌管着洛杉机区的防疫政策，但美国网友怀疑她可能长期吸食违禁药物，且没有证据。 期待你的赞赏",
+      "matchedKeywords": [
+        "防疫"
+      ]
+    }
   },
   {
     "id": "DT-202205-010",
@@ -398,9 +416,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "< 首页 微博正文 游研社 22-5-9 08:54 来自微博 weibo.com发布于 北京 万代本部大楼的新·奥特曼 涂装，本来没有灯的奥特曼刚好和十字路口的信号灯完美融为一体。 via twi suekichiii ## 相关推荐 海贼王：乌塔设定图公开，笑容和红发一模一样，难道说是亲生的？ @百象 APP99111 转发40评论10 赞121 转发 三探热度 评论",
+      "matchedKeywords": [
+        "一模"
+      ]
+    }
   },
   {
     "id": "DT-202205-014",

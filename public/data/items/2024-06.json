@@ -253,7 +253,8 @@
     "seriesId": "SR-AI-202406-001",
     "seriesOrder": 1,
     "eventIds": [
-      "EV-EVT-GAOKAO"
+      "EV-EVT-GAOKAO",
+      "EV-EVT-SPORTS"
     ],
     "isTreasure": false,
     "aiDraft": {
@@ -329,7 +330,8 @@
     "seriesId": "SR-AI-202406-001",
     "seriesOrder": 2,
     "eventIds": [
-      "EV-EVT-GAOKAO"
+      "EV-EVT-GAOKAO",
+      "EV-EVT-SPORTS"
     ],
     "isTreasure": true,
     "aiDraft": {
@@ -522,9 +524,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "2024全国高考试文全卷（卷） 一学生是什么？也许是一段时间，也可能是一个承诺，又或许是一种约定请以：一学生的___为题作文，要求选好题目和立意，不得抄袭 QQ用户 第一眼尾生 QQ用户 一辈子的乐队 QQ用户 一辈子的乐队 QQ用户 一辈子的乐队 QQ用户 一辈子的乐队 QQ用户 一辈子的乐队 QQ用户 一辈子的乐队 QQ用户 一辈子的乐队",
+      "matchedKeywords": [
+        "高考"
+      ]
+    }
   },
   {
     "id": "DT-202406-016",
@@ -677,9 +688,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO",
+      "EV-EVT-AI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "大家都在搜：第一个走出考场的... 8. 0万条评论 ## 河马。 ai是人工智能啊？老子以为是爱呢，写的我妈妈😊 2小时前 云南 回复 江湾。 你真的上到了高三吗 1小时前 河北 回复 @世界悲苦 笑死我了 1小时前 福建 回复 1196 ## 旭日浣溪 江涕 @ $ ^{ \\circ} $ 。D $ \\leftarrow $ $ ^{ \\circ} $ 笑死了哎呀妈呀 1小时前·四川 展开更多",
+      "matchedKeywords": [
+        "高三"
+      ]
+    }
   },
   {
     "id": "DT-202406-021",
@@ -708,9 +729,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO",
+      "EV-EVT-AI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "全国新高考I卷随着互联网的普及、人工智能的应用，越来越多的问题能很快得到答案。那么，我们的问题是否会越来越少？以上材料引发了你怎样的联想和思考？请写一篇文章。要求：选准角度，确定立意，明确文体，自拟标题；不要套作，不得抄袭；不得泄露个人信息；不少于800字。 人类是这样的，有问题问AI就可以了，而我们GPT要考虑的可就多了。",
+      "matchedKeywords": [
+        "高考"
+      ]
+    }
   },
   {
     "id": "DT-202406-022",
@@ -894,9 +925,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "ここでお問い合わせへ 長押しお願いします。面 トの確認およびご確認 をご応答いたけでください NORE FOR THE BEST AND PLEASE FOR THE WORST 群主 给我买黑神话还要再给我配一台4090",
+      "matchedKeywords": [
+        "黑神话"
+      ]
+    }
   },
   {
     "id": "DT-202406-028",
@@ -1080,9 +1120,21 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "C'est pas un per risque de mettre son baton magique qui grandit dans l'oreille ? C'est pas un coton tige Black Myth Wukong sort le 20 août 2024. 由 Google 翻译自法语 把你的魔法生长棒放在耳朵里是不是有点冒险？这不是棉签 《黑神话悟空》于2024年",
+      "matchedKeywords": [
+        "黑神话",
+        "黑神话悟空",
+        "wukong",
+        "black myth"
+      ]
+    }
   },
   {
     "id": "DT-202406-034",
@@ -1607,9 +1659,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MIYAZAKI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "宫崎英高笑话",
+      "ocrExcerpt": "## 有一天，一款大热的虚拟潜行游戏不能登出了。 玩家们在广场中沸沸扬扬。 突然一道金光冲破天际，金光之中，一个身影从天上缓缓降下！ 玩家们突然变得兴奋，他们不约而同想起了什么。 人群中有人高喊道： “你是茅场晶彦，对吧？” 天上的人，微微一笑： “不，我是宫崎英高。”",
+      "matchedKeywords": [
+        "宫崎英高",
+        "英高"
+      ]
+    }
   },
   {
     "id": "DT-202406-051",
@@ -2041,9 +2103,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "# 八重神子 12",
+      "matchedKeywords": [
+        "八重神子"
+      ]
+    }
   },
   {
     "id": "DT-202406-065",
@@ -2227,9 +2298,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MIYAZAKI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "宫崎英高笑话",
+      "ocrExcerpt": "宫崎英高小时候 搜索 宫崎英高小时候的故事 宫崎英高小时候被三条狗追着咬 宫崎英高小时候被狗咬 宫崎英高小时候是什么梗 宫崎英高小时候游泳课在腐败湖里面上的 宫崎英高小时候被人 宫崎英高小时候割包皮没打麻药被医生快慢刀折磨 宫崎英高小时候车 宫崎英高小时候被当排球 宫崎英高小时候去广东看舞狮",
+      "matchedKeywords": [
+        "宫崎英高",
+        "英高"
+      ]
+    }
   },
   {
     "id": "DT-202406-071",
@@ -2351,9 +2432,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "我找李洋的，公司公司公用电脑基本都根据工作需求统一分配的，显示屏幕的各一台一样，去哪里为人员配备，导购公司办公工位有变动，我要和一个眼前的小姑娘换位置。手提我就找我的手机过去了。 这个小姑娘看我只拎着主机，惊讶的问我“你不把你的显示屏搬过来吗？” 我说：“不了，反正显示屏都一模一样，咱俩就换下电脑主机得了。” 她有前面颜色，可是我已经习惯了我的这个电脑桌面布局，我要不把我的显示屏搬走，直接用你的显",
+      "matchedKeywords": [
+        "一模"
+      ]
+    }
   },
   {
     "id": "DT-202406-075",
@@ -2599,9 +2689,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "时间用忙哚柜蛇跷跷，让耕丹拿取戎 步用繁茂拒鬼荒，让耕坛永衣家三如 浓茶，武略带苦却，耕畴奋技，高三如一般肌 上下较薇，却在天明，进入二(1)班每一口我 饺列，生活中把粗分分彩纱放到手，精心试穿 中，掌握超声消痛，做到叼用，纯热，烘烤，物中 自信，镇定，敛剂，优搭，从牢面战，面叶批 毫不畏惧，面对困难，我得和碗面作竹折 我们永信弄，面对自己，戒不起疑",
+      "matchedKeywords": [
+        "高三"
+      ]
+    }
   },
   {
     "id": "DT-202406-083",
@@ -2847,9 +2946,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MIYAZAKI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "宫崎英高笑话",
+      "ocrExcerpt": "当你背着老婆，玩了一晚上老头环现在打算去卧室睡觉，迎接愤怒时",
+      "matchedKeywords": [
+        "老头环"
+      ]
+    }
   },
   {
     "id": "DT-202406-091",

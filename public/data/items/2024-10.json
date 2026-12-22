@@ -739,9 +739,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "谁炸了谁的什么？？？ ## 法国漂 十关注 以色列轰炸了俄罗斯在赫梅米姆空军基地。中方警告1.战争一触即发。 #伊以冲突升级##以色列##中方警告一场全面战争一触即发 # 操作了银罗勒的咖啡水通过泵。 * 以色列的河流网络支持村联网服务端安装基站和应用基础设施。 √ 点击立即列表了激活解码并设置军港内的住架书，返回机箱设置了松开装置内防尘军事罩。 ✓ 以红色PDP屏子连接B&L只线，于A&L接线，",
+      "matchedKeywords": [
+        "俄罗斯"
+      ]
+    }
   },
   {
     "id": "DT-202410-025",
@@ -956,9 +965,19 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "17:08 直播 湛江 关注 推荐 丸山之上缤纷彩推荐 @长崎素世 动图 #mygo#bangdream#长崎素世... 展开 汽水音乐 > リトリセン-松下 キリトリセ 首页 + 消息 我 抖音号：339785223",
+      "matchedKeywords": [
+        "mygo",
+        "长崎素世"
+      ]
+    }
   },
   {
     "id": "DT-202410-032",
@@ -1266,9 +1285,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "# 请选择你的拍屏阵营 瓦伦蒂诺帮人崇尚上帝，他们的拍屏总是带着一层圣光 滋涡帮最求极致的改造，他们的的电脑常常出错而导致大量重影 老兵的经历让他们得以快速与周围的环境融为一体 流浪者的生活让他们选择了使用移动设备来进行游戏。 巫毒帮行事隐秘，即使拍屏也只愿意拍一小部分，让人看不清全貌 ## 颐指气使的公司狗，连拍屏都喜欢指手画脚 动物帮根本搞不懂手机拍照的方向",
+      "matchedKeywords": [
+        "流浪者"
+      ]
+    }
   },
   {
     "id": "DT-202410-042",
@@ -1297,9 +1325,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BMWF"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "黑神话：悟空",
+      "ocrExcerpt": "## 请选择你的拍屏导师 畅就 天眼太亮导致拍出来有奇怪的光 毒瓶大王 长期酗酒导致拍出的照片东倒西歪 黄风大圣 我来助你！（伸出手指） 袁守诚 喜欢画画，不喜欢拍照 百眼魔君 过多的眼睛使他拍出来有重影 海上惜 许多触手让他可以持稳手机 红孩儿火焰山灰烬漫天，拍出来很多灰 双头鼠有两个头所以看东西是侧面的 四肢 盘状洞蛛网很多，所以拍出来有纹路 （犀尔纹） 六六村面中世界 不空 心里有鬼所以拍出",
+      "matchedKeywords": [
+        "黄风大圣",
+        "百眼魔君"
+      ]
+    }
   },
   {
     "id": "DT-202410-043",
@@ -1638,9 +1676,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "アニメ「BanG Dream MyGO",
+      "matchedKeywords": [
+        "mygo",
+        "bang dream"
+      ]
+    }
   },
   {
     "id": "DT-202410-054",
@@ -1669,9 +1717,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "## 小爱同学 有天我想玩点有情趣的，拿了一只油性笔，建议你在我身上写一些带着辱意义的东西，并保证无论如何都会带着它出门，你俯下身思绪良久，在我的大腿内侧写下了： 我会在你的大腿内侧写下“小米手机，拍人更美”。 以上由AI大模型生成，可能包含不准确的信息 搜索增强",
+      "matchedKeywords": [
+        "大模型"
+      ]
+    }
   },
   {
     "id": "DT-202410-055",
@@ -1917,9 +1974,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "…丫的八幡海铃怎么把椎名立希叫来了可爱的鼓手是指这个吗早该料到的真是服了",
+      "matchedKeywords": [
+        "椎名立希"
+      ]
+    }
   },
   {
     "id": "DT-202410-063",
@@ -2444,9 +2510,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "我想要复活crychic，不惜一切代价 不惜一切代价？ 没错，我会毫无留恋地结束现在这个乐队 等等什么鬼 这他妈是怎样啦？！",
+      "matchedKeywords": [
+        "crychic"
+      ]
+    }
   },
   {
     "id": "DT-202410-080",
@@ -2723,9 +2798,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "Minecraft（我的世界）",
+      "ocrExcerpt": "佩吉：今天上班吼，神盾局发现天下掉下来一个锤子谁都拿不起来 ## 史蒂夫：",
+      "matchedKeywords": [
+        "史蒂夫"
+      ]
+    }
   },
   {
     "id": "DT-202410-089",
@@ -3436,9 +3520,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "# Ave Mujica 難道初華真的是講「主唱太拼命了」的人嗎",
+      "matchedKeywords": [
+        "ave mujica",
+        "mujica"
+      ]
+    }
   },
   {
     "id": "DT-202410-112",
@@ -3839,9 +3933,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "报表类：了不起的微信支付 报表类：在太大的数据库里也大过天关了 报表类：在触摸手机里，显眼，吧。 报表类：机器字字敲响的吗 报表类：是触摸手机了吗 报表类：😊 报表类：666 报表类：和大家一起在外面摔跤了 报表类：和大家一起在外面摔跤了 报表类：气泡能和气泡能人学吗 报表类：知道屏幕是想了想的脸，能会知怎么",
+      "matchedKeywords": [
+        "库里"
+      ]
+    }
   },
   {
     "id": "DT-202410-125",
@@ -4304,9 +4407,18 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "MyGO / 邦邦二创",
+      "ocrExcerpt": "50 anon 美语课 10:43 我通过了你的好友验证，现在我们 可以聊天了 ？你谁，我不加陌生人 给个备注 对了同学，你有 soyorin 微信吗 soyorin anon：给个备注 啊啊啊啊啊，你是soyorin≥0≤9 怎么不早点说·*(**0°)·** 可是窝笨笨的（≥0<） 和我一起回排练房吧soyorin=^^^ =0",
+      "matchedKeywords": [
+        "anon"
+      ]
+    }
   },
   {
     "id": "DT-202410-140",
@@ -5172,9 +5284,18 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MIYAZAKI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "宫崎英高笑话",
+      "ocrExcerpt": "繁余凡鱼（回坑龙族版：导致狐尾写出《道诡异仙》的真凶找到了，，， 狐尾的 2019年7月13日 11:38 + 关注 这编的是什么乱七八糟的，我自己写的小说都比这好！！ 博人传火影忍者新时代 4. 8分",
+      "matchedKeywords": [
+        "传火"
+      ]
+    }
   },
   {
     "id": "DT-202410-168",

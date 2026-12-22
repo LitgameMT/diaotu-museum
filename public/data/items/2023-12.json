@@ -243,9 +243,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-BOCCHI-UMA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "赛马娘与音乐番二创",
+      "ocrExcerpt": "微博正文 米浴厨 23-11-29 08:03 来自 iPhone 12 Pro Max 发布于 中国香港 ## 葬送的海绵宝宝 Vorschau / Lifespan 35年 动漫领域博主TOP10 点赞是美意，赞赏是鼓励 [憧慑][打call]热卖口红清单来咯~是黄… 转发 评论",
+      "matchedKeywords": [
+        "米浴"
+      ]
+    }
   },
   {
     "id": "DT-202312-009",
@@ -491,9 +500,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "#巴以冲突##俄乌局势新进展# 阿夫迪夫卡地区，瑞典狙击手约翰·弗里德里克森与俄军 125mm坦克炮对狙，失败。",
+      "matchedKeywords": [
+        "俄乌",
+        "俄军"
+      ]
+    }
   },
   {
     "id": "DT-202312-017",
@@ -739,9 +758,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-GAOKAO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "高考",
+      "ocrExcerpt": "5天前对方通过搜索发起聊天 你好，约吗 上海，179，14cm，高考物理满分 通讯录真让人迷惑... 物理满分是什么鬼？能说明什么",
+      "matchedKeywords": [
+        "高考"
+      ]
+    }
   },
   {
     "id": "DT-202312-025",
@@ -925,9 +953,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-STARRAIL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "崩坏：星穹铁道",
+      "ocrExcerpt": "当你觉得自己很笨很没用时，想想这十个人 崩坏星穹铁道648元充值 ¥718券后价已售10件",
+      "matchedKeywords": [
+        "星穹铁道"
+      ]
+    }
   },
   {
     "id": "DT-202312-031",
@@ -1390,9 +1427,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "绪方理茶_ Lx3 冰淇淋主 1小时前 IP猫猫江苏 关注 促销入的怪猎，玩几天给我玩吐了，怎么会有这种事的？ 赶着俊铜入坑了怪猫,然后就成谜进去了,连续玩了几天玩到了冰原,女朋友也喜欢没事在家看我打怪猫 她我每天天天怪猪，天我能给她交朋友一起玩，她玩过原神这种过种这种形式，所以不怎么会玩，操作很棘，入了大城火城守护着宠物了，但是爱猫爱狗。 昨天晚上我刷了很久，终于刷出冰鱼龙斩剑2，我就把防卫队炎",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202312-046",
@@ -2041,9 +2087,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "大家都在搜：小鹏飞行汽车 ] X 25. 1万条评论 科比天哪，快下来孩子3天前·辽宁 回复 20. 1万",
+      "matchedKeywords": [
+        "科比"
+      ]
+    }
   },
   {
     "id": "DT-202312-067",
@@ -2599,9 +2654,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-STARRAIL"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "崩坏：星穹铁道",
+      "ocrExcerpt": "BEST MOBILE GAME FINAL FANTASY VII: EVER CRISIS HONKAI: STAR RAIL HELLO KITTY ISLAND ADVENTURE MONSTER HUNTER NOW TERRA NIL",
+      "matchedKeywords": [
+        "honkai",
+        "star rail"
+      ]
+    }
   },
   {
     "id": "DT-202312-085",
@@ -3157,9 +3222,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "Minecraft（我的世界）",
+      "ocrExcerpt": "08 2023.12 甲子月 庚子日 十月廿六 癸卯年 兔 今天吃什么：超级至尊披萨 消灭了所有圆柱民之后，方块人说：这是我的世界。 微博：@张酉虎 （2021年） ## 关于段子的留言： @ 恶魔松鼠；这个梗好高级啊，双关谐音隐喻讽刺都有，牛。 $ \\diamond $ @虫岛：圆柱民谐音原住民，真是让人忍俊不禁啊",
+      "matchedKeywords": [
+        "我的世界",
+        "方块人"
+      ]
+    }
   },
   {
     "id": "DT-202312-103",
@@ -3963,9 +4038,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "GavinLure 关注 ## “不要开火，我只是一个钓鱼佬” 俄乌交战，一名男男子骑船悠悠地钓鱼，他突然抬头看到一个戴无帽无人正机自拍，自己男大呼好，赶紧穿上军机不机摆手，示意自己只是平民，不是士兵。 但无人机没有理会他，直接投下了一枚炸弹，把这个“不钓鱼毋宁死”的钓鱼佬炸得粉碎！ （事实证明，为了找到一个好的标点实属不易） #2023dou来钓鱼 #路亚 #俄乌每日局势 #路亚 杭州市 一都轻",
+      "matchedKeywords": [
+        "俄乌"
+      ]
+    }
   },
   {
     "id": "DT-202312-129",
@@ -4087,9 +4171,21 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-AI"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "AI 大模型浪潮",
+      "ocrExcerpt": "//: //: //: //: //: 超越人类，理解人类，成为人类 ## O：想过ai造反都没想过ai躺平了 在上周，部分用户投诉称，在使用ChatGPT或GPT-4 API时，会遇到回速度慢、败行回答、拒绝回答、中断会话等一系列问题。 OpenAI承认这一事实，并声称将修复相关问题。 # openapl.com修复gpt4变问题 OpenAI此前解释称，GPT-4变懒惰的原因是，OpenAI从",
+      "matchedKeywords": [
+        "chatgpt",
+        "gpt-4",
+        "gpt4",
+        "openai"
+      ]
+    }
   },
   {
     "id": "DT-202312-133",
@@ -5420,9 +5516,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "## 原生，启动！ 华为 2023年12月18日 10:05 “技术菇宣布游启鸿蒙机应用生应用开发#，当“技术菇接救世界”的 @米咖hiMoO@原神，技术HarmonyOS NEXT，将为蹲平台的游戏玩法和玩家体验带来更多可能。#鸿蒙千帆起戏 IP寓馆：北京 评论587 赞和转发1631 热门评论 三 按热度 米哈游miHoYo 29分钟 IP现场 上海 期待与@华为携手，挑战更多的可能性～ 10",
+      "matchedKeywords": [
+        "原神",
+        "米哈游"
+      ]
+    }
   },
   {
     "id": "DT-202312-176",
@@ -5575,9 +5681,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "俄乌冲突",
+      "ocrExcerpt": "俄罗斯人口普查允许自定义民族，因此出现了巴比伦人、罗马人、火星人、哥布林、精灵和霍比特人等各色答案。最新普查发现国内有一万二精灵族据当地媒体报道，某国师上周说精灵族是一大威胁。不过他后来表示是媒体曲解",
+      "matchedKeywords": [
+        "俄罗斯"
+      ]
+    }
   },
   {
     "id": "DT-202312-181",

@@ -212,9 +212,18 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "原神",
+      "ocrExcerpt": "晚上9:03 杨福先森 加入黑名单 加关注 up，up那个求生之路原神 MOD（第三版）已经下载好了，但是要怎么解压呀？ 百度网盘一直说压缩包内文件过多，解压失败 19:42 用WINRAR 20:34 网盘解压是这样哒 发个消息聊聊叹- 发送",
+      "matchedKeywords": [
+        "原神"
+      ]
+    }
   },
   {
     "id": "DT-202211-008",
@@ -863,9 +872,19 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "疫情时代记忆",
+      "ocrExcerpt": "## 真实故事计划 11-11 14:32 微博视频号 关注 【#奶茶店因服务员先说欢迎光临被封#检查人员 应该先说扫核酸码】11月10日，黑龙江监 化奶茶店员对进店“顾客”说“欢迎光临， 扫一下码”，被对方批评称“说晚了，第一句就 应该说扫码”。随后“顾客”亮明身份，系市场监 管局工作人员，认定三人认定奶茶店执行防疫要求不彻底，不扫码不验码，掏出封条勒令奶茶店关门。@猫头鹰视频 @猫头鹰视频的微",
+      "matchedKeywords": [
+        "核酸",
+        "防疫"
+      ]
+    }
   },
   {
     "id": "DT-202211-029",
@@ -1793,9 +1812,22 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-SPORTS"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": {
+      "suggestedTitle": "",
+      "suggestedEvent": "体坛与大型赛事",
+      "ocrExcerpt": "关注 ## 科比：今年阿根廷会夺得世界杯冠军 近日，科比接受了Espn医院的采访，当记者问到，哪年聊天赛会夺得220卡塔尔世界杯的冠军，科比表示“当然是梅西带领的阿根廷队，阿根廷今年很强，而且梅西正直巅峰，阿根廷有很大的机会，而且我是梅西的粉丝，我给她们捧起大力杯。”",
+      "matchedKeywords": [
+        "世界杯",
+        "梅西",
+        "阿根廷",
+        "科比",
+        "卡塔尔"
+      ]
+    }
   },
   {
     "id": "DT-202211-059",
