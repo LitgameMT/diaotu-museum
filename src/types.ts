@@ -21,7 +21,43 @@ export interface MuseumConfig {
     anonKey: string;
     bucket: string;
   };
+  /** 首页上方「镇馆之宝」精选展墙（按顺序最多 8 张，不足时自动从 isTreasure 池补齐） */
+  featuredTreasureIds?: string[];
+  /** 首页「今日馆藏推荐」主卡锁定展品 ID（留空则每日从 isTreasure 池轮换） */
+  recommendedItemId?: string;
+  /** 首页「今日馆藏推荐」主卡自定义考据注释（留空则使用该展品本身的 caption） */
+  recommendedNote?: string;
   updatedAt?: string;
+}
+
+export interface HotwordItem {
+  rank: number;
+  word: string;
+  score?: number;
+  tag?: string;
+  source?: string;
+  note?: string;
+  url?: string;
+}
+
+export interface HotwordsData {
+  updatedAt: string;
+  annual: {
+    label: string;
+    period: string;
+    source: string;
+    corpusNote: string;
+    items: HotwordItem[];
+    yaowenjiaozi: HotwordItem[];
+  };
+  monthly: {
+    label: string;
+    ym: string;
+    updatedAt: string;
+    paused: boolean;
+    sources: string[];
+    items: HotwordItem[];
+  };
 }
 
 export interface MonthMeta {

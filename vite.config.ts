@@ -157,6 +157,45 @@ function localMuseumPlugin(): Plugin {
           }
         }
 
+        if (req.method === 'POST' && urlPath === '/save-config') {
+          try {
+            const body = await readJsonBody(req);
+            const cfgPath = path.join(DATA_DIR, 'config.json');
+            const current = fs.existsSync(cfgPath) ? JSON.parse(fs.readFileSync(cfgPath, 'utf-8')) : {};
+            const next = {
+              ...current,
+              ...(Array.isArray(body.featuredTreasureIds) ? { featuredTreasureIds: body.featuredTreasureIds } : {}),
+              ...(typeof body.recommendedItemId === 'string' ? { recommendedItemId: body.recommendedItemId } : {}),
+              ...(typeof body.recommendedNote === 'string' ? { recommendedNote: body.recommendedNote } : {}),
+              updatedAt: new Date().toISOString().slice(0, 19).replace('T', ' '),
+            };
+            fs.writeFileSync(cfgPath, JSON.stringify(next, null, 2), 'utf-8');
+            return sendJson(res, 200, { ok: true, config: next });
+          } catch (e: any) {
+            return sendJson(res, 500, { error: String(e?.message || e) });
+          }
+        }
+
+        if (req.method === 'POST' && urlPath === '/fetch-hotwords') {
+          try {
+            const scriptPath = path.join(PROJECT_ROOT, 'scripts', 'fetch_hotwords.py');
+            execFile(PYTHON_EXE, [scriptPath], { cwd: PROJECT_ROOT, timeout: 120000 }, (err, stdout, stderr) => {
+              if (err) {
+                return sendJson(res, 500, { error: err.message, stdout, stderr });
+              }
+              try {
+                const data = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'hotwords.json'), 'utf-8'));
+                return sendJson(res, 200, { ok: true, stdout, data });
+              } catch (readErr: any) {
+                return sendJson(res, 500, { error: String(readErr?.message || readErr) });
+              }
+            });
+            return;
+          } catch (e: any) {
+            return sendJson(res, 500, { error: String(e?.message || e) });
+          }
+        }
+
         if (req.method === 'POST' && urlPath === '/ingest') {
           try {
             const body = await readJsonBody(req);

@@ -4,12 +4,14 @@ import {
   ChevronLeft,
   ChevronRight,
   Columns2,
+  Crown,
   Download,
   Link2,
   Loader2,
   Maximize2,
   Rows3,
   Shuffle,
+  Star,
   X,
 } from 'lucide-react';
 import type { ExhibitItem, ExhibitSeries, HistoricalEvent, MuseumConfig, ThemeMode } from '../types';
@@ -31,6 +33,11 @@ interface Props {
   onOpenEvent: (eventId: string) => void;
   onOpenExhibitId: (id: string) => void;
   onRandomNext: () => void;
+  onUpdateHomepageConfig?: (patch: {
+    featuredTreasureIds?: string[];
+    recommendedItemId?: string;
+    recommendedNote?: string;
+  }) => Promise<{ persisted: 'local' | 'github' | 'browser'; message: string }>;
 }
 
 function inferYmFromId(id: string): string | null {
@@ -90,6 +97,7 @@ export const ExhibitPage: React.FC<Props> = ({
   onOpenEvent,
   onOpenExhibitId,
   onRandomNext,
+  onUpdateHomepageConfig,
 }) => {
   const inferredYm = inferYmFromId(exhibitId);
   const [monthItems, setMonthItems] = useState<ExhibitItem[]>(() =>
@@ -359,6 +367,40 @@ export const ExhibitPage: React.FC<Props> = ({
     }
   };
 
+  const isFeaturedTreasure = (config.featuredTreasureIds || []).includes(active.id);
+  const isRecommendedNow = config.recommendedItemId === active.id;
+
+  const handleToggleFeaturedTreasure = async () => {
+    if (!onUpdateHomepageConfig) return;
+    const prev = config.featuredTreasureIds || [];
+    const next = isFeaturedTreasure
+      ? prev.filter((x) => x !== active.id)
+      : [active.id, ...prev.filter((x) => x !== active.id)].slice(0, 8);
+    try {
+      const res = await onUpdateHomepageConfig({ featuredTreasureIds: next });
+      setFeedback(
+        (isFeaturedTreasure ? '已从首页镇馆之宝展墙移出。' : '已加入首页镇馆之宝展墙（最多 8 件）。') +
+          res.message
+      );
+    } catch (e: any) {
+      setFeedback(`设置失败：${e?.message || e}`);
+    }
+  };
+
+  const handleSetDailyRecommended = async () => {
+    if (!onUpdateHomepageConfig) return;
+    try {
+      const nextId = isRecommendedNow ? '' : active.id;
+      const res = await onUpdateHomepageConfig({ recommendedItemId: nextId });
+      setFeedback(
+        (isRecommendedNow ? '已取消锁定，恢复今日推荐按日轮换。' : '已设为首页「今日馆藏推荐」。') +
+          res.message
+      );
+    } catch (e: any) {
+      setFeedback(`设置失败：${e?.message || e}`);
+    }
+  };
+
   const trackStyle: React.CSSProperties = {
     transform: `translate3d(${dragPx}px, 0, 0)`,
     transition: isDragging ? 'none' : animating ? 'transform 240ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
@@ -579,6 +621,26 @@ export const ExhibitPage: React.FC<Props> = ({
               <Link2 size={15} />
               <span>复制链接</span>
             </button>
+            {onUpdateHomepageConfig && (
+              <>
+                <button
+                  type="button"
+                  className={`btn-ghost compact ${isFeaturedTreasure ? 'is-accent-active' : ''}`}
+                  onClick={handleToggleFeaturedTreasure}
+                >
+                  <Crown size={15} />
+                  <span>{isFeaturedTreasure ? '已是镇馆之宝' : '设为镇馆之宝'}</span>
+                </button>
+                <button
+                  type="button"
+                  className={`btn-ghost compact ${isRecommendedNow ? 'is-accent-active' : ''}`}
+                  onClick={handleSetDailyRecommended}
+                >
+                  <Star size={15} />
+                  <span>{isRecommendedNow ? '已锁为推荐' : '设为馆藏推荐'}</span>
+                </button>
+              </>
+            )}
           </div>
           {feedback && <p className="dossier-feedback">{feedback}</p>}
 

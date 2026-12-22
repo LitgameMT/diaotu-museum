@@ -1,17 +1,21 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
+  ArrowLeft,
+  ArrowRight,
   CheckSquare,
+  Crown,
   FolderSync,
   Github,
   Layers,
   Plus,
   Save,
   Sparkles,
+  Star,
   Tag,
   Trash2,
   Unlink2,
 } from 'lucide-react';
-import type { ExhibitItem, ExhibitSeries, HistoricalEvent, MonthMeta, MuseumConfig } from '../types';
+import type { ExhibitItem, ExhibitSeries, HistoricalEvent, MonthMeta, MuseumConfig, SearchEntry } from '../types';
 import { loadMonthItems, resolveAssetUrl } from '../lib/data';
 import { commitCuratedMonthToGitHub, getSavedGhToken, saveGhToken, verifyGhToken } from '../lib/githubApi';
 import { SealStamp } from '../components/MuseumIcons';
@@ -22,6 +26,12 @@ interface Props {
   months: MonthMeta[];
   events: HistoricalEvent[];
   seriesList: ExhibitSeries[];
+  searchIndex: SearchEntry[];
+  onUpdateHomepageConfig: (patch: {
+    featuredTreasureIds?: string[];
+    recommendedItemId?: string;
+    recommendedNote?: string;
+  }) => Promise<{ persisted: 'local' | 'github' | 'browser'; message: string }>;
   onDataUpdated: (next: {
     months?: MonthMeta[];
     events?: HistoricalEvent[];
@@ -42,6 +52,8 @@ export const CuratePage: React.FC<Props> = ({
   months,
   events,
   seriesList,
+  searchIndex,
+  onUpdateHomepageConfig,
   onDataUpdated,
 }) => {
   const [localStatus, setLocalStatus] = useState<LocalStatus>({ available: false });
@@ -67,6 +79,47 @@ export const CuratePage: React.FC<Props> = ({
   const [newEvPeriod, setNewEvPeriod] = useState('');
   const [newEvDesc, setNewEvDesc] = useState('');
   const [batchEventId, setBatchEventId] = useState('');
+
+  // 首页推荐自定义考据注释
+  const [recNoteDraft, setRecNoteDraft] = useState(config.recommendedNote || '');
+  useEffect(() => {
+    setRecNoteDraft(config.recommendedNote || '');
+  }, [config.recommendedNote]);
+
+  const featuredIds = config.featuredTreasureIds || [];
+  const searchById = useMemo(() => new Map(searchIndex.map((x) => [x.id, x])), [searchIndex]);
+  const currentRecEntry = config.recommendedItemId ? searchById.get(config.recommendedItemId) : null;
+
+  const moveFeatured = async (idx: number, dir: -1 | 1) => {
+    const next = [...featuredIds];
+    const target = idx + dir;
+    if (target < 0 || target >= next.length) return;
+    [next[idx], next[target]] = [next[target], next[idx]];
+    const res = await onUpdateHomepageConfig({ featuredTreasureIds: next });
+    setModeNote(res.message);
+  };
+
+  const removeFeatured = async (id: string) => {
+    const next = featuredIds.filter((x) => x !== id);
+    const res = await onUpdateHomepageConfig({ featuredTreasureIds: next });
+    setModeNote(res.message);
+  };
+
+  const addFeatured = async (id: string) => {
+    const next = [id, ...featuredIds.filter((x) => x !== id)].slice(0, 8);
+    const res = await onUpdateHomepageConfig({ featuredTreasureIds: next });
+    setModeNote(`已将 ${id} 加入首页镇馆之宝展墙。` + res.message);
+  };
+
+  const setRecommended = async (id: string) => {
+    const res = await onUpdateHomepageConfig({ recommendedItemId: id });
+    setModeNote((id ? `已锁定 ${id} 为「今日馆藏推荐」。` : '已取消锁定，恢复每日自动轮换。') + res.message);
+  };
+
+  const saveRecommendedNote = async () => {
+    const res = await onUpdateHomepageConfig({ recommendedNote: recNoteDraft.trim() });
+    setModeNote(res.message);
+  };
 
   // 本地策展端检测
   useEffect(() => {
@@ -401,6 +454,100 @@ export const CuratePage: React.FC<Props> = ({
         onApprovedHint={(msg) => setModeNote(msg)}
       />
 
+      {/* 首页镇馆之宝 & 今日馆藏推荐 管理面板 */}
+      <section className="curate-box curate-showcase-panel">
+        <div className="curate-showcase-head">
+          <h3>
+            <Crown size={16} />
+            首页「镇馆之宝」与「今日馆藏推荐」
+          </h3>
+          <span className="curate-box-desc">
+            可在下方选中任意展品一键加入，或在展品详情页直接点击「设为镇馆之宝 / 设为馆藏推荐」。
+          </span>
+        </div>
+
+        <div className="curate-showcase-grid">
+          <div className="curate-showcase-col">
+            <div className="curate-sub-title">
+              <Crown size={14} /> 镇馆之宝展墙（已置顶 {featuredIds.length} / 8）
+            </div>
+            {featuredIds.length === 0 ? (
+              <p className="curate-hint">暂未手动置顶，首页会自动从「镇馆标记」展品中补齐 8 张。</p>
+            ) : (
+              <div className="curate-featured-strip">
+                {featuredIds.map((fid, idx) => {
+                  const ent = searchById.get(fid);
+                  return (
+                    <div key={fid} className="curate-featured-item">
+                      {ent ? (
+                        <img
+                          src={resolveAssetUrl(config, ent.year, ent.thumbPath)}
+                          alt={ent.title || ent.catalogNo}
+                        />
+                      ) : (
+                        <div className="curate-featured-missing">{fid}</div>
+                      )}
+                      <span className="tabular">{ent?.catalogNo || fid}</span>
+                      <div className="curate-featured-ops">
+                        <button type="button" onClick={() => moveFeatured(idx, -1)} disabled={idx === 0} title="左移">
+                          <ArrowLeft size={12} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => moveFeatured(idx, 1)}
+                          disabled={idx === featuredIds.length - 1}
+                          title="右移"
+                        >
+                          <ArrowRight size={12} />
+                        </button>
+                        <button type="button" onClick={() => removeFeatured(fid)} title="移出">
+                          <Trash2 size={12} />
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          <div className="curate-showcase-col">
+            <div className="curate-sub-title">
+              <Star size={14} /> 今日馆藏推荐主卡
+            </div>
+            <div className="curate-rec-box">
+              {currentRecEntry ? (
+                <div className="curate-rec-preview">
+                  <img
+                    src={resolveAssetUrl(config, currentRecEntry.year, currentRecEntry.thumbPath)}
+                    alt={currentRecEntry.catalogNo}
+                  />
+                  <div>
+                    <strong className="tabular">{currentRecEntry.catalogNo}</strong>
+                    <p>{currentRecEntry.title || '未命名展品'}</p>
+                    <button type="button" className="inline-link-btn" onClick={() => setRecommended('')}>
+                      取消锁定（恢复每日轮换）
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <p className="curate-hint">当前为按日自动轮换模式。点击下方任意展品后在右侧点「设为馆藏推荐」即可锁定。</p>
+              )}
+              <textarea
+                rows={2}
+                value={recNoteDraft}
+                onChange={(e) => setRecNoteDraft(e.target.value)}
+                placeholder="可选：覆盖首页推荐卡显示的考据注释（留空则读取展品自带注释）"
+              />
+              <button type="button" className="btn-ghost compact" onClick={saveRecommendedNote}>
+                <Save size={14} />
+                保存推荐考据注释
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 连接模式面板：本地增量导入 或 线上 GitHub Token */}
       <div className="curate-top-panels">
         {localStatus.available ? (
@@ -635,8 +782,32 @@ export const CuratePage: React.FC<Props> = ({
                   checked={activeItem.isTreasure}
                   onChange={(e) => patchActiveItem({ isTreasure: e.target.checked })}
                 />
-                <span>设为「镇馆之宝」</span>
+                <span>标记为「镇馆之宝」档案印记</span>
               </label>
+              <div className="curate-home-quick-btns">
+                <button
+                  type="button"
+                  className={`btn-ghost compact ${featuredIds.includes(activeItem.id) ? 'is-accent-active' : ''}`}
+                  onClick={() =>
+                    featuredIds.includes(activeItem.id)
+                      ? removeFeatured(activeItem.id)
+                      : addFeatured(activeItem.id)
+                  }
+                >
+                  <Crown size={14} />
+                  <span>{featuredIds.includes(activeItem.id) ? '移出首页展墙' : '置顶首页展墙'}</span>
+                </button>
+                <button
+                  type="button"
+                  className={`btn-ghost compact ${config.recommendedItemId === activeItem.id ? 'is-accent-active' : ''}`}
+                  onClick={() =>
+                    setRecommended(config.recommendedItemId === activeItem.id ? '' : activeItem.id)
+                  }
+                >
+                  <Star size={14} />
+                  <span>{config.recommendedItemId === activeItem.id ? '取消馆藏推荐' : '设为馆藏推荐'}</span>
+                </button>
+              </div>
               <div className="curate-editor-info tabular">
                 <div>保存时间：{activeItem.capturedAt}</div>
                 <div>原文件名：{activeItem.originalName}</div>

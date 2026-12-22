@@ -5,6 +5,7 @@ import { resolveAssetUrl } from '../lib/data';
 
 interface Props {
   open: boolean;
+  initialQuery?: string;
   onClose: () => void;
   searchIndex: SearchEntry[];
   events: HistoricalEvent[];
@@ -15,6 +16,7 @@ interface Props {
 
 export const SearchModal: React.FC<Props> = ({
   open,
+  initialQuery = '',
   onClose,
   searchIndex,
   events,
@@ -27,11 +29,12 @@ export const SearchModal: React.FC<Props> = ({
 
   useEffect(() => {
     if (open) {
+      setQuery(initialQuery);
       setTimeout(() => inputRef.current?.focus(), 40);
     } else {
       setQuery('');
     }
-  }, [open]);
+  }, [open, initialQuery]);
 
   useEffect(() => {
     if (!open) return;

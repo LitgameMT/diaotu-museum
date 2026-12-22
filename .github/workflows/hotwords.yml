@@ -1,0 +1,40 @@
+name: Refresh Monthly Hotwords
+
+on:
+  schedule:
+    # 每天北京时间 08:30 自动抓取（可通过仓库变量 HOTWORDS_AUTO_ENABLED=false 暂停）
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-hotwords:
+    if: ${{ vars.HOTWORDS_AUTO_ENABLED != 'false' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch hotwords
+        env:
+          LONGCAT_API_KEY: ${{ secrets.LONGCAT_API_KEY }}
+          LONGCAT_BASE_URL: https://api.longcat.chat/openai/v1
+          LONGCAT_MODEL: LongCat-2.5
+          ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
+        run: python scripts/fetch_hotwords.py --ym 2026-12
+      - name: Commit if changed
+        run: |
+          if git diff --quiet public/data/hotwords.json; then
+            echo "No hotwords change."
+            exit 0
+          fi
+          git config user.name "diaotu-museum-bot"
+          git config user.email "bot@diaotu-museum.local"
+          git add public/data/hotwords.json
+          git commit -m "chore(hotwords): auto refresh monthly hotwords"
+          git push

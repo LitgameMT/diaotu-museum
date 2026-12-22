@@ -109,6 +109,20 @@ export async function putBinaryAssetToYearRepo(
   }
 }
 
+export async function commitConfigToGitHub(
+  token: string,
+  config: MuseumConfig,
+  commitMessage = 'curate: update featured treasures and daily recommendation'
+): Promise<void> {
+  await putRepoFile(
+    token,
+    config,
+    'public/data/config.json',
+    JSON.stringify(config, null, 2),
+    commitMessage
+  );
+}
+
 export async function commitCuratedMonthToGitHub(
   token: string,
   config: MuseumConfig,

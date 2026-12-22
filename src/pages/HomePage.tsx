@@ -1,18 +1,22 @@
 import React, { useMemo } from 'react';
 import { ArrowRight, Shuffle } from 'lucide-react';
-import type { HistoricalEvent, MonthMeta, MuseumConfig, SearchEntry } from '../types';
+import type { HistoricalEvent, HotwordsData, MonthMeta, MuseumConfig, SearchEntry } from '../types';
 import { CURATOR_NOTES_POOL, getDailyTreasureSeed, resolveAssetUrl } from '../lib/data';
 import { CornerOrnament, CuratorChibi, SealStamp } from '../components/MuseumIcons';
+import { HotwordsCorner } from '../components/HotwordsCorner';
 
 interface Props {
   config: MuseumConfig;
   months: MonthMeta[];
   events: HistoricalEvent[];
   searchIndex: SearchEntry[];
+  hotwords: HotwordsData | null;
   onEnterTimeline: (ym?: string) => void;
   onOpenEvents: (eventId?: string) => void;
   onPickEntry: (entry: SearchEntry) => void;
   onRandomVisit: () => void;
+  onSearchWord: (word: string) => void;
+  onHotwordsUpdated: (next: HotwordsData) => void;
 }
 
 export const HomePage: React.FC<Props> = ({
@@ -20,10 +24,13 @@ export const HomePage: React.FC<Props> = ({
   months,
   events,
   searchIndex,
+  hotwords,
   onEnterTimeline,
   onOpenEvents,
   onPickEntry,
   onRandomVisit,
+  onSearchWord,
+  onHotwordsUpdated,
 }) => {
   const totalCount = useMemo(() => months.reduce((sum, m) => sum + m.count, 0), [months]);
   const years = useMemo(() => {
@@ -36,25 +43,50 @@ export const HomePage: React.FC<Props> = ({
     return Array.from(map.entries()).sort((a, b) => a[0] - b[0]);
   }, [months]);
 
-  // 首页真实馆藏精选展墙: 跨月份均匀抽 8 张
+  // 首页「镇馆之宝」展墙: 优先使用馆长手动配置的 featuredTreasureIds，不足再用 isTreasure 和均匀抽样补齐至 8 张
   const wallPicks = useMemo(() => {
     if (searchIndex.length === 0) return [];
-    const treasures = searchIndex.filter((x) => x.isTreasure);
-    const chosen: SearchEntry[] = [...treasures];
+    const byId = new Map(searchIndex.map((x) => [x.id, x]));
+    const chosen: SearchEntry[] = [];
+    for (const id of config.featuredTreasureIds || []) {
+      const hit = byId.get(id);
+      if (hit && !chosen.some((x) => x.id === hit.id)) {
+        chosen.push(hit);
+      }
+    }
+    for (const t of searchIndex.filter((x) => x.isTreasure)) {
+      if (chosen.length >= 8) break;
+      if (!chosen.some((x) => x.id === t.id)) chosen.push(t);
+    }
     const step = Math.max(1, Math.floor(searchIndex.length / 8));
     for (let i = 0; i < searchIndex.length && chosen.length < 8; i += step) {
       const cand = searchIndex[i];
       if (!chosen.some((x) => x.id === cand.id)) chosen.push(cand);
     }
     return chosen.slice(0, 8);
-  }, [searchIndex]);
+  }, [searchIndex, config.featuredTreasureIds]);
 
+  // 首页「今日馆藏推荐」主卡: 优先使用馆长锁定的 recommendedItemId，否则从 isTreasure 池按日轮换
   const dailyTreasure = useMemo(() => {
     if (searchIndex.length === 0) return null;
+    if (config.recommendedItemId) {
+      const pinned = searchIndex.find((x) => x.id === config.recommendedItemId);
+      if (pinned) return pinned;
+    }
     const pool = searchIndex.filter((x) => x.isTreasure);
     if (pool.length > 0) return pool[getDailyTreasureSeed(pool.length)];
     return searchIndex[getDailyTreasureSeed(searchIndex.length)];
-  }, [searchIndex]);
+  }, [searchIndex, config.recommendedItemId]);
+
+  const dailyCaption = useMemo(() => {
+    if (config.recommendedNote?.trim()) return config.recommendedNote.trim();
+    const raw = (dailyTreasure?.caption || '').trim();
+    if (!raw) {
+      return '此件展品暂未补充考据注释，点开详览即可查看馆藏档案，或前往「策展台」补充出处与背景。';
+    }
+    // 清理旧的「示例注释：」前缀，统一为「考据注释：」
+    return raw.replace(/^示例注释[：:]\s*/, '');
+  }, [config.recommendedNote, dailyTreasure]);
 
   const curatorTip = useMemo(() => {
     const idx = getDailyTreasureSeed(CURATOR_NOTES_POOL.length);
@@ -63,7 +95,7 @@ export const HomePage: React.FC<Props> = ({
 
   return (
     <main className="home-main">
-      {/* 居中宏伟匾额 + 真实馆藏预览拼展舞台 */}
+      {/* 居中宏伟匾额 + 左右热词榜 + 真实馆藏精选展墙 */}
       <section className="hero-plaque">
         <div className="hero-plaque-frame">
           <CornerOrnament className="ornament tl" />
@@ -71,43 +103,54 @@ export const HomePage: React.FC<Props> = ({
           <CornerOrnament className="ornament bl" />
           <CornerOrnament className="ornament br" />
 
-          <div className="hero-seal-row">
-            <SealStamp text="弔" size={44} />
-          </div>
-          <h1 className="hero-title">弔图博物馆</h1>
-          <p className="hero-subtitle">
-            昔人修史于竹帛，今人留影于梗图。编纂新世代的互联网记忆。
-          </p>
-          <div className="hero-action-row">
-            <button type="button" className="btn-primary hero-cta" onClick={() => onEnterTimeline()}>
-              <span>步入基本陈列</span>
-              <ArrowRight size={17} />
-            </button>
+          <HotwordsCorner
+            hotwords={hotwords}
+            onSearchWord={onSearchWord}
+            onHotwordsUpdated={onHotwordsUpdated}
+          />
+
+          <div className="hero-center-content">
+            <div className="hero-seal-row">
+              <SealStamp text="弔" size={44} />
+            </div>
+            <h1 className="hero-title">弔图博物馆</h1>
+            <p className="hero-subtitle">
+              昔人修史于竹帛，今人留影于梗图。编纂新世代的互联网记忆。
+            </p>
+            <div className="hero-action-row">
+              <button type="button" className="btn-primary hero-cta" onClick={() => onEnterTimeline()}>
+                <span>步入基本陈列</span>
+                <ArrowRight size={17} />
+              </button>
+            </div>
           </div>
         </div>
 
         {wallPicks.length > 0 && (
-          <div className="hero-gallery-strip" aria-label="馆藏精选预览">
+          <div className="hero-gallery-strip" aria-label="镇馆之宝精选展墙">
             {wallPicks.map((entry, idx) => (
               <button
                 key={entry.id}
                 type="button"
-                className={`hero-strip-tile tile-${idx % 4}`}
+                className={`hero-strip-tile tile-${idx % 4} ${entry.isTreasure || (config.featuredTreasureIds || []).includes(entry.id) ? 'is-pinned-treasure' : ''}`}
                 onClick={() => onPickEntry(entry)}
-                title={`查看 ${entry.catalogNo}`}
+                title={`查看 ${entry.title || entry.catalogNo}`}
               >
                 <img
                   src={resolveAssetUrl(config, entry.year, entry.thumbPath)}
                   alt={entry.title || entry.catalogNo}
                   loading={idx < 4 ? 'eager' : 'lazy'}
                 />
+                {(entry.isTreasure || (config.featuredTreasureIds || []).includes(entry.id)) && (
+                  <span className="hero-strip-badge">镇</span>
+                )}
               </button>
             ))}
           </div>
         )}
       </section>
 
-      {/* 今日镇馆之宝 + Q 版小馆员导览 */}
+      {/* 今日馆藏推荐 + Q 版小馆员导览 */}
       {dailyTreasure && (
         <section className="home-section container daily-feature">
           <div className="daily-card">
@@ -123,11 +166,12 @@ export const HomePage: React.FC<Props> = ({
                 <SealStamp text="典" size={30} variant="outline" />
               </div>
               <p className="daily-meta tabular">
+                {dailyTreasure.title ? `${dailyTreasure.title} · ` : ''}
                 {dailyTreasure.catalogNo} · 断代于 {dailyTreasure.year} 年 {dailyTreasure.month} 月
               </p>
               <p className="daily-desc">
-                {dailyTreasure.caption ||
-                  '每一张穿越三年时光的梗图，都是当时语境的琥珀。点开详览，看看你还记不记得它是哪一天的快乐源泉。'}
+                <strong className="daily-note-label">考据注释：</strong>
+                {dailyCaption}
               </p>
               <div className="daily-guide-line">
                 <CuratorChibi size={42} mood="happy" />
@@ -137,6 +181,10 @@ export const HomePage: React.FC<Props> = ({
                 <button type="button" className="btn-primary" onClick={onRandomVisit}>
                   <Shuffle size={15} />
                   <span>随机逛展抽一张</span>
+                </button>
+                <button type="button" className="btn-ghost" onClick={() => onPickEntry(dailyTreasure)}>
+                  <span>查看文物详档</span>
+                  <ArrowRight size={15} />
                 </button>
               </div>
             </div>

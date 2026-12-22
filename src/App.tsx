@@ -4,12 +4,20 @@ import type {
   ExhibitItem,
   ExhibitSeries,
   HistoricalEvent,
+  HotwordsData,
   MonthMeta,
   MuseumConfig,
   SearchEntry,
   ThemeMode,
 } from './types';
-import { loadBootstrapData, loadMonthItems } from './lib/data';
+import {
+  applyCurationOverride,
+  loadBootstrapData,
+  loadLocalCurationOverride,
+  loadMonthItems,
+  saveLocalCurationOverride,
+} from './lib/data';
+import { commitConfigToGitHub, getSavedGhToken } from './lib/githubApi';
 import { SealStamp } from './components/MuseumIcons';
 import { SearchModal } from './components/SearchModal';
 import { HomePage } from './pages/HomePage';
@@ -52,8 +60,10 @@ export const App: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [searchSeed, setSearchSeed] = useState('');
 
   const [config, setConfig] = useState<MuseumConfig | null>(null);
+  const [hotwords, setHotwords] = useState<HotwordsData | null>(null);
   const [months, setMonths] = useState<MonthMeta[]>([]);
   const [events, setEvents] = useState<HistoricalEvent[]>([]);
   const [seriesList, setSeriesList] = useState<ExhibitSeries[]>([]);
@@ -67,7 +77,9 @@ export const App: React.FC = () => {
   useEffect(() => {
     loadBootstrapData()
       .then((data) => {
-        setConfig(data.config);
+        const mergedCfg = applyCurationOverride(data.config, loadLocalCurationOverride());
+        setConfig(mergedCfg);
+        setHotwords(data.hotwords);
         setMonths(data.months);
         setEvents(data.events);
         setSeriesList(data.series);
@@ -76,6 +88,59 @@ export const App: React.FC = () => {
         setActiveYm((prev) => prev || initialYm);
       })
       .catch((err) => setLoadError(String(err?.message || err)));
+  }, []);
+
+  const handleUpdateHomepageConfig = useCallback(
+    async (patch: {
+      featuredTreasureIds?: string[];
+      recommendedItemId?: string;
+      recommendedNote?: string;
+    }): Promise<{ persisted: 'local' | 'github' | 'browser'; message: string }> => {
+      if (!config) {
+        return { persisted: 'browser', message: '配置尚未加载' };
+      }
+      const next: MuseumConfig = {
+        ...config,
+        ...(patch.featuredTreasureIds !== undefined ? { featuredTreasureIds: patch.featuredTreasureIds } : {}),
+        ...(patch.recommendedItemId !== undefined ? { recommendedItemId: patch.recommendedItemId } : {}),
+        ...(patch.recommendedNote !== undefined ? { recommendedNote: patch.recommendedNote } : {}),
+      };
+      setConfig(next);
+
+      if (import.meta.env.DEV) {
+        const res = await fetch('/__curate/save-config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(patch),
+        });
+        if (!res.ok) throw new Error(await res.text());
+        saveLocalCurationOverride(null);
+        return { persisted: 'local', message: '已保存至本地 config.json，首页已立即更新' };
+      }
+
+      const token = getSavedGhToken();
+      if (token) {
+        await commitConfigToGitHub(token, next);
+        saveLocalCurationOverride(null);
+        return { persisted: 'github', message: '已同步提交至 GitHub 仓库 config.json，线上部署约 1 分钟生效' };
+      }
+
+      saveLocalCurationOverride({
+        featuredTreasureIds: next.featuredTreasureIds,
+        recommendedItemId: next.recommendedItemId,
+        recommendedNote: next.recommendedNote,
+      });
+      return {
+        persisted: 'browser',
+        message: '已在当前浏览器即时生效（如需全网同步，请在策展台填入 GitHub Token 后保存）',
+      };
+    },
+    [config]
+  );
+
+  const handleSearchWord = useCallback((word: string) => {
+    setSearchSeed(word);
+    setSearchOpen(true);
   }, []);
 
   useEffect(() => {
@@ -318,6 +383,7 @@ export const App: React.FC = () => {
             months={months}
             events={events}
             searchIndex={searchIndex}
+            hotwords={hotwords}
             onEnterTimeline={(ym) => {
               const target = ym || months[months.length - 1]?.key || '';
               setActiveYm(target);
@@ -326,6 +392,8 @@ export const App: React.FC = () => {
             onOpenEvents={(eid) => navigate(eid ? `/events/${eid}` : '/events')}
             onPickEntry={(entry) => openExhibitById(entry.id)}
             onRandomVisit={handleRandomVisit}
+            onSearchWord={handleSearchWord}
+            onHotwordsUpdated={(next) => setHotwords(next)}
           />
         )}
 
@@ -382,6 +450,7 @@ export const App: React.FC = () => {
               const pick = searchIndex[Math.floor(Math.random() * searchIndex.length)];
               replaceExhibitById(pick.id);
             }}
+            onUpdateHomepageConfig={handleUpdateHomepageConfig}
           />
         )}
 
@@ -395,6 +464,8 @@ export const App: React.FC = () => {
             months={months}
             events={events}
             seriesList={seriesList}
+            searchIndex={searchIndex}
+            onUpdateHomepageConfig={handleUpdateHomepageConfig}
             onDataUpdated={(next) => {
               if (next.months) setMonths(next.months);
               if (next.events) setEvents(next.events);
@@ -434,7 +505,11 @@ export const App: React.FC = () => {
 
       <SearchModal
         open={searchOpen}
-        onClose={() => setSearchOpen(false)}
+        initialQuery={searchSeed}
+        onClose={() => {
+          setSearchOpen(false);
+          setSearchSeed('');
+        }}
         searchIndex={searchIndex}
         events={events}
         config={config}

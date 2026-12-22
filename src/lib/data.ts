@@ -3,6 +3,7 @@ import type {
   ExhibitSeries,
   GalleryUnit,
   HistoricalEvent,
+  HotwordsData,
   MonthMeta,
   MuseumConfig,
   SearchEntry,
@@ -36,19 +37,66 @@ export async function loadBootstrapData(): Promise<{
   events: HistoricalEvent[];
   series: ExhibitSeries[];
   searchIndex: SearchEntry[];
+  hotwords: HotwordsData | null;
 }> {
-  const [config, months, events, series, searchIndex] = await Promise.all([
+  const [config, months, events, series, searchIndex, hotwords] = await Promise.all([
     fetchJson<MuseumConfig>('config.json'),
     fetchJson<MonthMeta[]>('months.json'),
     fetchJson<HistoricalEvent[]>('events.json'),
     fetchJson<ExhibitSeries[]>('series.json'),
     fetchJson<SearchEntry[]>('search-index.json'),
+    loadHotwords(),
   ]);
-  return { config, months, events, series, searchIndex };
+  return { config, months, events, series, searchIndex, hotwords };
 }
 
 export async function loadMonthItems(ym: string): Promise<ExhibitItem[]> {
   return fetchJson<ExhibitItem[]>(`items/${ym}.json`);
+}
+
+export async function loadHotwords(): Promise<HotwordsData | null> {
+  try {
+    return await fetchJson<HotwordsData>('hotwords.json');
+  } catch {
+    return null;
+  }
+}
+
+const LOCAL_CURATION_OVERRIDE_KEY = 'diaotu-curation-override-v1';
+
+export interface LocalCurationOverride {
+  featuredTreasureIds?: string[];
+  recommendedItemId?: string;
+  recommendedNote?: string;
+}
+
+export function loadLocalCurationOverride(): LocalCurationOverride | null {
+  try {
+    const raw = localStorage.getItem(LOCAL_CURATION_OVERRIDE_KEY);
+    return raw ? (JSON.parse(raw) as LocalCurationOverride) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveLocalCurationOverride(override: LocalCurationOverride | null): void {
+  try {
+    if (!override) {
+      localStorage.removeItem(LOCAL_CURATION_OVERRIDE_KEY);
+    } else {
+      localStorage.setItem(LOCAL_CURATION_OVERRIDE_KEY, JSON.stringify(override));
+    }
+  } catch {}
+}
+
+export function applyCurationOverride(config: MuseumConfig, override: LocalCurationOverride | null): MuseumConfig {
+  if (!override) return config;
+  return {
+    ...config,
+    featuredTreasureIds: override.featuredTreasureIds ?? config.featuredTreasureIds,
+    recommendedItemId: override.recommendedItemId ?? config.recommendedItemId,
+    recommendedNote: override.recommendedNote ?? config.recommendedNote,
+  };
 }
 
 export function groupIntoUnits(
