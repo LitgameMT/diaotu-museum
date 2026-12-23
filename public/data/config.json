@@ -8,12 +8,12 @@
   "blogUrl": "https://litgamemt.github.io/",
   "assetMode": "per-year-pages",
   "assetBases": {
-    "2022": "https://litgamemt.github.io/diaotu-assets-2022/",
-    "2024": "https://litgamemt.github.io/diaotu-assets-2024/",
-    "2025": "https://litgamemt.github.io/diaotu-assets-2025/",
     "2020": "https://litgamemt.github.io/diaotu-assets-2020/",
     "2021": "https://litgamemt.github.io/diaotu-assets-2021/",
+    "2022": "https://litgamemt.github.io/diaotu-assets-2022/",
     "2023": "https://litgamemt.github.io/diaotu-assets-2023/",
+    "2024": "https://litgamemt.github.io/diaotu-assets-2024/",
+    "2025": "https://litgamemt.github.io/diaotu-assets-2025/",
     "2026": "https://litgamemt.github.io/diaotu-assets-2026/"
   },
   "giscus": {
@@ -33,6 +33,6 @@
   "featuredTreasureIds": [
     "DT-202406-001"
   ],
-  "recommendedItemId": "DT-202406-001",
+  "recommendedItemId": "DT-202601-006",
   "recommendedNote": ""
 }
