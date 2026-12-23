@@ -4024,6 +4024,76 @@ a {
   width: 100%;
 }
 
+.ep-debug-danger-zone {
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.ep-debug-delete-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(180, 51, 38, 0.45);
+  background: transparent;
+  color: var(--accent);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.ep-debug-delete-btn:hover:not(:disabled) {
+  background: rgba(180, 51, 38, 0.1);
+  border-color: var(--accent);
+}
+
+.ep-debug-delete-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ep-debug-delete-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--accent);
+  background: rgba(180, 51, 38, 0.08);
+}
+
+.ep-debug-delete-prompt {
+  font-size: 12px;
+  color: var(--accent);
+  line-height: 1.45;
+}
+
+.ep-debug-delete-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.ep-debug-delete-yes {
+  flex: 1;
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fbf8f2;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ep-debug-delete-yes:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 @media (max-width: 760px) {
   .vm-dropdown {
     position: fixed;

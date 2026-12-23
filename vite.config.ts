@@ -138,6 +138,95 @@ function localMuseumPlugin(): Plugin {
           }
         }
 
+        if (req.method === 'POST' && urlPath === '/delete-item') {
+          try {
+            const body = await readJsonBody(req);
+            const { ym, itemId } = body;
+            if (!ym || !/^\d{4}-\d{2}$/.test(ym) || !itemId || typeof itemId !== 'string') {
+              return sendJson(res, 400, { error: 'Invalid ym or itemId' });
+            }
+            const mp = path.join(ITEMS_DIR, `${ym}.json`);
+            if (!fs.existsSync(mp)) {
+              return sendJson(res, 404, { error: `Month file not found: ${ym}` });
+            }
+            const items = JSON.parse(fs.readFileSync(mp, 'utf-8'));
+            const nextItems = items.filter((it: any) => it.id !== itemId);
+            if (nextItems.length === items.length) {
+              return sendJson(res, 404, { error: `Item not found: ${itemId}` });
+            }
+            fs.writeFileSync(mp, JSON.stringify(nextItems, null, 2), 'utf-8');
+
+            const evPath = path.join(DATA_DIR, 'events.json');
+            if (fs.existsSync(evPath)) {
+              const events = JSON.parse(fs.readFileSync(evPath, 'utf-8'));
+              const nextEvents = events.map((ev: any) => {
+                if (!Array.isArray(ev.itemIds) || !ev.itemIds.includes(itemId)) return ev;
+                const filtered = ev.itemIds.filter((id: string) => id !== itemId);
+                return {
+                  ...ev,
+                  itemIds: filtered,
+                  coverId: ev.coverId === itemId ? (filtered[0] || '') : ev.coverId,
+                };
+              });
+              fs.writeFileSync(evPath, JSON.stringify(nextEvents, null, 2), 'utf-8');
+            }
+
+            const srPath = path.join(DATA_DIR, 'series.json');
+            if (fs.existsSync(srPath)) {
+              const series = JSON.parse(fs.readFileSync(srPath, 'utf-8'));
+              const nextSeries = series
+                .map((s: any) =>
+                  Array.isArray(s.itemIds) && s.itemIds.includes(itemId)
+                    ? { ...s, itemIds: s.itemIds.filter((id: string) => id !== itemId) }
+                    : s
+                )
+                .filter((s: any) => !Array.isArray(s.itemIds) || s.itemIds.length > 0);
+              fs.writeFileSync(srPath, JSON.stringify(nextSeries, null, 2), 'utf-8');
+            }
+
+            const moPath = path.join(DATA_DIR, 'months.json');
+            if (fs.existsSync(moPath)) {
+              const months = JSON.parse(fs.readFileSync(moPath, 'utf-8'));
+              const animatedCount = nextItems.filter((it: any) => Boolean(it.animated)).length;
+              const nextMonths = months.map((m: any) => {
+                if (m.key !== ym) return m;
+                const needCover = m.coverId === itemId;
+                const nextCover = needCover ? nextItems[0] : null;
+                return {
+                  ...m,
+                  count: nextItems.length,
+                  animatedCount,
+                  ...(needCover ? { coverId: nextCover?.id || '', coverThumb: nextCover?.thumbPath || '' } : {}),
+                };
+              });
+              fs.writeFileSync(moPath, JSON.stringify(nextMonths, null, 2), 'utf-8');
+            }
+
+            const cfgPath = path.join(DATA_DIR, 'config.json');
+            if (fs.existsSync(cfgPath)) {
+              const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf-8'));
+              let cfgChanged = false;
+              if (Array.isArray(cfg.featuredTreasureIds) && cfg.featuredTreasureIds.includes(itemId)) {
+                cfg.featuredTreasureIds = cfg.featuredTreasureIds.filter((id: string) => id !== itemId);
+                cfgChanged = true;
+              }
+              if (cfg.recommendedItemId === itemId) {
+                cfg.recommendedItemId = '';
+                cfgChanged = true;
+              }
+              if (cfgChanged) {
+                cfg.updatedAt = new Date().toISOString().slice(0, 19).replace('T', ' ');
+                fs.writeFileSync(cfgPath, JSON.stringify(cfg, null, 2), 'utf-8');
+              }
+            }
+
+            rebuildSearchIndex();
+            return sendJson(res, 200, { ok: true, ym, itemId, remaining: nextItems.length });
+          } catch (e: any) {
+            return sendJson(res, 500, { error: String(e?.message || e) });
+          }
+        }
+
         if (req.method === 'POST' && urlPath === '/save-meta') {
           try {
             const body = await readJsonBody(req);

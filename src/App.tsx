@@ -21,6 +21,7 @@ import {
   commitConfigToGitHub,
   commitEventsToGitHub,
   commitExhibitPatchToGitHub,
+  deleteExhibitFromGitHub,
   getSavedGhToken,
   verifyGhToken,
 } from './lib/githubApi';
@@ -136,35 +137,41 @@ export const App: React.FC = () => {
         ...(patch.recommendedItemId !== undefined ? { recommendedItemId: patch.recommendedItemId } : {}),
         ...(patch.recommendedNote !== undefined ? { recommendedNote: patch.recommendedNote } : {}),
       };
+      const prevConfig = config;
       setConfig(next);
 
-      if (import.meta.env.DEV) {
-        const res = await fetch('/__curate/save-config', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(patch),
+      try {
+        if (import.meta.env.DEV) {
+          const res = await fetch('/__curate/save-config', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(patch),
+          });
+          if (!res.ok) throw new Error(await res.text());
+          saveLocalCurationOverride(null);
+          return { persisted: 'local', message: '已保存至本地 config.json，首页已立即更新' };
+        }
+
+        const token = getSavedGhToken();
+        if (token) {
+          await commitConfigToGitHub(token, next);
+          saveLocalCurationOverride(null);
+          return { persisted: 'github', message: '已同步提交至 GitHub 仓库 config.json，线上部署约 1 分钟生效' };
+        }
+
+        saveLocalCurationOverride({
+          featuredTreasureIds: next.featuredTreasureIds,
+          recommendedItemId: next.recommendedItemId,
+          recommendedNote: next.recommendedNote,
         });
-        if (!res.ok) throw new Error(await res.text());
-        saveLocalCurationOverride(null);
-        return { persisted: 'local', message: '已保存至本地 config.json，首页已立即更新' };
+        return {
+          persisted: 'browser',
+          message: '已在当前浏览器即时生效（如需全网同步，请在策展台填入 GitHub Token 后保存）',
+        };
+      } catch (err) {
+        setConfig(prevConfig);
+        throw err;
       }
-
-      const token = getSavedGhToken();
-      if (token) {
-        await commitConfigToGitHub(token, next);
-        saveLocalCurationOverride(null);
-        return { persisted: 'github', message: '已同步提交至 GitHub 仓库 config.json，线上部署约 1 分钟生效' };
-      }
-
-      saveLocalCurationOverride({
-        featuredTreasureIds: next.featuredTreasureIds,
-        recommendedItemId: next.recommendedItemId,
-        recommendedNote: next.recommendedNote,
-      });
-      return {
-        persisted: 'browser',
-        message: '已在当前浏览器即时生效（如需全网同步，请在策展台填入 GitHub Token 后保存）',
-      };
     },
     [config]
   );
@@ -351,6 +358,114 @@ export const App: React.FC = () => {
       };
     },
     [config, events, ghToken, ghUser, isLocalDev, monthCache, searchIndex]
+  );
+
+  // 馆长专属：永久删除单个展品（严格校验馆长权限，非馆长拒绝执行）
+  const handleDeleteExhibit = useCallback(
+    async (
+      itemId: string,
+      ym: string
+    ): Promise<{ persisted: 'local' | 'github'; message: string; nextExhibitId: string | null }> => {
+      if (!curatorAuthed || !isCuratorMode) {
+        throw new Error('权限不足：只有登录馆长账号并处于馆长视角时才能删除展品。');
+      }
+      const existingList = monthCache[ym] || (await loadMonthItems(ym));
+      const idx = existingList.findIndex((x) => x.id === itemId);
+      if (idx < 0) {
+        throw new Error('未找到对应展品数据');
+      }
+      const target = existingList[idx];
+      const nextItems = existingList.filter((it) => it.id !== itemId);
+      const nextNeighbor = nextItems[idx] || nextItems[idx - 1] || null;
+
+      const eventsChanged = events.some((ev) => ev.itemIds.includes(itemId) || ev.coverId === itemId);
+      const nextEvents = events.map((ev) => {
+        if (!ev.itemIds.includes(itemId) && ev.coverId !== itemId) return ev;
+        const filtered = ev.itemIds.filter((x) => x !== itemId);
+        return {
+          ...ev,
+          itemIds: filtered,
+          coverId: ev.coverId === itemId ? (filtered[0] || '') : ev.coverId,
+        };
+      });
+
+      const seriesChanged = seriesList.some((s) => s.itemIds.includes(itemId));
+      const nextSeries = seriesList
+        .map((s) => (s.itemIds.includes(itemId) ? { ...s, itemIds: s.itemIds.filter((x) => x !== itemId) } : s))
+        .filter((s) => s.itemIds.length > 0);
+
+      const animatedCount = nextItems.filter((it) => Boolean(it.animated)).length;
+      const nextMonths = months.map((m) => {
+        if (m.key !== ym) return m;
+        const needCover = m.coverId === itemId;
+        const nextCover = needCover ? nextItems[0] : null;
+        return {
+          ...m,
+          count: nextItems.length,
+          animatedCount,
+          ...(needCover ? { coverId: nextCover?.id || '', coverThumb: nextCover?.thumbPath || '' } : {}),
+        };
+      });
+
+      let configChanged = false;
+      let nextConfig: MuseumConfig | undefined;
+      if (config) {
+        const prevFeat = config.featuredTreasureIds || [];
+        const hasFeat = prevFeat.includes(itemId);
+        const hasRec = config.recommendedItemId === itemId;
+        if (hasFeat || hasRec) {
+          configChanged = true;
+          nextConfig = {
+            ...config,
+            featuredTreasureIds: hasFeat ? prevFeat.filter((x) => x !== itemId) : prevFeat,
+            recommendedItemId: hasRec ? '' : config.recommendedItemId,
+          };
+        }
+      }
+
+      const nextSearchIndex = searchIndex.filter((row) => row.id !== itemId);
+
+      if (isLocalDev) {
+        const res = await fetch('/__curate/delete-item', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ym, itemId }),
+        });
+        if (!res.ok) throw new Error(await res.text());
+      } else {
+        const token = getSavedGhToken();
+        if (!config || !token) {
+          throw new Error('请先在右上角「视角：馆长」抽屉中连接有写权限的 GitHub 令牌后再执行删除。');
+        }
+        await deleteExhibitFromGitHub(token, config, {
+          ym,
+          catalogNo: target.catalogNo,
+          items: nextItems,
+          events: eventsChanged ? nextEvents : undefined,
+          series: seriesChanged ? nextSeries : undefined,
+          months: nextMonths,
+          nextConfig: configChanged ? nextConfig : undefined,
+          searchIndex: nextSearchIndex,
+        });
+      }
+
+      // 持久化成功后再更新前端状态
+      setMonthCache((prev) => ({ ...prev, [ym]: nextItems }));
+      if (eventsChanged) setEvents(nextEvents);
+      if (seriesChanged) setSeriesList(nextSeries);
+      setMonths(nextMonths);
+      if (configChanged && nextConfig) setConfig(nextConfig);
+      setSearchIndex(nextSearchIndex);
+
+      return {
+        persisted: isLocalDev ? 'local' : 'github',
+        message: isLocalDev
+          ? `已从本地馆藏永久删除 ${target.catalogNo}！`
+          : `已从 GitHub 仓库删除 ${target.catalogNo}，线上部署约 1 分钟生效！`,
+        nextExhibitId: nextNeighbor?.id || null,
+      };
+    },
+    [config, curatorAuthed, events, isCuratorMode, isLocalDev, monthCache, months, searchIndex, seriesList]
   );
 
   useEffect(() => {
@@ -700,6 +815,7 @@ export const App: React.FC = () => {
             onUpdateHomepageConfig={handleUpdateHomepageConfig}
             isCuratorMode={isCuratorMode}
             onSaveExhibitEdit={handleSaveExhibitEdit}
+            onDeleteExhibit={handleDeleteExhibit}
             onCreateEvent={handleCreateQuickEvent}
           />
         )}

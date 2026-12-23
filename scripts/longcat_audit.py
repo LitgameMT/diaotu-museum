@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
 """
-弔图博物馆 · LongCat-2.5 深度梗验核与纠错脚本（消耗 LongCat 月度会员额度）
+弔图博物馆 · LongCat-2.5 深度梗验核与纠错脚本（消耗 LongCat 月度会员额度 + 按需调用智谱付费联网搜索）
 目标:
   把 原图 + GLM-OCR 文字 + 旧标题/注释 + 旧专题标签 喂给 LongCat-2.5，
-  像「挑刺考据审校官」一样专抓：
-    1) 看错作品 / 认错角色（如把《指环王》矮人金雳误认成《原神》）
-    2) 漏掉深层梗（谐音、反讽、双关、身高差地狱笑话、电影/游戏名场面捏他）
-    3) 敷衍流水账描述（"图片展示了……""展现了……"）
-    4) 专题标签错挂（可移除误标 removeEvents）
+  采用三阶段「按需联网核查」流水线：
+    Stage 1) LongCat-2.5 看图初审，仅在涉及真实人物动态/新闻/时事/特定台词/不确定梗时给出 searchQuery
+    Stage 2) 当 searchQuery 非空时，调用智谱 web_search（本地缓存去重，引擎池 search_std -> search_pro -> search_pro_quark 自动回退）
+    Stage 3) 将检索摘要喂回 LongCat-2.5，结合原图核实定稿，杜绝脑补幻觉
 
 用法:
-  python scripts/longcat_audit.py --months 2026-11 --apply --workers 3
-  python scripts/longcat_audit.py --months 2026-01,2026-02,2026-03,2026-04,2026-05,2026-06,2026-07,2026-09,2026-10,2026-11 --priority-only --apply
-  python scripts/longcat_audit.py --all --reverse --workers 3 --apply
+  python scripts/longcat_audit.py --months 2026-02,2026-01 --priority-only --apply --workers 3
+  python scripts/longcat_audit.py --months 2026-02 --only-ids DT-202602-001 --force-ids DT-202602-001
+  python scripts/longcat_audit.py --all --reverse --workers 3 --apply --no-search
 """
 from __future__ import annotations
 
@@ -38,7 +37,17 @@ ASSETS_PARENT = PROJECT_ROOT.parent
 CACHE_DIR = PROJECT_ROOT / "scripts" / ".ai_cache"
 OCR_CACHE_DIR = CACHE_DIR / "ocr"
 AUDIT_CACHE_DIR = CACHE_DIR / "longcat_audit"
+SEARCH_CACHE_FILE = CACHE_DIR / "search_cache.json"
+SEARCH_USAGE_FILE = CACHE_DIR / "search_usage.json"
 ENV_FILE = PROJECT_ROOT / ".env.local"
+
+ZHIPU_SEARCH_URL = "https://open.bigmodel.cn/api/paas/v4/web_search"
+DEFAULT_SEARCH_ENGINES = ["search_std", "search_pro", "search_pro_quark"]
+ENGINE_QUOTAS = {
+    "search_std": 500,
+    "search_pro": 250,
+    "search_pro_quark": 250,
+}
 
 PROTECTED_IDS_DEFAULT = {"DT-202406-001", "DT-202512-001", "DT-202611-001"}
 
@@ -51,6 +60,11 @@ SUSPECT_PATTERN = re.compile(
 
 _rate_lock = threading.Lock()
 _last_call_ts = 0.0
+_search_rate_lock = threading.Lock()
+_last_search_ts = 0.0
+_search_state_lock = threading.Lock()
+_save_lock = threading.Lock()
+_exhausted_engines: set[str] = set()
 
 
 def load_env() -> dict[str, str]:
@@ -75,7 +89,9 @@ def load_json(path: Path, default: Any) -> Any:
 
 def save_json(path: Path, data: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(path)
 
 
 def img_to_jpeg_b64(img_path: Path, max_side: int = 860, quality: int = 82) -> str:
@@ -121,29 +137,174 @@ def throttle(min_interval: float = 0.35) -> None:
         _last_call_ts = time.time()
 
 
-def call_longcat(env: dict[str, str], b64: str, prompt: str, retries: int = 3) -> dict[str, Any]:
+def throttle_search(min_interval: float = 0.35) -> None:
+    global _last_search_ts
+    with _search_rate_lock:
+        now = time.time()
+        wait = _last_search_ts + min_interval - now
+        if wait > 0:
+            time.sleep(wait)
+        _last_search_ts = time.time()
+
+
+def _normalize_query(q: str) -> str:
+    return re.sub(r"\s+", " ", (q or "").strip())[:68]
+
+
+def _load_search_state() -> tuple[dict[str, Any], dict[str, Any]]:
+    cache = load_json(SEARCH_CACHE_FILE, {})
+    usage = load_json(
+        SEARCH_USAGE_FILE,
+        {
+            "totalCalls": 0,
+            "cacheHits": 0,
+            "byEngine": {e: 0 for e in DEFAULT_SEARCH_ENGINES},
+            "quotas": dict(ENGINE_QUOTAS),
+            "exhausted": [],
+            "lastQuery": "",
+            "lastEngine": "",
+            "updatedAt": "",
+        },
+    )
+    if not isinstance(cache, dict):
+        cache = {}
+    if not isinstance(usage, dict):
+        usage = {"totalCalls": 0, "cacheHits": 0, "byEngine": {}, "quotas": dict(ENGINE_QUOTAS), "exhausted": []}
+    return cache, usage
+
+
+def call_zhipu_search(
+    env: dict[str, str],
+    query: str,
+    engines: list[str],
+    count: int = 5,
+) -> dict[str, Any]:
+    """
+    带缓存与引擎池回退的智谱 web_search 调用。
+    返回: {"results": [...], "engine": str, "cached": bool, "error": str}
+    """
+    q = _normalize_query(query)
+    if len(q) < 2:
+        return {"results": [], "engine": "", "cached": False, "error": "empty_query"}
+    api_key = env.get("ZHIPU_API_KEY", "").strip()
+    if not api_key:
+        return {"results": [], "engine": "", "cached": False, "error": "missing_zhipu_key"}
+
+    with _search_state_lock:
+        cache, usage = _load_search_state()
+        if q in cache:
+            rec = cache[q]
+            usage["cacheHits"] = int(usage.get("cacheHits", 0)) + 1
+            usage["lastQuery"] = q
+            usage["lastEngine"] = f"{rec.get('engine', '')}(cache)"
+            usage["updatedAt"] = time.strftime("%Y-%m-%d %H:%M:%S")
+            save_json(SEARCH_USAGE_FILE, usage)
+            return {
+                "results": rec.get("results") or [],
+                "engine": rec.get("engine") or "cache",
+                "cached": True,
+                "error": "",
+            }
+        exhausted = set(_exhausted_engines) | set(usage.get("exhausted") or [])
+
+    last_err = ""
+    for eng in engines:
+        if eng in exhausted:
+            continue
+        payload = {
+            "search_query": q,
+            "search_engine": eng,
+            "search_intent": False,
+            "count": count,
+            "content_size": "medium",
+            "search_recency_filter": "noLimit",
+        }
+        req = urllib.request.Request(
+            ZHIPU_SEARCH_URL,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+        )
+        for attempt in range(2):
+            throttle_search(0.35)
+            try:
+                with urllib.request.urlopen(req, timeout=25) as r:
+                    d = json.loads(r.read().decode("utf-8", "ignore"))
+                    out: list[dict[str, str]] = []
+                    for sr in (d.get("search_result") or [])[:count]:
+                        title = str(sr.get("title") or "").strip()
+                        content = re.sub(r"\s+", " ", str(sr.get("content") or "")).strip()[:280]
+                        pub = str(sr.get("publish_date") or "").strip()
+                        media = str(sr.get("media") or "").strip()
+                        if title or content:
+                            out.append({
+                                "title": title,
+                                "content": content,
+                                "publish_date": pub,
+                                "media": media,
+                            })
+                    with _search_state_lock:
+                        cache, usage = _load_search_state()
+                        cache[q] = {
+                            "engine": eng,
+                            "ts": time.strftime("%Y-%m-%d %H:%M:%S"),
+                            "results": out,
+                        }
+                        save_json(SEARCH_CACHE_FILE, cache)
+                        by_eng = usage.setdefault("byEngine", {})
+                        by_eng[eng] = int(by_eng.get(eng, 0)) + 1
+                        usage["totalCalls"] = int(usage.get("totalCalls", 0)) + 1
+                        usage["quotas"] = dict(ENGINE_QUOTAS)
+                        usage["lastQuery"] = q
+                        usage["lastEngine"] = eng
+                        usage["updatedAt"] = time.strftime("%Y-%m-%d %H:%M:%S")
+                        save_json(SEARCH_USAGE_FILE, usage)
+                    return {"results": out, "engine": eng, "cached": False, "error": ""}
+            except urllib.error.HTTPError as e:
+                body = e.read().decode("utf-8", "ignore")
+                last_err = f"{eng}:HTTP{e.code}"
+                # 1113 = 余额不足或无可用资源包；尝试切换下一个引擎
+                if "1113" in body or "余额不足" in body or "资源包" in body:
+                    with _search_state_lock:
+                        _exhausted_engines.add(eng)
+                        exhausted.add(eng)
+                        _, usage = _load_search_state()
+                        ex_list = sorted(set(usage.get("exhausted") or []) | {eng})
+                        usage["exhausted"] = ex_list
+                        usage["updatedAt"] = time.strftime("%Y-%m-%d %H:%M:%S")
+                        save_json(SEARCH_USAGE_FILE, usage)
+                    break
+                if e.code in (429, 500, 502, 503, 504) and attempt == 0:
+                    time.sleep(2.0)
+                    continue
+                break
+            except Exception as e:
+                last_err = f"{eng}:{type(e).__name__}"
+                if attempt == 0:
+                    time.sleep(1.5)
+                    continue
+                break
+    return {"results": [], "engine": "", "cached": False, "error": last_err or "all_engines_exhausted"}
+
+
+def call_longcat(env: dict[str, str], b64: str | None, prompt: str, retries: int = 3) -> dict[str, Any]:
     base = env.get("LONGCAT_BASE_URL", "https://api.longcat.chat/openai/v1").rstrip("/")
     model = env.get("LONGCAT_MODEL", "LongCat-2.5")
     key = env["LONGCAT_API_KEY"]
+    content: list[dict[str, Any]] = [{"type": "text", "text": prompt}]
+    if b64:
+        content.append({"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}})
     payload = {
         "model": model,
         "max_tokens": 6000,
         "temperature": 0.25,
-        "messages": [
-            {
-                "role": "user",
-                "content": [
-                    {"type": "text", "text": prompt},
-                    {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}},
-                ],
-            }
-        ],
+        "messages": [{"role": "user", "content": content}],
     }
     req = urllib.request.Request(
         base + "/chat/completions",
         data=json.dumps(payload).encode("utf-8"),
         headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
     )
+    last_err = ""
     for attempt in range(retries):
         throttle(0.35)
         try:
@@ -153,20 +314,34 @@ def call_longcat(env: dict[str, str], b64: str, prompt: str, retries: int = 3) -
                 parsed = extract_json_obj(raw)
                 if parsed:
                     return parsed
+                last_err = "json_parse_fail"
                 time.sleep(1.5 * (attempt + 1))
         except urllib.error.HTTPError as e:
             err = e.read().decode("utf-8", "ignore")
             if "security_audit_fail" in err or "security_error" in err:
                 return {"skipped": "security_audit"}
+            last_err = f"HTTP_{e.code}"
             if e.code in (429, 500, 502, 503, 504):
                 time.sleep(3.0 * (attempt + 1))
                 continue
-            return {"__retryable__": True}
-        except Exception:
+            return {"__retryable__": True, "__err__": last_err}
+        except Exception as e:
+            last_err = type(e).__name__
             if attempt == retries - 1:
-                return {"__retryable__": True}
+                return {"__retryable__": True, "__err__": last_err}
             time.sleep(2.5 * (attempt + 1))
-    return {"__retryable__": True}
+    return {"__retryable__": True, "__err__": last_err or "max_retries"}
+
+
+def _clean_audit_obj(res: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "changed": bool(res.get("changed", False)),
+        "title": str(res.get("title") or "").strip()[:26],
+        "caption": str(res.get("caption") or "").strip()[:240],
+        "addEvents": [str(x).strip() for x in (res.get("addEvents") or []) if str(x).strip()],
+        "removeEvents": [str(x).strip() for x in (res.get("removeEvents") or []) if str(x).strip()],
+        "reason": str(res.get("reason") or "").strip()[:160],
+    }
 
 
 def audit_one(
@@ -175,14 +350,16 @@ def audit_one(
     ocr_txt: str,
     event_titles: list[str],
     old_event_titles: list[str],
+    enable_search: bool = True,
+    search_engines: list[str] | None = None,
 ) -> dict[str, Any]:
+    engines = search_engines or list(DEFAULT_SEARCH_ENGINES)
     img_path = ASSETS_PARENT / f"diaotu-assets-{it['year']}" / it["thumbPath"]
     if not img_path.exists():
         img_path = ASSETS_PARENT / f"diaotu-assets-{it['year']}" / it["fullPath"]
     if not img_path.exists():
         return {"skipped": "missing_file"}
     try:
-        # 优先用 full 图以看清小字与水印，压到 max_side=860 平衡清晰度与传输速度
         full_p = ASSETS_PARENT / f"diaotu-assets-{it['year']}" / it["fullPath"]
         use_p = full_p if full_p.exists() else img_path
         b64 = img_to_jpeg_b64(use_p, max_side=860, quality=82)
@@ -191,7 +368,18 @@ def audit_one(
 
     topic_str = "、".join(event_titles)
     old_ev_str = "、".join(old_event_titles) if old_event_titles else "（无）"
-    prompt = (
+    search_hint = ""
+    search_json_field = ""
+    if enable_search:
+        search_hint = (
+            "5. **严禁对现实人物或近期事件脑补原因！** 如果画面涉及现实人物动态（如某人去世/翻车/塌房/官宣/“XX已死”）、"
+            "2023-2026年具体新闻热搜、你不完全确定的梗/台词/角色/作品出处，"
+            "请在 searchQuery 中填写 **精炼的 2~5 个中文关键词**（如 `张雪峰 2026 新闻学`），我会自动联网查证再让你定稿；"
+            "只有一眼就能完全确定、且不依赖现实新闻的自洽笑话/日常猫狗图，searchQuery 才留空 `\"\"`（节约搜索配额）。\n"
+        )
+        search_json_field = ',"searchQuery":"需要联网核实才填2到5个关键词，无需搜索留空"'
+
+    prompt1 = (
         "你是「弔图博物馆」首席考据审校官，精通 ACGN、影视、游戏、国内外网络亚文化、地狱笑话、谐音双关与历史名场面捏他。\n"
         "风格要求：标题像国家博物馆编目一样简练庄重却暗藏幽默，考据注释**直击真正笑点/深层梗/原作名场面**，禁止写“图片展示了……”“体现了……”“引发了好奇心”这类废话。\n\n"
         f"展品编号：{it['catalogNo']}（断代：{it['ym']}）\n"
@@ -204,24 +392,79 @@ def audit_one(
         "1. 旧标题/注释有没有**看错作品或角色**（如把《指环王》矮人金雳看成《原神》）？\n"
         "2. 有没有**漏掉深层梗**（例如：“和精灵并肩战死”配“精灵为什么蹲着死？”其实是吐槽矮人太矮、精灵想跟他并肩只能蹲/跪着）？\n"
         "3. 旧注释是不是敷衍流水账？\n"
-        "4. 旧专题标签有没有误标或漏标？\n\n"
+        "4. 旧专题标签有没有误标或漏标？\n"
+        f"{search_hint}\n"
         "如果旧标题、注释和标签都已准确到位且点破笑点，请输出 changed=false；"
         "只要有任何错认、漏梗或敷衍描述，必须输出 changed=true 并给出更精准的重写！\n"
         "注意：重写后的 title 和 caption 是给博物馆游客直接看的成品文案，**绝不要出现“旧注误认”“已修正”“原标注漏梗”等审校元话语**（纠错说明只写进 reason 字段）。\n"
         "严格只输出以下纯 JSON（不要 markdown 代码块）：\n"
-        '{"changed":true,"title":"6到14字","caption":"30到95字直击笑点与出处的考据注释","addEvents":[],"removeEvents":[],"reason":"一句话说明纠错或补挖的深层梗"}'
+        '{"changed":true,"title":"6到14字","caption":"30到95字直击笑点与出处的考据注释","addEvents":[],"removeEvents":[],"reason":"一句话说明纠错或补挖的深层梗"'
+        f"{search_json_field}"
+        "}"
     )
-    res = call_longcat(env, b64, prompt)
-    if res.get("skipped") or res.get("__retryable__"):
-        return res
-    return {
-        "changed": bool(res.get("changed", False)),
-        "title": str(res.get("title") or "").strip()[:26],
-        "caption": str(res.get("caption") or "").strip()[:240],
-        "addEvents": [str(x).strip() for x in (res.get("addEvents") or []) if str(x).strip()],
-        "removeEvents": [str(x).strip() for x in (res.get("removeEvents") or []) if str(x).strip()],
-        "reason": str(res.get("reason") or "").strip()[:140],
-    }
+
+    res1 = call_longcat(env, b64, prompt1)
+    if res1.get("skipped") or res1.get("__retryable__"):
+        return res1
+
+    draft = _clean_audit_obj(res1)
+    sq = _normalize_query(str(res1.get("searchQuery") or ""))
+    if not enable_search or len(sq) < 2:
+        draft["researchVerified"] = False
+        draft["searchQuery"] = ""
+        draft["searchEngine"] = ""
+        return draft
+
+    # Stage 2: 按需调用智谱 web_search
+    sr = call_zhipu_search(env, sq, engines, count=5)
+    hits = sr.get("results") or []
+    eng_used = sr.get("engine") or ""
+    if not hits:
+        draft["researchVerified"] = False
+        draft["searchQuery"] = sq
+        draft["searchEngine"] = eng_used or sr.get("error", "")
+        draft["searchHits"] = 0
+        return draft
+
+    # Stage 3: 把检索事实 + 原图 + 初稿喂回 LongCat-2.5 核实定稿
+    snippets = "\n".join(
+        f"- [{h.get('publish_date') or '日期未知'} / {h.get('media') or '来源'}] {h.get('title','')}: {h.get('content','')}"
+        for h in hits
+    )
+    prompt2 = (
+        "你是「弔图博物馆」首席考据审校官。刚才你对这张展品发起了一轮联网核查，请**严格以联网检索到的现实事实为准**完成最终定稿，绝不可继续沿用任何与检索结果矛盾的猜测或幻觉！\n\n"
+        f"展品编号：{it['catalogNo']}（断代：{it['ym']}）\n"
+        f"OCR 文字：{ocr_txt[:420] if ocr_txt else '（无明显文字）'}\n"
+        f"旧 AI 标题：{it.get('title') or '（空）'}\n"
+        f"旧 AI 注释：{it.get('caption') or '（空）'}\n"
+        f"初审草稿标题：{draft['title']}\n"
+        f"初审草稿注释：{draft['caption']}\n"
+        f"旧专题标签：{old_ev_str}\n"
+        f"可选常设专题词表（严禁编造词表外的名称）：{topic_str}\n\n"
+        f"联网检索词：{sq}\n"
+        f"联网检索结果：\n{snippets}\n\n"
+        "请结合原图与以上检索事实重新判断是否需要修正（相对「旧 AI 标题/注释/标签」判断 changed）：\n"
+        "- 若检索结果揭示了关键背景（如真实人物逝世时间、重大事件、原作名场面、热梗来历），必须在 title/caption 中精准点破笑点与史实！\n"
+        "- title 和 caption 是给游客看的成品文案，**绝不要出现“旧注误认”“据搜索结果”“已修正”等元话语**（核查说明只写进 reason）。\n"
+        "- 严格只输出纯 JSON（不要 markdown 代码块）：\n"
+        '{"changed":true,"title":"6到14字","caption":"35到105字直击笑点与史实的考据注释","addEvents":[],"removeEvents":[],"reason":"一句话说明纠错或联网查证的关键事实"}'
+    )
+    res2 = call_longcat(env, b64, prompt2)
+    if res2.get("skipped") or res2.get("__retryable__"):
+        # Stage 3 失败时退回初审草稿，但不标 verified
+        draft["researchVerified"] = False
+        draft["searchQuery"] = sq
+        draft["searchEngine"] = eng_used
+        draft["searchHits"] = len(hits)
+        return draft
+
+    final = _clean_audit_obj(res2)
+    final["researchVerified"] = True
+    final["searchQuery"] = sq
+    final["searchEngine"] = eng_used
+    final["searchCached"] = bool(sr.get("cached"))
+    final["searchHits"] = len(hits)
+    return final
 
 
 def rebuild_search_index() -> None:
@@ -256,11 +499,22 @@ def main() -> None:
     parser.add_argument("--reverse", action="store_true", help="Newest months first")
     parser.add_argument("--priority-only", action="store_true", help="Only audit items matching suspect weak/generic phrases")
     parser.add_argument("--only-ids", type=str, default="", help="Comma separated catalog/item IDs")
+    parser.add_argument("--force-ids", type=str, default="", help="Comma separated IDs to re-audit even if cached")
     parser.add_argument("--skip-ids", type=str, default="", help="Additional IDs to preserve untouched")
+    parser.add_argument("--no-search", action="store_true", help="Disable Zhipu paid web_search verification")
+    parser.add_argument(
+        "--search-engines",
+        type=str,
+        default=",".join(DEFAULT_SEARCH_ENGINES),
+        help="Fallback engine order, e.g. search_std,search_pro,search_pro_quark",
+    )
     parser.add_argument("--limit", type=int, default=0, help="Max items per month (0 = all)")
     parser.add_argument("--workers", type=int, default=3)
     parser.add_argument("--apply", action="store_true")
     args = parser.parse_args()
+
+    enable_search = not args.no_search
+    search_engines = [x.strip() for x in args.search_engines.split(",") if x.strip()] or list(DEFAULT_SEARCH_ENGINES)
 
     env = load_env()
     months_meta = load_json(DATA_DIR / "months.json", [])
@@ -274,6 +528,7 @@ def main() -> None:
         raise SystemExit("Specify --months or --all")
 
     only_ids = {x.strip() for x in args.only_ids.split(",") if x.strip()}
+    force_ids = {x.strip() for x in args.force_ids.split(",") if x.strip()}
     skip_ids = set(PROTECTED_IDS_DEFAULT) | {x.strip() for x in args.skip_ids.split(",") if x.strip()}
 
     events = load_json(DATA_DIR / "events.json", [])
@@ -283,6 +538,8 @@ def main() -> None:
 
     total_audited = 0
     total_changed = 0
+    total_failed = 0
+    total_verified = 0
     t_all = time.time()
 
     for ym in target_months:
@@ -300,9 +557,9 @@ def main() -> None:
                 continue
             if only_ids and it["id"] not in only_ids:
                 continue
-            if it["id"] in audit_cache:
+            if it["id"] in audit_cache and it["id"] not in force_ids:
                 continue
-            if args.priority_only and not only_ids:
+            if args.priority_only and not only_ids and it["id"] not in force_ids:
                 blob = f"{it.get('title', '')} {it.get('caption', '')}"
                 if not SUSPECT_PATTERN.search(blob) and (it.get("caption") or "").strip():
                     continue
@@ -313,12 +570,15 @@ def main() -> None:
         if candidates:
             print(
                 f"[AUDIT] {ym}: checking {len(candidates)}/{len(items)} items "
-                f"(LongCat-2.5, workers={args.workers}, priority={args.priority_only})...",
+                f"(LongCat-2.5, workers={args.workers}, priority={args.priority_only}, "
+                f"web_search={'ON:' + '>'.join(search_engines) if enable_search else 'OFF'})...",
                 flush=True,
             )
             mt0 = time.time()
             done = 0
             changed_m = 0
+            failed_m = 0
+            verified_m = 0
             with ThreadPoolExecutor(max_workers=args.workers) as ex:
                 fut_map = {
                     ex.submit(
@@ -328,6 +588,8 @@ def main() -> None:
                         ocr_map.get(it["id"], ""),
                         event_titles,
                         [ev_by_id[eid]["title"] for eid in it.get("eventIds", []) if eid in ev_by_id],
+                        enable_search,
+                        search_engines,
                     ): it
                     for it in candidates
                 }
@@ -335,19 +597,40 @@ def main() -> None:
                     it = fut_map[fut]
                     try:
                         res = fut.result()
-                    except Exception:
-                        res = {"__retryable__": True}
+                    except Exception as e:
+                        res = {"__retryable__": True, "__err__": type(e).__name__}
                     done += 1
                     if res.get("__retryable__"):
+                        failed_m += 1
+                        print(
+                            f"  [{ym}] {done}/{len(candidates)} {it['id']} RETRYABLE({res.get('__err__','err')})",
+                            flush=True,
+                        )
                         continue
-                    audit_cache[it["id"]] = res
+                    with _save_lock:
+                        audit_cache[it["id"]] = res
+                        save_json(audit_cache_path, audit_cache)
                     if res.get("changed"):
                         changed_m += 1
-                    if done % 10 == 0 or done == len(candidates):
-                        save_json(audit_cache_path, audit_cache)
-                        print(f"  [{ym}] {done}/{len(candidates)} (upgraded={changed_m}, {time.time()-mt0:.1f}s)", flush=True)
-            total_audited += done
+                    if res.get("researchVerified"):
+                        verified_m += 1
+                    web_tag = ""
+                    if res.get("searchQuery"):
+                        flag = "cache" if res.get("searchCached") else ("ok" if res.get("researchVerified") else "miss")
+                        web_tag = f" web={res.get('searchEngine','?')}/{flag}:\"{res['searchQuery'][:18]}\""
+                    if res.get("skipped"):
+                        print(f"  [{ym}] {done}/{len(candidates)} {it['id']} SKIP({res['skipped']})", flush=True)
+                    else:
+                        print(
+                            f"  [{ym}] {done}/{len(candidates)} {it['id']} "
+                            f"up={'Y' if res.get('changed') else 'N'}{web_tag} "
+                            f"(upgraded={changed_m}, web={verified_m}, {time.time()-mt0:.1f}s)",
+                            flush=True,
+                        )
+            total_audited += done - failed_m
             total_changed += changed_m
+            total_failed += failed_m
+            total_verified += verified_m
 
         if args.apply:
             file_changed = False
@@ -388,7 +671,11 @@ def main() -> None:
         save_json(DATA_DIR / "events.json", events)
         rebuild_search_index()
 
-    print(f"\n=== LONGCAT AUDIT DONE ({time.time()-t_all:.1f}s): audited={total_audited}, upgraded={total_changed} ===", flush=True)
+    print(
+        f"\n=== LONGCAT AUDIT DONE ({time.time()-t_all:.1f}s): "
+        f"audited={total_audited}, upgraded={total_changed}, web_verified={total_verified}, failed={total_failed} ===",
+        flush=True,
+    )
 
 
 if __name__ == "__main__":

@@ -20,6 +20,7 @@ ITEMS_DIR = DATA_DIR / "items"
 ASSETS_PARENT = PROJECT_ROOT.parent
 CACHE_DIR = PROJECT_ROOT / "scripts" / ".ai_cache"
 AUDIT_DIR = CACHE_DIR / "longcat_audit"
+SEARCH_USAGE_FILE = CACHE_DIR / "search_usage.json"
 LOG_FILE = CACHE_DIR / "longcat_audit_2026.log"
 ERR_FILE = CACHE_DIR / "longcat_audit_2026.err"
 
@@ -115,6 +116,10 @@ HTML = r"""<!doctype html>
   .badge { font-size: 11px; padding: 1px 6px; border-radius: 3px; background: var(--accent); color: #fff; }
   .badge.same { background: var(--muted); }
   .badge.skip { background: var(--gold); }
+  .badge.web { background: #1f5e8c; }
+  .it-search { font-size: 11px; color: #1f5e8c; margin: 3px 0 0; }
+  [data-theme="dark"] .badge.web { background: #3b82b6; }
+  [data-theme="dark"] .it-search { color: #79b8e6; }
   .it-title { font-weight: 700; margin: 3px 0; font-size: 14px; }
   .it-cap { font-size: 13px; color: var(--ink); margin: 0; }
   .it-reason { font-size: 12px; color: var(--accent); margin: 5px 0 0; padding-top: 5px; border-top: 1px dashed var(--border); }
@@ -151,8 +156,8 @@ HTML = r"""<!doctype html>
   <section class="kpis">
     <div class="kpi"><div class="k">2026 优先条目完成</div><div class="v" id="kDone">-</div></div>
     <div class="kpi"><div class="k">已纠错 / 挖深层梗</div><div class="v accent" id="kUp">-</div></div>
-    <div class="kpi"><div class="k">保留不变 / 审核跳过</div><div class="v ok" id="kKeep">-</div></div>
-    <div class="kpi"><div class="k">进度 / 预计剩余</div><div class="v" id="kPct">-</div></div>
+    <div class="kpi"><div class="k">联网搜索用量（缓存命中）</div><div class="v" id="kSearch" style="color:#1f5e8c">-</div></div>
+    <div class="kpi"><div class="k">进度 / 保留·跳过</div><div class="v ok" id="kPct">-</div></div>
   </section>
 
   <section class="panel">
@@ -194,7 +199,9 @@ HTML = r"""<!doctype html>
     const res = await fetch('/api/status?' + qs.toString(), { cache: 'no-store' });
     const d = await res.json();
 
-    $('updated').textContent = `更新时间：${d.now} ｜ 全馆已缓存审校 ${d.allAudited} 条`;
+    const su = d.searchUsage || {};
+    const engTxt = su.byEngine ? Object.entries(su.byEngine).map(([k,v]) => `${k.replace('search_','')}:${v}`).join(' · ') : '';
+    $('updated').textContent = `更新时间：${d.now} ｜ 全馆已缓存审校 ${d.allAudited} 条` + (engTxt ? ` ｜ 智谱搜索 ${engTxt}` : '');
     $('runDot').className = 'dot' + (d.running ? ' run' : '');
     $('runTxt').textContent = d.running ? `运行中 (PID ${d.pids.join(',')})` : '已空闲 / 已完成';
     $('pidTxt').textContent = d.errTail ? '检测到 stderr 输出' : 'stdout 实时追踪';
@@ -202,10 +209,10 @@ HTML = r"""<!doctype html>
     const pct = d.targetTotal > 0 ? Math.min(100, d.targetDone / d.targetTotal * 100) : 0;
     $('kDone').textContent = `${d.targetDone} / ${d.targetTotal}`;
     $('kUp').textContent = d.upgraded;
-    $('kKeep').textContent = `${d.kept} / ${d.skipped}`;
+    $('kSearch').textContent = `${su.totalCalls || 0} / 1000 (${su.cacheHits || 0})`;
     $('kPct').textContent = `${pct.toFixed(1)}%`;
     $('totalBar').style.width = pct.toFixed(1) + '%';
-    $('totalBarTxt').textContent = d.etaText ? `预计剩余：${d.etaText}` : `已完成 ${d.targetDone} / ${d.targetTotal}`;
+    $('totalBarTxt').textContent = (d.etaText ? `预计剩余：${d.etaText} ｜ ` : '') + `保留 ${d.kept} / 跳过 ${d.skipped} ｜ 已联网查证 ${d.webVerified || 0} 条`;
 
     $('monthsGrid').innerHTML = d.months.map((m) => {
       const mp = m.target > 0 ? Math.min(100, m.done / m.target * 100) : 100;
@@ -234,12 +241,16 @@ HTML = r"""<!doctype html>
             : it.changed
               ? `<span class="badge">已升级</span>`
               : `<span class="badge same">保留</span>`;
+          const webBadge = it.researchVerified
+            ? `<span class="badge web">已联网·${esc(it.searchEngine || 'web')}</span>`
+            : '';
           return `<div class="item-card">
             <img src="/asset?year=${it.year}&path=${encodeURIComponent(it.thumbPath)}" alt="${esc(it.id)}" loading="lazy" />
             <div>
-              <div class="it-id"><strong>${esc(it.id)}</strong>${badge}</div>
+              <div class="it-id"><strong>${esc(it.id)}</strong>${badge}${webBadge}</div>
               <div class="it-title">${esc(it.title || '（无标题变化）')}</div>
               <p class="it-cap">${esc(it.caption || '')}</p>
+              ${it.searchQuery ? `<p class="it-search">检索词：${esc(it.searchQuery)}</p>` : ''}
               ${it.reason ? `<p class="it-reason">考据理由：${esc(it.reason)}</p>` : ''}
             </div>
           </div>`;
@@ -293,6 +304,18 @@ def find_running_pids() -> list[int]:
         return []
 
 
+def read_text_smart(path: Path) -> str:
+    if not path.exists():
+        return ""
+    raw = path.read_bytes()
+    if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
+        return raw.decode("utf-16", errors="ignore")
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return raw.decode("gbk", errors="ignore")
+
+
 def compute_target_counts(months: list[str]) -> dict[str, int]:
     """用缓存 + 当前 log 中 reporting 行准确得出目标件数。"""
     targets: dict[str, int] = {}
@@ -312,11 +335,10 @@ def compute_target_counts(months: list[str]) -> dict[str, int]:
         targets[ym] = c
     # 若日志已经打印了精确 checking N/M，则以日志里的 N+已有缓存 为准
     if LOG_FILE.exists():
-        log_txt = LOG_FILE.read_text(encoding="utf-8", errors="ignore")
+        log_txt = read_text_smart(LOG_FILE)
         for m in re.finditer(r"\[AUDIT\]\s+(\d{4}-\d{2}):\s+checking\s+(\d+)/(\d+)", log_txt):
             ym, n = m.group(1), int(m.group(2))
             if ym in targets and n > 0:
-                # checking 是在减去已缓存之后的值；2026-11 此前有 1 条已缓存
                 ap = AUDIT_DIR / f"{ym}.json"
                 base = 1 if ym == "2026-11" and ap.exists() else 0
                 targets[ym] = max(targets[ym], n + base)
@@ -326,7 +348,7 @@ def compute_target_counts(months: list[str]) -> dict[str, int]:
 def tail_file(path: Path, max_lines: int = 40) -> str:
     if not path.exists():
         return "（暂无日志）"
-    lines = path.read_text(encoding="utf-8", errors="ignore").splitlines()
+    lines = read_text_smart(path).splitlines()
     return "\n".join(lines[-max_lines:])
 
 
@@ -341,6 +363,7 @@ def build_status(month_filter: str, only_changed: bool) -> dict[str, Any]:
     upgraded_total = 0
     kept_total = 0
     skipped_total = 0
+    web_verified_total = 0
     all_audited = 0
 
     recent_candidates: list[tuple[float, dict[str, Any]]] = []
@@ -362,6 +385,7 @@ def build_status(month_filter: str, only_changed: bool) -> dict[str, Any]:
         done = len(d)
         up = sum(1 for v in d.values() if v.get("changed"))
         sk = sum(1 for v in d.values() if v.get("skipped"))
+        wv = sum(1 for v in d.values() if v.get("researchVerified"))
         kp = done - up - sk
         tgt = max(targets.get(ym, 0), done)
         target_total += tgt
@@ -369,6 +393,7 @@ def build_status(month_filter: str, only_changed: bool) -> dict[str, Any]:
         upgraded_total += up
         kept_total += kp
         skipped_total += sk
+        web_verified_total += wv
         month_stats.append({"ym": ym, "done": done, "target": tgt, "upgraded": up, "skipped": sk})
 
     # 读取匹配筛选条件的展品卡片
@@ -400,6 +425,9 @@ def build_status(month_filter: str, only_changed: bool) -> dict[str, Any]:
                     "title": rec.get("title") or cur_t,
                     "caption": rec.get("caption") or cur_c,
                     "reason": rec.get("reason", ""),
+                    "researchVerified": bool(rec.get("researchVerified")),
+                    "searchEngine": rec.get("searchEngine", ""),
+                    "searchQuery": rec.get("searchQuery", ""),
                 },
             ))
 
@@ -409,7 +437,7 @@ def build_status(month_filter: str, only_changed: bool) -> dict[str, Any]:
     # 粗估剩余时间（根据 log 中最新速率）
     eta_text = ""
     if LOG_FILE.exists() and target_done > 1 and target_done < target_total:
-        txt = LOG_FILE.read_text(encoding="utf-8", errors="ignore")
+        txt = read_text_smart(LOG_FILE)
         hits = re.findall(r"\]\s+(\d+)/(\d+)\s+\(upgraded=\d+,\s+([\d.]+)s\)", txt)
         if hits:
             last_n, _, last_s = hits[-1]
@@ -420,6 +448,13 @@ def build_status(month_filter: str, only_changed: bool) -> dict[str, Any]:
                 eta_text = f"约 {rem_sec // 3600} 小时 {(rem_sec % 3600) // 60} 分钟"
             else:
                 eta_text = f"约 {max(1, rem_sec // 60)} 分钟"
+
+    search_usage = {}
+    if SEARCH_USAGE_FILE.exists():
+        try:
+            search_usage = json.loads(SEARCH_USAGE_FILE.read_text(encoding="utf-8"))
+        except Exception:
+            search_usage = {}
 
     pids = find_running_pids()
     return {
@@ -432,6 +467,8 @@ def build_status(month_filter: str, only_changed: bool) -> dict[str, Any]:
         "upgraded": upgraded_total,
         "kept": kept_total,
         "skipped": skipped_total,
+        "webVerified": web_verified_total,
+        "searchUsage": search_usage,
         "etaText": eta_text,
         "months": month_stats,
         "recent": recent,

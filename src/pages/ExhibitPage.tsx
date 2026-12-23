@@ -14,6 +14,7 @@ import {
   Save,
   Shuffle,
   Star,
+  Trash2,
   Wrench,
   X,
 } from 'lucide-react';
@@ -47,6 +48,10 @@ interface Props {
     ym: string,
     patch: { title: string; caption: string; isTreasure: boolean; eventIds: string[] }
   ) => Promise<{ persisted: 'local' | 'github' | 'browser'; message: string }>;
+  onDeleteExhibit?: (
+    itemId: string,
+    ym: string
+  ) => Promise<{ persisted: 'local' | 'github'; message: string; nextExhibitId: string | null }>;
   onCreateEvent?: (input: {
     title: string;
     category: 'event' | 'ip';
@@ -146,6 +151,7 @@ export const ExhibitPage: React.FC<Props> = ({
   onUpdateHomepageConfig,
   isCuratorMode = false,
   onSaveExhibitEdit,
+  onDeleteExhibit,
   onCreateEvent,
 }) => {
   const inferredYm = inferYmFromId(exhibitId);
@@ -171,6 +177,10 @@ export const ExhibitPage: React.FC<Props> = ({
   const [newTagTitle, setNewTagTitle] = useState('');
   const [newTagCat, setNewTagCat] = useState<'event' | 'ip'>('ip');
   const [newTagBusy, setNewTagBusy] = useState(false);
+
+  // 馆长专属删除二次确认状态
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   // 真三栏衔接滑动状态：prev (-1) | current (0) | next (+1)
   const stageRef = useRef<HTMLDivElement>(null);
@@ -251,6 +261,7 @@ export const ExhibitPage: React.FC<Props> = ({
     setDebugCaption(active.caption || '');
     setDebugTreasure(Boolean(active.isTreasure));
     setDebugEventIds([...(active.eventIds || [])]);
+    setConfirmDelete(false);
   }, [active?.id, active?.title, active?.caption, active?.isTreasure, active?.eventIds?.join(',')]);
 
   const neighborItems = useMemo(() => {
@@ -534,6 +545,26 @@ export const ExhibitPage: React.FC<Props> = ({
       setFeedback(`创建专题失败：${e?.message || e}`);
     } finally {
       setNewTagBusy(false);
+    }
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!isCuratorMode || !onDeleteExhibit || !active) return;
+    setDeleting(true);
+    setFeedback('');
+    try {
+      const res = await onDeleteExhibit(active.id, active.ym);
+      setConfirmDelete(false);
+      if (res.nextExhibitId) {
+        onOpenExhibitId(res.nextExhibitId);
+      } else {
+        onOpenMonth(active.ym);
+      }
+    } catch (e: any) {
+      setFeedback(`删除失败：${e?.message || e}`);
+      setConfirmDelete(false);
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -905,12 +936,52 @@ export const ExhibitPage: React.FC<Props> = ({
                 <button
                   type="button"
                   className="btn-primary compact ep-debug-save-btn"
-                  disabled={debugSaving}
+                  disabled={debugSaving || deleting}
                   onClick={handleSaveDebug}
                 >
                   <Save size={14} />
                   <span>{debugSaving ? '保存中...' : '保存标题 / 注释 / 标签'}</span>
                 </button>
+
+                {onDeleteExhibit && (
+                  <div className="ep-debug-danger-zone">
+                    {!confirmDelete ? (
+                      <button
+                        type="button"
+                        className="ep-debug-delete-btn"
+                        disabled={debugSaving || deleting}
+                        onClick={() => setConfirmDelete(true)}
+                      >
+                        <Trash2 size={14} />
+                        <span>删除此展品</span>
+                      </button>
+                    ) : (
+                      <div className="ep-debug-delete-confirm" role="alertdialog" aria-label="确认删除展品">
+                        <span className="ep-debug-delete-prompt">
+                          确定删除 <strong>{active.catalogNo}</strong>？（仅馆长可操作）
+                        </span>
+                        <div className="ep-debug-delete-actions">
+                          <button
+                            type="button"
+                            className="ep-debug-delete-yes"
+                            disabled={deleting}
+                            onClick={() => void handleConfirmDelete()}
+                          >
+                            {deleting ? '删除中...' : '确认删除'}
+                          </button>
+                          <button
+                            type="button"
+                            className="btn-ghost compact"
+                            disabled={deleting}
+                            onClick={() => setConfirmDelete(false)}
+                          >
+                            取消
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
             </section>
           )}
