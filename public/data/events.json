@@ -2100,7 +2100,9 @@
     "description": "",
     "coverId": "DT-202401-008",
     "accent": "#b43326",
-    "itemIds": []
+    "itemIds": [
+      "DT-202401-008"
+    ]
   },
   {
     "id": "EV-mxztmsgq",
