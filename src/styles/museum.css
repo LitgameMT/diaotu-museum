@@ -4094,6 +4094,202 @@ a {
   cursor: not-allowed;
 }
 
+/* 长图清晰阅读 & 升级版全屏缩放查看器 */
+.ep-media-col.is-tall-read {
+  position: relative;
+  top: auto;
+  height: auto;
+  max-height: none;
+  justify-content: flex-start;
+  overflow: visible;
+}
+
+.ep-stage-desktop.is-tall-width {
+  height: auto;
+  align-items: flex-start;
+  padding: 16px 0 24px;
+}
+
+.ep-tall-toolbar {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 12;
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(20, 18, 16, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.ep-tall-toolbar button {
+  border: none;
+  background: transparent;
+  color: rgba(251, 248, 242, 0.85);
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.ep-tall-toolbar button.active {
+  background: var(--accent);
+  color: #fbf8f2;
+  font-weight: 600;
+}
+
+.ep-tall-scroll-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 36px 52px 8px;
+}
+
+.ep-tall-img {
+  width: min(100%, 640px);
+  height: auto;
+  display: block;
+  border-radius: 4px;
+  box-shadow: var(--shadow-soft);
+  cursor: zoom-in;
+}
+
+.ep-fullscreen-overlay.is-zoom-viewer {
+  justify-content: flex-start;
+  padding: 0;
+  overflow: hidden;
+}
+
+.ep-fs-toolbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  background: rgba(16, 14, 12, 0.92);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  z-index: 5;
+  flex-wrap: wrap;
+}
+
+.ep-fs-counter-inline {
+  color: #f1e9db;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ep-fs-btn-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ep-fs-btn-group button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f1e9db;
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.ep-fs-btn-group button:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.ep-fs-btn-group button.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.ep-fs-btn-group button.ep-fs-close-btn {
+  padding: 5px 8px;
+  margin-left: 4px;
+}
+
+.ep-fs-zoom-val {
+  min-width: 44px;
+  text-align: center;
+  color: #f1e9db;
+  font-size: 12px;
+}
+
+.ep-fs-scroll-stage {
+  flex: 1;
+  width: 100%;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px 16px 40px;
+}
+
+.ep-fs-img-width {
+  width: min(92vw, 760px);
+  height: auto;
+  display: block;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+  cursor: zoom-in;
+}
+
+.ep-fs-img-actual {
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  display: block;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+  cursor: zoom-out;
+}
+
+.ep-fs-pan-stage {
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.ep-fs-img-fit {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  cursor: zoom-in;
+  transition: transform 0.12s ease-out;
+}
+
+.ep-fs-img-fit.is-zoomed {
+  cursor: grab;
+  transition: none;
+}
+
+.ep-fs-img-fit.is-zoomed:active {
+  cursor: grabbing;
+}
+
+@media (max-width: 960px) {
+  .ep-tall-scroll-wrap {
+    padding: 40px 0 8px;
+  }
+  .ep-tall-img {
+    width: 100%;
+  }
+}
+
 @media (max-width: 760px) {
   .vm-dropdown {
     position: fixed;

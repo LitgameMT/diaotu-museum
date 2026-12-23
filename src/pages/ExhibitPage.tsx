@@ -17,6 +17,8 @@ import {
   Trash2,
   Wrench,
   X,
+  ZoomIn,
+  ZoomOut,
 } from 'lucide-react';
 import type { ExhibitItem, ExhibitSeries, HistoricalEvent, MuseumConfig, ThemeMode } from '../types';
 import { formatBytes, getDisplayTitle, loadMonthItems, resolveAssetUrl } from '../lib/data';
@@ -182,6 +184,13 @@ export const ExhibitPage: React.FC<Props> = ({
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
+  // 长图清晰阅读与全屏缩放状态
+  const [tallFitMode, setTallFitMode] = useState<'width' | 'fit'>('width');
+  const [fsMode, setFsMode] = useState<'fit' | 'width' | 'actual'>('fit');
+  const [fsZoom, setFsZoom] = useState(1);
+  const [fsPan, setFsPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+  const fsPanDragRef = useRef<{ sx: number; sy: number; ox: number; oy: number } | null>(null);
+
   // 真三栏衔接滑动状态：prev (-1) | current (0) | next (+1)
   const stageRef = useRef<HTMLDivElement>(null);
   const touchStartRef = useRef<{ x: number; y: number; t: number; width: number } | null>(null);
@@ -254,6 +263,24 @@ export const ExhibitPage: React.FC<Props> = ({
 
   const isSeries = seriesItems.length > 1;
   const active = seriesItems[pageIdx] || targetItem;
+  const isTallImage = Boolean(
+    active && active.width > 0 && active.height > 0 && active.height / active.width >= 1.8
+  );
+
+  // 每次切换展品时自动初始化舒适的长图阅读与全屏模式
+  useEffect(() => {
+    setTallFitMode(isTallImage ? 'width' : 'fit');
+    setFsMode(isTallImage ? 'width' : 'fit');
+    setFsZoom(1);
+    setFsPan({ x: 0, y: 0 });
+  }, [active?.id, isTallImage]);
+
+  const openFullscreenViewer = () => {
+    setFsMode(isTallImage ? 'width' : 'fit');
+    setFsZoom(1);
+    setFsPan({ x: 0, y: 0 });
+    setFullscreen(true);
+  };
 
   useEffect(() => {
     if (!active) return;
@@ -646,8 +673,8 @@ export const ExhibitPage: React.FC<Props> = ({
           <button
             type="button"
             className="header-icon-btn"
-            onClick={() => setFullscreen(true)}
-            title="全屏看原图"
+            onClick={openFullscreenViewer}
+            title="全屏看原图 / 缩放"
             aria-label="全屏看原图"
           >
             <Maximize2 size={15} />
@@ -668,9 +695,36 @@ export const ExhibitPage: React.FC<Props> = ({
       <div className="ep-mobile-top-note">{headerAndNoteBlock}</div>
 
       <div className="ep-layout">
-        <section className={`ep-media-col ${isSeries && desktopMode === 'strip' ? 'is-strip' : ''}`}>
+        <section
+          className={`ep-media-col ${isSeries && desktopMode === 'strip' ? 'is-strip' : ''} ${
+            isTallImage && tallFitMode === 'width' && (!isSeries || desktopMode === 'page') ? 'is-tall-read' : ''
+          }`}
+        >
           {(!isSeries || desktopMode === 'page') && (
-            <div className="ep-stage-desktop">
+            <div
+              className={`ep-stage-desktop ${isTallImage && tallFitMode === 'width' ? 'is-tall-width' : ''}`}
+            >
+              {isTallImage && (
+                <div className="ep-tall-toolbar">
+                  <button
+                    type="button"
+                    className={tallFitMode === 'width' ? 'active' : ''}
+                    onClick={() => setTallFitMode('width')}
+                    title="按可读宽度展开，纵向滚动看清小字"
+                  >
+                    宽读看清字
+                  </button>
+                  <button
+                    type="button"
+                    className={tallFitMode === 'fit' ? 'active' : ''}
+                    onClick={() => setTallFitMode('fit')}
+                    title="缩小至一屏查看全图比例"
+                  >
+                    整图概览
+                  </button>
+                </div>
+              )}
+
               <button
                 type="button"
                 className="stage-nav-btn stage-prev"
@@ -681,25 +735,42 @@ export const ExhibitPage: React.FC<Props> = ({
                 <ChevronLeft size={24} />
               </button>
 
-              {/* 真·三栏连续滑动视口：prev | active | next */}
-              <div
-                ref={stageRef}
-                className="ep-carousel-viewport"
-                onTouchStart={onTouchStart}
-                onTouchMove={onTouchMove}
-                onTouchEnd={onTouchEnd}
-              >
-                <div className="ep-carousel-track" style={trackStyle}>
-                  <CarouselSlide slot="prev" item={prevItem} config={config} />
-                  <CarouselSlide slot="current" item={active} config={config} onImageClick={() => setFullscreen(true)} />
-                  <CarouselSlide slot="next" item={nextItem} config={config} />
+              {isTallImage && tallFitMode === 'width' ? (
+                <div className="ep-tall-scroll-wrap">
+                  <img
+                    src={resolveAssetUrl(config, active.year, active.fullPath)}
+                    alt={getDisplayTitle(active)}
+                    className="ep-tall-img"
+                    decoding="async"
+                    onClick={openFullscreenViewer}
+                  />
+                  {isSeries && (
+                    <span className="ep-page-counter tabular">
+                      {pageIdx + 1} / {seriesItems.length}
+                    </span>
+                  )}
                 </div>
-                {isSeries && (
-                  <span className="ep-page-counter tabular">
-                    {pageIdx + 1} / {seriesItems.length}
-                  </span>
-                )}
-              </div>
+              ) : (
+                /* 真·三栏连续滑动视口：prev | active | next */
+                <div
+                  ref={stageRef}
+                  className="ep-carousel-viewport"
+                  onTouchStart={onTouchStart}
+                  onTouchMove={onTouchMove}
+                  onTouchEnd={onTouchEnd}
+                >
+                  <div className="ep-carousel-track" style={trackStyle}>
+                    <CarouselSlide slot="prev" item={prevItem} config={config} />
+                    <CarouselSlide slot="current" item={active} config={config} onImageClick={openFullscreenViewer} />
+                    <CarouselSlide slot="next" item={nextItem} config={config} />
+                  </div>
+                  {isSeries && (
+                    <span className="ep-page-counter tabular">
+                      {pageIdx + 1} / {seriesItems.length}
+                    </span>
+                  )}
+                </div>
+              )}
 
               <button
                 type="button"
@@ -1063,34 +1134,156 @@ export const ExhibitPage: React.FC<Props> = ({
         </aside>
       </div>
 
-      {/* 全屏沉浸查看（复用真·三栏衔接滑动轨道） */}
+      {/* 升级版全屏高清查看器：支持滚轮缩放、拖拽平移、长图宽读与 1:1 原尺寸 */}
       {fullscreen && (
         <div
-          className="ep-fullscreen-overlay"
+          className="ep-fullscreen-overlay is-zoom-viewer"
           role="dialog"
           aria-modal="true"
-          onTouchStart={onTouchStart}
-          onTouchMove={onTouchMove}
-          onTouchEnd={onTouchEnd}
+          onWheel={(e) => {
+            if (fsMode === 'width' || fsMode === 'actual') return;
+            e.preventDefault();
+            const delta = e.deltaY < 0 ? 0.25 : -0.25;
+            setFsZoom((z) => {
+              const nz = Math.min(4, Math.max(0.5, Number((z + delta).toFixed(2))));
+              if (nz <= 1) setFsPan({ x: 0, y: 0 });
+              return nz;
+            });
+          }}
         >
-          <span className="ep-fs-counter tabular">
-            {isSeries ? `${pageIdx + 1} / ${seriesItems.length}` : active.catalogNo}
-          </span>
-          <button
-            type="button"
-            className="ep-fs-close"
-            onClick={() => setFullscreen(false)}
-            aria-label="退出全屏"
-          >
-            <X size={20} />
-          </button>
-          <div className="ep-carousel-viewport is-fullscreen" onClick={() => setFullscreen(false)}>
-            <div className="ep-carousel-track" style={trackStyle} onClick={(e) => e.stopPropagation()}>
-              <CarouselSlide slot="prev" item={prevItem} config={config} />
-              <CarouselSlide slot="current" item={active} config={config} onImageClick={() => setFullscreen(false)} />
-              <CarouselSlide slot="next" item={nextItem} config={config} />
+          <div className="ep-fs-toolbar">
+            <span className="ep-fs-counter-inline tabular">
+              {isSeries ? `${pageIdx + 1} / ${seriesItems.length} · ` : ''}
+              {active.catalogNo}
+            </span>
+            <div className="ep-fs-btn-group">
+              <button
+                type="button"
+                className={fsMode === 'width' ? 'active' : ''}
+                onClick={() => {
+                  setFsMode('width');
+                  setFsZoom(1);
+                  setFsPan({ x: 0, y: 0 });
+                }}
+              >
+                宽读长图
+              </button>
+              <button
+                type="button"
+                className={fsMode === 'fit' ? 'active' : ''}
+                onClick={() => {
+                  setFsMode('fit');
+                  setFsZoom(1);
+                  setFsPan({ x: 0, y: 0 });
+                }}
+              >
+                适应屏幕
+              </button>
+              <button
+                type="button"
+                className={fsMode === 'actual' ? 'active' : ''}
+                onClick={() => {
+                  setFsMode('actual');
+                  setFsZoom(1);
+                  setFsPan({ x: 0, y: 0 });
+                }}
+              >
+                1:1 原图
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setFsMode('fit');
+                  setFsZoom((z) => {
+                    const nz = Math.max(0.5, Number((z - 0.5).toFixed(2)));
+                    if (nz <= 1) setFsPan({ x: 0, y: 0 });
+                    return nz;
+                  });
+                }}
+                aria-label="缩小"
+              >
+                <ZoomOut size={15} />
+              </button>
+              <span className="ep-fs-zoom-val tabular">{Math.round(fsZoom * 100)}%</span>
+              <button
+                type="button"
+                onClick={() => {
+                  setFsMode('fit');
+                  setFsZoom((z) => Math.min(4, Number((z + 0.5).toFixed(2))));
+                }}
+                aria-label="放大"
+              >
+                <ZoomIn size={15} />
+              </button>
+              <button
+                type="button"
+                className="ep-fs-close-btn"
+                onClick={() => setFullscreen(false)}
+                aria-label="退出全屏"
+              >
+                <X size={18} />
+              </button>
             </div>
           </div>
+
+          {fsMode === 'width' || fsMode === 'actual' ? (
+            <div className="ep-fs-scroll-stage" onClick={() => setFullscreen(false)}>
+              <img
+                src={resolveAssetUrl(config, active.year, active.fullPath)}
+                alt={getDisplayTitle(active)}
+                className={fsMode === 'actual' ? 'ep-fs-img-actual' : 'ep-fs-img-width'}
+                draggable={false}
+                onClick={(e) => e.stopPropagation()}
+                onDoubleClick={(e) => {
+                  e.stopPropagation();
+                  setFsMode(fsMode === 'actual' ? 'width' : 'actual');
+                }}
+              />
+            </div>
+          ) : (
+            <div
+              className="ep-fs-pan-stage"
+              onClick={() => {
+                if (fsZoom <= 1) setFullscreen(false);
+              }}
+              onMouseDown={(e) => {
+                if (fsZoom <= 1) return;
+                e.preventDefault();
+                fsPanDragRef.current = { sx: e.clientX, sy: e.clientY, ox: fsPan.x, oy: fsPan.y };
+              }}
+              onMouseMove={(e) => {
+                const d = fsPanDragRef.current;
+                if (!d) return;
+                setFsPan({ x: d.ox + (e.clientX - d.sx), y: d.oy + (e.clientY - d.sy) });
+              }}
+              onMouseUp={() => {
+                fsPanDragRef.current = null;
+              }}
+              onMouseLeave={() => {
+                fsPanDragRef.current = null;
+              }}
+            >
+              <img
+                src={resolveAssetUrl(config, active.year, active.fullPath)}
+                alt={getDisplayTitle(active)}
+                className={`ep-fs-img-fit ${fsZoom > 1 ? 'is-zoomed' : ''}`}
+                style={{
+                  transform: `translate3d(${fsPan.x}px, ${fsPan.y}px, 0) scale(${fsZoom})`,
+                }}
+                draggable={false}
+                onClick={(e) => e.stopPropagation()}
+                onDoubleClick={(e) => {
+                  e.stopPropagation();
+                  if (fsZoom > 1) {
+                    setFsZoom(1);
+                    setFsPan({ x: 0, y: 0 });
+                  } else {
+                    setFsZoom(2);
+                  }
+                }}
+              />
+            </div>
+          )}
         </div>
       )}
     </div>

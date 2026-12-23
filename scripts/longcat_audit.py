@@ -49,7 +49,14 @@ ENGINE_QUOTAS = {
     "search_pro_quark": 250,
 }
 
-PROTECTED_IDS_DEFAULT = {"DT-202406-001", "DT-202512-001", "DT-202611-001"}
+PROTECTED_IDS_DEFAULT = {
+    "DT-202406-001",
+    "DT-202512-001",
+    "DT-202611-001",
+    "DT-202601-004",
+    "DT-202401-001",
+    "DT-202401-008",
+}
 
 # 明显由弱视觉模型产生的泛泛套话/高频误认线索（用于 --priority-only 快速先修最差的）
 SUSPECT_PATTERN = re.compile(
