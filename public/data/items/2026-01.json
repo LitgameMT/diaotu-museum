@@ -282,13 +282,15 @@
     "fullBytes": 66822,
     "capturedAt": "2026-01-03 22:39:58",
     "sortTs": 1767451198,
-    "title": "三个穿着不同风格服装的动漫女孩",
+    "title": "分不清",
     "caption": "这幅画展示了三位身着独特服饰的动漫风格的年轻女性角色。从左至右，第一位身穿蓝色格子裙和黑色外套，头戴帽子；第二位则穿着深色格纹连衣裙，搭配手套和高筒袜；第三位则是白色上衣配灰色裙子，长发披肩。这些角色可能代表了不同的个性或文化背景。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
     "aiDraft": null
   },
