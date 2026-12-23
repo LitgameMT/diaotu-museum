@@ -41,12 +41,12 @@ export const HotwordsCorner: React.FC<Props> = ({
     });
   };
 
-  // 卡片内 Top 词条自动温和轮换（可暂停）
+  // 卡片内 Top 10 词条自动温和轮换（可暂停；共 15 条时在前 10 与后 10 间平滑切换）
   useEffect(() => {
     if (autoPaused || !hotwords?.monthly?.items?.length) return;
     const timer = window.setInterval(() => {
-      setRotateOffset((n) => n + 5);
-    }, 9000);
+      setRotateOffset((n) => (n === 0 ? 5 : 0));
+    }, 10000);
     return () => window.clearInterval(timer);
   }, [autoPaused, hotwords?.monthly?.items?.length]);
 
@@ -87,98 +87,100 @@ export const HotwordsCorner: React.FC<Props> = ({
 
   if (!hotwords) return null;
 
-  const annualTop = hotwords.annual.items.slice(0, 5);
+  const annualTop = hotwords.annual.items.slice(0, 10);
   const monthlyAll = hotwords.monthly.items;
-  const monthlyStart = monthlyAll.length > 5 ? rotateOffset % Math.max(1, monthlyAll.length - 4) : 0;
-  const monthlyVisible = monthlyAll.slice(monthlyStart, monthlyStart + 5);
+  const monthlyStart = monthlyAll.length > 10 ? rotateOffset % Math.max(1, monthlyAll.length - 9) : 0;
+  const monthlyVisible = monthlyAll.slice(monthlyStart, monthlyStart + 10);
   const activeAnnualList: HotwordItem[] =
     annualTab === 'meme' ? hotwords.annual.items : hotwords.annual.yaowenjiaozi;
 
+  const isDev = import.meta.env.DEV;
+
   return (
     <>
-      <div className="hero-hotwords-layer">
-        {/* 左上角：26年年度热词 */}
-        <aside className="hotword-corner hotword-left" aria-label="26年年度热词">
-          <div className="hw-head">
-            <div className="hw-title">
-              <Flame size={14} className="hw-icon-accent" />
-              <span>{hotwords.annual.label}</span>
-            </div>
-            <button type="button" className="hw-more-btn" onClick={() => setModalKind('annual')}>
-              详榜
-            </button>
+      <aside className="hotword-corner hotword-left" aria-label="26年年度热词">
+        <div className="hw-head">
+          <div className="hw-title">
+            <Flame size={14} className="hw-icon-accent" />
+            <span>{hotwords.annual.label}</span>
           </div>
-          <ol className="hw-list">
-            {annualTop.map((it) => (
-              <li key={`${it.rank}-${it.word}`}>
-                <button
-                  type="button"
-                  className="hw-item-btn"
-                  onClick={() => onSearchWord(it.word.split('/')[0])}
-                  title={it.note || it.word}
-                >
-                  <span className={`hw-rank tabular ${it.rank <= 3 ? 'is-top' : ''}`}>{it.rank}</span>
-                  <span className="hw-word">{it.word}</span>
-                  {it.score !== undefined && <span className="hw-score tabular">{it.score}</span>}
-                </button>
-              </li>
-            ))}
-          </ol>
-          <div className="hw-foot">
-            <span>语料 424 万字实测 · 含咬文嚼字</span>
-          </div>
-        </aside>
+          <button type="button" className="hw-more-btn" onClick={() => setModalKind('annual')}>
+            详榜
+          </button>
+        </div>
+        <ol className="hw-list">
+          {annualTop.map((it) => (
+            <li key={`${it.rank}-${it.word}`}>
+              <button
+                type="button"
+                className="hw-item-btn"
+                onClick={() => onSearchWord(it.word.split('/')[0])}
+                title={it.note || it.word}
+              >
+                <span className={`hw-rank tabular ${it.rank <= 3 ? 'is-top' : ''}`}>{it.rank}</span>
+                <span className="hw-word">{it.word}</span>
+                {it.score !== undefined && <span className="hw-score tabular">{it.score}</span>}
+              </button>
+            </li>
+          ))}
+        </ol>
+        <div className="hw-foot">
+          <span>语料 424 万字实测</span>
+        </div>
+      </aside>
 
-        {/* 右上角：26年12月月度热词（含可暂停自动抓取） */}
-        <aside className="hotword-corner hotword-right" aria-label="26年12月月度热词">
-          <div className="hw-head">
-            <div className="hw-title">
-              <BookOpen size={14} className="hw-icon-gold" />
-              <span>{hotwords.monthly.label}</span>
-            </div>
-            <button type="button" className="hw-more-btn" onClick={() => setModalKind('monthly')}>
-              详榜
-            </button>
+      <aside className="hotword-corner hotword-right" aria-label="26年12月月度热词">
+        <div className="hw-head">
+          <div className="hw-title">
+            <BookOpen size={14} className="hw-icon-gold" />
+            <span>{hotwords.monthly.label}</span>
           </div>
-          <ol className="hw-list">
-            {monthlyVisible.map((it) => (
-              <li key={`${it.rank}-${it.word}`}>
-                <button
-                  type="button"
-                  className="hw-item-btn"
-                  onClick={() => onSearchWord(it.word)}
-                  title={it.note || it.word}
-                >
-                  <span className={`hw-rank tabular ${it.rank <= 3 ? 'is-top' : ''}`}>{it.rank}</span>
-                  <span className="hw-word">{it.word}</span>
-                  {it.tag && <span className="hw-tag">{it.tag.slice(0, 2)}</span>}
-                </button>
-              </li>
-            ))}
-          </ol>
-          <div className="hw-foot hw-foot-controls">
-            <button
-              type="button"
-              className={`hw-ctrl-btn ${autoPaused ? 'is-paused' : ''}`}
-              onClick={togglePaused}
-              title={autoPaused ? '恢复自动抓取与轮播' : '暂停自动抓取与轮播'}
-            >
-              {autoPaused ? <Play size={11} /> : <Pause size={11} />}
-              <span>{autoPaused ? '已暂停' : '自动中'}</span>
-            </button>
-            <button
-              type="button"
-              className="hw-ctrl-btn"
-              onClick={handleManualFetch}
-              disabled={fetching}
-              title="立即刷新最新热词"
-            >
-              <RefreshCw size={11} className={fetching ? 'ep-spin' : ''} />
-              <span>{fetching ? '抓取中' : '刷新'}</span>
-            </button>
-          </div>
-        </aside>
-      </div>
+          <button type="button" className="hw-more-btn" onClick={() => setModalKind('monthly')}>
+            详榜
+          </button>
+        </div>
+        <ol className="hw-list">
+          {monthlyVisible.map((it) => (
+            <li key={`${it.rank}-${it.word}`}>
+              <button
+                type="button"
+                className="hw-item-btn"
+                onClick={() => onSearchWord(it.word)}
+                title={it.note || it.word}
+              >
+                <span className={`hw-rank tabular ${it.rank <= 3 ? 'is-top' : ''}`}>{it.rank}</span>
+                <span className="hw-word">{it.word}</span>
+                {it.tag && <span className="hw-tag">{it.tag.slice(0, 2)}</span>}
+              </button>
+            </li>
+          ))}
+        </ol>
+        <div className="hw-foot hw-foot-controls">
+          <button
+            type="button"
+            className={`hw-ctrl-btn ${autoPaused ? 'is-paused' : ''}`}
+            onClick={togglePaused}
+            title={autoPaused ? '恢复自动轮播与本地定时抓取' : '暂停自动轮播与本地定时抓取'}
+          >
+            {autoPaused ? <Play size={11} /> : <Pause size={11} />}
+            <span>{autoPaused ? '已暂停' : '自动中'}</span>
+          </button>
+          <button
+            type="button"
+            className="hw-ctrl-btn"
+            onClick={handleManualFetch}
+            disabled={fetching}
+            title={
+              isDev
+                ? '本地模式：调用 scripts/fetch_hotwords.py 立即重新抓取并提炼'
+                : '线上模式：重新拉取服务器最新 hotwords.json 快照（不调用 Python 脚本）'
+            }
+          >
+            <RefreshCw size={11} className={fetching ? 'ep-spin' : ''} />
+            <span>{fetching ? '处理中' : isDev ? '重抓' : '同步'}</span>
+          </button>
+        </div>
+      </aside>
 
       {/* 完整榜单弹窗 */}
       {modalKind && (
@@ -242,7 +244,7 @@ export const HotwordsCorner: React.FC<Props> = ({
                   disabled={fetching}
                 >
                   <RefreshCw size={14} className={fetching ? 'ep-spin' : ''} />
-                  <span>{fetching ? '正在抓取...' : '立即抓取 / 同步'}</span>
+                  <span>{fetching ? '处理中...' : isDev ? '立即运行抓取脚本' : '同步最新热词快照'}</span>
                 </button>
                 {fetchMsg && <span className="hw-fetch-msg">{fetchMsg}</span>}
               </div>

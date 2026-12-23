@@ -95,59 +95,63 @@ export const HomePage: React.FC<Props> = ({
 
   return (
     <main className="home-main">
-      {/* 居中宏伟匾额 + 左右热词榜 + 真实馆藏精选展墙 */}
+      {/* 左右两旁 Top 10 热词榜 + 居中宏伟匾额 + 真实馆藏精选展墙 */}
       <section className="hero-plaque">
-        <div className="hero-plaque-frame">
-          <CornerOrnament className="ornament tl" />
-          <CornerOrnament className="ornament tr" />
-          <CornerOrnament className="ornament bl" />
-          <CornerOrnament className="ornament br" />
-
+        <div className="hero-plaque-layout">
           <HotwordsCorner
             hotwords={hotwords}
             onSearchWord={onSearchWord}
             onHotwordsUpdated={onHotwordsUpdated}
           />
 
-          <div className="hero-center-content">
-            <div className="hero-seal-row">
-              <SealStamp text="弔" size={44} />
+          <div className="hero-center-stack">
+            <div className="hero-plaque-frame">
+              <CornerOrnament className="ornament tl" />
+              <CornerOrnament className="ornament tr" />
+              <CornerOrnament className="ornament bl" />
+              <CornerOrnament className="ornament br" />
+
+              <div className="hero-center-content">
+                <div className="hero-seal-row">
+                  <SealStamp text="弔" size={44} />
+                </div>
+                <h1 className="hero-title">弔图博物馆</h1>
+                <p className="hero-subtitle">
+                  昔人修史于竹帛，今人留影于梗图。编纂新世代的互联网记忆。
+                </p>
+                <div className="hero-action-row">
+                  <button type="button" className="btn-primary hero-cta" onClick={() => onEnterTimeline()}>
+                    <span>步入基本陈列</span>
+                    <ArrowRight size={17} />
+                  </button>
+                </div>
+              </div>
             </div>
-            <h1 className="hero-title">弔图博物馆</h1>
-            <p className="hero-subtitle">
-              昔人修史于竹帛，今人留影于梗图。编纂新世代的互联网记忆。
-            </p>
-            <div className="hero-action-row">
-              <button type="button" className="btn-primary hero-cta" onClick={() => onEnterTimeline()}>
-                <span>步入基本陈列</span>
-                <ArrowRight size={17} />
-              </button>
-            </div>
+
+            {wallPicks.length > 0 && (
+              <div className="hero-gallery-strip" aria-label="镇馆之宝精选展墙">
+                {wallPicks.map((entry, idx) => (
+                  <button
+                    key={entry.id}
+                    type="button"
+                    className={`hero-strip-tile tile-${idx % 4} ${entry.isTreasure || (config.featuredTreasureIds || []).includes(entry.id) ? 'is-pinned-treasure' : ''}`}
+                    onClick={() => onPickEntry(entry)}
+                    title={`查看 ${entry.title || entry.catalogNo}`}
+                  >
+                    <img
+                      src={resolveAssetUrl(config, entry.year, entry.thumbPath)}
+                      alt={entry.title || entry.catalogNo}
+                      loading={idx < 4 ? 'eager' : 'lazy'}
+                    />
+                    {(entry.isTreasure || (config.featuredTreasureIds || []).includes(entry.id)) && (
+                      <span className="hero-strip-badge">镇</span>
+                    )}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </div>
-
-        {wallPicks.length > 0 && (
-          <div className="hero-gallery-strip" aria-label="镇馆之宝精选展墙">
-            {wallPicks.map((entry, idx) => (
-              <button
-                key={entry.id}
-                type="button"
-                className={`hero-strip-tile tile-${idx % 4} ${entry.isTreasure || (config.featuredTreasureIds || []).includes(entry.id) ? 'is-pinned-treasure' : ''}`}
-                onClick={() => onPickEntry(entry)}
-                title={`查看 ${entry.title || entry.catalogNo}`}
-              >
-                <img
-                  src={resolveAssetUrl(config, entry.year, entry.thumbPath)}
-                  alt={entry.title || entry.catalogNo}
-                  loading={idx < 4 ? 'eager' : 'lazy'}
-                />
-                {(entry.isTreasure || (config.featuredTreasureIds || []).includes(entry.id)) && (
-                  <span className="hero-strip-badge">镇</span>
-                )}
-              </button>
-            ))}
-          </div>
-        )}
       </section>
 
       {/* 今日馆藏推荐 + Q 版小馆员导览 */}

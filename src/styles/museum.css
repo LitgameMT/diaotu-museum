@@ -2977,8 +2977,27 @@ a {
 }
 
 /* =====================================================================
- * 首页左上「26年年度热词」 & 右上「26年12月月度热词」
+ * 首页：三栏展开（左：26年年度热词 Top10 | 中：大殿匾额+展墙 | 右：12月月度热词 Top10）
  * ===================================================================== */
+.hero-plaque {
+  padding: 28px 20px 28px;
+  max-width: 1780px;
+  margin: 0 auto;
+}
+
+.hero-plaque-layout {
+  display: grid;
+  grid-template-columns: minmax(212px, 244px) minmax(0, 1fr) minmax(212px, 244px);
+  gap: 20px;
+  align-items: start;
+}
+
+.hero-center-stack {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+
 .hero-plaque-frame {
   display: flex;
   flex-direction: column;
@@ -2990,37 +3009,31 @@ a {
 .hero-center-content {
   position: relative;
   z-index: 2;
-  max-width: 600px;
+  max-width: 640px;
   margin: 0 auto;
 }
 
-.hero-hotwords-layer {
-  position: absolute;
-  inset: 22px 24px auto 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  pointer-events: none;
-  z-index: 3;
-}
-
 .hotword-corner {
-  pointer-events: auto;
-  width: 244px;
-  background: color-mix(in srgb, var(--bg) 88%, var(--surface-card));
+  width: 100%;
+  min-width: 0;
+  background: var(--surface-card);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  padding: 10px 12px 9px;
+  padding: 12px 12px 10px;
   text-align: left;
-  box-shadow: 0 4px 16px rgba(30, 27, 24, 0.06);
+  box-shadow: var(--shadow-soft);
 }
 
 .hotword-left {
-  border-top: 2px solid var(--accent);
+  grid-column: 1;
+  grid-row: 1;
+  border-top: 3px solid var(--accent);
 }
 
 .hotword-right {
-  border-top: 2px solid var(--gold);
+  grid-column: 3;
+  grid-row: 1;
+  border-top: 3px solid var(--gold);
 }
 
 .hw-head {
@@ -3501,38 +3514,46 @@ a {
   margin-top: 4px;
 }
 
-/* 响应式：平板与手机把热词角标优雅收进主匾额下方双栏/单栏 */
-@media (max-width: 1180px) {
+/* 响应式：<= 1220px 把两侧 Top10 榜单优雅收到主匾额下方并排双列 */
+@media (max-width: 1220px) {
+  .hero-plaque {
+    max-width: 1280px;
+    padding: 24px 20px 24px;
+  }
+  .hero-plaque-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .hero-center-stack {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .hotword-left {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .hotword-right {
+    grid-column: 2;
+    grid-row: 2;
+  }
   .hero-plaque-frame {
     padding: 38px 20px 32px;
     min-height: auto;
   }
-  .hero-hotwords-layer {
-    position: static;
-    width: 100%;
-    order: 2;
-    margin-top: 24px;
-    gap: 14px;
-    pointer-events: auto;
-  }
-  .hero-center-content {
-    order: 1;
-  }
-  .hotword-corner {
-    width: auto;
-    flex: 1;
-    min-width: 0;
-  }
 }
 
 @media (max-width: 760px) {
-  .hero-hotwords-layer {
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 18px;
+  .hero-plaque-layout {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
-  .hotword-corner {
-    width: 100%;
+  .hotword-left {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .hotword-right {
+    grid-column: 1;
+    grid-row: 3;
   }
   .hw-rank-grid {
     grid-template-columns: 1fr;
