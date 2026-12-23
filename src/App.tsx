@@ -272,6 +272,94 @@ export const App: React.FC = () => {
     [config, events, ghToken, ghUser, isLocalDev]
   );
 
+  // 编辑已有专题（点击事件/IP标签进入编辑并立即持久化到 events.json）
+  const handleUpdateEvent = useCallback(
+    async (
+      eventId: string,
+      patch: {
+        title: string;
+        category: 'event' | 'ip';
+        period?: string;
+        aliases?: string[];
+        description?: string;
+      }
+    ): Promise<{ event: HistoricalEvent; persisted: 'local' | 'github' | 'browser'; message: string }> => {
+      if (!curatorAuthed || !isCuratorMode) {
+        throw new Error('仅馆长视角可编辑专题展厅。');
+      }
+      const cleanTitle = patch.title.trim();
+      if (!cleanTitle) {
+        throw new Error('专题名称不能为空。');
+      }
+      const dup = events.find(
+        (e) => e.id !== eventId && e.title.toLowerCase() === cleanTitle.toLowerCase()
+      );
+      if (dup) {
+        throw new Error(`已存在同名专题「${dup.title}」，请换个名称。`);
+      }
+      const target = events.find((e) => e.id === eventId);
+      if (!target) {
+        throw new Error('未找到要编辑的专题。');
+      }
+      const updated: HistoricalEvent = {
+        ...target,
+        title: cleanTitle,
+        category: patch.category,
+        period: patch.period?.trim() || target.period,
+        subtitle: patch.period?.trim() || target.subtitle,
+        aliases:
+          patch.aliases && patch.aliases.length > 0
+            ? patch.aliases
+            : [cleanTitle],
+        description: patch.description?.trim() ?? target.description,
+      };
+      const nextEvents = events.map((e) => (e.id === eventId ? updated : e));
+      const prevEvents = events;
+      setEvents(nextEvents);
+
+      try {
+        if (isLocalDev) {
+          const res = await fetch('/__curate/save-meta', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ events: nextEvents }),
+          });
+          if (!res.ok) throw new Error(await res.text());
+          return {
+            event: updated,
+            persisted: 'local',
+            message: `已保存专题「${updated.title}」的修改至本地 events.json！`,
+          };
+        }
+
+        const token = getSavedGhToken();
+        if (config && token) {
+          await commitEventsToGitHub(
+            token,
+            config,
+            nextEvents,
+            `curate: edit topic "${updated.title}"`
+          );
+          return {
+            event: updated,
+            persisted: 'github',
+            message: `已保存专题「${updated.title}」并同步至 GitHub 仓库！`,
+          };
+        }
+
+        return {
+          event: updated,
+          persisted: 'browser',
+          message: `已在当前浏览器更新「${updated.title}」（永久保存需连接 GitHub 令牌）`,
+        };
+      } catch (err) {
+        setEvents(prevEvents);
+        throw err;
+      }
+    },
+    [config, curatorAuthed, events, isCuratorMode, isLocalDev]
+  );
+
   // 馆长调试模式：保存单个展品的标题、考据注释、镇馆印记与专题标签
   const handleSaveExhibitEdit = useCallback(
     async (
@@ -833,6 +921,7 @@ export const App: React.FC = () => {
             searchIndex={searchIndex}
             onUpdateHomepageConfig={handleUpdateHomepageConfig}
             onCreateEvent={handleCreateQuickEvent}
+            onUpdateEvent={handleUpdateEvent}
             onDataUpdated={(next) => {
               if (next.months) setMonths(next.months);
               if (next.events) setEvents(next.events);

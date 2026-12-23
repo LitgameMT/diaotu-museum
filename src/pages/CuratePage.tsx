@@ -41,6 +41,16 @@ interface Props {
     coverId?: string;
     itemIds?: string[];
   }) => Promise<{ event: HistoricalEvent; persisted: 'local' | 'github' | 'browser'; message: string }>;
+  onUpdateEvent: (
+    eventId: string,
+    patch: {
+      title: string;
+      category: 'event' | 'ip';
+      period?: string;
+      aliases?: string[];
+      description?: string;
+    }
+  ) => Promise<{ event: HistoricalEvent; persisted: 'local' | 'github' | 'browser'; message: string }>;
   onDataUpdated: (next: {
     months?: MonthMeta[];
     events?: HistoricalEvent[];
@@ -64,6 +74,7 @@ export const CuratePage: React.FC<Props> = ({
   searchIndex,
   onUpdateHomepageConfig,
   onCreateEvent,
+  onUpdateEvent,
   onDataUpdated,
 }) => {
   const [localStatus, setLocalStatus] = useState<LocalStatus>({ available: false });
@@ -90,6 +101,7 @@ export const CuratePage: React.FC<Props> = ({
   const [newEvDesc, setNewEvDesc] = useState('');
   const [evFeedback, setEvFeedback] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
   const [evBusy, setEvBusy] = useState(false);
+  const [editingEventId, setEditingEventId] = useState<string | null>(null);
   const [batchEventId, setBatchEventId] = useState('');
 
   // 首页推荐自定义考据注释
@@ -235,7 +247,27 @@ export const CuratePage: React.FC<Props> = ({
     setModeNote(`已拆散 ${affectedSids.size} 个连续系列（记得保存）。`);
   };
 
-  // 新建历史事件专题（立即保存 events.json + 就地给出醒目反馈）
+  const handleStartEditEvent = (ev: HistoricalEvent) => {
+    setEditingEventId(ev.id);
+    setNewEvTitle(ev.title || '');
+    setNewEvCategory(ev.category === 'ip' ? 'ip' : 'event');
+    setNewEvPeriod(ev.period || '');
+    setNewEvAliases((ev.aliases || []).join(', '));
+    setNewEvDesc(ev.description || '');
+    setEvFeedback(null);
+  };
+
+  const handleCancelEditEvent = () => {
+    setEditingEventId(null);
+    setNewEvTitle('');
+    setNewEvCategory('event');
+    setNewEvPeriod('');
+    setNewEvAliases('');
+    setNewEvDesc('');
+    setEvFeedback(null);
+  };
+
+  // 新建或保存编辑的历史事件专题（立即保存 events.json + 就地给出醒目反馈）
   const handleCreateEvent = async () => {
     const cleanTitle = newEvTitle.trim();
     if (!cleanTitle) {
@@ -243,17 +275,35 @@ export const CuratePage: React.FC<Props> = ({
       setModeNote('请先填写专题名称。');
       return;
     }
+    const parsedAliases = newEvAliases
+      .split(/[,，、]/)
+      .map((s) => s.trim())
+      .filter(Boolean);
     setEvBusy(true);
     setEvFeedback(null);
     try {
+      if (editingEventId) {
+        const { message } = await onUpdateEvent(editingEventId, {
+          title: cleanTitle,
+          category: newEvCategory,
+          period: newEvPeriod.trim() || selectedYm,
+          aliases: parsedAliases,
+          description: newEvDesc.trim(),
+        });
+        setEditingEventId(null);
+        setNewEvTitle('');
+        setNewEvAliases('');
+        setNewEvPeriod('');
+        setNewEvDesc('');
+        setEvFeedback({ kind: 'ok', text: message });
+        setModeNote(message);
+        return;
+      }
       const { event: ev, message } = await onCreateEvent({
         title: cleanTitle,
         category: newEvCategory,
         period: newEvPeriod.trim() || selectedYm,
-        aliases: newEvAliases
-          .split(/[,，、]/)
-          .map((s) => s.trim())
-          .filter(Boolean),
+        aliases: parsedAliases,
         description: newEvDesc.trim(),
         coverId: selectedIds[0] || items[0]?.id || '',
         itemIds: [...selectedIds],
@@ -275,7 +325,7 @@ export const CuratePage: React.FC<Props> = ({
       setEvFeedback({ kind: 'ok', text: message });
       setModeNote(message);
     } catch (e: any) {
-      const msg = `创建失败：${e?.message || e}`;
+      const msg = `${editingEventId ? '保存修改失败' : '创建失败'}：${e?.message || e}`;
       setEvFeedback({ kind: 'err', text: msg });
       setModeNote(msg);
     } finally {
@@ -307,6 +357,7 @@ export const CuratePage: React.FC<Props> = ({
 
   const handleDeleteEvent = (evId: string) => {
     if (!window.confirm('确定删除该专题展厅？（不会删除图片本身）')) return;
+    if (editingEventId === evId) handleCancelEditEvent();
     const nextEvents = events.filter((e) => e.id !== evId);
     const nextItems = items.map((it) => ({
       ...it,
@@ -621,6 +672,20 @@ export const CuratePage: React.FC<Props> = ({
             <Tag size={16} />
             专题展厅（重大事件 / IP 与圈层梗）
           </h3>
+          {editingEventId && (
+            <div className="curate-editing-banner">
+              <span>
+                正在编辑专题：
+                <strong>
+                  {events.find((e) => e.id === editingEventId)?.category === 'ip' ? 'IP' : '事件'} ·{' '}
+                  {events.find((e) => e.id === editingEventId)?.title}
+                </strong>
+              </span>
+              <button type="button" className="btn-ghost compact" onClick={handleCancelEditEvent}>
+                取消编辑
+              </button>
+            </div>
+          )}
           <div className="curate-event-form is-labeled">
             <label className="curate-field">
               <span>专题名称 <em className="req-star">*</em></span>
@@ -678,31 +743,73 @@ export const CuratePage: React.FC<Props> = ({
                 placeholder="一句话介绍该专题"
               />
             </label>
-            <button
-              type="button"
-              className="btn-primary compact curate-create-ev-btn"
-              disabled={evBusy}
-              onClick={() => void handleCreateEvent()}
-            >
-              <Plus size={14} />
-              {evBusy ? '创建中...' : '创建专题'}
-            </button>
+            <div className="curate-ev-btn-row">
+              <button
+                type="button"
+                className="btn-primary compact curate-create-ev-btn"
+                disabled={evBusy}
+                onClick={() => void handleCreateEvent()}
+              >
+                {editingEventId ? <Save size={14} /> : <Plus size={14} />}
+                {evBusy
+                  ? editingEventId
+                    ? '保存中...'
+                    : '创建中...'
+                  : editingEventId
+                    ? '保存修改'
+                    : '创建专题'}
+              </button>
+              {editingEventId && (
+                <button
+                  type="button"
+                  className="btn-ghost compact"
+                  disabled={evBusy}
+                  onClick={handleCancelEditEvent}
+                >
+                  取消
+                </button>
+              )}
+            </div>
           </div>
           {evFeedback && (
             <p className={`curate-ev-feedback is-${evFeedback.kind}`}>{evFeedback.text}</p>
           )}
           {events.length > 0 && (
             <div className="curate-event-chips">
-              {events.map((ev) => (
-                <div key={ev.id} className="curate-event-chip">
-                  <span>
-                    {ev.category === 'ip' ? 'IP' : '事件'} · {ev.title}（{ev.itemIds.length}）
-                  </span>
-                  <button type="button" onClick={() => handleDeleteEvent(ev.id)} aria-label="删除专题">
-                    <Trash2 size={13} />
-                  </button>
-                </div>
-              ))}
+              {events.map((ev) => {
+                const isEditing = editingEventId === ev.id;
+                return (
+                  <div
+                    key={ev.id}
+                    className={`curate-event-chip is-editable ${isEditing ? 'is-editing' : ''}`}
+                    role="button"
+                    tabIndex={0}
+                    title="点击编辑此专题"
+                    onClick={() => handleStartEditEvent(ev)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        handleStartEditEvent(ev);
+                      }
+                    }}
+                  >
+                    <span>
+                      {ev.category === 'ip' ? 'IP' : '事件'} · {ev.title}（{ev.itemIds.length}）
+                    </span>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleDeleteEvent(ev.id);
+                      }}
+                      aria-label="删除专题"
+                      title="删除专题"
+                    >
+                      <Trash2 size={13} />
+                    </button>
+                  </div>
+                );
+              })}
             </div>
           )}
         </section>
