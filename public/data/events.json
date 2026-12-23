@@ -2071,5 +2071,19 @@
       "DT-202611-095",
       "DT-202611-115"
     ]
+  },
+  {
+    "id": "EV-mxziheg6",
+    "title": "仇恨之书",
+    "category": "ip",
+    "aliases": [
+      "仇恨之书"
+    ],
+    "subtitle": "2026",
+    "period": "2026",
+    "description": "",
+    "coverId": "DT-202611-001",
+    "accent": "#b43326",
+    "itemIds": []
   }
 ]
