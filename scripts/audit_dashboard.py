@@ -234,14 +234,14 @@ PROGRESS_HTML = r"""<!doctype html>
   </header>
 
   <section class="kpis">
-    <div class="kpi"><div class="k">2026 优先条目完成</div><div class="v" id="kDone">-</div></div>
+    <div class="kpi"><div class="k">2025–2026 优先完成</div><div class="v" id="kDone">-</div></div>
     <div class="kpi"><div class="k">已纠错升级</div><div class="v accent" id="kUp">-</div></div>
     <div class="kpi"><div class="k">联网搜索用量（缓存命中）</div><div class="v" id="kSearch" style="color:var(--web)">-</div></div>
     <div class="kpi"><div class="k">进度 / 保留·跳过</div><div class="v ok" id="kPct">-</div></div>
   </section>
 
   <section class="panel">
-    <h2><span>2026 各月验核进度（点击月份可筛选下方预览）</span><span class="sub" id="totalBarTxt"></span></h2>
+    <h2><span>2025–2026 各月验核进度（点击月份可筛选下方预览）</span><span class="sub" id="totalBarTxt"></span></h2>
     <div class="bar-bg" style="margin-bottom:14px"><div class="bar-fg" id="totalBar" style="width:0%"></div></div>
     <div class="months-grid" id="monthsGrid"></div>
   </section>
@@ -995,8 +995,11 @@ def _is_need_review(rec: dict[str, Any]) -> bool:
 
 
 def build_status(month_filter: str, filter_mode: str, query_text: str, source: str = "merged") -> dict[str, Any]:
-    months_2026 = ["2026-11", "2026-10", "2026-09", "2026-07", "2026-06", "2026-05", "2026-04", "2026-03", "2026-02", "2026-01"]
-    targets = compute_target_counts(months_2026)
+    months_target = [
+        "2026-11", "2026-10", "2026-09", "2026-07", "2026-06", "2026-05", "2026-04", "2026-03", "2026-02", "2026-01",
+        "2025-12", "2025-11", "2025-10", "2025-09", "2025-08", "2025-07", "2025-06", "2025-05", "2025-04", "2025-03", "2025-02", "2025-01",
+    ]
+    targets = compute_target_counts(months_target)
     manual_revs = _load_manual_revisions()
 
     by_ym_cache: dict[str, dict[str, Any]] = {}
@@ -1018,7 +1021,7 @@ def build_status(month_filter: str, filter_mode: str, query_text: str, source: s
 
     month_stats = []
     target_total = target_done = upgraded_total = kept_total = skipped_total = web_verified_total = need_review_count = 0
-    for ym in months_2026:
+    for ym in months_target:
         d = by_ym_cache.get(ym, {})
         done = len(d)
         up = sum(1 for v in d.values() if v.get("changed"))

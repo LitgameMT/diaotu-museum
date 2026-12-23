@@ -127,11 +127,18 @@ def extract_json_obj(text: str) -> dict[str, Any] | None:
         pass
     m = re.search(r"\{[\s\S]*\}", text)
     if m:
+        raw_obj = m.group(0)
         try:
-            obj = json.loads(m.group(0))
+            obj = json.loads(raw_obj)
             return obj if isinstance(obj, dict) else None
         except json.JSONDecodeError:
-            return None
+            # 容错：清理尾随逗号再试一次
+            fixed = re.sub(r",\s*([}\]])", r"\1", raw_obj)
+            try:
+                obj = json.loads(fixed)
+                return obj if isinstance(obj, dict) else None
+            except json.JSONDecodeError:
+                return None
     return None
 
 
@@ -475,6 +482,28 @@ def audit_one(
     return final
 
 
+def sync_events_for_month(ym: str, items: list[dict[str, Any]], protected_ids: set[str]) -> None:
+    """重读磁盘最新 events.json，仅反向增量同步指定月份的专题归属，绝不覆盖中途新建/改名/删除的专题。"""
+    latest_events = load_json(DATA_DIR / "events.json", [])
+    ev_by_id = {e["id"]: e for e in latest_events}
+    prefix = f"DT-{ym.replace('-', '')}-"
+    # 仅清空本月份非受保护条目的旧映射，再按当前 items 的 eventIds 重建
+    for ev in latest_events:
+        ev["itemIds"] = [
+            x for x in (ev.get("itemIds") or [])
+            if not x.startswith(prefix) or x in protected_ids
+        ]
+    for it in items:
+        if it["id"] in protected_ids:
+            continue
+        for eid in (it.get("eventIds") or []):
+            if eid in ev_by_id:
+                ev_by_id[eid]["itemIds"].append(it["id"])
+    for ev in latest_events:
+        ev["itemIds"] = sorted(set(ev.get("itemIds") or []))
+    save_json(DATA_DIR / "events.json", latest_events)
+
+
 def rebuild_search_index() -> None:
     months = load_json(DATA_DIR / "months.json", [])
     idx = []
@@ -655,8 +684,13 @@ def main() -> None:
             total_verified += verified_m
 
         if args.apply:
+            # 每次落盘前重读最新磁盘 items 与 events，避免长跑期间覆盖人工批注或线上新专题
+            disk_items: list[dict[str, Any]] = load_json(mp, items)
+            latest_events = load_json(DATA_DIR / "events.json", [])
+            ev_by_title = {e["title"]: e for e in latest_events}
+            ev_by_id_live = {e["id"]: e for e in latest_events}
             file_changed = False
-            for it in items:
+            for it in disk_items:
                 if it["id"] in skip_ids:
                     continue
                 if it.get("humanVerified") and it["id"] not in force_ids:
@@ -670,30 +704,25 @@ def main() -> None:
                 if rec.get("caption"):
                     it["caption"] = rec["caption"]
                     file_changed = True
-                cur_eids = list(it.get("eventIds") or [])
+                cur_eids = [x for x in (it.get("eventIds") or []) if x in ev_by_id_live]
                 for rm_title in rec.get("removeEvents") or []:
                     ev_obj = ev_by_title.get(rm_title)
                     if ev_obj and ev_obj["id"] in cur_eids:
                         cur_eids = [x for x in cur_eids if x != ev_obj["id"]]
-                        ev_obj["itemIds"] = [x for x in ev_obj["itemIds"] if x != it["id"]]
                         file_changed = True
                 for add_title in rec.get("addEvents") or []:
                     ev_obj = ev_by_title.get(add_title)
                     if ev_obj and ev_obj["id"] not in cur_eids:
                         cur_eids.append(ev_obj["id"])
-                        if it["id"] not in ev_obj["itemIds"]:
-                            ev_obj["itemIds"].append(it["id"])
                         file_changed = True
+                if cur_eids != list(it.get("eventIds") or []):
+                    file_changed = True
                 it["eventIds"] = cur_eids
             if file_changed:
-                save_json(mp, items)
-                print(f"  [SAVED] {ym} updated with LongCat-2.5 audit fixes", flush=True)
-
-    if args.apply:
-        for ev in events:
-            ev["itemIds"] = sorted(set(ev["itemIds"]))
-        save_json(DATA_DIR / "events.json", events)
-        rebuild_search_index()
+                save_json(mp, disk_items)
+                sync_events_for_month(ym, disk_items, skip_ids)
+                rebuild_search_index()
+                print(f"  [SAVED] {ym} updated with LongCat-2.5 audit fixes (events & search-index synced)", flush=True)
 
     print(
         f"\n=== LONGCAT AUDIT DONE ({time.time()-t_all:.1f}s): "
