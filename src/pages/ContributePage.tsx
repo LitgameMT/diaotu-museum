@@ -66,7 +66,12 @@ export const ContributePage: React.FC<Props> = ({ config, months, events }) => {
     setAuthMsg('');
     try {
       if (authMode === 'signup') {
-        const { data, error } = await sb.auth.signUp({ email: email.trim(), password });
+        const redirectUrl = `${window.location.origin}${window.location.pathname}`;
+        const { data, error } = await sb.auth.signUp({
+          email: email.trim(),
+          password,
+          options: { emailRedirectTo: redirectUrl },
+        });
         if (error) throw error;
         if (data.session) {
           setAuthMsg('注册并登录成功，欢迎投递史料！');
