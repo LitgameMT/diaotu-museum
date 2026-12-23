@@ -48,6 +48,7 @@ HOTWORDS_PATH = DATA_DIR / "hotwords.json"
 SCRIPT_DATA_DIR = PROJECT_ROOT / "scripts" / "data"
 LEXICON_COMPACT = SCRIPT_DATA_DIR / "meme_lexicon_compact.json"
 BLACKLIST_PATH = SCRIPT_DATA_DIR / "evergreen_blacklist.json"
+REVIVED_WATCHLIST_PATH = SCRIPT_DATA_DIR / "revived_watchlist.json"
 DISCOVERED_PATH = SCRIPT_DATA_DIR / "discovered_candidates.json"
 POOL_DIR = SCRIPT_DATA_DIR / "corpus_pool"
 SNAPSHOT_DIR = SCRIPT_DATA_DIR / "snapshots"
@@ -195,6 +196,153 @@ def load_evergreen_blacklist() -> set[str]:
         if ws:
             words.add(ws)
     return words
+
+
+def load_revived_watchlist() -> dict[str, dict[str, Any]]:
+    """加载「老梗翻红 / 旧歌词二创爆火」观察清单，返回 {word_lower: item}。"""
+    data = load_json(REVIVED_WATCHLIST_PATH, {})
+    out: dict[str, dict[str, Any]] = {}
+    for it in (data.get("items") or []):
+        if not isinstance(it, dict):
+            continue
+        w = str(it.get("word") or "").strip()
+        if not w:
+            continue
+        aliases = [str(a).strip() for a in (it.get("aliases") or []) if str(a).strip() and str(a).strip().lower() != w.lower()]
+        out[w.lower()] = {
+            "word": w,
+            "aliases": aliases,
+            "type": str(it.get("type") or "老梗翻红").strip()[:8],
+            "reason": str(it.get("reason") or "近期二创/漫剧带火翻红").strip()[:48],
+        }
+    return out
+
+
+def ensure_watchlist_in_lexicon(lexicon: list[dict[str, Any]], watchlist: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+    """确保翻红观察清单里的词条及其别名存在于当前匹配词库中（仅内存补充，不破坏原词库字段）。"""
+    by_w = {str(e.get("w") or "").strip().lower(): e for e in lexicon}
+    merged = list(lexicon)
+    for wl, meta in watchlist.items():
+        if wl in by_w:
+            entry = dict(by_w[wl])
+            existing_vs = list(entry.get("v") or [])
+            for a in meta.get("aliases") or []:
+                if a not in existing_vs and a.lower() != wl:
+                    existing_vs.append(a)
+            if existing_vs:
+                entry["v"] = existing_vs
+            # 用合并后的副本替换
+            idx = merged.index(by_w[wl])
+            merged[idx] = entry
+        else:
+            new_e: dict[str, Any] = {
+                "w": meta["word"],
+                "k": "old",
+                "t": "watchlist",
+            }
+            if meta.get("aliases"):
+                new_e["v"] = list(meta["aliases"])
+            merged.append(new_e)
+    return merged
+
+
+def collect_watchlist_wbi_corpus(
+    today: str,
+    window_start: str,
+    watchlist: dict[str, dict[str, Any]],
+    max_reply_per_kw: int = 8,
+) -> list[dict[str, Any]]:
+    """针对翻红观察清单里的词，做轻量 B站 WBI 时间窗搜索补采（含标题简介与热评），验证近 1 个月真实热度。"""
+    if not watchlist:
+        return []
+    bili_hdr = {"Referer": "https://www.bilibili.com/"}
+    mixin = get_wbi_mixin_key(bili_hdr)
+    if not mixin:
+        return []
+    try:
+        ws_dt = datetime.strptime(window_start, "%Y-%m-%d").replace(tzinfo=CST_TZ)
+    except Exception:
+        ws_dt = datetime.now(CST_TZ) - timedelta(days=30)
+    t_begin = int(ws_dt.timestamp())
+    t_end = int(datetime.now(CST_TZ).timestamp())
+
+    docs: list[dict[str, Any]] = []
+    seen_aids: set[str] = set()
+    reply_targets: list[tuple[str, str]] = []
+
+    for meta in watchlist.values():
+        kw = meta["word"]
+        try:
+            params = {
+                "search_type": "video",
+                "keyword": kw,
+                "order": "click",
+                "pubtime_begin_s": str(t_begin),
+                "pubtime_end_s": str(t_end),
+                "page": "1",
+                "page_size": "20",
+                "wts": str(int(time.time())),
+            }
+            qs = urllib.parse.urlencode(sorted(params.items()))
+            w_rid = hashlib.md5((qs + mixin).encode("utf-8")).hexdigest()
+            url = f"https://api.bilibili.com/x/web-interface/wbi/search/type?{qs}&w_rid={w_rid}"
+            d = fetch_json_url(url, headers=bili_hdr, timeout=14)
+            added_here = 0
+            if d.get("code") == 0:
+                for v in ((d.get("data") or {}).get("result") or []):
+                    aid = str(v.get("aid") or "").strip()
+                    if not aid or aid in seen_aids:
+                        continue
+                    seen_aids.add(aid)
+                    title = strip_html(str(v.get("title") or ""))
+                    desc = strip_html(str(v.get("description") or ""))[:220]
+                    if desc in ("-", ""):
+                        desc = ""
+                    pub_day = _ts_to_date(v.get("pubdate"), today)
+                    if title:
+                        docs.append({
+                            "id": make_doc_hash("标题简介", f"{aid}:{title}"),
+                            "k": f"v-{aid}",
+                            "s": f"翻红搜:{kw}",
+                            "t": "标题简介",
+                            "c": pub_day,
+                            "x": f"{title} {desc}".strip(),
+                        })
+                        if added_here < max_reply_per_kw:
+                            reply_targets.append((aid, f"翻红搜:{kw}"))
+                            added_here += 1
+            print(f"[WATCH-WBI] 「{kw}」 -> {added_here} videos", flush=True)
+            time.sleep(0.22)
+        except Exception as e:
+            print(f"[WARN] Watchlist WBI 「{kw}」跳过: {e}", flush=True)
+
+    for aid, src_label in reply_targets:
+        try:
+            url = f"https://api.bilibili.com/x/v2/reply/main?type=1&oid={aid}&mode=3&ps=20"
+            d = fetch_json_url(url, headers=bili_hdr, timeout=10)
+            replies = (d.get("data") or {}).get("replies") or []
+            for rp in replies[:14]:
+                msg = str(((rp.get("content") or {}).get("message")) or "").strip()
+                msg = re.sub(r"\[[^\]]{1,12}\]", " ", msg)
+                msg = re.sub(r"\s+", " ", msg).strip()
+                if len(msg) < 3:
+                    continue
+                like = int(rp.get("like") or 0)
+                rday = _ts_to_date(rp.get("ctime"), today)
+                docs.append({
+                    "id": make_doc_hash("热评", msg),
+                    "k": f"v-{aid}",
+                    "s": src_label,
+                    "t": "热评",
+                    "c": rday,
+                    "l": like,
+                    "x": msg[:220],
+                })
+            time.sleep(0.10)
+        except Exception:
+            continue
+
+    return docs
 
 
 def load_discovered_registry() -> dict[str, Any]:
@@ -981,16 +1129,42 @@ def classify_word_age(
     current_ym: str,
     blacklist: set[str],
     prev_snapshots: dict[str, list[dict[str, Any]]],
+    revived_watchlist: dict[str, dict[str, Any]] | None = None,
 ) -> tuple[str, str]:
+    """
+    判定词条在 current_ym 的状态：
+      - old: 常青老词/过气老梗，拦截不上主榜
+      - revived: 老梗翻红 / 旧歌词二创爆火，允许上榜并标「翻红」
+      - new: 本月新发现或近 2 个月内首次出现的新词
+      - candidate: 低基线待核候选词
+    """
     wl = hit["word"].lower()
     if wl in blacklist:
         return "old", "常青老词名单"
+
+    # 1) 显式观察清单中的翻红老梗 / 旧歌词二创（如 扎啤 / 我真的特别爱你 / 我等着你回来）
+    if revived_watchlist and wl in revived_watchlist:
+        meta = revived_watchlist[wl]
+        return "revived", meta.get("reason") or meta.get("type") or "翻红热梗"
 
     cur_y = int(current_ym.split("-")[0])
     recent_cutoff = shift_ym(current_ym, -2)
 
     if hit.get("first_seen") == current_ym or (hit.get("origin") == "discovered" and hit.get("first_seen", "") >= recent_cutoff):
         return "new", "新词闭环入库"
+
+    # 2) 数据驱动的「老梗集中翻红」自动判据：
+    #    - 相比往月快照飙升 >= 2.0 倍且跨 >= 3 视频
+    #    - 或近 1 个月单月命中达到年度基准 >= 25% 且 df >= 4, tf >= 6（区分「集中翻红」与「全年长尾存量词」）
+    prev = prev_snapshots.get(wl) or []
+    prev_max_tf = max((r["tf"] for r in prev), default=0)
+    if prev_max_tf >= 2 and hit["tf"] >= prev_max_tf * 2.0 and hit["df"] >= 3:
+        return "revived", f"较往月翻红({prev_max_tf}→{hit['tf']})"
+
+    lex_h = int(hit.get("lex_h") or 0)
+    if lex_h >= 20 and hit["df"] >= 4 and hit["tf"] >= max(6, int(lex_h * 0.25)):
+        pct = min(999, int(round(hit["tf"] * 100.0 / max(lex_h, 1))))
+        return "revived", f"近月集中翻红(占全年基准{pct}%)"
 
     lex_d = hit.get("lex_d") or ""
     if re.fullmatch(r"\d{4}-\d{2}", lex_d):
@@ -1002,17 +1176,14 @@ def classify_word_age(
     if isinstance(lex_y, int) and lex_y < cur_y:
         return "old", f"往年老梗({lex_y})"
 
-    prev = prev_snapshots.get(wl) or []
-    if prev:
-        prev_max_tf = max(r["tf"] for r in prev)
-        if prev_max_tf >= 3 and hit["tf"] < prev_max_tf * 2.5:
-            return "old", f"往月已热({prev[0]['ym']})"
+    if prev and prev_max_tf >= 3 and hit["tf"] < prev_max_tf * 2.0:
+        return "old", f"往月已热({prev[0]['ym']})"
 
-    if hit.get("lex_tier") == "core" and int(hit.get("lex_h") or 0) >= 50:
-        return "old", f"年度旧热词(基准{hit['lex_h']})"
+    if hit.get("lex_tier") == "core" and lex_h >= 50:
+        return "old", f"年度旧热词(基准{lex_h})"
 
-    if hit.get("lex_tier") == "core" and int(hit.get("lex_h") or 0) >= 25 and not lex_d:
-        return "old", f"高基线老词(基准{hit['lex_h']})"
+    if hit.get("lex_tier") == "core" and lex_h >= 25 and not lex_d:
+        return "old", f"高基线老词(基准{lex_h})"
 
     if hit.get("lex_kind") == "new" and lex_y == cur_y:
         return "new", "年度新梗"
@@ -1304,12 +1475,13 @@ def verify_candidates_origin_with_web(
     recent_ym = shift_ym(current_ym, -3)
     prompt = (
         f"你是「弔图博物馆」的梗文化考据审校员。当前月份是 **{current_ym}**。\n"
-        f"下面是我用智谱搜索查到的 {len(picked)} 个候选热梗的起源证据。请严格判定每个词是否为「老梗/常规词」：\n"
-        f"- **is_old=true**：只要该梗/台词/动画名场面在 **{recent_ym} 之前**（尤其是 {cur_y-1} 年及更早，如成龙历险记、海贼王老台词、早年流行语）就已广为人知，或本质是普通游戏名词/非梗泛称 → 判 true！\n"
-        f"- **is_old=false**：确实是 **{recent_ym} ~ {current_ym}** 新兴流行、或当期新版本/新二创刚火起来的梗/黑话/称呼（或虽无明确词条但结合语料明显为近期新二创称呼）→ 判 false！\n\n"
+        f"下面是我用智谱搜索查到的 {len(picked)} 个候选热梗的起源证据。请严格判定每个词是否为「过气老梗/常规词」或「翻红老梗」：\n"
+        f"- **is_old=true, revived=false**：该梗/台词/动画名场面在 **{recent_ym} 之前** 就已广为人知且最近没有重新爆火（如成龙历险记老台词、早年流行语、普通游戏名词/商业术语）→ 判 true！\n"
+        f"- **is_old=false, revived=true**：虽然起源于 **{recent_ym} 之前**（或是老歌旧歌词），但证据显示**最近 1~2 个月因新漫剧/二创/新视频BGM再次翻红爆火**！\n"
+        f"- **is_old=false, revived=false**：确实是 **{recent_ym} ~ {current_ym}** 新兴流行、或当期新版本/新二创刚火起来的梗/黑话/称呼！\n\n"
         + "\n".join(evidence_blocks) + "\n\n"
-        "严格只输出 JSON 数组，每条含 word、is_old(布尔)、origin(如 \"2001\"/\"2023\"/\"2026-12\"/\"未知\")、note(12~26字准确梗义)：\n"
-        '[{"word":"词名","is_old":true,"origin":"2001","note":"核实后的梗义说明"}]'
+        "严格只输出 JSON 数组，每条含 word、is_old(布尔)、revived(布尔)、origin(如 \"2001\"/\"2023\"/\"2026-12\"/\"未知\")、note(12~26字准确梗义或翻红原因)：\n"
+        '[{"word":"词名","is_old":false,"revived":true,"origin":"2023","note":"核实后的梗义或翻红原因"}]'
     )
     arr = _call_longcat_json(env, prompt, max_tokens=LONGCAT_MAX_TOKENS)
     out: dict[str, dict[str, Any]] = {}
@@ -1319,7 +1491,8 @@ def verify_candidates_origin_with_web(
             continue
         wl = w.lower()
         out[wl] = {
-            "is_old": bool(item.get("is_old")),
+            "is_old": bool(item.get("is_old")) and not bool(item.get("revived")),
+            "revived": bool(item.get("revived")),
             "origin": str(item.get("origin") or "未知").strip()[:12],
             "note": str(item.get("note") or "").strip()[:56],
             "web_verified": wl in web_hit_words,
@@ -1566,10 +1739,12 @@ def build_monthly_new_items(
     blacklist: set[str],
     prev_snapshots: dict[str, list[dict[str, Any]]],
     discovered_reg: dict[str, Any],
+    revived_watchlist: dict[str, dict[str, Any]] | None = None,
     limit: int = 15,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     reg_by_w = {str(it.get("word") or "").strip().lower(): it for it in (discovered_reg.get("items") or [])}
     rejected_words = {wl for wl, r in reg_by_w.items() if r.get("status") == "rejected"}
+    watchlist = revived_watchlist or {}
 
     ranked_new: list[tuple[float, int, dict[str, Any], str, str]] = []
     suppressed_old: list[dict[str, Any]] = []
@@ -1579,27 +1754,31 @@ def build_monthly_new_items(
         wl = w.lower()
         if h["tf"] < 1 or not (2 <= len(w) <= 10):
             continue
-        if wl in rejected_words:
+        if wl in rejected_words and wl not in watchlist:
             suppressed_old.append({**h, "old_reason": reg_by_w[wl].get("reject_reason") or "联网/人工驳回"})
             continue
 
         llm_meta = llm_meta_map.get(wl) or {}
-        if llm_meta.get("era") == "老梗":
+        if llm_meta.get("era") == "老梗" and wl not in watchlist:
             suppressed_old.append({**h, "old_reason": "判老梗"})
             continue
 
-        age_st, age_reason = classify_word_age(h, current_ym, blacklist, prev_snapshots)
+        age_st, age_reason = classify_word_age(h, current_ym, blacklist, prev_snapshots, watchlist)
         if age_st == "old":
             suppressed_old.append({**h, "old_reason": age_reason})
             continue
 
         reg_rec = reg_by_w.get(wl) or {}
+        is_revived = (age_st == "revived") or bool(reg_rec.get("revived")) or bool(llm_meta.get("revived"))
         is_llm_picked = bool(llm_meta)
         is_reg_fresh = reg_rec.get("status") in ("auto_added", "pending") and reg_rec.get("first_seen") == current_ym
-        if h["tf"] < 2 and not is_llm_picked and not is_reg_fresh and age_st != "new":
+        if h["tf"] < 2 and not is_llm_picked and not is_reg_fresh and age_st not in ("new", "revived"):
             continue
 
-        if h.get("first_seen") == current_ym or (is_llm_picked and llm_meta.get("era") == "本月新词") or is_reg_fresh:
+        if is_revived:
+            tier_rank = 3 if (wl in watchlist or h["df"] >= 4) else 2
+            fresh_boost = 1.55
+        elif h.get("first_seen") == current_ym or (is_llm_picked and llm_meta.get("era") == "本月新词") or is_reg_fresh:
             tier_rank = 3
             fresh_boost = 1.65
         elif age_st == "new" or is_llm_picked:
@@ -1618,7 +1797,7 @@ def build_monthly_new_items(
             + (3.5 if h.get("web_hits", 0) > 0 else 0.0)
         )
         final_rank_score = base_score * fresh_boost
-        ranked_new.append((final_rank_score, tier_rank, h, age_st, age_reason))
+        ranked_new.append((final_rank_score, tier_rank, h, "revived" if is_revived else age_st, age_reason))
 
     ranked_new.sort(key=lambda x: (x[1] >= 2, x[0], x[2]["df"], x[2]["tf"]), reverse=True)
     suppressed_old.sort(key=lambda x: (x["df"], x["tf"]), reverse=True)
@@ -1629,11 +1808,16 @@ def build_monthly_new_items(
         wl = w.lower()
         llm_meta = llm_meta_map.get(wl) or {}
         reg_rec = reg_by_w.get(wl) or {}
+        watch_meta = watchlist.get(wl) or {}
+        is_revived = (age_st == "revived")
 
-        default_tag = "本月新词" if tier_rank == 3 else ("近期新梗" if age_st == "new" else "低基线新词")
-        tag = str(llm_meta.get("tag") or reg_rec.get("tag") or default_tag).strip()[:8]
+        if is_revived:
+            tag = str(watch_meta.get("type") or "翻红热梗").strip()[:8]
+        else:
+            default_tag = "本月新词" if tier_rank == 3 else ("近期新梗" if age_st == "new" else "低基线新词")
+            tag = str(llm_meta.get("tag") or reg_rec.get("tag") or default_tag).strip()[:8]
         source = str(llm_meta.get("source") or reg_rec.get("source") or h["top_src"]).strip()[:10]
-        raw_note = str(llm_meta.get("note") or reg_rec.get("note") or "").strip()
+        raw_note = str(watch_meta.get("reason") or llm_meta.get("note") or reg_rec.get("note") or "").strip()
 
         stat_parts = [f"命中 {h['tf']} 次", f"跨 {h['df']} 视频"]
         if h["seen_days"] > 1:
@@ -1645,17 +1829,20 @@ def build_monthly_new_items(
         stat_prefix = " · ".join(stat_parts)
         note = f"{stat_prefix} · {raw_note}" if raw_note else f"{stat_prefix}（{age_reason} · 标题{h['title_hits']}/热评{h['reply_hits']}）"
 
-        items.append({
+        item_obj: dict[str, Any] = {
             "rank": len(items) + 1,
             "word": w,
             "score": h["tf"],
             "df": h["df"],
             "seenDays": h["seen_days"],
-            "isNew": tier_rank >= 2,
+            "isNew": (not is_revived) and tier_rank >= 2,
             "tag": tag,
             "source": source,
-            "note": note[:82],
-        })
+            "note": note[:86],
+        }
+        if is_revived:
+            item_obj["revived"] = True
+        items.append(item_obj)
 
     return items, suppressed_old
 
@@ -1716,6 +1903,7 @@ def main() -> None:
     parser.add_argument("--no-lexicon-write", action="store_true", help="Do not write discovered words back to lexicon")
     parser.add_argument("--no-pool-save", action="store_true", help="Do not persist corpus pool or snapshot")
     parser.add_argument("--skip-collect", action="store_true", help="Reuse existing monthly corpus pool")
+    parser.add_argument("--refresh-watchlist", action="store_true", help="Run lightweight WBI backfill only for revived_watchlist.json")
     parser.add_argument("--ym", type=str, default=now_dt.strftime("%Y-%m"))
     parser.add_argument("--window-start", type=str, default=default_start, help="Backfill start date YYYY-MM-DD")
     parser.add_argument("--max-reply-videos", type=int, default=140)
@@ -1733,11 +1921,22 @@ def main() -> None:
     ym_label = f"{int(y)}年{int(mo)}月"
     print(f"[CORPUS] {ym_label} new-word pipeline (window: {args.window_start} ~ {today})...", flush=True)
 
+    revived_watchlist = load_revived_watchlist()
+
     # 1. 近 1 个月互联网语料采集 + 合并当月增量语料池
     existing_pool = load_corpus_pool(args.ym)
     if args.skip_collect and existing_pool:
-        all_docs, added_count = existing_pool, 0
-        print(f"[POOL] Reusing existing pool (--skip-collect): {len(all_docs)} docs", flush=True)
+        if args.refresh_watchlist and revived_watchlist:
+            watch_docs = collect_watchlist_wbi_corpus(today, args.window_start, revived_watchlist)
+            all_docs, added_count = merge_and_save_corpus_pool(
+                args.ym,
+                existing_pool,
+                watch_docs,
+                save=(not args.no_pool_save),
+            )
+        else:
+            all_docs, added_count = existing_pool, 0
+        print(f"[POOL] Reusing existing pool (--skip-collect): {len(all_docs)} docs (+{added_count} watch)", flush=True)
     else:
         bili_docs = collect_bili_corpus(
             today=today,
@@ -1747,6 +1946,7 @@ def main() -> None:
             weekly_issues=args.weekly_issues,
             enable_wbi_search=True,
         )
+        watch_docs = collect_watchlist_wbi_corpus(today, args.window_start, revived_watchlist) if revived_watchlist else []
         dy_docs = collect_douyin_sug_corpus(today)
         web_docs: list[dict[str, Any]] = []
         existing_web_count = sum(1 for d in existing_pool if d.get("t") == "全网检索")
@@ -1755,7 +1955,7 @@ def main() -> None:
         all_docs, added_count = merge_and_save_corpus_pool(
             args.ym,
             existing_pool,
-            bili_docs + dy_docs + web_docs,
+            bili_docs + watch_docs + dy_docs + web_docs,
             save=(not args.no_pool_save),
         )
 
@@ -1776,8 +1976,8 @@ def main() -> None:
         flush=True,
     )
 
-    # 2. 首轮最长匹配消重词频 + 老词拦截
-    lexicon = load_lexicon()
+    # 2. 首轮最长匹配消重词频 + 老词拦截 / 翻红判定
+    lexicon = ensure_watchlist_in_lexicon(load_lexicon(), revived_watchlist)
     blacklist = load_evergreen_blacklist()
     prev_snapshots = load_prev_snapshots(args.ym)
     discovered_reg = load_discovered_registry()
@@ -1785,6 +1985,7 @@ def main() -> None:
     initial_hits, _ = compute_wordfreq_longest_match(all_docs, lexicon) if lexicon else ([], {})
     old_hits_preview: list[dict[str, Any]] = []
     fresh_hits_preview: list[dict[str, Any]] = []
+    revived_hits_preview: list[dict[str, Any]] = []
     rejected_words = {
         str(it.get("word") or "").strip().lower()
         for it in (discovered_reg.get("items") or [])
@@ -1792,20 +1993,25 @@ def main() -> None:
     }
     for h in initial_hits:
         wl = h["word"].lower()
-        if wl in rejected_words:
+        if wl in rejected_words and wl not in revived_watchlist:
             old_hits_preview.append({**h, "old_reason": "已驳回"})
             continue
-        st, reason = classify_word_age(h, args.ym, blacklist, prev_snapshots)
+        st, reason = classify_word_age(h, args.ym, blacklist, prev_snapshots, revived_watchlist)
         if st == "old":
             old_hits_preview.append({**h, "old_reason": reason})
+        elif st == "revived":
+            revived_hits_preview.append({**h, "revived_reason": reason})
+            fresh_hits_preview.append(h)
         else:
             fresh_hits_preview.append(h)
 
     print(
         f"[FREQ-1] Lexicon={len(lexicon)}, matched={len(initial_hits)}, "
-        f"old_blocked={len(old_hits_preview)}, fresh_cand={len(fresh_hits_preview)}",
+        f"old_blocked={len(old_hits_preview)}, revived={len(revived_hits_preview)}, fresh_cand={len(fresh_hits_preview)}",
         flush=True,
     )
+    if revived_hits_preview:
+        print("[REVIVED-1] " + ", ".join(f"{h['word']}({h['tf']}/{h['df']}v)" for h in revived_hits_preview[:12]), flush=True)
     if old_hits_preview:
         print("[OLD-BLOCK] " + ", ".join(f"{h['word']}({h['tf']})" for h in old_hits_preview[:15]), flush=True)
     if fresh_hits_preview:
@@ -1856,7 +2062,7 @@ def main() -> None:
     else:
         sources_used.append("纯词频·老词拦截")
 
-    # 4. 组装「本月新词速递」Top 15
+    # 4. 组装「本月新词速递」Top 15（含新词 + 翻红老梗/旧歌）
     items, suppressed_old = build_monthly_new_items(
         all_hits=all_hits,
         llm_meta_map=llm_meta_map,
@@ -1864,8 +2070,10 @@ def main() -> None:
         blacklist=blacklist,
         prev_snapshots=prev_snapshots,
         discovered_reg=discovered_reg,
+        revived_watchlist=revived_watchlist,
         limit=15,
     )
+    revived_items = [it["word"] for it in items if it.get("revived")]
     if not items and existing.get("monthly", {}).get("items"):
         print("[WARN] No new-word items met threshold; preserving previous items.", flush=True)
         items = existing["monthly"]["items"]
@@ -1898,6 +2106,8 @@ def main() -> None:
             "poolChars": total_chars,
             "corpusDays": pool_days,
             "filteredOldCount": len(suppressed_old),
+            "revivedCount": len(revived_items),
+            "revivedWords": revived_items,
             "newDiscoveredCount": loop_stats["newly_saved"],
             "webVerifiedCount": loop_stats["web_checked"],
             "webRejectedCount": loop_stats["web_rejected"],
@@ -1908,7 +2118,7 @@ def main() -> None:
     save_json(HOTWORDS_PATH, data, indent=2)
     print(
         f"[DONE] Saved {HOTWORDS_PATH}: label={data['monthly']['label']} items={len(items)} "
-        f"filtered_old={len(suppressed_old)} web_rejected={loop_stats['web_rejected']} newly_saved={loop_stats['newly_saved']}",
+        f"revived={len(revived_items)} filtered_old={len(suppressed_old)} web_rejected={loop_stats['web_rejected']} newly_saved={loop_stats['newly_saved']}",
         flush=True,
     )
     if items:

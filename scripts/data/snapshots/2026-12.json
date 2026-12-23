@@ -1,8 +1,8 @@
 {
   "ym": "2026-12",
-  "updatedAt": "2026-12-23 17:07",
-  "poolDocs": 4127,
-  "poolChars": 164994,
+  "updatedAt": "2026-12-23 17:37",
+  "poolDocs": 4492,
+  "poolChars": 175826,
   "corpusDays": 31,
   "windowSpan": "2026-11-23 ~ 2026-12-23",
   "days": [
@@ -39,30 +39,42 @@
     "2026-12-23"
   ],
   "topNewWords": [
+    "扎啤",
+    "我真的特别爱你",
     "大结果",
-    "不烧心",
-    "大肥鱼",
+    "我等着你回来",
     "司凤音乐",
+    "不烧心",
     "灭建国",
+    "大肥鱼",
     "中式DNA觉醒",
     "我画地为牢厉娜",
-    "曾毅回复法",
     "奥德赛时期",
-    "大水理论",
+    "曾毅回复法",
     "非凡之爱",
-    "魔兽追杀令",
-    "吴家村",
-    "刚刚已确定",
-    "狗尾草表情包"
+    "大水理论",
+    "魔兽追杀令"
   ],
-  "filteredOldCount": 125,
+  "filteredOldCount": 115,
   "words": [
+    {
+      "word": "扎啤",
+      "tf": 49,
+      "df": 33,
+      "seen_days": 18,
+      "seed_cooccur": 66,
+      "title_hits": 24,
+      "reply_hits": 25,
+      "sug_hits": 0,
+      "web_hits": 0,
+      "age": "revived"
+    },
     {
       "word": "大结果",
       "tf": 28,
       "df": 17,
       "seen_days": 15,
-      "seed_cooccur": 59,
+      "seed_cooccur": 56,
       "title_hits": 1,
       "reply_hits": 20,
       "sug_hits": 0,
@@ -70,16 +82,16 @@
       "age": "new"
     },
     {
-      "word": "扎啤",
+      "word": "我真的特别爱你",
       "tf": 24,
-      "df": 18,
-      "seen_days": 12,
-      "seed_cooccur": 59,
-      "title_hits": 3,
-      "reply_hits": 21,
+      "df": 17,
+      "seen_days": 11,
+      "seed_cooccur": 27,
+      "title_hits": 22,
+      "reply_hits": 2,
       "sug_hits": 0,
       "web_hits": 0,
-      "age": "old"
+      "age": "candidate"
     },
     {
       "word": "token",
@@ -94,11 +106,35 @@
       "age": "old"
     },
     {
+      "word": "我等着你回来",
+      "tf": 36,
+      "df": 12,
+      "seen_days": 12,
+      "seed_cooccur": 9,
+      "title_hits": 31,
+      "reply_hits": 5,
+      "sug_hits": 0,
+      "web_hits": 0,
+      "age": "candidate"
+    },
+    {
+      "word": "司凤音乐",
+      "tf": 25,
+      "df": 13,
+      "seen_days": 11,
+      "seed_cooccur": 49,
+      "title_hits": 11,
+      "reply_hits": 14,
+      "sug_hits": 0,
+      "web_hits": 0,
+      "age": "revived"
+    },
+    {
       "word": "不烧心",
       "tf": 20,
       "df": 14,
       "seen_days": 11,
-      "seed_cooccur": 49,
+      "seed_cooccur": 47,
       "title_hits": 3,
       "reply_hits": 9,
       "sug_hits": 0,
@@ -122,12 +158,24 @@
       "tf": 17,
       "df": 12,
       "seen_days": 9,
-      "seed_cooccur": 32,
+      "seed_cooccur": 30,
       "title_hits": 4,
       "reply_hits": 6,
       "sug_hits": 0,
       "web_hits": 7,
       "age": "old"
+    },
+    {
+      "word": "灭建国",
+      "tf": 16,
+      "df": 10,
+      "seen_days": 12,
+      "seed_cooccur": 27,
+      "title_hits": 4,
+      "reply_hits": 12,
+      "sug_hits": 0,
+      "web_hits": 0,
+      "age": "new"
     },
     {
       "word": "乐子",
@@ -139,6 +187,30 @@
       "reply_hits": 9,
       "sug_hits": 0,
       "web_hits": 1,
+      "age": "old"
+    },
+    {
+      "word": "大肥鱼",
+      "tf": 14,
+      "df": 10,
+      "seen_days": 10,
+      "seed_cooccur": 42,
+      "title_hits": 4,
+      "reply_hits": 10,
+      "sug_hits": 0,
+      "web_hits": 0,
+      "age": "new"
+    },
+    {
+      "word": "雷霆",
+      "tf": 12,
+      "df": 10,
+      "seen_days": 9,
+      "seed_cooccur": 6,
+      "title_hits": 5,
+      "reply_hits": 3,
+      "sug_hits": 0,
+      "web_hits": 4,
       "age": "old"
     },
     {
@@ -158,36 +230,12 @@
       "tf": 11,
       "df": 10,
       "seen_days": 3,
-      "seed_cooccur": 7,
+      "seed_cooccur": 5,
       "title_hits": 3,
       "reply_hits": 8,
       "sug_hits": 0,
       "web_hits": 0,
       "age": "old"
-    },
-    {
-      "word": "大肥鱼",
-      "tf": 13,
-      "df": 9,
-      "seen_days": 9,
-      "seed_cooccur": 43,
-      "title_hits": 4,
-      "reply_hits": 9,
-      "sug_hits": 0,
-      "web_hits": 0,
-      "age": "new"
-    },
-    {
-      "word": "司凤音乐",
-      "tf": 11,
-      "df": 9,
-      "seen_days": 8,
-      "seed_cooccur": 47,
-      "title_hits": 0,
-      "reply_hits": 11,
-      "sug_hits": 0,
-      "web_hits": 0,
-      "age": "new"
     },
     {
       "word": "讲解石",
@@ -202,23 +250,11 @@
       "age": "old"
     },
     {
-      "word": "灭建国",
-      "tf": 13,
-      "df": 8,
-      "seen_days": 9,
-      "seed_cooccur": 27,
-      "title_hits": 2,
-      "reply_hits": 11,
-      "sug_hits": 0,
-      "web_hits": 0,
-      "age": "new"
-    },
-    {
       "word": "中式DNA觉醒",
       "tf": 12,
       "df": 8,
       "seen_days": 8,
-      "seed_cooccur": 36,
+      "seed_cooccur": 35,
       "title_hits": 0,
       "reply_hits": 12,
       "sug_hits": 0,
@@ -226,11 +262,23 @@
       "age": "new"
     },
     {
+      "word": "老牧师",
+      "tf": 12,
+      "df": 8,
+      "seen_days": 9,
+      "seed_cooccur": 51,
+      "title_hits": 1,
+      "reply_hits": 11,
+      "sug_hits": 0,
+      "web_hits": 0,
+      "age": "candidate"
+    },
+    {
       "word": "手搓",
       "tf": 11,
       "df": 8,
       "seen_days": 7,
-      "seed_cooccur": 25,
+      "seed_cooccur": 23,
       "title_hits": 2,
       "reply_hits": 3,
       "sug_hits": 0,
@@ -242,7 +290,7 @@
       "tf": 9,
       "df": 8,
       "seen_days": 8,
-      "seed_cooccur": 35,
+      "seed_cooccur": 33,
       "title_hits": 2,
       "reply_hits": 4,
       "sug_hits": 1,
@@ -262,27 +310,15 @@
       "age": "old"
     },
     {
-      "word": "老牧师",
-      "tf": 11,
+      "word": "省流",
+      "tf": 7,
       "df": 7,
-      "seen_days": 8,
-      "seed_cooccur": 49,
-      "title_hits": 1,
-      "reply_hits": 10,
+      "seen_days": 5,
+      "seed_cooccur": 7,
+      "title_hits": 0,
+      "reply_hits": 7,
       "sug_hits": 0,
       "web_hits": 0,
-      "age": "candidate"
-    },
-    {
-      "word": "雷霆",
-      "tf": 9,
-      "df": 7,
-      "seen_days": 6,
-      "seed_cooccur": 3,
-      "title_hits": 4,
-      "reply_hits": 1,
-      "sug_hits": 0,
-      "web_hits": 4,
       "age": "old"
     },
     {
@@ -310,23 +346,11 @@
       "age": "old"
     },
     {
-      "word": "省流",
-      "tf": 6,
-      "df": 6,
-      "seen_days": 4,
-      "seed_cooccur": 7,
-      "title_hits": 0,
-      "reply_hits": 6,
-      "sug_hits": 0,
-      "web_hits": 0,
-      "age": "old"
-    },
-    {
       "word": "大雷",
       "tf": 6,
       "df": 6,
       "seen_days": 1,
-      "seed_cooccur": 10,
+      "seed_cooccur": 7,
       "title_hits": 0,
       "reply_hits": 6,
       "sug_hits": 0,
@@ -350,7 +374,7 @@
       "tf": 8,
       "df": 5,
       "seen_days": 5,
-      "seed_cooccur": 13,
+      "seed_cooccur": 12,
       "title_hits": 3,
       "reply_hits": 5,
       "sug_hits": 0,
@@ -362,11 +386,35 @@
       "tf": 7,
       "df": 5,
       "seen_days": 5,
-      "seed_cooccur": 10,
+      "seed_cooccur": 8,
       "title_hits": 2,
       "reply_hits": 0,
       "sug_hits": 0,
       "web_hits": 5,
+      "age": "old"
+    },
+    {
+      "word": "配了",
+      "tf": 6,
+      "df": 5,
+      "seen_days": 5,
+      "seed_cooccur": 9,
+      "title_hits": 0,
+      "reply_hits": 6,
+      "sug_hits": 0,
+      "web_hits": 0,
+      "age": "old"
+    },
+    {
+      "word": "硬控",
+      "tf": 5,
+      "df": 5,
+      "seen_days": 3,
+      "seed_cooccur": 4,
+      "title_hits": 2,
+      "reply_hits": 3,
+      "sug_hits": 0,
+      "web_hits": 0,
       "age": "old"
     },
     {
@@ -386,7 +434,7 @@
       "tf": 5,
       "df": 5,
       "seen_days": 4,
-      "seed_cooccur": 34,
+      "seed_cooccur": 33,
       "title_hits": 3,
       "reply_hits": 2,
       "sug_hits": 0,
@@ -430,25 +478,25 @@
       "age": "old"
     },
     {
-      "word": "大狗叫",
+      "word": "口牙",
       "tf": 4,
       "df": 4,
-      "seen_days": 4,
-      "seed_cooccur": 14,
-      "title_hits": 3,
-      "reply_hits": 1,
+      "seen_days": 2,
+      "seed_cooccur": 5,
+      "title_hits": 2,
+      "reply_hits": 2,
       "sug_hits": 0,
       "web_hits": 0,
       "age": "old"
     },
     {
-      "word": "硬控",
+      "word": "大狗叫",
       "tf": 4,
       "df": 4,
-      "seen_days": 2,
-      "seed_cooccur": 1,
-      "title_hits": 2,
-      "reply_hits": 2,
+      "seen_days": 4,
+      "seed_cooccur": 13,
+      "title_hits": 3,
+      "reply_hits": 1,
       "sug_hits": 0,
       "web_hits": 0,
       "age": "old"
@@ -502,6 +550,18 @@
       "age": "old"
     },
     {
+      "word": "我怀疑大禹治水",
+      "tf": 4,
+      "df": 4,
+      "seen_days": 3,
+      "seed_cooccur": 4,
+      "title_hits": 4,
+      "reply_hits": 0,
+      "sug_hits": 0,
+      "web_hits": 0,
+      "age": "old"
+    },
+    {
       "word": "包的",
       "tf": 7,
       "df": 3,
@@ -526,40 +586,28 @@
       "age": "old"
     },
     {
-      "word": "牛哥",
-      "tf": 7,
+      "word": "补档",
+      "tf": 6,
       "df": 3,
-      "seen_days": 4,
-      "seed_cooccur": 3,
-      "title_hits": 0,
-      "reply_hits": 7,
+      "seen_days": 3,
+      "seed_cooccur": 17,
+      "title_hits": 1,
+      "reply_hits": 5,
       "sug_hits": 0,
       "web_hits": 0,
-      "age": "new"
+      "age": "old"
     },
     {
-      "word": "大笑奶龙",
+      "word": "黄毛",
       "tf": 5,
       "df": 3,
-      "seen_days": 2,
-      "seed_cooccur": 20,
-      "title_hits": 1,
-      "reply_hits": 0,
-      "sug_hits": 0,
-      "web_hits": 4,
-      "age": "new"
-    },
-    {
-      "word": "背手负鼠",
-      "tf": 5,
-      "df": 3,
-      "seen_days": 2,
-      "seed_cooccur": 15,
+      "seen_days": 4,
+      "seed_cooccur": 1,
       "title_hits": 0,
-      "reply_hits": 0,
+      "reply_hits": 5,
       "sug_hits": 0,
-      "web_hits": 5,
-      "age": "new"
+      "web_hits": 0,
+      "age": "candidate"
     },
     {
       "word": "吃什么",
@@ -574,23 +622,11 @@
       "age": "old"
     },
     {
-      "word": "口牙",
-      "tf": 3,
-      "df": 3,
-      "seen_days": 1,
-      "seed_cooccur": 3,
-      "title_hits": 2,
-      "reply_hits": 1,
-      "sug_hits": 0,
-      "web_hits": 0,
-      "age": "old"
-    },
-    {
       "word": "mbti",
       "tf": 3,
       "df": 3,
       "seen_days": 2,
-      "seed_cooccur": 11,
+      "seed_cooccur": 8,
       "title_hits": 1,
       "reply_hits": 0,
       "sug_hits": 0,
@@ -650,12 +686,24 @@
       "tf": 3,
       "df": 3,
       "seen_days": 1,
-      "seed_cooccur": 2,
+      "seed_cooccur": 1,
       "title_hits": 0,
       "reply_hits": 3,
       "sug_hits": 0,
       "web_hits": 0,
       "age": "old"
+    },
+    {
+      "word": "byd",
+      "tf": 3,
+      "df": 3,
+      "seen_days": 3,
+      "seed_cooccur": 3,
+      "title_hits": 0,
+      "reply_hits": 3,
+      "sug_hits": 0,
+      "web_hits": 0,
+      "age": "candidate"
     },
     {
       "word": "何意味",
@@ -686,7 +734,7 @@
       "tf": 3,
       "df": 3,
       "seen_days": 2,
-      "seed_cooccur": 13,
+      "seed_cooccur": 10,
       "title_hits": 1,
       "reply_hits": 0,
       "sug_hits": 0,
@@ -704,18 +752,6 @@
       "sug_hits": 0,
       "web_hits": 0,
       "age": "candidate"
-    },
-    {
-      "word": "配了",
-      "tf": 3,
-      "df": 3,
-      "seen_days": 2,
-      "seed_cooccur": 4,
-      "title_hits": 0,
-      "reply_hits": 3,
-      "sug_hits": 0,
-      "web_hits": 0,
-      "age": "old"
     },
     {
       "word": "飞八分钱",
@@ -746,7 +782,7 @@
       "tf": 3,
       "df": 3,
       "seen_days": 2,
-      "seed_cooccur": 12,
+      "seed_cooccur": 9,
       "title_hits": 0,
       "reply_hits": 0,
       "sug_hits": 0,
@@ -758,7 +794,7 @@
       "tf": 3,
       "df": 3,
       "seen_days": 2,
-      "seed_cooccur": 15,
+      "seed_cooccur": 12,
       "title_hits": 0,
       "reply_hits": 0,
       "sug_hits": 0,
@@ -790,28 +826,16 @@
       "age": "candidate"
     },
     {
-      "word": "补档",
-      "tf": 5,
-      "df": 2,
-      "seen_days": 3,
-      "seed_cooccur": 16,
-      "title_hits": 0,
-      "reply_hits": 5,
-      "sug_hits": 0,
-      "web_hits": 0,
-      "age": "old"
-    },
-    {
-      "word": "酱板鸭",
+      "word": "雪山救狐狸/酱板鸭",
       "tf": 5,
       "df": 2,
       "seen_days": 2,
-      "seed_cooccur": 4,
+      "seed_cooccur": 3,
       "title_hits": 0,
       "reply_hits": 0,
       "sug_hits": 0,
       "web_hits": 5,
-      "age": "new"
+      "age": "old"
     },
     {
       "word": "乌鸦坐飞机",
@@ -823,7 +847,7 @@
       "reply_hits": 2,
       "sug_hits": 0,
       "web_hits": 0,
-      "age": "new"
+      "age": "old"
     },
     {
       "word": "吴家村",
@@ -838,23 +862,11 @@
       "age": "new"
     },
     {
-      "word": "数字员工",
-      "tf": 4,
-      "df": 2,
-      "seen_days": 2,
-      "seed_cooccur": 6,
-      "title_hits": 0,
-      "reply_hits": 0,
-      "sug_hits": 0,
-      "web_hits": 4,
-      "age": "new"
-    },
-    {
       "word": "曾毅回复法",
       "tf": 4,
       "df": 2,
       "seen_days": 1,
-      "seed_cooccur": 11,
+      "seed_cooccur": 8,
       "title_hits": 0,
       "reply_hits": 0,
       "sug_hits": 0,
@@ -866,7 +878,7 @@
       "tf": 4,
       "df": 2,
       "seen_days": 1,
-      "seed_cooccur": 11,
+      "seed_cooccur": 8,
       "title_hits": 0,
       "reply_hits": 0,
       "sug_hits": 0,
@@ -874,23 +886,11 @@
       "age": "old"
     },
     {
-      "word": "我已力竭",
-      "tf": 4,
-      "df": 2,
-      "seen_days": 1,
-      "seed_cooccur": 11,
-      "title_hits": 0,
-      "reply_hits": 0,
-      "sug_hits": 0,
-      "web_hits": 4,
-      "age": "new"
-    },
-    {
       "word": "路边一条",
       "tf": 3,
       "df": 2,
       "seen_days": 3,
-      "seed_cooccur": 13,
+      "seed_cooccur": 12,
       "title_hits": 0,
       "reply_hits": 3,
       "sug_hits": 0,
@@ -938,7 +938,7 @@
       "tf": 2,
       "df": 2,
       "seen_days": 2,
-      "seed_cooccur": 20,
+      "seed_cooccur": 18,
       "title_hits": 1,
       "reply_hits": 1,
       "sug_hits": 0,
@@ -1094,7 +1094,7 @@
       "tf": 2,
       "df": 2,
       "seen_days": 1,
-      "seed_cooccur": 7,
+      "seed_cooccur": 4,
       "title_hits": 0,
       "reply_hits": 2,
       "sug_hits": 0,
@@ -1107,18 +1107,6 @@
       "df": 2,
       "seen_days": 2,
       "seed_cooccur": 3,
-      "title_hits": 0,
-      "reply_hits": 2,
-      "sug_hits": 0,
-      "web_hits": 0,
-      "age": "candidate"
-    },
-    {
-      "word": "byd",
-      "tf": 2,
-      "df": 2,
-      "seen_days": 2,
-      "seed_cooccur": 1,
       "title_hits": 0,
       "reply_hits": 2,
       "sug_hits": 0,
@@ -1150,11 +1138,23 @@
       "age": "candidate"
     },
     {
+      "word": "拼好歌",
+      "tf": 2,
+      "df": 2,
+      "seen_days": 1,
+      "seed_cooccur": 3,
+      "title_hits": 2,
+      "reply_hits": 0,
+      "sug_hits": 0,
+      "web_hits": 0,
+      "age": "old"
+    },
+    {
       "word": "猫meme",
       "tf": 2,
       "df": 2,
       "seen_days": 2,
-      "seed_cooccur": 12,
+      "seed_cooccur": 11,
       "title_hits": 2,
       "reply_hits": 0,
       "sug_hits": 0,
@@ -1226,7 +1226,7 @@
       "tf": 2,
       "df": 2,
       "seen_days": 2,
-      "seed_cooccur": 10,
+      "seed_cooccur": 9,
       "title_hits": 1,
       "reply_hits": 1,
       "sug_hits": 0,
@@ -1330,23 +1330,11 @@
       "age": "candidate"
     },
     {
-      "word": "新大众文艺",
-      "tf": 2,
-      "df": 2,
-      "seen_days": 2,
-      "seed_cooccur": 6,
-      "title_hits": 0,
-      "reply_hits": 0,
-      "sug_hits": 0,
-      "web_hits": 2,
-      "age": "new"
-    },
-    {
       "word": "被生活磨平了妙脆角",
       "tf": 2,
       "df": 2,
       "seen_days": 1,
-      "seed_cooccur": 11,
+      "seed_cooccur": 8,
       "title_hits": 0,
       "reply_hits": 0,
       "sug_hits": 0,
@@ -1358,7 +1346,7 @@
       "tf": 2,
       "df": 2,
       "seen_days": 1,
-      "seed_cooccur": 11,
+      "seed_cooccur": 8,
       "title_hits": 0,
       "reply_hits": 0,
       "sug_hits": 0,
@@ -1370,11 +1358,23 @@
       "tf": 2,
       "df": 2,
       "seen_days": 2,
-      "seed_cooccur": 4,
+      "seed_cooccur": 3,
       "title_hits": 0,
       "reply_hits": 0,
       "sug_hits": 0,
       "web_hits": 2,
+      "age": "old"
+    },
+    {
+      "word": "松弛感",
+      "tf": 2,
+      "df": 2,
+      "seen_days": 2,
+      "seed_cooccur": 2,
+      "title_hits": 0,
+      "reply_hits": 1,
+      "sug_hits": 0,
+      "web_hits": 1,
       "age": "old"
     },
     {
@@ -1400,18 +1400,6 @@
       "sug_hits": 0,
       "web_hits": 0,
       "age": "candidate"
-    },
-    {
-      "word": "奶酪",
-      "tf": 6,
-      "df": 1,
-      "seen_days": 1,
-      "seed_cooccur": 4,
-      "title_hits": 0,
-      "reply_hits": 6,
-      "sug_hits": 0,
-      "web_hits": 0,
-      "age": "new"
     },
     {
       "word": "讨好型人格",
@@ -1450,18 +1438,6 @@
       "age": "candidate"
     },
     {
-      "word": "星徽骑士",
-      "tf": 3,
-      "df": 1,
-      "seen_days": 1,
-      "seed_cooccur": 2,
-      "title_hits": 1,
-      "reply_hits": 2,
-      "sug_hits": 0,
-      "web_hits": 0,
-      "age": "new"
-    },
-    {
       "word": "成熟",
       "tf": 3,
       "df": 1,
@@ -1490,7 +1466,7 @@
       "tf": 3,
       "df": 1,
       "seen_days": 1,
-      "seed_cooccur": 3,
+      "seed_cooccur": 2,
       "title_hits": 0,
       "reply_hits": 3,
       "sug_hits": 0,
@@ -1508,18 +1484,6 @@
       "sug_hits": 0,
       "web_hits": 0,
       "age": "old"
-    },
-    {
-      "word": "换影循迹",
-      "tf": 2,
-      "df": 1,
-      "seen_days": 1,
-      "seed_cooccur": 1,
-      "title_hits": 1,
-      "reply_hits": 1,
-      "sug_hits": 0,
-      "web_hits": 0,
-      "age": "new"
     },
     {
       "word": "摆烂",
@@ -1546,18 +1510,6 @@
       "age": "old"
     },
     {
-      "word": "风光大葬",
-      "tf": 2,
-      "df": 1,
-      "seen_days": 1,
-      "seed_cooccur": 1,
-      "title_hits": 0,
-      "reply_hits": 2,
-      "sug_hits": 0,
-      "web_hits": 0,
-      "age": "new"
-    },
-    {
       "word": "剑来",
       "tf": 2,
       "df": 1,
@@ -1570,23 +1522,11 @@
       "age": "candidate"
     },
     {
-      "word": "拼年年",
-      "tf": 2,
-      "df": 1,
-      "seen_days": 1,
-      "seed_cooccur": 3,
-      "title_hits": 0,
-      "reply_hits": 2,
-      "sug_hits": 0,
-      "web_hits": 0,
-      "age": "new"
-    },
-    {
       "word": "自己吓自己",
       "tf": 2,
       "df": 1,
       "seen_days": 1,
-      "seed_cooccur": 1,
+      "seed_cooccur": 0,
       "title_hits": 0,
       "reply_hits": 2,
       "sug_hits": 0,
@@ -1598,24 +1538,12 @@
       "tf": 2,
       "df": 1,
       "seen_days": 1,
-      "seed_cooccur": 4,
+      "seed_cooccur": 2,
       "title_hits": 0,
       "reply_hits": 2,
       "sug_hits": 0,
       "web_hits": 0,
       "age": "candidate"
-    },
-    {
-      "word": "给我地窖",
-      "tf": 2,
-      "df": 1,
-      "seen_days": 1,
-      "seed_cooccur": 4,
-      "title_hits": 0,
-      "reply_hits": 2,
-      "sug_hits": 0,
-      "web_hits": 0,
-      "age": "new"
     },
     {
       "word": "emo",
@@ -2002,18 +1930,6 @@
       "age": "candidate"
     },
     {
-      "word": "小壁蹬",
-      "tf": 1,
-      "df": 1,
-      "seen_days": 1,
-      "seed_cooccur": 0,
-      "title_hits": 0,
-      "reply_hits": 1,
-      "sug_hits": 0,
-      "web_hits": 0,
-      "age": "new"
-    },
-    {
       "word": "doge",
       "tf": 1,
       "df": 1,
@@ -2042,24 +1958,12 @@
       "tf": 1,
       "df": 1,
       "seen_days": 1,
-      "seed_cooccur": 1,
-      "title_hits": 0,
-      "reply_hits": 1,
-      "sug_hits": 0,
-      "web_hits": 0,
-      "age": "candidate"
-    },
-    {
-      "word": "牙灭爹",
-      "tf": 1,
-      "df": 1,
-      "seen_days": 1,
       "seed_cooccur": 0,
       "title_hits": 0,
       "reply_hits": 1,
       "sug_hits": 0,
       "web_hits": 0,
-      "age": "new"
+      "age": "candidate"
     },
     {
       "word": "好耶",
@@ -2108,18 +2012,6 @@
       "sug_hits": 0,
       "web_hits": 0,
       "age": "old"
-    },
-    {
-      "word": "黄毛",
-      "tf": 1,
-      "df": 1,
-      "seen_days": 1,
-      "seed_cooccur": 0,
-      "title_hits": 0,
-      "reply_hits": 1,
-      "sug_hits": 0,
-      "web_hits": 0,
-      "age": "candidate"
     },
     {
       "word": "列文虎克",
@@ -2206,30 +2098,6 @@
       "age": "candidate"
     },
     {
-      "word": "星核精",
-      "tf": 1,
-      "df": 1,
-      "seen_days": 1,
-      "seed_cooccur": 1,
-      "title_hits": 0,
-      "reply_hits": 1,
-      "sug_hits": 0,
-      "web_hits": 0,
-      "age": "new"
-    },
-    {
-      "word": "兼用卡",
-      "tf": 1,
-      "df": 1,
-      "seen_days": 1,
-      "seed_cooccur": 2,
-      "title_hits": 0,
-      "reply_hits": 1,
-      "sug_hits": 0,
-      "web_hits": 0,
-      "age": "new"
-    },
-    {
       "word": "细思极恐",
       "tf": 1,
       "df": 1,
@@ -2242,35 +2110,11 @@
       "age": "candidate"
     },
     {
-      "word": "樟脑丸教父",
-      "tf": 1,
-      "df": 1,
-      "seen_days": 1,
-      "seed_cooccur": 0,
-      "title_hits": 0,
-      "reply_hits": 1,
-      "sug_hits": 0,
-      "web_hits": 0,
-      "age": "new"
-    },
-    {
-      "word": "老猞猁",
-      "tf": 1,
-      "df": 1,
-      "seen_days": 1,
-      "seed_cooccur": 3,
-      "title_hits": 0,
-      "reply_hits": 1,
-      "sug_hits": 0,
-      "web_hits": 0,
-      "age": "new"
-    },
-    {
       "word": "超大杯",
       "tf": 1,
       "df": 1,
       "seen_days": 1,
-      "seed_cooccur": 3,
+      "seed_cooccur": 1,
       "title_hits": 0,
       "reply_hits": 1,
       "sug_hits": 0,
@@ -2282,24 +2126,12 @@
       "tf": 1,
       "df": 1,
       "seen_days": 1,
-      "seed_cooccur": 3,
-      "title_hits": 0,
-      "reply_hits": 1,
-      "sug_hits": 0,
-      "web_hits": 0,
-      "age": "old"
-    },
-    {
-      "word": "b罗",
-      "tf": 1,
-      "df": 1,
-      "seen_days": 1,
       "seed_cooccur": 1,
       "title_hits": 0,
       "reply_hits": 1,
       "sug_hits": 0,
       "web_hits": 0,
-      "age": "new"
+      "age": "old"
     },
     {
       "word": "瓦学弟",
@@ -2336,30 +2168,6 @@
       "sug_hits": 0,
       "web_hits": 0,
       "age": "candidate"
-    },
-    {
-      "word": "遐蝶不歪",
-      "tf": 1,
-      "df": 1,
-      "seen_days": 1,
-      "seed_cooccur": 1,
-      "title_hits": 0,
-      "reply_hits": 1,
-      "sug_hits": 0,
-      "web_hits": 0,
-      "age": "new"
-    },
-    {
-      "word": "唐人局",
-      "tf": 1,
-      "df": 1,
-      "seen_days": 1,
-      "seed_cooccur": 0,
-      "title_hits": 0,
-      "reply_hits": 1,
-      "sug_hits": 0,
-      "web_hits": 0,
-      "age": "new"
     },
     {
       "word": "火车头",
@@ -2506,42 +2314,6 @@
       "age": "candidate"
     },
     {
-      "word": "红糖开花馒头",
-      "tf": 1,
-      "df": 1,
-      "seen_days": 1,
-      "seed_cooccur": 3,
-      "title_hits": 0,
-      "reply_hits": 1,
-      "sug_hits": 0,
-      "web_hits": 0,
-      "age": "new"
-    },
-    {
-      "word": "麻了比海盗",
-      "tf": 1,
-      "df": 1,
-      "seen_days": 1,
-      "seed_cooccur": 1,
-      "title_hits": 0,
-      "reply_hits": 1,
-      "sug_hits": 0,
-      "web_hits": 0,
-      "age": "new"
-    },
-    {
-      "word": "大赤",
-      "tf": 1,
-      "df": 1,
-      "seen_days": 1,
-      "seed_cooccur": 2,
-      "title_hits": 0,
-      "reply_hits": 1,
-      "sug_hits": 0,
-      "web_hits": 0,
-      "age": "new"
-    },
-    {
       "word": "神中神",
       "tf": 1,
       "df": 1,
@@ -2595,18 +2367,6 @@
       "df": 1,
       "seen_days": 1,
       "seed_cooccur": 2,
-      "title_hits": 1,
-      "reply_hits": 0,
-      "sug_hits": 0,
-      "web_hits": 0,
-      "age": "old"
-    },
-    {
-      "word": "拼好歌",
-      "tf": 1,
-      "df": 1,
-      "seen_days": 1,
-      "seed_cooccur": 1,
       "title_hits": 1,
       "reply_hits": 0,
       "sug_hits": 0,
@@ -2870,7 +2630,7 @@
       "tf": 1,
       "df": 1,
       "seen_days": 1,
-      "seed_cooccur": 9,
+      "seed_cooccur": 8,
       "title_hits": 1,
       "reply_hits": 0,
       "sug_hits": 0,
@@ -2882,7 +2642,7 @@
       "tf": 1,
       "df": 1,
       "seen_days": 1,
-      "seed_cooccur": 9,
+      "seed_cooccur": 8,
       "title_hits": 1,
       "reply_hits": 0,
       "sug_hits": 0,
@@ -2894,7 +2654,7 @@
       "tf": 1,
       "df": 1,
       "seen_days": 1,
-      "seed_cooccur": 9,
+      "seed_cooccur": 8,
       "title_hits": 1,
       "reply_hits": 0,
       "sug_hits": 0,
@@ -3322,18 +3082,6 @@
       "age": "candidate"
     },
     {
-      "word": "我真的特别爱你",
-      "tf": 1,
-      "df": 1,
-      "seen_days": 1,
-      "seed_cooccur": 16,
-      "title_hits": 0,
-      "reply_hits": 1,
-      "sug_hits": 0,
-      "web_hits": 0,
-      "age": "candidate"
-    },
-    {
       "word": "盘盘急哭了",
       "tf": 1,
       "df": 1,
@@ -3530,7 +3278,7 @@
       "tf": 1,
       "df": 1,
       "seen_days": 1,
-      "seed_cooccur": 4,
+      "seed_cooccur": 3,
       "title_hits": 0,
       "reply_hits": 0,
       "sug_hits": 0,
@@ -3542,7 +3290,7 @@
       "tf": 1,
       "df": 1,
       "seen_days": 1,
-      "seed_cooccur": 4,
+      "seed_cooccur": 3,
       "title_hits": 0,
       "reply_hits": 0,
       "sug_hits": 0,
@@ -3646,16 +3394,136 @@
       "age": "candidate"
     },
     {
-      "word": "松弛感",
+      "word": "狠活",
+      "tf": 1,
+      "df": 1,
+      "seen_days": 1,
+      "seed_cooccur": 0,
+      "title_hits": 1,
+      "reply_hits": 0,
+      "sug_hits": 0,
+      "web_hits": 0,
+      "age": "old"
+    },
+    {
+      "word": "牢大",
+      "tf": 1,
+      "df": 1,
+      "seen_days": 1,
+      "seed_cooccur": 0,
+      "title_hits": 0,
+      "reply_hits": 1,
+      "sug_hits": 0,
+      "web_hits": 0,
+      "age": "old"
+    },
+    {
+      "word": "你是ai生成的吗",
+      "tf": 1,
+      "df": 1,
+      "seen_days": 1,
+      "seed_cooccur": 2,
+      "title_hits": 0,
+      "reply_hits": 1,
+      "sug_hits": 0,
+      "web_hits": 0,
+      "age": "candidate"
+    },
+    {
+      "word": "乌拉",
       "tf": 1,
       "df": 1,
       "seen_days": 1,
       "seed_cooccur": 1,
       "title_hits": 0,
-      "reply_hits": 0,
+      "reply_hits": 1,
       "sug_hits": 0,
-      "web_hits": 1,
+      "web_hits": 0,
+      "age": "candidate"
+    },
+    {
+      "word": "扫码",
+      "tf": 1,
+      "df": 1,
+      "seen_days": 1,
+      "seed_cooccur": 2,
+      "title_hits": 0,
+      "reply_hits": 1,
+      "sug_hits": 0,
+      "web_hits": 0,
+      "age": "candidate"
+    },
+    {
+      "word": "开摆",
+      "tf": 1,
+      "df": 1,
+      "seen_days": 1,
+      "seed_cooccur": 2,
+      "title_hits": 0,
+      "reply_hits": 1,
+      "sug_hits": 0,
+      "web_hits": 0,
       "age": "old"
+    },
+    {
+      "word": "好女孩",
+      "tf": 1,
+      "df": 1,
+      "seen_days": 1,
+      "seed_cooccur": 2,
+      "title_hits": 0,
+      "reply_hits": 1,
+      "sug_hits": 0,
+      "web_hits": 0,
+      "age": "candidate"
+    },
+    {
+      "word": "蠕动",
+      "tf": 1,
+      "df": 1,
+      "seen_days": 1,
+      "seed_cooccur": 1,
+      "title_hits": 0,
+      "reply_hits": 1,
+      "sug_hits": 0,
+      "web_hits": 0,
+      "age": "candidate"
+    },
+    {
+      "word": "请输入文本",
+      "tf": 1,
+      "df": 1,
+      "seen_days": 1,
+      "seed_cooccur": 3,
+      "title_hits": 0,
+      "reply_hits": 1,
+      "sug_hits": 0,
+      "web_hits": 0,
+      "age": "candidate"
+    },
+    {
+      "word": "yee",
+      "tf": 1,
+      "df": 1,
+      "seen_days": 1,
+      "seed_cooccur": 3,
+      "title_hits": 0,
+      "reply_hits": 1,
+      "sug_hits": 0,
+      "web_hits": 0,
+      "age": "candidate"
+    },
+    {
+      "word": "我柜子动了",
+      "tf": 1,
+      "df": 1,
+      "seen_days": 1,
+      "seed_cooccur": 3,
+      "title_hits": 0,
+      "reply_hits": 1,
+      "sug_hits": 0,
+      "web_hits": 0,
+      "age": "candidate"
     }
   ]
 }

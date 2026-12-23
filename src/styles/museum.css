@@ -3203,6 +3203,32 @@ a {
   line-height: 1.3;
 }
 
+.hw-revived-dot {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 3px;
+  font-style: normal;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  vertical-align: 1px;
+}
+
+.hw-revived-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--gold) 10%, transparent);
+  white-space: nowrap;
+}
+
 .hw-foot {
   margin-top: 6px;
   padding-top: 6px;

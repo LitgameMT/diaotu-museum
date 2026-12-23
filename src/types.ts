@@ -37,6 +37,7 @@ export interface HotwordItem {
   df?: number;
   seenDays?: number;
   isNew?: boolean;
+  revived?: boolean;
   tag?: string;
   source?: string;
   note?: string;
@@ -65,6 +66,8 @@ export interface HotwordsData {
     poolChars?: number;
     corpusDays?: number;
     filteredOldCount?: number;
+    revivedCount?: number;
+    revivedWords?: string[];
     newDiscoveredCount?: number;
     webVerifiedCount?: number;
     webRejectedCount?: number;

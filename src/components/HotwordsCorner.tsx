@@ -149,7 +149,10 @@ export const HotwordsCorner: React.FC<Props> = ({
                 title={it.note || it.word}
               >
                 <span className={`hw-rank tabular ${it.rank <= 3 ? 'is-top' : ''}`}>{it.rank}</span>
-                <span className="hw-word">{it.word}</span>
+                <span className="hw-word">
+                  {it.word}
+                  {it.revived && <em className="hw-revived-dot" title={it.tag || '老梗翻红'}>翻</em>}
+                </span>
                 {it.score !== undefined && it.score > 0 ? (
                   <span className="hw-score tabular" title={`跨 ${it.df ?? 1} 个视频/词组命中 ${it.score} 次`}>
                     {it.score}
@@ -205,6 +208,10 @@ export const HotwordsCorner: React.FC<Props> = ({
                         } · ${hotwords.monthly.sources.join('、')}${
                           hotwords.monthly.filteredOldCount !== undefined
                             ? ` · 已拦老词 ${hotwords.monthly.filteredOldCount} 个`
+                            : ''
+                        }${
+                          hotwords.monthly.revivedCount
+                            ? ` · 翻红 ${hotwords.monthly.revivedCount} 个`
                             : ''
                         }${
                           hotwords.monthly.webRejectedCount
@@ -280,6 +287,7 @@ export const HotwordsCorner: React.FC<Props> = ({
                     <div className="hw-rank-main">
                       <div className="hw-rank-word-line">
                         <strong>{it.word}</strong>
+                        {it.revived && <span className="hw-revived-badge">{it.tag || '翻红'}</span>}
                         {it.source && <span className="hw-rank-src">{it.source}</span>}
                         {it.score !== undefined && (
                           <span className="hw-rank-score tabular">{it.score} 次</span>
@@ -304,7 +312,7 @@ export const HotwordsCorner: React.FC<Props> = ({
               <p className="hw-modal-footnote">
                 {modalKind === 'annual'
                   ? '采集方法参照 F:\\AI-sin\\cn-corpus-2026-wordfreq 交接文档：词库种子 + 共现邻域法实测。点击右侧放大镜可在馆内搜索关联展品。'
-                  : '本月新词速递基于近 1 个月泛二次元真实语料池（B站每周必看、WBI 时间窗搜索、分区热门与高赞热评 + 抖音二次元联想词 + 智谱近月全网检索），经词级 stop_forms 与最长匹配消重后拦截老词，再由 LongCat-2.5 分批挖掘新词、回语料池二次精确计数，并调智谱 web_search 核验起源年份剔除老梗。GitHub Actions 定时任务自动按北京时间计算当月月份。'}
+                  : '本月新词速递基于近 1 个月泛二次元真实语料池（B站每周必看、WBI 时间窗搜索、分区热门与高赞热评 + 抖音二次元联想词 + 智谱近月全网检索），经词级 stop_forms 与最长匹配消重后拦截常青老词；但因新漫剧/新视频二创而重新爆火的「翻红老梗 / 旧歌翻红」（如扎啤、旧歌词配新视频）会单独标注放行上榜。GitHub Actions 定时任务自动按北京时间计算当月月份。'}
               </p>
             </div>
           </div>
