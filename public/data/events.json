@@ -2086,5 +2086,19 @@
       "DT-202601-079",
       "DT-202601-093"
     ]
+  },
+  {
+    "id": "EV-my01hutd",
+    "title": "老马与三角洲",
+    "category": "event",
+    "aliases": [
+      "老马与三角洲"
+    ],
+    "subtitle": "2026",
+    "period": "2026",
+    "description": "",
+    "coverId": "DT-202601-010",
+    "accent": "#b43326",
+    "itemIds": []
   }
 ]
