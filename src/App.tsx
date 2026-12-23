@@ -19,6 +19,7 @@ import {
 } from './lib/data';
 import {
   commitConfigToGitHub,
+  commitEventsToGitHub,
   commitExhibitPatchToGitHub,
   getSavedGhToken,
   verifyGhToken,
@@ -195,6 +196,74 @@ export const App: React.FC = () => {
       .then((u) => setGhUser(u))
       .catch(() => setGhUser(null));
   }, [config, ghToken]);
+
+  // 创建新专题（策展台 & 展品详情页「+」按钮共用，立即持久化到 events.json）
+  const handleCreateQuickEvent = useCallback(
+    async (input: {
+      title: string;
+      category: 'event' | 'ip';
+      period?: string;
+      aliases?: string[];
+      description?: string;
+      coverId?: string;
+      itemIds?: string[];
+    }): Promise<{ event: HistoricalEvent; persisted: 'local' | 'github' | 'browser'; message: string }> => {
+      const cleanTitle = input.title.trim();
+      if (!cleanTitle) {
+        throw new Error('请先填写专题名称。');
+      }
+      const existing = events.find((e) => e.title.toLowerCase() === cleanTitle.toLowerCase());
+      if (existing) {
+        return {
+          event: existing,
+          persisted: 'browser',
+          message: `专题「${existing.title}」已存在，已直接为你选中。`,
+        };
+      }
+      const id = `EV-${Date.now().toString(36)}`;
+      const ev: HistoricalEvent = {
+        id,
+        title: cleanTitle,
+        category: input.category,
+        aliases: input.aliases && input.aliases.length > 0 ? input.aliases : [cleanTitle],
+        subtitle: input.period?.trim() || '2026',
+        period: input.period?.trim() || '2026',
+        description: input.description?.trim() || '',
+        coverId: input.coverId || input.itemIds?.[0] || '',
+        accent: '#b43326',
+        itemIds: Array.from(new Set(input.itemIds || [])),
+      };
+      const nextEvents = [...events, ev];
+      setEvents(nextEvents);
+
+      if (isLocalDev) {
+        const res = await fetch('/__curate/save-meta', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ events: nextEvents }),
+        });
+        if (!res.ok) throw new Error(await res.text());
+        return { event: ev, persisted: 'local', message: `已创建专题「${ev.title}」并写入本地 events.json！` };
+      }
+
+      if (config && ghToken && ghUser?.canPush) {
+        await commitEventsToGitHub(
+          ghToken,
+          config,
+          nextEvents,
+          `curate: create topic "${ev.title}"`
+        );
+        return { event: ev, persisted: 'github', message: `已创建专题「${ev.title}」并同步至 GitHub 仓库！` };
+      }
+
+      return {
+        event: ev,
+        persisted: 'browser',
+        message: `已在当前浏览器创建「${ev.title}」（永久保存需在右上角视角抽屉连接 GitHub 令牌）`,
+      };
+    },
+    [config, events, ghToken, ghUser, isLocalDev]
+  );
 
   // 馆长调试模式：保存单个展品的标题、考据注释、镇馆印记与专题标签
   const handleSaveExhibitEdit = useCallback(
@@ -631,6 +700,7 @@ export const App: React.FC = () => {
             onUpdateHomepageConfig={handleUpdateHomepageConfig}
             isCuratorMode={isCuratorMode}
             onSaveExhibitEdit={handleSaveExhibitEdit}
+            onCreateEvent={handleCreateQuickEvent}
           />
         )}
 
@@ -646,6 +716,7 @@ export const App: React.FC = () => {
             seriesList={seriesList}
             searchIndex={searchIndex}
             onUpdateHomepageConfig={handleUpdateHomepageConfig}
+            onCreateEvent={handleCreateQuickEvent}
             onDataUpdated={(next) => {
               if (next.months) setMonths(next.months);
               if (next.events) setEvents(next.events);

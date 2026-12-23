@@ -9,6 +9,7 @@ import {
   Link2,
   Loader2,
   Maximize2,
+  Plus,
   Rows3,
   Save,
   Shuffle,
@@ -46,6 +47,11 @@ interface Props {
     ym: string,
     patch: { title: string; caption: string; isTreasure: boolean; eventIds: string[] }
   ) => Promise<{ persisted: 'local' | 'github' | 'browser'; message: string }>;
+  onCreateEvent?: (input: {
+    title: string;
+    category: 'event' | 'ip';
+    coverId?: string;
+  }) => Promise<{ event: HistoricalEvent; persisted: 'local' | 'github' | 'browser'; message: string }>;
 }
 
 function inferYmFromId(id: string): string | null {
@@ -108,6 +114,7 @@ export const ExhibitPage: React.FC<Props> = ({
   onUpdateHomepageConfig,
   isCuratorMode = false,
   onSaveExhibitEdit,
+  onCreateEvent,
 }) => {
   const inferredYm = inferYmFromId(exhibitId);
   const [monthItems, setMonthItems] = useState<ExhibitItem[]>(() =>
@@ -126,6 +133,12 @@ export const ExhibitPage: React.FC<Props> = ({
   const [debugTreasure, setDebugTreasure] = useState(false);
   const [debugEventIds, setDebugEventIds] = useState<string[]>([]);
   const [debugSaving, setDebugSaving] = useState(false);
+
+  // 调试模式内联创建新专题标签
+  const [showNewTag, setShowNewTag] = useState(false);
+  const [newTagTitle, setNewTagTitle] = useState('');
+  const [newTagCat, setNewTagCat] = useState<'event' | 'ip'>('ip');
+  const [newTagBusy, setNewTagBusy] = useState(false);
 
   // 真三栏衔接滑动状态：prev (-1) | current (0) | next (+1)
   const stageRef = useRef<HTMLDivElement>(null);
@@ -451,6 +464,32 @@ export const ExhibitPage: React.FC<Props> = ({
     );
   };
 
+  const handleQuickCreateTag = async () => {
+    if (!onCreateEvent || !active) return;
+    const clean = newTagTitle.trim();
+    if (!clean) {
+      setFeedback('请先输入新专题标签名称。');
+      return;
+    }
+    setNewTagBusy(true);
+    setFeedback('');
+    try {
+      const { event: created, message } = await onCreateEvent({
+        title: clean,
+        category: newTagCat,
+        coverId: active.id,
+      });
+      setDebugEventIds((prev) => (prev.includes(created.id) ? prev : [...prev, created.id]));
+      setNewTagTitle('');
+      setShowNewTag(false);
+      setFeedback(`${message} 已自动勾选，点击下方「保存标题 / 注释 / 标签」即可绑定到本展品。`);
+    } catch (e: any) {
+      setFeedback(`创建专题失败：${e?.message || e}`);
+    } finally {
+      setNewTagBusy(false);
+    }
+  };
+
   const trackStyle: React.CSSProperties = {
     transform: `translate3d(${dragPx}px, 0, 0)`,
     transition: isDragging ? 'none' : animating ? 'transform 240ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
@@ -730,7 +769,54 @@ export const ExhibitPage: React.FC<Props> = ({
                 </label>
 
                 <div className="ep-debug-tags-block">
-                  <span className="ep-debug-label">专题标签（点击增删）</span>
+                  <div className="ep-debug-tags-head">
+                    <span className="ep-debug-label">专题标签（点击增删）</span>
+                    {onCreateEvent && (
+                      <button
+                        type="button"
+                        className={`ep-debug-add-tag-btn ${showNewTag ? 'is-open' : ''}`}
+                        onClick={() => setShowNewTag((v) => !v)}
+                        title="直接创建新专题标签"
+                        aria-label="创建新专题标签"
+                      >
+                        <Plus size={14} />
+                        <span>新建专题</span>
+                      </button>
+                    )}
+                  </div>
+                  {showNewTag && onCreateEvent && (
+                    <div className="ep-debug-newtag-row">
+                      <input
+                        type="text"
+                        value={newTagTitle}
+                        onChange={(e) => setNewTagTitle(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            e.preventDefault();
+                            void handleQuickCreateTag();
+                          }
+                        }}
+                        placeholder="新专题名（如：AI笑话）"
+                        autoFocus
+                      />
+                      <select
+                        value={newTagCat}
+                        onChange={(e) => setNewTagCat(e.target.value as 'event' | 'ip')}
+                        aria-label="新专题类型"
+                      >
+                        <option value="ip">IP梗</option>
+                        <option value="event">事件</option>
+                      </select>
+                      <button
+                        type="button"
+                        className="btn-primary compact"
+                        disabled={newTagBusy}
+                        onClick={() => void handleQuickCreateTag()}
+                      >
+                        {newTagBusy ? '…' : '创建'}
+                      </button>
+                    </div>
+                  )}
                   <div className="ep-debug-tag-grid">
                     {events.map((ev) => {
                       const activeTag = debugEventIds.includes(ev.id);
@@ -746,6 +832,17 @@ export const ExhibitPage: React.FC<Props> = ({
                         </button>
                       );
                     })}
+                    {onCreateEvent && !showNewTag && (
+                      <button
+                        type="button"
+                        className="ep-debug-tag-btn ep-debug-tag-plus"
+                        onClick={() => setShowNewTag(true)}
+                        title="直接创建新专题标签"
+                        aria-label="新建专题标签"
+                      >
+                        <Plus size={14} />
+                      </button>
+                    )}
                   </div>
                 </div>
 

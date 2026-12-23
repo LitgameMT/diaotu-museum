@@ -32,6 +32,15 @@ interface Props {
     recommendedItemId?: string;
     recommendedNote?: string;
   }) => Promise<{ persisted: 'local' | 'github' | 'browser'; message: string }>;
+  onCreateEvent: (input: {
+    title: string;
+    category: 'event' | 'ip';
+    period?: string;
+    aliases?: string[];
+    description?: string;
+    coverId?: string;
+    itemIds?: string[];
+  }) => Promise<{ event: HistoricalEvent; persisted: 'local' | 'github' | 'browser'; message: string }>;
   onDataUpdated: (next: {
     months?: MonthMeta[];
     events?: HistoricalEvent[];
@@ -54,6 +63,7 @@ export const CuratePage: React.FC<Props> = ({
   seriesList,
   searchIndex,
   onUpdateHomepageConfig,
+  onCreateEvent,
   onDataUpdated,
 }) => {
   const [localStatus, setLocalStatus] = useState<LocalStatus>({ available: false });
@@ -78,6 +88,8 @@ export const CuratePage: React.FC<Props> = ({
   const [newEvAliases, setNewEvAliases] = useState('');
   const [newEvPeriod, setNewEvPeriod] = useState('');
   const [newEvDesc, setNewEvDesc] = useState('');
+  const [evFeedback, setEvFeedback] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
+  const [evBusy, setEvBusy] = useState(false);
   const [batchEventId, setBatchEventId] = useState('');
 
   // 首页推荐自定义考据注释
@@ -223,45 +235,52 @@ export const CuratePage: React.FC<Props> = ({
     setModeNote(`已拆散 ${affectedSids.size} 个连续系列（记得保存）。`);
   };
 
-  // 新建历史事件专题
-  const handleCreateEvent = () => {
-    if (!newEvTitle.trim()) {
-      setModeNote('请先填写历史事件名称。');
+  // 新建历史事件专题（立即保存 events.json + 就地给出醒目反馈）
+  const handleCreateEvent = async () => {
+    const cleanTitle = newEvTitle.trim();
+    if (!cleanTitle) {
+      setEvFeedback({ kind: 'err', text: '请先在上方「专题名称 *」输入框填写名称（例如：AI笑话）。' });
+      setModeNote('请先填写专题名称。');
       return;
     }
-    const id = `EV-${Date.now().toString(36)}`;
-    const ev: HistoricalEvent = {
-      id,
-      title: newEvTitle.trim(),
-      category: newEvCategory,
-      aliases: newEvAliases
-        .split(/[,，、]/)
-        .map((s) => s.trim())
-        .filter(Boolean),
-      subtitle: newEvPeriod.trim() || selectedYm,
-      period: newEvPeriod.trim() || selectedYm,
-      description: newEvDesc.trim(),
-      coverId: selectedIds[0] || items[0]?.id || '',
-      accent: '#b43326',
-      itemIds: [...selectedIds],
-    };
-    const nextEvents = [...events, ev];
-    onDataUpdated({ events: nextEvents });
-    if (selectedIds.length > 0) {
-      const nextItems = items.map((it) =>
-        selectedIds.includes(it.id)
-          ? { ...it, eventIds: Array.from(new Set([...(it.eventIds || []), id])) }
-          : it
-      );
-      setItems(nextItems);
-      setDirty(true);
+    setEvBusy(true);
+    setEvFeedback(null);
+    try {
+      const { event: ev, message } = await onCreateEvent({
+        title: cleanTitle,
+        category: newEvCategory,
+        period: newEvPeriod.trim() || selectedYm,
+        aliases: newEvAliases
+          .split(/[,，、]/)
+          .map((s) => s.trim())
+          .filter(Boolean),
+        description: newEvDesc.trim(),
+        coverId: selectedIds[0] || items[0]?.id || '',
+        itemIds: [...selectedIds],
+      });
+      if (selectedIds.length > 0) {
+        const nextItems = items.map((it) =>
+          selectedIds.includes(it.id)
+            ? { ...it, eventIds: Array.from(new Set([...(it.eventIds || []), ev.id])) }
+            : it
+        );
+        setItems(nextItems);
+        setDirty(true);
+      }
+      setBatchEventId(ev.id);
+      setNewEvTitle('');
+      setNewEvAliases('');
+      setNewEvPeriod('');
+      setNewEvDesc('');
+      setEvFeedback({ kind: 'ok', text: message });
+      setModeNote(message);
+    } catch (e: any) {
+      const msg = `创建失败：${e?.message || e}`;
+      setEvFeedback({ kind: 'err', text: msg });
+      setModeNote(msg);
+    } finally {
+      setEvBusy(false);
     }
-    setBatchEventId(id);
-    setNewEvTitle('');
-    setNewEvAliases('');
-    setNewEvPeriod('');
-    setNewEvDesc('');
-    setModeNote(`已创建${newEvCategory === 'ip' ? ' IP 梗' : '重大事件'}专题「${ev.title}」，记得点击「保存并同步」。`);
   };
 
   // 批量把选中图片挂接到已有历史事件（集体标注）
@@ -602,44 +621,76 @@ export const CuratePage: React.FC<Props> = ({
             <Tag size={16} />
             专题展厅（重大事件 / IP 与圈层梗）
           </h3>
-          <div className="curate-event-form">
-            <input
-              type="text"
-              value={newEvTitle}
-              onChange={(e) => setNewEvTitle(e.target.value)}
-              placeholder="如：俄乌冲突 / 原神 / 黑神话：悟空 / 宫崎英高笑话"
-            />
-            <select
-              value={newEvCategory}
-              onChange={(e) => setNewEvCategory(e.target.value as 'event' | 'ip')}
-              aria-label="专题类型"
+          <div className="curate-event-form is-labeled">
+            <label className="curate-field">
+              <span>专题名称 <em className="req-star">*</em></span>
+              <input
+                type="text"
+                value={newEvTitle}
+                onChange={(e) => {
+                  setNewEvTitle(e.target.value);
+                  if (evFeedback?.kind === 'err') setEvFeedback(null);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    void handleCreateEvent();
+                  }
+                }}
+                placeholder="例如：AI笑话、原神、黑神话：悟空"
+              />
+            </label>
+            <label className="curate-field">
+              <span>专题类型</span>
+              <select
+                value={newEvCategory}
+                onChange={(e) => setNewEvCategory(e.target.value as 'event' | 'ip')}
+                aria-label="专题类型"
+              >
+                <option value="event">重大事件</option>
+                <option value="ip">IP 与圈层梗</option>
+              </select>
+            </label>
+            <label className="curate-field">
+              <span>时期（可选）</span>
+              <input
+                type="text"
+                value={newEvPeriod}
+                onChange={(e) => setNewEvPeriod(e.target.value)}
+                placeholder="如 2024.08 或 2022 至今"
+              />
+            </label>
+            <label className="curate-field">
+              <span>别名/关键词（可选）</span>
+              <input
+                type="text"
+                value={newEvAliases}
+                onChange={(e) => setNewEvAliases(e.target.value)}
+                placeholder="逗号分隔，供 AI 匹配"
+              />
+            </label>
+            <label className="curate-field">
+              <span>专题总注（可选）</span>
+              <input
+                type="text"
+                value={newEvDesc}
+                onChange={(e) => setNewEvDesc(e.target.value)}
+                placeholder="一句话介绍该专题"
+              />
+            </label>
+            <button
+              type="button"
+              className="btn-primary compact curate-create-ev-btn"
+              disabled={evBusy}
+              onClick={() => void handleCreateEvent()}
             >
-              <option value="event">重大事件</option>
-              <option value="ip">IP 与圈层梗</option>
-            </select>
-            <input
-              type="text"
-              value={newEvPeriod}
-              onChange={(e) => setNewEvPeriod(e.target.value)}
-              placeholder="时期，如 2024.08 或 2022.02 至今"
-            />
-            <input
-              type="text"
-              value={newEvAliases}
-              onChange={(e) => setNewEvAliases(e.target.value)}
-              placeholder="别名/关键词（逗号分隔，供 AI 匹配）"
-            />
-            <input
-              type="text"
-              value={newEvDesc}
-              onChange={(e) => setNewEvDesc(e.target.value)}
-              placeholder="专题总注（可选）"
-            />
-            <button type="button" className="btn-ghost compact" onClick={handleCreateEvent}>
               <Plus size={14} />
-              创建专题
+              {evBusy ? '创建中...' : '创建专题'}
             </button>
           </div>
+          {evFeedback && (
+            <p className={`curate-ev-feedback is-${evFeedback.kind}`}>{evFeedback.text}</p>
+          )}
           {events.length > 0 && (
             <div className="curate-event-chips">
               {events.map((ev) => (

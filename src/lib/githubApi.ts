@@ -123,6 +123,21 @@ export async function commitConfigToGitHub(
   );
 }
 
+export async function commitEventsToGitHub(
+  token: string,
+  config: MuseumConfig,
+  events: HistoricalEvent[],
+  commitMessage = 'curate: update topic taxonomy'
+): Promise<void> {
+  await putRepoFile(
+    token,
+    config,
+    'public/data/events.json',
+    JSON.stringify(events, null, 2),
+    commitMessage
+  );
+}
+
 export async function commitExhibitPatchToGitHub(
   token: string,
   config: MuseumConfig,
