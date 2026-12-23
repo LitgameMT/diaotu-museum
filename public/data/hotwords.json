@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23 06:22",
+  "updatedAt": "2026-12-23 15:55",
   "annual": {
     "label": "26年年度热词",
     "period": "2026 年度实测（快照 2026-12-03）",
@@ -333,133 +333,134 @@
   "monthly": {
     "label": "26年12月月度热词",
     "ym": "2026-12",
-    "updatedAt": "2026-12-23 06:22",
+    "updatedAt": "2026-12-23 15:55",
     "paused": false,
     "sources": [
-      "B站热门(25)",
-      "知乎热榜(25)",
-      "抖音热榜(20)"
+      "B站泛二次元(310视频/498热评)",
+      "梗词库(5625)",
+      "语料3.0万字",
+      "LongCat-2.5 语料提炼"
     ],
     "items": [
       {
         "rank": 1,
-        "word": "徐刘蔚严重违纪违法被双开",
-        "tag": "热榜",
-        "source": "抖音热榜",
-        "note": "徐刘蔚严重违纪违法被双开",
-        "url": "https://www.douyin.com/search/徐刘蔚严重违纪违法被双开"
+        "word": "回答我",
+        "score": 6,
+        "tag": "抽象梗",
+        "source": "鬼畜区",
+        "note": "命中6次跨6视频，鬼畜区刷屏式情绪追问名场面"
       },
       {
         "rank": 2,
-        "word": "美国著名演员伊斯特伍德去世",
-        "tag": "热榜",
-        "source": "抖音热榜",
-        "note": "美国著名演员伊斯特伍德去世",
-        "url": "https://www.douyin.com/search/美国著名演员伊斯特伍德去世"
+        "word": "破防",
+        "score": 3,
+        "tag": "网络用语",
+        "source": "热评高频",
+        "note": "命中3次跨3视频，剧情刀或操作下饭时情绪崩盘"
       },
       {
         "rank": 3,
-        "word": "中国制造进阶记",
-        "tag": "热榜",
-        "source": "抖音热榜",
-        "note": "中国制造进阶记",
-        "url": "https://www.douyin.com/search/中国制造进阶记"
+        "word": "哈基米",
+        "score": 2,
+        "tag": "鬼畜区",
+        "source": "鬼畜区",
+        "note": "命中2次跨2视频，猫咪呆萌画面配鬼畜万能BGM"
       },
       {
         "rank": 4,
-        "word": "NBA新球队落户拉斯维加斯",
-        "tag": "热榜",
-        "source": "抖音热榜",
-        "note": "NBA新球队落户拉斯维加斯",
-        "url": "https://www.douyin.com/search/NBA新球队落户拉斯维加斯"
+        "word": "阳光彩虹小白马",
+        "score": 2,
+        "tag": "鬼畜区",
+        "source": "鬼畜区",
+        "note": "命中2次跨2视频，大张伟魔性神曲成鬼畜循环素材"
       },
       {
         "rank": 5,
-        "word": "喜羊羊与灰太狼的年终回信",
-        "tag": "热榜",
-        "source": "抖音热榜",
-        "note": "喜羊羊与灰太狼的年终回信",
-        "url": "https://www.douyin.com/search/喜羊羊与灰太狼的年终回信"
+        "word": "绷住",
+        "score": 2,
+        "tag": "抽象梗",
+        "source": "鬼畜区",
+        "note": "命中2次跨2视频，离谱名场面让观众笑到快绷不住"
       },
       {
         "rank": 6,
-        "word": "BLG官宣Diable正式加入",
-        "tag": "热榜",
-        "source": "抖音热榜",
-        "note": "BLG官宣Diable正式加入",
-        "url": "https://www.douyin.com/search/BLG官宣Diable正式加入"
+        "word": "卡卡罗",
+        "score": 0,
+        "tag": "新热梗",
+        "source": "热评高频",
+        "note": "热评刷屏90级与保底玄学，牢卡专武养成焦虑"
       },
       {
         "rank": 7,
-        "word": "北京地铁22号线即将开通",
-        "tag": "热榜",
-        "source": "抖音热榜",
-        "note": "北京地铁22号线即将开通",
-        "url": "https://www.douyin.com/search/北京地铁22号线即将开通"
+        "word": "母鸡卡",
+        "score": 0,
+        "tag": "新热梗",
+        "source": "热评高频",
+        "note": "AveMujica二创高频，13集放送后被反复解读"
       },
       {
         "rank": 8,
-        "word": "VCTCN启点赛抽签结果出炉",
-        "tag": "热榜",
-        "source": "抖音热榜",
-        "note": "VCTCN启点赛抽签结果出炉",
-        "url": "https://www.douyin.com/search/VCTCN启点赛抽签结果出炉"
+        "word": "大祥老师",
+        "score": 0,
+        "tag": "新热梗",
+        "source": "热评高频",
+        "note": "丰川祥子被焯飞柿本，皮囊与乐队命运梗"
       },
       {
         "rank": 9,
-        "word": "在合唱之夜感受中国和声",
-        "tag": "热榜",
-        "source": "抖音热榜",
-        "note": "在合唱之夜感受中国和声",
-        "url": "https://www.douyin.com/search/在合唱之夜感受中国和声"
+        "word": "叶腐",
+        "score": 0,
+        "tag": "新热梗",
+        "source": "热评高频",
+        "note": "奥特曼完美生命体，二创喊话把所有奥叫来"
       },
       {
         "rank": 10,
-        "word": "哈尔滨火锅店租期未到遭商场强拆",
-        "tag": "热榜",
-        "source": "抖音热榜",
-        "note": "哈尔滨火锅店租期未到遭商场强拆",
-        "url": "https://www.douyin.com/search/哈尔滨火锅店租期未到遭商场强拆"
+        "word": "艺术就是派大星",
+        "score": 0,
+        "tag": "新热梗",
+        "source": "热评高频",
+        "note": "高燃爆破或整活MAD弹幕刷屏的抽象赞语"
       },
       {
         "rank": 11,
-        "word": "2026生活自有篇章",
-        "tag": "热榜",
-        "source": "抖音热榜",
-        "note": "2026生活自有篇章",
-        "url": "https://www.douyin.com/search/2026生活自有篇章"
+        "word": "丹恒·饮月",
+        "score": 0,
+        "tag": "新热梗",
+        "source": "热评高频",
+        "note": "崩铁二创我了个丹恒饮月，多设定融合一体"
       },
       {
         "rank": 12,
-        "word": "自永高速拆迁款引讨论",
-        "tag": "热榜",
-        "source": "抖音热榜",
-        "note": "自永高速拆迁款引讨论",
-        "url": "https://www.douyin.com/search/自永高速拆迁款引讨论"
+        "word": "保底",
+        "score": 0,
+        "tag": "新热梗",
+        "source": "热评高频",
+        "note": "二游抽卡玄学，愿主播次次保底出卡卡罗"
       },
       {
         "rank": 13,
-        "word": "过了冬至白天就一天比一天长了",
-        "tag": "热榜",
-        "source": "抖音热榜",
-        "note": "过了冬至白天就一天比一天长了",
-        "url": "https://www.douyin.com/search/过了冬至白天就一天比一天长了"
+        "word": "收藏比赞高",
+        "score": 0,
+        "tag": "新热梗",
+        "source": "热评高频",
+        "note": "18.5万收藏压过点赞，观众先收藏后补票"
       },
       {
         "rank": 14,
-        "word": "展示我的韩系跨年穿搭",
-        "tag": "热榜",
-        "source": "抖音热榜",
-        "note": "展示我的韩系跨年穿搭",
-        "url": "https://www.douyin.com/search/展示我的韩系跨年穿搭"
+        "word": "清澈的愚蠢",
+        "score": 0,
+        "tag": "新热梗",
+        "source": "热评高频",
+        "note": "调侃新奥或大学生眼神清澈却一脸愚蠢"
       },
       {
         "rank": 15,
-        "word": "一条小团团版葬爱家族",
-        "tag": "热榜",
-        "source": "抖音热榜",
-        "note": "一条小团团版葬爱家族",
-        "url": "https://www.douyin.com/search/一条小团团版葬爱家族"
+        "word": "踹踹壁",
+        "score": 0,
+        "tag": "新热梗",
+        "source": "热评高频",
+        "note": "镜音铃笑传之踹踹壁，双子舞蹈滑倒名场面"
       }
     ]
   }
