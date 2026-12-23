@@ -59,41 +59,73 @@ function inferYmFromId(id: string): string | null {
   return m ? `${m[1]}-${m[2]}` : null;
 }
 
-/** 单个滑动槽位：图片未加载完时显示优雅的「正在加载展品…」占位 */
+/** 单个滑动槽位：缩略图秒开垫底 + 高清图无缝覆盖 + 修复缓存图片卡死转圈圈 */
 const CarouselSlide: React.FC<{
   item: ExhibitItem | null;
   config: MuseumConfig;
   slot: 'prev' | 'current' | 'next';
   onImageClick?: () => void;
 }> = ({ item, config, slot, onImageClick }) => {
-  const [loaded, setLoaded] = useState(false);
-  const src = item ? resolveAssetUrl(config, item.year, item.fullPath) : '';
+  const thumbSrc = item ? resolveAssetUrl(config, item.year, item.thumbPath) : '';
+  const fullSrc = item ? resolveAssetUrl(config, item.year, item.fullPath) : '';
+  const [thumbLoaded, setThumbLoaded] = useState(false);
+  const [fullLoaded, setFullLoaded] = useState(false);
+  const [fullFailed, setFullFailed] = useState(false);
+  const thumbRef = useRef<HTMLImageElement>(null);
+  const fullRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
-    setLoaded(false);
-  }, [src]);
+    setFullFailed(false);
+    // 命中浏览器缓存时立即标为已加载，避免永远卡在「正在加载…」
+    setThumbLoaded(Boolean(thumbRef.current?.complete && thumbRef.current.naturalWidth > 0));
+    setFullLoaded(Boolean(fullRef.current?.complete && fullRef.current.naturalWidth > 0));
+  }, [fullSrc, thumbSrc]);
 
   if (!item) {
     return <div className={`ep-slide ep-slide-${slot} ep-slide-empty`} />;
   }
 
+  const showLoader = !thumbLoaded && !fullLoaded;
+  const showFull = !fullFailed && fullSrc;
+
   return (
     <div className={`ep-slide ep-slide-${slot}`}>
-      {!loaded && (
+      {showLoader && (
         <div className="ep-slide-loader" aria-live="polite">
           <Loader2 size={24} className="ep-spin" />
           <span>正在加载 {item.catalogNo}…</span>
         </div>
       )}
-      <img
-        src={src}
-        alt={getDisplayTitle(item)}
-        className={loaded ? 'is-loaded' : 'is-loading'}
-        draggable={false}
-        onLoad={() => setLoaded(true)}
-        onError={() => setLoaded(true)}
-        onClick={onImageClick}
-      />
+      {thumbSrc && (!fullLoaded || fullFailed) && (
+        <img
+          ref={thumbRef}
+          src={thumbSrc}
+          alt={getDisplayTitle(item)}
+          className={`ep-img-thumb ${thumbLoaded ? 'is-loaded' : 'is-loading'}`}
+          draggable={false}
+          decoding="async"
+          onLoad={() => setThumbLoaded(true)}
+          onError={() => setThumbLoaded(true)}
+          onClick={onImageClick}
+        />
+      )}
+      {showFull && (
+        <img
+          ref={fullRef}
+          src={fullSrc}
+          alt={getDisplayTitle(item)}
+          className={`ep-img-full ${fullLoaded ? 'is-loaded' : 'is-loading'}`}
+          draggable={false}
+          decoding="async"
+          fetchPriority={slot === 'current' ? 'high' : 'low'}
+          onLoad={() => setFullLoaded(true)}
+          onError={() => {
+            setFullFailed(true);
+            setFullLoaded(false);
+          }}
+          onClick={onImageClick}
+        />
+      )}
     </div>
   );
 };
@@ -242,6 +274,21 @@ export const ExhibitPage: React.FC<Props> = ({
       ? seriesItems[pageIdx + 1]
       : neighborItems.next
     : neighborItems.next;
+
+  // 静默预加载前后各 2 张的高清大图，滑动翻页零等待
+  useEffect(() => {
+    if (!targetItem || monthItems.length === 0) return;
+    const idx = monthItems.findIndex((x) => x.id === targetItem.id);
+    if (idx < 0) return;
+    const around = [idx - 2, idx - 1, idx + 1, idx + 2]
+      .filter((i) => i >= 0 && i < monthItems.length)
+      .map((i) => monthItems[i]);
+    for (const it of around) {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = resolveAssetUrl(config, it.year, it.fullPath);
+    }
+  }, [targetItem?.id, monthItems, config]);
 
   const commitPrev = () => {
     if (isSeries && pageIdx > 0) setPageIdx((i) => i - 1);
