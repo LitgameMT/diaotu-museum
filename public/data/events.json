@@ -2100,6 +2100,8 @@
     "description": "",
     "coverId": "DT-202601-010",
     "accent": "#b43326",
-    "itemIds": []
+    "itemIds": [
+      "DT-202601-008"
+    ]
   }
 ]
