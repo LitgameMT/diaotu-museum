@@ -468,7 +468,7 @@ REVIEW_HTML = r"""<!doctype html>
       : it.changed ? `<span class="badge">已升级</span>` : `<span class="badge same">保留</span>`;
     const webBadge = it.researchVerified ? `<span class="badge web">已联网·${esc(it.searchEngine)}</span>`
       : (it.searchQuery ? `<span class="badge warn">检索未定论</span>` : '');
-    const humanBadge = it.revisedByHuman ? `<span class="badge human">已批注修订</span>` : '';
+    const humanBadge = it.revisedByHuman ? `<span class="badge human" title="已获人工批注豁免权，后续 AI 自动复核将跳过此展品">已批注·豁免AI</span>` : '';
     const fullSrc = `/asset?year=${it.year}&path=${encodeURIComponent(it.fullPath || it.thumbPath)}`;
     const draft = drafts.has(it.id) ? drafts.get(it.id) : '';
     const useWeb = useSearchMap.has(it.id) ? useSearchMap.get(it.id) : true;
@@ -922,6 +922,7 @@ def apply_manual_revisions_to_data() -> int:
                         if it["id"] not in ev_obj["itemIds"]:
                             ev_obj["itemIds"].append(it["id"])
                 it["eventIds"] = cur_eids
+                it["humanVerified"] = True
                 applied += 1
                 changed_file = True
             if changed_file:
@@ -934,6 +935,7 @@ def apply_manual_revisions_to_data() -> int:
 
 
 def compute_target_counts(months: list[str]) -> dict[str, int]:
+    manual_revs = _load_manual_revisions()
     targets: dict[str, int] = {}
     for ym in months:
         mp = ITEMS_DIR / f"{ym}.json"
@@ -943,7 +945,7 @@ def compute_target_counts(months: list[str]) -> dict[str, int]:
         arr = json.loads(mp.read_text(encoding="utf-8"))
         c = 0
         for it in arr:
-            if it["id"] in la.PROTECTED_IDS_DEFAULT:
+            if it["id"] in la.PROTECTED_IDS_DEFAULT or it["id"] in manual_revs or it.get("humanVerified"):
                 continue
             blob = f"{it.get('title','')} {it.get('caption','')}"
             if SUSPECT_PATTERN.search(blob) or not (it.get("caption") or "").strip():

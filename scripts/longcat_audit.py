@@ -37,6 +37,7 @@ ASSETS_PARENT = PROJECT_ROOT.parent
 CACHE_DIR = PROJECT_ROOT / "scripts" / ".ai_cache"
 OCR_CACHE_DIR = CACHE_DIR / "ocr"
 AUDIT_CACHE_DIR = CACHE_DIR / "longcat_audit"
+MANUAL_REV_FILE = CACHE_DIR / "manual_revisions.json"
 SEARCH_CACHE_FILE = CACHE_DIR / "search_cache.json"
 SEARCH_USAGE_FILE = CACHE_DIR / "search_usage.json"
 ENV_FILE = PROJECT_ROOT / ".env.local"
@@ -302,7 +303,7 @@ def call_longcat(env: dict[str, str], b64: str | None, prompt: str, retries: int
         content.append({"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}})
     payload = {
         "model": model,
-        "max_tokens": 6000,
+        "max_tokens": 8000,
         "temperature": 0.25,
         "messages": [{"role": "user", "content": content}],
     }
@@ -536,7 +537,19 @@ def main() -> None:
 
     only_ids = {x.strip() for x in args.only_ids.split(",") if x.strip()}
     force_ids = {x.strip() for x in args.force_ids.split(",") if x.strip()}
-    skip_ids = set(PROTECTED_IDS_DEFAULT) | {x.strip() for x in args.skip_ids.split(",") if x.strip()}
+    manual_revs = load_json(MANUAL_REV_FILE, {})
+    manual_exempt_ids = set(manual_revs.keys()) if isinstance(manual_revs, dict) else set()
+    skip_ids = (
+        set(PROTECTED_IDS_DEFAULT)
+        | manual_exempt_ids
+        | {x.strip() for x in args.skip_ids.split(",") if x.strip()}
+    ) - force_ids
+    if manual_exempt_ids:
+        print(
+            f"[EXEMPT] Loaded {len(manual_exempt_ids)} human-reviewed exempt items from manual_revisions.json "
+            f"(AI audit will skip them unless in --force-ids).",
+            flush=True,
+        )
 
     events = load_json(DATA_DIR / "events.json", [])
     ev_by_id = {e["id"]: e for e in events}
@@ -561,6 +574,8 @@ def main() -> None:
         candidates = []
         for it in items:
             if it["id"] in skip_ids:
+                continue
+            if it.get("humanVerified") and it["id"] not in force_ids:
                 continue
             if only_ids and it["id"] not in only_ids:
                 continue
@@ -643,6 +658,8 @@ def main() -> None:
             file_changed = False
             for it in items:
                 if it["id"] in skip_ids:
+                    continue
+                if it.get("humanVerified") and it["id"] not in force_ids:
                     continue
                 rec = audit_cache.get(it["id"])
                 if not rec or rec.get("skipped") or not rec.get("changed"):
