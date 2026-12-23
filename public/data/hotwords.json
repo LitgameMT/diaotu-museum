@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23 01:09",
+  "updatedAt": "2026-12-23 06:22",
   "annual": {
     "label": "26年年度热词",
     "period": "2026 年度实测（快照 2026-12-03）",
@@ -333,119 +333,133 @@
   "monthly": {
     "label": "26年12月月度热词",
     "ym": "2026-12",
-    "updatedAt": "2026-12-23 01:09",
+    "updatedAt": "2026-12-23 06:22",
     "paused": false,
     "sources": [
-      "抖音热榜(20)",
       "B站热门(25)",
       "知乎热榜(25)",
-      "联网热梗考据(2026-12)"
+      "抖音热榜(20)"
     ],
     "items": [
       {
         "rank": 1,
-        "word": "大睡理论",
-        "tag": "热梗",
-        "source": "知乎热榜",
-        "note": "继“大水理论”后走红，把好好睡觉包装成“投资自己”的生活玄学。"
+        "word": "徐刘蔚严重违纪违法被双开",
+        "tag": "热榜",
+        "source": "抖音热榜",
+        "note": "徐刘蔚严重违纪违法被双开",
+        "url": "https://www.douyin.com/search/徐刘蔚严重违纪违法被双开"
       },
       {
         "rank": 2,
-        "word": "爱你老己",
-        "tag": "热梗",
-        "source": "联网检索",
-        "note": "2026 年末现象级谐音梗，由“爱你老妈”演化，意为在疲惫时温柔爱自己。"
+        "word": "美国著名演员伊斯特伍德去世",
+        "tag": "热榜",
+        "source": "抖音热榜",
+        "note": "美国著名演员伊斯特伍德去世",
+        "url": "https://www.douyin.com/search/美国著名演员伊斯特伍德去世"
       },
       {
         "rank": 3,
-        "word": "大水理论",
-        "tag": "热梗",
+        "word": "中国制造进阶记",
+        "tag": "热榜",
         "source": "抖音热榜",
-        "note": "“弱者喝饮料，强者喝大水”（1.5L+ 大瓶水），掀起万物皆可理论整活潮。"
+        "note": "中国制造进阶记",
+        "url": "https://www.douyin.com/search/中国制造进阶记"
       },
       {
         "rank": 4,
-        "word": "奶蛙",
-        "tag": "抽象",
+        "word": "NBA新球队落户拉斯维加斯",
+        "tag": "热榜",
         "source": "抖音热榜",
-        "note": "AI 畸变把奶龙与青蛙融合出的魔性形象，与牛来、美团袋鼠并称黄色三幻神。"
+        "note": "NBA新球队落户拉斯维加斯",
+        "url": "https://www.douyin.com/search/NBA新球队落户拉斯维加斯"
       },
       {
         "rank": 5,
-        "word": "严肃品鉴",
-        "tag": "热梗",
-        "source": "B站热门",
-        "note": "给吃面、发呆等日常小事冠以“严肃”二字，用正经仪式感消解无聊。"
+        "word": "喜羊羊与灰太狼的年终回信",
+        "tag": "热榜",
+        "source": "抖音热榜",
+        "note": "喜羊羊与灰太狼的年终回信",
+        "url": "https://www.douyin.com/search/喜羊羊与灰太狼的年终回信"
       },
       {
         "rank": 6,
-        "word": "纯过日子",
-        "tag": "情绪",
-        "source": "联网检索",
-        "note": "不卷社交与打卡，只专注菜价、剩菜与睡到自然醒的松弛生活态。"
+        "word": "BLG官宣Diable正式加入",
+        "tag": "热榜",
+        "source": "抖音热榜",
+        "note": "BLG官宣Diable正式加入",
+        "url": "https://www.douyin.com/search/BLG官宣Diable正式加入"
       },
       {
         "rank": 7,
-        "word": "鸣潮新联邦",
-        "tag": "二游",
-        "source": "抖音/B站",
-        "note": "《鸣潮》12 月新版本上线，引发二游圈新一轮梗图与二创狂欢。"
+        "word": "北京地铁22号线即将开通",
+        "tag": "热榜",
+        "source": "抖音热榜",
+        "note": "北京地铁22号线即将开通",
+        "url": "https://www.douyin.com/search/北京地铁22号线即将开通"
       },
       {
         "rank": 8,
-        "word": "豹纹水饺",
-        "tag": "冬至",
+        "word": "VCTCN启点赛抽签结果出炉",
+        "tag": "热榜",
         "source": "抖音热榜",
-        "note": "冬至花式饺子整活巅峰，“豹纹水饺在冬至拿到了大结果”。"
+        "note": "VCTCN启点赛抽签结果出炉",
+        "url": "https://www.douyin.com/search/VCTCN启点赛抽签结果出炉"
       },
       {
         "rank": 9,
-        "word": "大结果",
-        "tag": "流行语",
-        "source": "咬文嚼字",
-        "note": "被年轻人解构用来夸张庆祝微小成就，准点下班也叫拿到大结果。"
+        "word": "在合唱之夜感受中国和声",
+        "tag": "热榜",
+        "source": "抖音热榜",
+        "note": "在合唱之夜感受中国和声",
+        "url": "https://www.douyin.com/search/在合唱之夜感受中国和声"
       },
       {
         "rank": 10,
-        "word": "不烧心",
-        "tag": "热梗",
-        "source": "咬文嚼字",
-        "note": "出自 AI 市井短剧“贵是贵了点，但吃了不烧心”，泛指靠谱不坑人。"
+        "word": "哈尔滨火锅店租期未到遭商场强拆",
+        "tag": "热榜",
+        "source": "抖音热榜",
+        "note": "哈尔滨火锅店租期未到遭商场强拆",
+        "url": "https://www.douyin.com/search/哈尔滨火锅店租期未到遭商场强拆"
       },
       {
         "rank": 11,
-        "word": "手搓",
-        "tag": "流行语",
-        "source": "B站热门",
-        "note": "泛指纯靠 DIY 不走工业流程，手搓代码、手搓饮品、手搓 PPT。"
+        "word": "2026生活自有篇章",
+        "tag": "热榜",
+        "source": "抖音热榜",
+        "note": "2026生活自有篇章",
+        "url": "https://www.douyin.com/search/2026生活自有篇章"
       },
       {
         "rank": 12,
-        "word": "我要验牌",
-        "tag": "经典",
+        "word": "自永高速拆迁款引讨论",
+        "tag": "热榜",
         "source": "抖音热榜",
-        "note": "《赌侠Ⅱ》经典台词 2026 翻红，用于打假画饼与模糊宣传。"
+        "note": "自永高速拆迁款引讨论",
+        "url": "https://www.douyin.com/search/自永高速拆迁款引讨论"
       },
       {
         "rank": 13,
-        "word": "幸福者退让",
-        "tag": "话题",
-        "source": "联网检索",
-        "note": "年末热议“网络哲学”：生活安稳者遇挑衅主动避让，引发边界感争论。"
+        "word": "过了冬至白天就一天比一天长了",
+        "tag": "热榜",
+        "source": "抖音热榜",
+        "note": "过了冬至白天就一天比一天长了",
+        "url": "https://www.douyin.com/search/过了冬至白天就一天比一天长了"
       },
       {
         "rank": 14,
-        "word": "星舰16飞",
-        "tag": "科技",
+        "word": "展示我的韩系跨年穿搭",
+        "tag": "热榜",
         "source": "抖音热榜",
-        "note": "SpaceX 星舰第 16 次试飞发射成功，航天梗与表情包齐飞。"
+        "note": "展示我的韩系跨年穿搭",
+        "url": "https://www.douyin.com/search/展示我的韩系跨年穿搭"
       },
       {
         "rank": 15,
-        "word": "喜羊羊回信",
-        "tag": "怀旧",
+        "word": "一条小团团版葬爱家族",
+        "tag": "热榜",
         "source": "抖音热榜",
-        "note": "“喜羊羊与灰太狼的年终回信”刷屏年末怀旧情绪与二创。"
+        "note": "一条小团团版葬爱家族",
+        "url": "https://www.douyin.com/search/一条小团团版葬爱家族"
       }
     ]
   }
