@@ -2101,5 +2101,19 @@
     "coverId": "DT-202401-008",
     "accent": "#b43326",
     "itemIds": []
+  },
+  {
+    "id": "EV-mxztmsgq",
+    "title": "抽象二游",
+    "category": "ip",
+    "aliases": [
+      "抽象二游"
+    ],
+    "subtitle": "2026",
+    "period": "2026",
+    "description": "",
+    "coverId": "DT-202401-004",
+    "accent": "#b43326",
+    "itemIds": []
   }
 ]
