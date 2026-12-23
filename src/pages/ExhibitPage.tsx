@@ -10,8 +10,10 @@ import {
   Loader2,
   Maximize2,
   Rows3,
+  Save,
   Shuffle,
   Star,
+  Wrench,
   X,
 } from 'lucide-react';
 import type { ExhibitItem, ExhibitSeries, HistoricalEvent, MuseumConfig, ThemeMode } from '../types';
@@ -38,6 +40,12 @@ interface Props {
     recommendedItemId?: string;
     recommendedNote?: string;
   }) => Promise<{ persisted: 'local' | 'github' | 'browser'; message: string }>;
+  isCuratorMode?: boolean;
+  onSaveExhibitEdit?: (
+    itemId: string,
+    ym: string,
+    patch: { title: string; caption: string; isTreasure: boolean; eventIds: string[] }
+  ) => Promise<{ persisted: 'local' | 'github' | 'browser'; message: string }>;
 }
 
 function inferYmFromId(id: string): string | null {
@@ -98,6 +106,8 @@ export const ExhibitPage: React.FC<Props> = ({
   onOpenExhibitId,
   onRandomNext,
   onUpdateHomepageConfig,
+  isCuratorMode = false,
+  onSaveExhibitEdit,
 }) => {
   const inferredYm = inferYmFromId(exhibitId);
   const [monthItems, setMonthItems] = useState<ExhibitItem[]>(() =>
@@ -109,6 +119,13 @@ export const ExhibitPage: React.FC<Props> = ({
   const [exporting, setExporting] = useState(false);
   const [feedback, setFeedback] = useState('');
   const [fullscreen, setFullscreen] = useState(false);
+
+  // 馆长调试模式编辑草稿
+  const [debugTitle, setDebugTitle] = useState('');
+  const [debugCaption, setDebugCaption] = useState('');
+  const [debugTreasure, setDebugTreasure] = useState(false);
+  const [debugEventIds, setDebugEventIds] = useState<string[]>([]);
+  const [debugSaving, setDebugSaving] = useState(false);
 
   // 真三栏衔接滑动状态：prev (-1) | current (0) | next (+1)
   const stageRef = useRef<HTMLDivElement>(null);
@@ -182,6 +199,14 @@ export const ExhibitPage: React.FC<Props> = ({
 
   const isSeries = seriesItems.length > 1;
   const active = seriesItems[pageIdx] || targetItem;
+
+  useEffect(() => {
+    if (!active) return;
+    setDebugTitle(active.title || '');
+    setDebugCaption(active.caption || '');
+    setDebugTreasure(Boolean(active.isTreasure));
+    setDebugEventIds([...(active.eventIds || [])]);
+  }, [active?.id, active?.title, active?.caption, active?.isTreasure, active?.eventIds?.join(',')]);
 
   const neighborItems = useMemo(() => {
     if (!targetItem || monthItems.length === 0) return { prev: null as ExhibitItem | null, next: null as ExhibitItem | null };
@@ -399,6 +424,31 @@ export const ExhibitPage: React.FC<Props> = ({
     } catch (e: any) {
       setFeedback(`设置失败：${e?.message || e}`);
     }
+  };
+
+  const handleSaveDebug = async () => {
+    if (!onSaveExhibitEdit || !active) return;
+    setDebugSaving(true);
+    setFeedback('');
+    try {
+      const res = await onSaveExhibitEdit(active.id, active.ym, {
+        title: debugTitle.trim(),
+        caption: debugCaption.trim(),
+        isTreasure: debugTreasure,
+        eventIds: debugEventIds,
+      });
+      setFeedback(`已保存展品修改：${res.message}`);
+    } catch (e: any) {
+      setFeedback(`保存失败：${e?.message || e}`);
+    } finally {
+      setDebugSaving(false);
+    }
+  };
+
+  const toggleDebugEvent = (evId: string) => {
+    setDebugEventIds((prev) =>
+      prev.includes(evId) ? prev.filter((x) => x !== evId) : [...prev, evId]
+    );
   };
 
   const trackStyle: React.CSSProperties = {
@@ -621,28 +671,105 @@ export const ExhibitPage: React.FC<Props> = ({
               <Link2 size={15} />
               <span>复制链接</span>
             </button>
-            {onUpdateHomepageConfig && (
-              <>
-                <button
-                  type="button"
-                  className={`btn-ghost compact ${isFeaturedTreasure ? 'is-accent-active' : ''}`}
-                  onClick={handleToggleFeaturedTreasure}
-                >
-                  <Crown size={15} />
-                  <span>{isFeaturedTreasure ? '已是镇馆之宝' : '设为镇馆之宝'}</span>
-                </button>
-                <button
-                  type="button"
-                  className={`btn-ghost compact ${isRecommendedNow ? 'is-accent-active' : ''}`}
-                  onClick={handleSetDailyRecommended}
-                >
-                  <Star size={15} />
-                  <span>{isRecommendedNow ? '已锁为推荐' : '设为馆藏推荐'}</span>
-                </button>
-              </>
-            )}
           </div>
           {feedback && <p className="dossier-feedback">{feedback}</p>}
+
+          {/* 馆长专属「调试模式」编辑面板（仅登录馆长且处于馆长视角时可见） */}
+          {isCuratorMode && (
+            <section className="ep-debug-card" aria-label="馆长调试模式">
+              <div className="ep-debug-head">
+                <div className="ep-debug-title">
+                  <Wrench size={15} />
+                  <span>馆长调试模式</span>
+                </div>
+                <span className="ep-debug-badge">仅馆长可见</span>
+              </div>
+
+              <div className="ep-debug-quick-row">
+                {onUpdateHomepageConfig && (
+                  <>
+                    <button
+                      type="button"
+                      className={`btn-ghost compact ${isFeaturedTreasure ? 'is-accent-active' : ''}`}
+                      onClick={handleToggleFeaturedTreasure}
+                    >
+                      <Crown size={14} />
+                      <span>{isFeaturedTreasure ? '已是镇馆之宝' : '设为镇馆之宝'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      className={`btn-ghost compact ${isRecommendedNow ? 'is-accent-active' : ''}`}
+                      onClick={handleSetDailyRecommended}
+                    >
+                      <Star size={14} />
+                      <span>{isRecommendedNow ? '已锁为推荐' : '设为馆藏推荐'}</span>
+                    </button>
+                  </>
+                )}
+              </div>
+
+              <div className="ep-debug-fields">
+                <label>
+                  <span>展品标题</span>
+                  <input
+                    type="text"
+                    value={debugTitle}
+                    onChange={(e) => setDebugTitle(e.target.value)}
+                    placeholder="填写展品标题..."
+                  />
+                </label>
+
+                <label>
+                  <span>考据注释</span>
+                  <textarea
+                    rows={4}
+                    value={debugCaption}
+                    onChange={(e) => setDebugCaption(e.target.value)}
+                    placeholder="填写历史背景、梗来源或考据注释..."
+                  />
+                </label>
+
+                <div className="ep-debug-tags-block">
+                  <span className="ep-debug-label">专题标签（点击增删）</span>
+                  <div className="ep-debug-tag-grid">
+                    {events.map((ev) => {
+                      const activeTag = debugEventIds.includes(ev.id);
+                      return (
+                        <button
+                          key={ev.id}
+                          type="button"
+                          className={`ep-debug-tag-btn ${activeTag ? 'is-on' : ''}`}
+                          onClick={() => toggleDebugEvent(ev.id)}
+                        >
+                          {activeTag ? '✓ ' : '+ '}
+                          {ev.title}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <label className="check-toggle">
+                  <input
+                    type="checkbox"
+                    checked={debugTreasure}
+                    onChange={(e) => setDebugTreasure(e.target.checked)}
+                  />
+                  <span>标记为「镇馆」档案印记</span>
+                </label>
+
+                <button
+                  type="button"
+                  className="btn-primary compact ep-debug-save-btn"
+                  disabled={debugSaving}
+                  onClick={handleSaveDebug}
+                >
+                  <Save size={14} />
+                  <span>{debugSaving ? '保存中...' : '保存标题 / 注释 / 标签'}</span>
+                </button>
+              </div>
+            </section>
+          )}
 
           {/* 文物登记卡（专题标签移入此处，明显可点击变色！） */}
           <section className="ep-dossier-card">

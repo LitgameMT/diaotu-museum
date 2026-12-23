@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Menu, Moon, Search, Shuffle, Sun, X } from 'lucide-react';
+import { Eye, Menu, Moon, Search, Shuffle, Sun, X } from 'lucide-react';
 import type {
   ExhibitItem,
   ExhibitSeries,
@@ -17,9 +17,16 @@ import {
   loadMonthItems,
   saveLocalCurationOverride,
 } from './lib/data';
-import { commitConfigToGitHub, getSavedGhToken } from './lib/githubApi';
+import {
+  commitConfigToGitHub,
+  commitExhibitPatchToGitHub,
+  getSavedGhToken,
+  verifyGhToken,
+} from './lib/githubApi';
+import { CURATOR_EMAIL, getSupabase } from './lib/supabase';
 import { SealStamp } from './components/MuseumIcons';
 import { SearchModal } from './components/SearchModal';
+import { ViewModeDrawer, type ViewMode } from './components/ViewModeDrawer';
 import { HomePage } from './pages/HomePage';
 import { TimelinePage } from './pages/TimelinePage';
 import { EventsPage } from './pages/EventsPage';
@@ -61,6 +68,29 @@ export const App: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchSeed, setSearchSeed] = useState('');
+
+  // 馆长鉴权与 B 站式视角切换
+  const isLocalDev = import.meta.env.DEV;
+  const [curatorEmail, setCuratorEmail] = useState<string | null>(null);
+  const [ghToken, setGhToken] = useState(() => getSavedGhToken());
+  const [ghUser, setGhUser] = useState<{ login: string; canPush: boolean } | null>(null);
+  const [viewMode, setViewMode] = useState<ViewMode>(() => {
+    try {
+      const saved = localStorage.getItem('diaotu-view-mode');
+      return saved === 'visitor' ? 'visitor' : 'curator';
+    } catch {
+      return 'curator';
+    }
+  });
+  const curatorAuthed = isLocalDev || curatorEmail === CURATOR_EMAIL;
+  const isCuratorMode = curatorAuthed && viewMode === 'curator';
+
+  const handleChangeViewMode = useCallback((mode: ViewMode) => {
+    setViewMode(mode);
+    try {
+      localStorage.setItem('diaotu-view-mode', mode);
+    } catch {}
+  }, []);
 
   const [config, setConfig] = useState<MuseumConfig | null>(null);
   const [hotwords, setHotwords] = useState<HotwordsData | null>(null);
@@ -142,6 +172,117 @@ export const App: React.FC = () => {
     setSearchSeed(word);
     setSearchOpen(true);
   }, []);
+
+  // 监听 Supabase 馆长登录状态
+  useEffect(() => {
+    if (!config) return;
+    const sb = getSupabase(config);
+    if (!sb) return;
+    sb.auth.getUser().then(({ data }) => setCuratorEmail(data.user?.email || null));
+    const { data: sub } = sb.auth.onAuthStateChange((_ev, s) => {
+      setCuratorEmail(s?.user?.email || null);
+    });
+    return () => sub.subscription.unsubscribe();
+  }, [config]);
+
+  // 自动验证已保存的 GitHub Token
+  useEffect(() => {
+    if (!config || !ghToken) {
+      setGhUser(null);
+      return;
+    }
+    verifyGhToken(ghToken, config)
+      .then((u) => setGhUser(u))
+      .catch(() => setGhUser(null));
+  }, [config, ghToken]);
+
+  // 馆长调试模式：保存单个展品的标题、考据注释、镇馆印记与专题标签
+  const handleSaveExhibitEdit = useCallback(
+    async (
+      itemId: string,
+      ym: string,
+      patch: { title: string; caption: string; isTreasure: boolean; eventIds: string[] }
+    ): Promise<{ persisted: 'local' | 'github' | 'browser'; message: string }> => {
+      const existingList = monthCache[ym] || (await loadMonthItems(ym));
+      const target = existingList.find((x) => x.id === itemId);
+      if (!target) {
+        throw new Error('未找到对应展品数据');
+      }
+      const nextItems = existingList.map((it) =>
+        it.id === itemId
+          ? {
+              ...it,
+              title: patch.title,
+              caption: patch.caption,
+              isTreasure: patch.isTreasure,
+              eventIds: patch.eventIds,
+            }
+          : it
+      );
+      const nextEvents = events.map((ev) => {
+        const shouldHave = patch.eventIds.includes(ev.id);
+        const hasNow = ev.itemIds.includes(itemId);
+        if (shouldHave && !hasNow) {
+          return { ...ev, itemIds: [...ev.itemIds, itemId].sort(), coverId: ev.coverId || itemId };
+        }
+        if (!shouldHave && hasNow) {
+          return { ...ev, itemIds: ev.itemIds.filter((x) => x !== itemId) };
+        }
+        return ev;
+      });
+      const nextSearchIndex = searchIndex.map((row) =>
+        row.id === itemId
+          ? {
+              ...row,
+              title: patch.title,
+              caption: patch.caption,
+              isTreasure: patch.isTreasure,
+              eventIds: patch.eventIds,
+            }
+          : row
+      );
+
+      // 即时更新内存视图
+      setMonthCache((prev) => ({ ...prev, [ym]: nextItems }));
+      setEvents(nextEvents);
+      setSearchIndex(nextSearchIndex);
+
+      if (isLocalDev) {
+        const r1 = await fetch('/__curate/save-month', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ym, items: nextItems }),
+        });
+        if (!r1.ok) throw new Error(await r1.text());
+        const r2 = await fetch('/__curate/save-meta', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ events: nextEvents }),
+        });
+        if (!r2.ok) throw new Error(await r2.text());
+        return { persisted: 'local', message: '已写入本地仓库 JSON 并重建检索索引！' };
+      }
+
+      if (config && ghToken && ghUser?.canPush) {
+        await commitExhibitPatchToGitHub(
+          ghToken,
+          config,
+          ym,
+          nextItems,
+          nextEvents,
+          target.catalogNo,
+          async () => nextSearchIndex
+        );
+        return { persisted: 'github', message: '已提交至 GitHub 仓库，线上部署约 1 分钟生效！' };
+      }
+
+      return {
+        persisted: 'browser',
+        message: '已在当前浏览器即时生效（如需永久写回仓库，请在右上角视角抽屉配置 GitHub 令牌）',
+      };
+    },
+    [config, events, ghToken, ghUser, isLocalDev, monthCache, searchIndex]
+  );
 
   useEffect(() => {
     const onHash = () => {
@@ -285,7 +426,9 @@ export const App: React.FC = () => {
     ...(config.supabase?.enabled
       ? [{ label: '馆外征集', active: route.page === 'contribute', onClick: () => navigate('/contribute') }]
       : []),
-    { label: '策展台', active: route.page === 'curate', onClick: () => navigate('/curate') },
+    ...(isCuratorMode
+      ? [{ label: '策展台', active: route.page === 'curate', onClick: () => navigate('/curate') }]
+      : []),
   ];
 
   return (
@@ -346,6 +489,22 @@ export const App: React.FC = () => {
                 {theme === 'light' ? <Moon size={17} /> : <Sun size={17} />}
               </button>
 
+              <ViewModeDrawer
+                config={config}
+                curatorAuthed={curatorAuthed}
+                curatorEmail={curatorEmail}
+                isLocalDev={isLocalDev}
+                viewMode={viewMode}
+                ghToken={ghToken}
+                ghUser={ghUser}
+                onChangeViewMode={handleChangeViewMode}
+                onGhTokenUpdated={(tok, u) => {
+                  setGhToken(tok);
+                  setGhUser(u);
+                }}
+                onOpenCurate={() => navigate('/curate')}
+              />
+
               <button
                 type="button"
                 className="header-icon-btn mobile-menu-btn"
@@ -375,6 +534,25 @@ export const App: React.FC = () => {
           </div>
         )}
       </header>
+
+      {/* B 站同款游客视角预览提示条（仅馆长主动切到游客视角时可见） */}
+      {curatorAuthed && viewMode === 'visitor' && (
+        <div className="visitor-preview-banner" role="status">
+          <div className="container visitor-preview-inner">
+            <span>
+              <Eye size={14} />
+              <span>当前正以「游客视角」预览博物馆（馆长调试工具与策展台入口已隐藏）</span>
+            </span>
+            <button
+              type="button"
+              className="visitor-preview-exit"
+              onClick={() => handleChangeViewMode('curator')}
+            >
+              返回馆长视角
+            </button>
+          </div>
+        </div>
+      )}
 
       <div className="page-body">
         {route.page === 'home' && (
@@ -451,6 +629,8 @@ export const App: React.FC = () => {
               replaceExhibitById(pick.id);
             }}
             onUpdateHomepageConfig={handleUpdateHomepageConfig}
+            isCuratorMode={isCuratorMode}
+            onSaveExhibitEdit={handleSaveExhibitEdit}
           />
         )}
 

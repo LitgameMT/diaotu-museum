@@ -123,6 +123,39 @@ export async function commitConfigToGitHub(
   );
 }
 
+export async function commitExhibitPatchToGitHub(
+  token: string,
+  config: MuseumConfig,
+  ym: string,
+  items: ExhibitItem[],
+  events: HistoricalEvent[],
+  catalogNo: string,
+  searchIndexBuilder: (ym: string, items: ExhibitItem[]) => Promise<unknown>
+): Promise<void> {
+  await putRepoFile(
+    token,
+    config,
+    `public/data/items/${ym}.json`,
+    JSON.stringify(items, null, 2),
+    `curate(${catalogNo}): edit title, caption, or tags via debug mode`
+  );
+  await putRepoFile(
+    token,
+    config,
+    'public/data/events.json',
+    JSON.stringify(events, null, 2),
+    `curate(${catalogNo}): sync event tags`
+  );
+  const newIndex = await searchIndexBuilder(ym, items);
+  await putRepoFile(
+    token,
+    config,
+    'public/data/search-index.json',
+    JSON.stringify(newIndex, null, 2),
+    `curate(${catalogNo}): rebuild search index`
+  );
+}
+
 export async function commitCuratedMonthToGitHub(
   token: string,
   config: MuseumConfig,
