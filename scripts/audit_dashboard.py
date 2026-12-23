@@ -45,6 +45,7 @@ AUDIT_DIR = CACHE_DIR / "longcat_audit"
 MANUAL_REV_FILE = CACHE_DIR / "manual_revisions.json"
 MANUAL_JOBS_FILE = CACHE_DIR / "manual_jobs.json"
 SEARCH_USAGE_FILE = CACHE_DIR / "search_usage.json"
+STATE_FILE = CACHE_DIR / "longcat_audit_state.json"
 LOG_FILE = CACHE_DIR / "longcat_audit_2026.log"
 ERR_FILE = CACHE_DIR / "longcat_audit_2026.err"
 
@@ -107,6 +108,34 @@ COMMON_CSS = r"""
   }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
   .dot.run { background: var(--ok); box-shadow: 0 0 0 4px rgba(47,125,77,.2); animation: pulse 1.6s infinite; }
+  .dot.err { background: #dc2626; box-shadow: 0 0 0 4px rgba(220,38,38,.3); animation: pulse 1s infinite; }
+  .alert-banner {
+    display: none; margin-bottom: 16px; padding: 14px 16px; border-radius: 8px;
+    border: 2px solid #dc2626; background: rgba(220, 38, 38, 0.12); color: var(--ink);
+  }
+  .alert-banner.is-warn { border-color: #d97706; background: rgba(217, 119, 6, 0.12); }
+  .alert-banner.is-show { display: block; }
+  .alert-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    font-weight: 700; font-size: 15px; color: #b91c1c; margin-bottom: 6px;
+  }
+  [data-theme="dark"] .alert-head { color: #f87171; }
+  .alert-banner.is-warn .alert-head { color: #b45309; }
+  [data-theme="dark"] .alert-banner.is-warn .alert-head { color: #fbbf24; }
+  .alert-list { margin: 0; padding-left: 20px; font-size: 13px; }
+  .alert-list li { margin: 3px 0; }
+  .alert-detail {
+    margin-top: 8px; padding: 8px 10px; border-radius: 4px;
+    background: var(--card); border: 1px solid rgba(220,38,38,.35);
+    font-family: ui-monospace, Consolas, monospace; font-size: 12px;
+    white-space: pre-wrap; max-height: 140px; overflow: auto;
+  }
+  .done-banner {
+    display: none; margin-bottom: 16px; padding: 12px 16px; border-radius: 8px;
+    border: 2px solid var(--ok); background: rgba(47, 125, 77, 0.12); color: var(--ok);
+    font-weight: 700; font-size: 15px;
+  }
+  .done-banner.is-show { display: block; }
   @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
   .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
   .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; }
@@ -233,15 +262,25 @@ PROGRESS_HTML = r"""<!doctype html>
     </div>
   </header>
 
+  <div id="alertBanner" class="alert-banner" role="alert">
+    <div class="alert-head">
+      <span id="alertTitle">⚠ 检测到后台运行异常</span>
+      <button type="button" id="copyErrBtn">复制报错详情发给 AI</button>
+    </div>
+    <ul id="alertList" class="alert-list"></ul>
+    <div id="alertDetail" class="alert-detail" style="display:none"></div>
+  </div>
+  <div id="doneBanner" class="done-banner"></div>
+
   <section class="kpis">
-    <div class="kpi"><div class="k">2025–2026 优先完成</div><div class="v" id="kDone">-</div></div>
+    <div class="kpi"><div class="k">2024–2026 优先完成</div><div class="v" id="kDone">-</div></div>
     <div class="kpi"><div class="k">已纠错升级</div><div class="v accent" id="kUp">-</div></div>
     <div class="kpi"><div class="k">联网搜索用量（缓存命中）</div><div class="v" id="kSearch" style="color:var(--web)">-</div></div>
     <div class="kpi"><div class="k">进度 / 保留·跳过</div><div class="v ok" id="kPct">-</div></div>
   </section>
 
   <section class="panel">
-    <h2><span>2025–2026 各月验核进度（点击月份可筛选下方预览）</span><span class="sub" id="totalBarTxt"></span></h2>
+    <h2><span>2024–2026 各月验核进度（点击月份可筛选下方预览）</span><span class="sub" id="totalBarTxt"></span></h2>
     <div class="bar-bg" style="margin-bottom:14px"><div class="bar-fg" id="totalBar" style="width:0%"></div></div>
     <div class="months-grid" id="monthsGrid"></div>
   </section>
@@ -282,9 +321,43 @@ PROGRESS_HTML = r"""<!doctype html>
     const su = d.searchUsage || {};
     const engTxt = su.byEngine ? Object.entries(su.byEngine).map(([k,v]) => `${k.replace('search_','')}:${v}`).join(' · ') : '';
     $('updated').textContent = `更新时间：${d.now} ｜ 独立窗口互不影响` + (engTxt ? ` ｜ 智谱搜索 ${engTxt}` : '');
-    $('runDot').className = 'dot' + (d.running ? ' run' : '');
-    $('runTxt').textContent = d.running ? `后台验核运行中 (PID ${d.pids.join(',')})` : '已空闲 / 已完成';
-    $('pidTxt').textContent = d.errTail ? '检测到 stderr 输出' : 'stdout 实时追踪';
+    const alerts = d.alerts || [];
+    const hasErr = alerts.some(a => a.level === 'error');
+    $('runDot').className = 'dot' + (hasErr ? ' err' : (d.running ? ' run' : ''));
+    $('runTxt').textContent = hasErr
+      ? '检测到报错！请看上方红框'
+      : (d.running ? `独立后台运行中 (PID ${d.pids.join(',')})` : (d.stateStatus === 'done' ? '队列已全部完成 ✓' : '已停止 / 待机'));
+    $('pidTxt').textContent = d.errTail ? '⚠ 检测到 stderr 报错输出' : 'stdout 实时追踪（独立进程）';
+
+    const ab = $('alertBanner');
+    if (alerts.length > 0) {
+      ab.className = 'alert-banner is-show' + (hasErr ? '' : ' is-warn');
+      $('alertTitle').textContent = hasErr
+        ? `🚨 检测到 ${alerts.length} 条异常告警，请复制发给 AI 排查！`
+        : `⚠ 有 ${alerts.length} 条运行提醒`;
+      $('alertList').innerHTML = alerts.map(a => `<li><strong>${esc(a.title)}</strong>：${esc(a.detail)}</li>`).join('');
+      const detailTxt = [d.errTail ? '--- STDERR ---\n' + d.errTail : '', d.lastError ? 'lastError: ' + d.lastError : ''].filter(Boolean).join('\n\n');
+      if (detailTxt) { $('alertDetail').style.display = 'block'; $('alertDetail').textContent = detailTxt; }
+      else { $('alertDetail').style.display = 'none'; }
+      $('copyErrBtn').onclick = () => {
+        const clip = alerts.map(a => `[${a.level}] ${a.title}: ${a.detail}`).join('\n') + (detailTxt ? '\n\n' + detailTxt : '') + '\n\n--- LOG TAIL ---\n' + d.logTail;
+        navigator.clipboard?.writeText(clip);
+        $('copyErrBtn').textContent = '已复制 ✓';
+        setTimeout(() => $('copyErrBtn').textContent = '复制报错详情发给 AI', 1800);
+      };
+      if (hasErr) document.title = '🚨[有报错] 后台验核进度 · 弔图博物馆';
+    } else {
+      ab.className = 'alert-banner';
+      document.title = d.running ? '运行中 · 后台验核进度' : '后台验核进度 · 弔图博物馆';
+    }
+
+    const db = $('doneBanner');
+    if (!d.running && d.stateStatus === 'done' && !hasErr) {
+      db.className = 'done-banner is-show';
+      db.textContent = `🎉 全部验核队列已圆满完成！（结束于 ${d.finishedAt || d.now}）现在可以叫 AI 来统一合并并推送上线啦！`;
+    } else {
+      db.className = 'done-banner';
+    }
     const pct = d.targetTotal > 0 ? Math.min(100, d.targetDone / d.targetTotal * 100) : 0;
     $('kDone').textContent = `${d.targetDone} / ${d.targetTotal}`;
     $('kUp').textContent = d.upgraded;
@@ -663,7 +736,7 @@ def find_running_pids() -> list[int]:
         out = subprocess.check_output(
             [
                 "powershell", "-NoProfile", "-Command",
-                "Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*longcat_audit.py*' } | Select-Object -ExpandProperty ProcessId",
+                "Get-CimInstance Win32_Process | Where-Object { ($_.CommandLine -like '*longcat_audit.py*' -or $_.CommandLine -like '*run_audit_detached.py*') -and $_.Name -like 'python*' } | Select-Object -ExpandProperty ProcessId",
             ],
             text=True,
             timeout=6,
@@ -998,6 +1071,7 @@ def build_status(month_filter: str, filter_mode: str, query_text: str, source: s
     months_target = [
         "2026-11", "2026-10", "2026-09", "2026-07", "2026-06", "2026-05", "2026-04", "2026-03", "2026-02", "2026-01",
         "2025-12", "2025-11", "2025-10", "2025-09", "2025-08", "2025-07", "2025-06", "2025-05", "2025-04", "2025-03", "2025-02", "2025-01",
+        "2024-12", "2024-11", "2024-10", "2024-09", "2024-08", "2024-07", "2024-06", "2024-05", "2024-04", "2024-03", "2024-02", "2024-01",
     ]
     targets = compute_target_counts(months_target)
     manual_revs = _load_manual_revisions()
@@ -1081,10 +1155,70 @@ def build_status(month_filter: str, filter_mode: str, query_text: str, source: s
             eta_text = f"约 {rem_sec // 3600} 小时 {(rem_sec % 3600) // 60} 分钟" if rem_sec >= 3600 else f"约 {max(1, rem_sec // 60)} 分钟"
 
     pids = find_running_pids()
+    search_usage = la.load_json(SEARCH_USAGE_FILE, {})
+    state = la.load_json(STATE_FILE, {}) if STATE_FILE.exists() else {}
+    state_status = str(state.get("status") or ("running" if pids else ""))
+    finished_at = str(state.get("finishedAt") or "")
+    last_error = str(state.get("lastError") or "")
+    err_tail = tail_file(ERR_FILE, 20) if (ERR_FILE.exists() and ERR_FILE.stat().st_size > 0) else ""
+    log_tail = tail_file(LOG_FILE, 40)
+
+    # 醒目异常告警检测
+    alerts: list[dict[str, str]] = []
+    if err_tail.strip():
+        alerts.append({
+            "level": "error",
+            "title": "检测到 stderr 异常输出",
+            "detail": err_tail.strip().splitlines()[-1][:140],
+        })
+    if state_status == "error":
+        alerts.append({
+            "level": "error",
+            "title": "后台验核进程异常终止",
+            "detail": last_error or "未知异常，请复制报错详情发给 AI",
+        })
+    elif state_status == "running" and not pids:
+        alerts.append({
+            "level": "error",
+            "title": "进程意外中断（未正常完成）",
+            "detail": "状态文件仍为 running 但未检测到 Python 进程，可能被系统中断或电脑休眠过，请联系 AI 续跑。",
+        })
+    exhausted = search_usage.get("exhausted") or []
+    if len(exhausted) >= 3:
+        alerts.append({
+            "level": "error",
+            "title": "智谱付费搜索 3 个引擎配额已全部耗尽",
+            "detail": f"已耗尽引擎：{', '.join(exhausted)}，后续条目将无法联网查证！",
+        })
+    elif exhausted:
+        alerts.append({
+            "level": "warn",
+            "title": f"部分智谱搜索引擎已耗尽（已自动切换）",
+            "detail": f"已耗尽：{', '.join(exhausted)}，当前继续使用备用引擎。",
+        })
+    tail_lines = log_tail.splitlines()[-12:]
+    retry_cnt = sum(1 for ln in tail_lines if "RETRYABLE(" in ln)
+    if retry_cnt >= 5:
+        alerts.append({
+            "level": "warn",
+            "title": f"近期失败重试偏高（近 12 条日志内 {retry_cnt} 条 RETRYABLE）",
+            "detail": "可能是模型接口波动或限流，若持续上涨请通知 AI 检查。",
+        })
+    if any(k in log_tail for k in ("HTTP_401", "HTTP_403", "HTTP_402", "Traceback")):
+        alerts.append({
+            "level": "error",
+            "title": "日志中出现认证/额度/代码异常关键词",
+            "detail": "检测到 HTTP_401/402/403 或 Traceback，请立即复制发给 AI！",
+        })
+
     return {
         "now": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "running": len(pids) > 0,
         "pids": pids,
+        "stateStatus": state_status,
+        "finishedAt": finished_at,
+        "lastError": last_error,
+        "alerts": alerts,
         "allAudited": all_audited,
         "targetTotal": target_total,
         "targetDone": target_done,
@@ -1094,12 +1228,12 @@ def build_status(month_filter: str, filter_mode: str, query_text: str, source: s
         "kept": kept_total,
         "skipped": skipped_total,
         "webVerified": web_verified_total,
-        "searchUsage": la.load_json(SEARCH_USAGE_FILE, {}),
+        "searchUsage": search_usage,
         "etaText": eta_text,
         "months": month_stats,
         "recent": [x[1] for x in recent_candidates[:60]],
-        "logTail": tail_file(LOG_FILE, 40),
-        "errTail": tail_file(ERR_FILE, 20) if (ERR_FILE.exists() and ERR_FILE.stat().st_size > 0) else "",
+        "logTail": log_tail,
+        "errTail": err_tail,
     }
 
 
