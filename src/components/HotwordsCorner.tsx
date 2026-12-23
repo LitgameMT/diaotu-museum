@@ -53,21 +53,21 @@ export const HotwordsCorner: React.FC<Props> = ({
   const handleManualFetch = async () => {
     if (fetching) return;
     setFetching(true);
-    setFetchMsg('正在抓取公开热榜并提炼热词...');
+    setFetchMsg('正在更新本月语料池并统计新词...');
     try {
       if (import.meta.env.DEV) {
         const res = await fetch('/__curate/fetch-hotwords', { method: 'POST' });
         const json = await res.json();
         if (!res.ok) throw new Error(json.error || '抓取失败');
         if (json.data && onHotwordsUpdated) onHotwordsUpdated(json.data);
-        setFetchMsg('已从最新热榜更新完毕');
+        setFetchMsg('本月新词速递已更新完毕');
       } else {
         // 线上环境重新拉取最新 hotwords.json（配合 GitHub Actions 定时抓取）
         const res = await fetch(`./data/hotwords.json?t=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = (await res.json()) as HotwordsData;
         if (onHotwordsUpdated) onHotwordsUpdated(data);
-        setFetchMsg(`已同步最新热词快照（${data.monthly.updatedAt}）`);
+        setFetchMsg(`已同步最新新词速递快照（${data.monthly.updatedAt}）`);
       }
     } catch (e: any) {
       setFetchMsg(`抓取失败：${e?.message || e}`);
@@ -129,7 +129,7 @@ export const HotwordsCorner: React.FC<Props> = ({
         </div>
       </aside>
 
-      <aside className="hotword-corner hotword-right" aria-label="26年12月月度热词">
+      <aside className="hotword-corner hotword-right" aria-label={hotwords.monthly.label}>
         <div className="hw-head">
           <div className="hw-title">
             <BookOpen size={14} className="hw-icon-gold" />
@@ -150,7 +150,13 @@ export const HotwordsCorner: React.FC<Props> = ({
               >
                 <span className={`hw-rank tabular ${it.rank <= 3 ? 'is-top' : ''}`}>{it.rank}</span>
                 <span className="hw-word">{it.word}</span>
-                {it.tag && <span className="hw-tag">{it.tag.slice(0, 2)}</span>}
+                {it.score !== undefined && it.score > 0 ? (
+                  <span className="hw-score tabular" title={`跨 ${it.df ?? 1} 个视频/词组命中 ${it.score} 次`}>
+                    {it.score}
+                  </span>
+                ) : (
+                  it.tag && <span className="hw-tag">{it.tag.slice(0, 2)}</span>
+                )}
               </button>
             </li>
           ))}
@@ -194,7 +200,21 @@ export const HotwordsCorner: React.FC<Props> = ({
                   <p>
                     {modalKind === 'annual'
                       ? `${hotwords.annual.period} · ${hotwords.annual.corpusNote}`
-                      : `最近抓取：${hotwords.monthly.updatedAt} · 来源：${hotwords.monthly.sources.join('、')}`}
+                      : `最近更新：${hotwords.monthly.updatedAt}${
+                          hotwords.monthly.windowSpan ? `（语料跨度 ${hotwords.monthly.windowSpan}）` : ''
+                        } · ${hotwords.monthly.sources.join('、')}${
+                          hotwords.monthly.filteredOldCount !== undefined
+                            ? ` · 已拦老词 ${hotwords.monthly.filteredOldCount} 个`
+                            : ''
+                        }${
+                          hotwords.monthly.webRejectedCount
+                            ? `（智谱踢老 ${hotwords.monthly.webRejectedCount}）`
+                            : ''
+                        }${
+                          hotwords.monthly.newDiscoveredCount
+                            ? ` · 新入库 ${hotwords.monthly.newDiscoveredCount} 个`
+                            : ''
+                        }`}
                   </p>
                 </div>
               </div>
@@ -284,7 +304,7 @@ export const HotwordsCorner: React.FC<Props> = ({
               <p className="hw-modal-footnote">
                 {modalKind === 'annual'
                   ? '采集方法参照 F:\\AI-sin\\cn-corpus-2026-wordfreq 交接文档：词库种子 + 共现邻域法实测。点击右侧放大镜可在馆内搜索关联展品。'
-                  : '月度热词通过公开接口抓取知乎热榜、B站热门、抖音热榜（可用时）与联网检索并由 LongCat 提炼；GitHub Actions 定时任务亦受仓库变量 HOTWORDS_AUTO_ENABLED 控制。'}
+                  : '本月新词速递基于近 1 个月泛二次元真实语料池（B站每周必看、WBI 时间窗搜索、分区热门与高赞热评 + 抖音二次元联想词 + 智谱近月全网检索），经词级 stop_forms 与最长匹配消重后拦截老词，再由 LongCat-2.5 分批挖掘新词、回语料池二次精确计数，并调智谱 web_search 核验起源年份剔除老梗。GitHub Actions 定时任务自动按北京时间计算当月月份。'}
               </p>
             </div>
           </div>

@@ -26,15 +26,19 @@ jobs:
           LONGCAT_BASE_URL: https://api.longcat.chat/openai/v1
           LONGCAT_MODEL: LongCat-2.5
           ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
-        run: python scripts/fetch_hotwords.py --ym 2026-12
+        run: |
+          YM=$(TZ=Asia/Shanghai date +%Y-%m)
+          echo "Running monthly new-word pipeline for YM=$YM"
+          python -u scripts/fetch_hotwords.py --ym "$YM"
       - name: Commit if changed
         run: |
-          if git diff --quiet public/data/hotwords.json; then
+          TARGET_PATHS="public/data/hotwords.json scripts/data/meme_lexicon_compact.json scripts/data/discovered_candidates.json scripts/data/corpus_pool scripts/data/snapshots"
+          git add -A $TARGET_PATHS
+          if git diff --cached --quiet; then
             echo "No hotwords change."
             exit 0
           fi
           git config user.name "diaotu-museum-bot"
           git config user.email "bot@diaotu-museum.local"
-          git add public/data/hotwords.json
-          git commit -m "chore(hotwords): auto refresh monthly hotwords"
+          git commit -m "chore(hotwords): auto refresh monthly new words"
           git push

@@ -34,6 +34,9 @@ export interface HotwordItem {
   rank: number;
   word: string;
   score?: number;
+  df?: number;
+  seenDays?: number;
+  isNew?: boolean;
   tag?: string;
   source?: string;
   note?: string;
@@ -55,7 +58,17 @@ export interface HotwordsData {
     ym: string;
     updatedAt: string;
     paused: boolean;
+    mode?: string;
+    windowSpan?: string;
     sources: string[];
+    poolDocs?: number;
+    poolChars?: number;
+    corpusDays?: number;
+    filteredOldCount?: number;
+    newDiscoveredCount?: number;
+    webVerifiedCount?: number;
+    webRejectedCount?: number;
+    suppressedOldPreview?: string[];
     items: HotwordItem[];
   };
 }
