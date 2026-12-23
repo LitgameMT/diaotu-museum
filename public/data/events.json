@@ -645,21 +645,15 @@
   },
   {
     "id": "EV-EVT-SPORTS",
-    "title": "体坛与大型赛事",
+    "title": "每日大赛",
     "category": "event",
-    "subtitle": "世界杯、奥运会与体坛名场面",
+    "subtitle": "2021 至 2025",
     "period": "2021 至 2025",
     "aliases": [
-      "世界杯",
-      "奥运会",
-      "梅西",
-      "C罗",
-      "NBA",
-      "科比",
-      "曼巴",
-      "国足"
+      "牢大",
+      "大赛"
     ],
-    "description": "收录重大体育赛事期间刷屏全网的经典庆祝、反转与解构梗图。",
+    "description": "收集各种比赛资讯（大概）",
     "coverId": "DT-202107-006",
     "accent": "#b43326",
     "itemIds": [
