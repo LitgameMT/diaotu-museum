@@ -275,8 +275,8 @@ PROGRESS_HTML = r"""<!doctype html>
   <section class="kpis">
     <div class="kpi"><div class="k">2024–2026 优先完成</div><div class="v" id="kDone">-</div></div>
     <div class="kpi"><div class="k">已纠错升级</div><div class="v accent" id="kUp">-</div></div>
+    <div class="kpi"><div class="k">预计完成时间</div><div class="v ok" id="kEta" style="font-size:21px">-</div><div class="sub" id="kEtaSub" style="margin-top:2px">计算中…</div></div>
     <div class="kpi"><div class="k">联网搜索用量（缓存命中）</div><div class="v" id="kSearch" style="color:var(--web)">-</div></div>
-    <div class="kpi"><div class="k">进度 / 保留·跳过</div><div class="v ok" id="kPct">-</div></div>
   </section>
 
   <section class="panel">
@@ -362,9 +362,10 @@ PROGRESS_HTML = r"""<!doctype html>
     $('kDone').textContent = `${d.targetDone} / ${d.targetTotal}`;
     $('kUp').textContent = d.upgraded;
     $('kSearch').textContent = `${su.totalCalls || 0} / 1000 (${su.cacheHits || 0})`;
-    $('kPct').textContent = `${pct.toFixed(1)}%`;
+    $('kEta').textContent = d.etaClock || (d.targetDone >= d.targetTotal ? '已完成 ✓' : '估算中…');
+    $('kEtaSub').textContent = d.etaDetail || `进度 ${pct.toFixed(1)}%`;
     $('totalBar').style.width = pct.toFixed(1) + '%';
-    $('totalBarTxt').textContent = (d.etaText ? `预计剩余：${d.etaText} ｜ ` : '') + `保留 ${d.kept} / 跳过 ${d.skipped} ｜ 已联网 ${d.webVerified || 0} 条 ｜ 人工批注 ${d.manualRevised || 0} 条`;
+    $('totalBarTxt').textContent = (d.etaText ? `剩余 ${d.etaText}（预计 ${d.etaClock} 完成） ｜ ` : '') + `进度 ${pct.toFixed(1)}% ｜ 保留 ${d.kept} / 跳过 ${d.skipped} ｜ 已联网 ${d.webVerified || 0} 条`;
 
     $('monthsGrid').innerHTML = d.months.map((m) => {
       const mp = m.target > 0 ? Math.min(100, m.done / m.target * 100) : 100;
@@ -1146,13 +1147,47 @@ def build_status(month_filter: str, filter_mode: str, query_text: str, source: s
             recent_candidates.append((sort_key, card))
 
     recent_candidates.sort(key=lambda x: x[0], reverse=True)
+    from datetime import timedelta
     eta_text = ""
-    if LOG_FILE.exists() and target_done > 1 and target_done < target_total:
-        hits = re.findall(r"\]\s+(\d+)/(\d+)\s+\(upgraded=\d+,\s+([\d.]+)s\)", read_text_smart(LOG_FILE))
+    eta_clock = ""
+    eta_detail = ""
+    sec_per_item = 0.0
+    rem_items = max(0, target_total - target_done)
+    if rem_items > 0:
+        log_txt_all = read_text_smart(LOG_FILE) if LOG_FILE.exists() else ""
+        # 仅取最近一次 DETACHED RUN 之后的进度采样算实时速率（避免跨次运行失真）
+        split_parts = re.split(r"--- DETACHED RUN STARTED [^\n]+ ---", log_txt_all)
+        latest_seg = split_parts[-1] if split_parts else log_txt_all
+        hits = re.findall(r"\]\s+(\d+)/(\d+)\s+DT-\S+.*?\(upgraded=\d+,\s+web=\d+,\s+([\d.]+)s\)", latest_seg)
         if hits:
             last_n, _, last_s = hits[-1]
-            rem_sec = int((float(last_s) / max(int(last_n), 1)) * (target_total - target_done))
-            eta_text = f"约 {rem_sec // 3600} 小时 {(rem_sec % 3600) // 60} 分钟" if rem_sec >= 3600 else f"约 {max(1, rem_sec // 60)} 分钟"
+            n_val = int(last_n)
+            if n_val >= 3 and float(last_s) > 10:
+                sec_per_item = float(last_s) / n_val
+                rate_src = "实时"
+            else:
+                sec_per_item = 58.0
+                rate_src = "预估"
+        else:
+            sec_per_item = 58.0
+            rate_src = "预估"
+        rem_sec = int(sec_per_item * rem_items)
+        days = rem_sec // 86400
+        hrs = (rem_sec % 86400) // 3600
+        mins = (rem_sec % 3600) // 60
+        if days > 0:
+            eta_text = f"约 {days} 天 {hrs} 小时"
+        elif hrs > 0:
+            eta_text = f"约 {hrs} 小时 {mins} 分钟"
+        else:
+            eta_text = f"约 {max(1, mins)} 分钟"
+        finish_dt = datetime.now() + timedelta(seconds=rem_sec)
+        eta_clock = finish_dt.strftime("%m-%d %H:%M")
+        per_hr = int(3600 / sec_per_item) if sec_per_item > 0 else 0
+        eta_detail = f"剩余 {rem_items} 条 · {eta_text}（{rate_src} ~{sec_per_item:.0f}s/条 · {per_hr}条/时）"
+    else:
+        eta_clock = "已完成 ✓"
+        eta_detail = "2024–2026 优先条目全部完成"
 
     pids = find_running_pids()
     search_usage = la.load_json(SEARCH_USAGE_FILE, {})
@@ -1230,6 +1265,8 @@ def build_status(month_filter: str, filter_mode: str, query_text: str, source: s
         "webVerified": web_verified_total,
         "searchUsage": search_usage,
         "etaText": eta_text,
+        "etaClock": eta_clock,
+        "etaDetail": eta_detail,
         "months": month_stats,
         "recent": [x[1] for x in recent_candidates[:60]],
         "logTail": log_tail,

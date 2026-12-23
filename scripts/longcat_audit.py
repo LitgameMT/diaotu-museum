@@ -75,6 +75,8 @@ _save_lock = threading.Lock()
 _net_lock = threading.Lock()
 _net_fail_streak = 0
 _exhausted_engines: set[str] = set()
+# 国内官方 API（美团龙猫 / 智谱）强制直连，彻底绕过本地代理(如 127.0.0.1:7892)重启/关闭导致的 WinError 10061
+_DIRECT_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 
 def load_env() -> dict[str, str]:
@@ -244,7 +246,7 @@ def call_zhipu_search(
         for attempt in range(2):
             throttle_search(0.35)
             try:
-                with urllib.request.urlopen(req, timeout=25) as r:
+                with _DIRECT_OPENER.open(req, timeout=25) as r:
                     d = json.loads(r.read().decode("utf-8", "ignore"))
                     out: list[dict[str, str]] = []
                     for sr in (d.get("search_result") or [])[:count]:
@@ -313,7 +315,7 @@ def wait_for_network_recovery(base_url: str, max_wait_sec: int = 1800) -> bool:
         waited += 30
         try:
             req = urllib.request.Request(probe_url, method="GET")
-            with urllib.request.urlopen(req, timeout=12):
+            with _DIRECT_OPENER.open(req, timeout=12):
                 print(f"[NET_OK] 网络已恢复 (共等待 {waited}s)，继续执行验核。", flush=True)
                 return True
         except urllib.error.HTTPError:
@@ -348,7 +350,7 @@ def call_longcat(env: dict[str, str], b64: str | None, prompt: str, retries: int
     for attempt in range(retries):
         throttle(0.35)
         try:
-            with urllib.request.urlopen(req, timeout=160) as r:
+            with _DIRECT_OPENER.open(req, timeout=160) as r:
                 with _net_lock:
                     _net_fail_streak = 0
                 d = json.loads(r.read().decode("utf-8"))
