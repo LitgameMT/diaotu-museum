@@ -72,6 +72,8 @@ _search_rate_lock = threading.Lock()
 _last_search_ts = 0.0
 _search_state_lock = threading.Lock()
 _save_lock = threading.Lock()
+_net_lock = threading.Lock()
+_net_fail_streak = 0
 _exhausted_engines: set[str] = set()
 
 
@@ -301,7 +303,30 @@ def call_zhipu_search(
     return {"results": [], "engine": "", "cached": False, "error": last_err or "all_engines_exhausted"}
 
 
+def wait_for_network_recovery(base_url: str, max_wait_sec: int = 1800) -> bool:
+    """当连续出现网络/代理波动(URLError)时原地暂停等待恢复，绝不空滑跳过整个队列。"""
+    probe_url = base_url.rstrip("/") + "/models"
+    waited = 0
+    while waited < max_wait_sec:
+        print(f"[NET_WAIT] 网络/代理连接连续失败，暂停 30s 等待恢复 (已等 {waited}s)...", flush=True)
+        time.sleep(30)
+        waited += 30
+        try:
+            req = urllib.request.Request(probe_url, method="GET")
+            with urllib.request.urlopen(req, timeout=12):
+                print(f"[NET_OK] 网络已恢复 (共等待 {waited}s)，继续执行验核。", flush=True)
+                return True
+        except urllib.error.HTTPError:
+            # 收到 401/403/404 说明 TCP/TLS 已完全通畅
+            print(f"[NET_OK] 网络已恢复 (共等待 {waited}s)，继续执行验核。", flush=True)
+            return True
+        except Exception as e:
+            print(f"[NET_WAIT] 探测仍失败: {type(e).__name__}: {e}", flush=True)
+    return False
+
+
 def call_longcat(env: dict[str, str], b64: str | None, prompt: str, retries: int = 3) -> dict[str, Any]:
+    global _net_fail_streak
     base = env.get("LONGCAT_BASE_URL", "https://api.longcat.chat/openai/v1").rstrip("/")
     model = env.get("LONGCAT_MODEL", "LongCat-2.5")
     key = env["LONGCAT_API_KEY"]
@@ -324,6 +349,8 @@ def call_longcat(env: dict[str, str], b64: str | None, prompt: str, retries: int
         throttle(0.35)
         try:
             with urllib.request.urlopen(req, timeout=160) as r:
+                with _net_lock:
+                    _net_fail_streak = 0
                 d = json.loads(r.read().decode("utf-8"))
                 raw = str(d["choices"][0]["message"].get("content") or "").strip()
                 parsed = extract_json_obj(raw)
@@ -332,6 +359,8 @@ def call_longcat(env: dict[str, str], b64: str | None, prompt: str, retries: int
                 last_err = "json_parse_fail"
                 time.sleep(1.5 * (attempt + 1))
         except urllib.error.HTTPError as e:
+            with _net_lock:
+                _net_fail_streak = 0
             err = e.read().decode("utf-8", "ignore")
             if "security_audit_fail" in err or "security_error" in err:
                 return {"skipped": "security_audit"}
@@ -341,10 +370,25 @@ def call_longcat(env: dict[str, str], b64: str | None, prompt: str, retries: int
                 continue
             return {"__retryable__": True, "__err__": last_err}
         except Exception as e:
-            last_err = type(e).__name__
+            reason = getattr(e, "reason", None)
+            short_reason = str(reason)[:60] if reason is not None else str(e)[:60]
+            last_err = f"{type(e).__name__}:{short_reason}" if short_reason else type(e).__name__
+            is_net = isinstance(e, (urllib.error.URLError, TimeoutError, ConnectionError, OSError))
+            if is_net:
+                need_wait = False
+                with _net_lock:
+                    _net_fail_streak += 1
+                    if _net_fail_streak >= 4:
+                        need_wait = True
+                if need_wait:
+                    recovered = wait_for_network_recovery(base)
+                    with _net_lock:
+                        _net_fail_streak = 0 if recovered else _net_fail_streak
+                    if recovered:
+                        continue
             if attempt == retries - 1:
                 return {"__retryable__": True, "__err__": last_err}
-            time.sleep(2.5 * (attempt + 1))
+            time.sleep(5.0 * (attempt + 1) if is_net else 2.5 * (attempt + 1))
     return {"__retryable__": True, "__err__": last_err or "max_retries"}
 
 
