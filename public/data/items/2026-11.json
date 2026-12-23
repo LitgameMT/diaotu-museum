@@ -157,46 +157,6 @@
     "aiDraft": null
   },
   {
-    "id": "DT-202611-006",
-    "catalogNo": "DT-202611-006",
-    "year": 2026,
-    "month": 11,
-    "ym": "2026-11",
-    "order": 6,
-    "sha1": "824cccb8e8",
-    "originalName": "Image_1793680684111_671.jpg",
-    "origExt": ".jpg",
-    "thumbPath": "thumb/2026-11/006-824cccb8e8.webp",
-    "fullPath": "full/2026-11/006-824cccb8e8.webp",
-    "fullExt": ".webp",
-    "width": 1080,
-    "height": 450,
-    "animated": false,
-    "origBytes": 20509,
-    "thumbBytes": 4268,
-    "fullBytes": 11004,
-    "capturedAt": "2026-11-03 12:38:04",
-    "sortTs": 1793680684.111,
-    "title": "中文CV配音阵容",
-    "caption": "图片展示了几个游戏或动画角色的中文名和对应的配音演员名字，每个角色都有6到14个字的名称，显得庄重而有趣。",
-    "material": "电子包浆 JPG 图像",
-    "condition": "包浆浓厚，历经多次转发",
-    "seriesId": null,
-    "seriesOrder": null,
-    "eventIds": [
-      "EV-IP-STARRAIL"
-    ],
-    "isTreasure": false,
-    "aiDraft": {
-      "suggestedTitle": "",
-      "suggestedEvent": "崩坏：星穹铁道",
-      "ocrExcerpt": "中文CV： 叽米一刘北辰 开拓者——秦且歌 者拓开一陈婷婷 花火一赵爽 火花一赵爽 星神★阿哈——子音",
-      "matchedKeywords": [
-        "开拓者"
-      ]
-    }
-  },
-  {
     "id": "DT-202611-007",
     "catalogNo": "DT-202611-007",
     "year": 2026,
