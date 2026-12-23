@@ -112,6 +112,84 @@ def extract_json_obj(text: str) -> dict[str, Any] | None:
     return None
 
 
+def call_longcat_chat(
+    env: dict[str, str],
+    messages: list[dict[str, Any]],
+    max_tokens: int = 6000,
+    temperature: float = 0.25,
+    min_interval: float = 0.5,
+    retries: int = 3,
+) -> str | None:
+    api_key = env.get("LONGCAT_API_KEY", "")
+    if not api_key:
+        return "__RATE_OR_ERR__"
+    base = env.get("LONGCAT_BASE_URL", "https://api.longcat.chat/openai/v1").rstrip("/")
+    model = env.get("LONGCAT_MODEL", "LongCat-2.5")
+    payload = {
+        "model": model,
+        "max_tokens": max_tokens,
+        "temperature": temperature,
+        "messages": messages,
+    }
+    req = urllib.request.Request(
+        base + "/chat/completions",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Authorization": "Bearer " + api_key, "Content-Type": "application/json"},
+    )
+    for attempt in range(retries):
+        throttle("chat", min_interval)
+        try:
+            with urllib.request.urlopen(req, timeout=150) as r:
+                d = json.loads(r.read().decode("utf-8"))
+                txt = str(d["choices"][0]["message"].get("content") or "").strip()
+                if txt:
+                    return txt
+                # content 为空多半是 reasoning 吃满 token，重试一次
+                time.sleep(1.5 * (attempt + 1))
+        except urllib.error.HTTPError as e:
+            err = e.read().decode("utf-8", "ignore")
+            if "security_audit_fail" in err or "security_error" in err:
+                return "__BLOCKED__"
+            if e.code in (429, 500, 502, 503, 504):
+                time.sleep(2.5 * (attempt + 1))
+                continue
+            return "__RATE_OR_ERR__"
+        except Exception:
+            if attempt == retries - 1:
+                return "__RATE_OR_ERR__"
+            time.sleep(2.0 * (attempt + 1))
+    return "__RATE_OR_ERR__"
+
+
+def call_vision_chat(
+    env: dict[str, str],
+    messages: list[dict[str, Any]],
+    provider: str = "longcat",
+    allow_fallback: bool = True,
+    temperature: float = 0.25,
+) -> tuple[str | None, str]:
+    """优先使用 LongCat-2.5（月度会员），失败/限流时可选自动兜底智谱 GLM。"""
+    if provider == "longcat":
+        res = call_longcat_chat(env, messages, max_tokens=6000, temperature=temperature)
+        if res == "__BLOCKED__":
+            return "__BLOCKED__", "longcat"
+        if res and res != "__RATE_OR_ERR__":
+            return res, "longcat"
+        if allow_fallback and env.get("ZHIPU_API_KEY"):
+            fb = call_zhipu_chat(env["ZHIPU_API_KEY"], messages, max_tokens=560, temperature=temperature)
+            return fb, "zhipu_fallback"
+        return res, "longcat"
+    res = call_zhipu_chat(env.get("ZHIPU_API_KEY", ""), messages, max_tokens=560, temperature=temperature)
+    if res == "__BLOCKED__":
+        return "__BLOCKED__", "zhipu"
+    if res and res != "__RATE_OR_ERR__":
+        return res, "zhipu"
+    if allow_fallback and env.get("LONGCAT_API_KEY"):
+        fb = call_longcat_chat(env, messages, max_tokens=6000, temperature=temperature)
+        return fb, "longcat_fallback"
+    return res, "zhipu"
+
+
 def call_zhipu_chat(
     api_key: str,
     messages: list[dict[str, Any]],
@@ -197,8 +275,10 @@ def annotate_one(
     ocr_txt: str,
     event_hint: str,
     do_search: bool,
+    provider: str = "longcat",
+    allow_fallback: bool = True,
 ) -> dict[str, Any]:
-    api_key = env["ZHIPU_API_KEY"]
+    zhipu_key = env.get("ZHIPU_API_KEY", "")
     img_path = ASSETS_PARENT / f"diaotu-assets-{it['year']}" / it["thumbPath"]
     if not img_path.exists():
         return {"skipped": "missing_file"}
@@ -215,13 +295,15 @@ def annotate_one(
         "请仔细观察画面与文字，严格只输出纯 JSON（不要 markdown 围栏）：\n"
         '{"title":"6到14字庄重又幽默的标题","caption":"25到68字考据注释，客观准确描述画面与笑点，绝不要编造不确定的作品/人物出处","event":"仅明确属于专题词表时填标准名，否则留空字符串","searchQuery":"如果图中包含需要联网核实出处的具体网络梗/台词/角色/热事件，填一个简短中文搜索词（如：维吉尔 塑料椅 梗）；普通日常段子或无明确梗名留空","confidence":0.8}'
     )
-    raw1 = call_zhipu_chat(
-        api_key,
+    raw1, used_provider = call_vision_chat(
+        env,
         [{"role": "user", "content": [
             {"type": "text", "text": prompt1},
             {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}},
         ]}],
-        max_tokens=420,
+        provider=provider,
+        allow_fallback=allow_fallback,
+        temperature=0.25,
     )
     if raw1 == "__BLOCKED__":
         return {"skipped": "security_audit"}
@@ -239,8 +321,8 @@ def annotate_one(
     verified = False
 
     # 第 2 步：若有明确的深层梗/事件检索词，联网搜索核实并重写考据注释
-    if do_search and search_q and len(search_q) >= 2:
-        sr_list = call_zhipu_search(api_key, search_q, count=3)
+    if do_search and zhipu_key and search_q and len(search_q) >= 2:
+        sr_list = call_zhipu_search(zhipu_key, search_q, count=3)
         if sr_list:
             snippets = "\n".join(f"- {s['title']}: {s['content']}" for s in sr_list)
             prompt2 = (
@@ -251,14 +333,15 @@ def annotate_one(
                 "风格依然是国家博物馆庄重风 + 轻松幽默。严格只输出纯 JSON：\n"
                 '{"title":"6到14字","caption":"30到90字考据注释","event":"若明确匹配专题词表则填标准名，否则留空"}'
             )
-            raw2 = call_zhipu_chat(
-                api_key,
+            raw2, used2 = call_vision_chat(
+                env,
                 [{"role": "user", "content": prompt2}],
-                max_tokens=420,
+                provider=provider,
+                allow_fallback=allow_fallback,
                 temperature=0.2,
-                min_interval=0.14,
-                retries=2,
             )
+            if used2:
+                used_provider = used2
             parsed2 = extract_json_obj(raw2 or "") if raw2 and raw2 != "__BLOCKED__" else None
             if parsed2:
                 if str(parsed2.get("title") or "").strip():
@@ -276,6 +359,7 @@ def annotate_one(
         "searchQuery": search_q,
         "researchVerified": verified,
         "confidence": conf,
+        "provider": used_provider,
         "ocrExcerpt": ocr_txt[:200],
     }
 
@@ -310,7 +394,10 @@ def main() -> None:
     parser.add_argument("--months", type=str, default="", help="Comma separated YYYY-MM")
     parser.add_argument("--all", action="store_true")
     parser.add_argument("--reverse", action="store_true", help="Newest months first")
-    parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--workers", type=int, default=2)
+    parser.add_argument("--provider", choices=["longcat", "zhipu"], default="longcat", help="Primary model provider (default: longcat)")
+    parser.add_argument("--no-fallback", action="store_true", help="Disable fallback to secondary provider on error")
+    parser.add_argument("--refresh-existing", action="store_true", help="Re-annotate items that already have captions")
     parser.add_argument("--no-search", action="store_true")
     parser.add_argument("--limit", type=int, default=0, help="Max items per month (0 = all)")
     parser.add_argument("--apply", action="store_true")
@@ -352,17 +439,32 @@ def main() -> None:
         work_list = items[: args.limit] if args.limit > 0 else items
         need = [
             it for it in work_list
-            if it["id"] not in deep_cache
-            and (not (it.get("caption") or "").strip() or (it.get("caption") or "").startswith("示例注释"))
+            if (args.refresh_existing or (
+                it["id"] not in deep_cache
+                and (not (it.get("caption") or "").strip() or (it.get("caption") or "").startswith("示例注释"))
+            ))
         ]
         if need:
-            print(f"[DEEP] {ym}: annotating {len(need)}/{len(work_list)} items (workers={args.workers}, search={not args.no_search})...", flush=True)
+            print(
+                f"[DEEP] {ym}: annotating {len(need)}/{len(work_list)} items "
+                f"(provider={args.provider}, fallback={not args.no_fallback}, workers={args.workers}, search={not args.no_search})...",
+                flush=True,
+            )
             mt0 = time.time()
             done = 0
             verified_m = 0
             with ThreadPoolExecutor(max_workers=args.workers) as ex:
                 fut_map = {
-                    ex.submit(annotate_one, env, it, ocr_map.get(it["id"], ""), event_hint, not args.no_search): it
+                    ex.submit(
+                        annotate_one,
+                        env,
+                        it,
+                        ocr_map.get(it["id"], ""),
+                        event_hint,
+                        not args.no_search,
+                        args.provider,
+                        not args.no_fallback,
+                    ): it
                     for it in need
                 }
                 for fut in as_completed(fut_map):
@@ -389,12 +491,12 @@ def main() -> None:
             changed = False
             for it in items:
                 cap = (it.get("caption") or "").strip()
-                if cap and not cap.startswith("示例注释"):
+                if not args.refresh_existing and cap and not cap.startswith("示例注释"):
                     continue
                 rec = deep_cache.get(it["id"])
                 if not rec or rec.get("skipped"):
                     continue
-                if rec.get("title") and not (it.get("title") or "").strip():
+                if rec.get("title") and (args.refresh_existing or not (it.get("title") or "").strip()):
                     it["title"] = rec["title"]
                     changed = True
                 if rec.get("caption"):

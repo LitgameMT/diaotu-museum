@@ -179,7 +179,7 @@ function localMuseumPlugin(): Plugin {
         if (req.method === 'POST' && urlPath === '/fetch-hotwords') {
           try {
             const scriptPath = path.join(PROJECT_ROOT, 'scripts', 'fetch_hotwords.py');
-            execFile(PYTHON_EXE, [scriptPath], { cwd: PROJECT_ROOT, timeout: 120000 }, (err, stdout, stderr) => {
+            execFile(PYTHON_EXE, [scriptPath], { cwd: PROJECT_ROOT, timeout: 240000 }, (err, stdout, stderr) => {
               if (err) {
                 return sendJson(res, 500, { error: err.message, stdout, stderr });
               }

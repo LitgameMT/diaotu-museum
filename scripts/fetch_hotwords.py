@@ -208,9 +208,107 @@ def extract_with_zhipu_search(env: dict[str, str], ym_label: str) -> list[dict[s
     return out
 
 
-def distill_with_llm(env: dict[str, str], raw_entries: list[dict[str, str]], ym_label: str) -> list[dict[str, Any]]:
-    if not raw_entries:
+def _call_longcat_distill(env: dict[str, str], prompt: str) -> list[dict[str, Any]]:
+    import time
+    key = env.get("LONGCAT_API_KEY", "")
+    base = env.get("LONGCAT_BASE_URL", "https://api.longcat.chat/openai/v1").rstrip("/")
+    model = env.get("LONGCAT_MODEL", "LongCat-2.5")
+    if not key:
         return []
+    body = json.dumps({
+        "model": model,
+        "max_tokens": 8000,
+        "temperature": 0.3,
+        "messages": [{"role": "user", "content": prompt}],
+    }).encode("utf-8")
+    req = urllib.request.Request(
+        base + "/chat/completions",
+        data=body,
+        headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
+    )
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(req, timeout=150) as r:
+                d = json.loads(r.read().decode("utf-8"))
+                txt = (d["choices"][0]["message"].get("content") or "").strip()
+                txt = re.sub(r"^```(?:json)?\s*", "", txt)
+                txt = re.sub(r"\s*```$", "", txt)
+                m = re.search(r"\[[\s\S]*\]", txt)
+                if m:
+                    arr = json.loads(m.group(0))
+                    results = [
+                        {
+                            "rank": idx,
+                            "word": str(item.get("word") or "").strip(),
+                            "tag": str(item.get("tag") or "热议").strip(),
+                            "source": str(item.get("source") or "热榜聚合").strip(),
+                            "note": str(item.get("note") or "").strip(),
+                        }
+                        for idx, item in enumerate(arr[:18], start=1)
+                        if str(item.get("word") or "").strip()
+                    ]
+                    if len(results) >= 8:
+                        return results
+        except Exception as e:
+            print(f"[WARN] LongCat distill attempt {attempt+1} failed: {e}", flush=True)
+            if attempt == 0:
+                time.sleep(3.0)
+    return []
+
+
+def _call_zhipu_distill(env: dict[str, str], prompt: str) -> list[dict[str, Any]]:
+    import time
+    zhipu_key = env.get("ZHIPU_API_KEY", "")
+    if not zhipu_key:
+        return []
+    for attempt, mname in enumerate(["glm-4v-flash", "glm-4.6v-flash", "glm-4v-flash"]):
+        try:
+            payload: dict[str, Any] = {
+                "model": mname,
+                "max_tokens": 1800,
+                "temperature": 0.3,
+                "messages": [{"role": "user", "content": prompt}],
+            }
+            if mname == "glm-4.6v-flash":
+                payload["thinking"] = {"type": "disabled"}
+            req = urllib.request.Request(
+                "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+                data=json.dumps(payload).encode("utf-8"),
+                headers={"Authorization": "Bearer " + zhipu_key, "Content-Type": "application/json"},
+            )
+            with urllib.request.urlopen(req, timeout=40) as r:
+                d = json.loads(r.read().decode("utf-8"))
+                txt = (d["choices"][0]["message"].get("content") or "").strip()
+                m = re.search(r"\[[\s\S]*\]", txt)
+                if m:
+                    arr = json.loads(m.group(0))
+                    results = [
+                        {
+                            "rank": idx,
+                            "word": str(item.get("word") or "").strip(),
+                            "tag": str(item.get("tag") or "热议").strip(),
+                            "source": str(item.get("source") or "热榜聚合").strip(),
+                            "note": str(item.get("note") or "").strip(),
+                        }
+                        for idx, item in enumerate(arr[:18], start=1)
+                        if str(item.get("word") or "").strip()
+                    ]
+                    if len(results) >= 8:
+                        return results
+        except Exception as e:
+            print(f"[WARN] Zhipu distill attempt {attempt+1} failed: {e}", flush=True)
+            time.sleep(3.0 * (attempt + 1))
+    return []
+
+
+def distill_with_llm(
+    env: dict[str, str],
+    raw_entries: list[dict[str, str]],
+    ym_label: str,
+    provider: str = "longcat",
+) -> tuple[list[dict[str, Any]], str]:
+    if not raw_entries:
+        return [], ""
     sample_lines = "\n".join(f"{i+1}. [{e['source']}] {e['title'][:90]}" for i, e in enumerate(raw_entries[:75]))
     prompt = (
         f"你是中文互联网热梗研究者。以下是 {ym_label} 实时抓取的知乎热榜、B站热门、抖音热榜与联网热梗检索摘录：\n"
@@ -220,89 +318,17 @@ def distill_with_llm(env: dict[str, str], raw_entries: list[dict[str, str]], ym_
         '[{"word":"词名","source":"B站热门/知乎热榜/抖音热榜/联网检索","tag":"热梗或话题","note":"15~32字简明背景说明"}]'
     )
 
-    # 优先用智谱 glm-4v-flash / glm-4.6v-flash（带 429 自动故障转移与退避重试）
-    zhipu_key = env.get("ZHIPU_API_KEY", "")
-    if zhipu_key:
-        import time
-        for attempt, mname in enumerate(["glm-4v-flash", "glm-4.6v-flash", "glm-4v-flash"]):
-            try:
-                payload: dict[str, Any] = {
-                    "model": mname,
-                    "max_tokens": 1800,
-                    "temperature": 0.3,
-                    "messages": [{"role": "user", "content": prompt}],
-                }
-                if mname == "glm-4.6v-flash":
-                    payload["thinking"] = {"type": "disabled"}
-                req = urllib.request.Request(
-                    "https://open.bigmodel.cn/api/paas/v4/chat/completions",
-                    data=json.dumps(payload).encode("utf-8"),
-                    headers={"Authorization": "Bearer " + zhipu_key, "Content-Type": "application/json"},
-                )
-                with urllib.request.urlopen(req, timeout=40) as r:
-                    d = json.loads(r.read().decode("utf-8"))
-                    txt = (d["choices"][0]["message"].get("content") or "").strip()
-                    m = re.search(r"\[[\s\S]*\]", txt)
-                    if m:
-                        arr = json.loads(m.group(0))
-                        results = [
-                            {
-                                "rank": idx,
-                                "word": str(item.get("word") or "").strip(),
-                                "tag": str(item.get("tag") or "热议").strip(),
-                                "source": str(item.get("source") or "热榜聚合").strip(),
-                                "note": str(item.get("note") or "").strip(),
-                            }
-                            for idx, item in enumerate(arr[:18], start=1)
-                            if str(item.get("word") or "").strip()
-                        ]
-                        if len(results) >= 8:
-                            return results
-            except Exception as e:
-                print(f"[WARN] Zhipu distill attempt {attempt+1} failed: {e}", flush=True)
-                time.sleep(3.0 * (attempt + 1))
-
-    # 兜底：LongCat-2.5
-    key = env.get("LONGCAT_API_KEY", "")
-    base = env.get("LONGCAT_BASE_URL", "https://api.longcat.chat/openai/v1").rstrip("/")
-    model = env.get("LONGCAT_MODEL", "LongCat-2.5")
-    if not key:
-        return []
-    body = json.dumps({
-        "model": model,
-        "max_tokens": 6000,
-        "temperature": 0.3,
-        "messages": [{"role": "user", "content": prompt}],
-    }).encode("utf-8")
-    req = urllib.request.Request(
-        base + "/chat/completions",
-        data=body,
-        headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=90) as r:
-            d = json.loads(r.read().decode("utf-8"))
-            txt = (d["choices"][0]["message"].get("content") or "").strip()
-            txt = re.sub(r"^```(?:json)?\s*", "", txt)
-            txt = re.sub(r"\s*```$", "", txt)
-            m = re.search(r"\[[\s\S]*\]", txt)
-            if not m:
-                return []
-            arr = json.loads(m.group(0))
-            return [
-                {
-                    "rank": idx,
-                    "word": str(item.get("word") or "").strip(),
-                    "tag": str(item.get("tag") or "热议").strip(),
-                    "source": str(item.get("source") or "热榜聚合").strip(),
-                    "note": str(item.get("note") or "").strip(),
-                }
-                for idx, item in enumerate(arr[:18], start=1)
-                if str(item.get("word") or "").strip()
-            ]
-    except Exception as e:
-        print(f"[WARN] LongCat distill failed: {e}", flush=True)
-        return []
+    order = ["longcat", "zhipu"] if provider == "longcat" else ["zhipu", "longcat"]
+    for p in order:
+        if p == "longcat":
+            res = _call_longcat_distill(env, prompt)
+            if res:
+                return res, f"{env.get('LONGCAT_MODEL', 'LongCat-2.5')} 提炼"
+        else:
+            res = _call_zhipu_distill(env, prompt)
+            if res:
+                return res, "智谱 GLM 兜底提炼"
+    return [], ""
 
 
 BLOCK_WORDS = ("爆炸", "遇难", "身亡", "死", "事故调查", "坠机", "火灾", "地震")
@@ -335,6 +361,7 @@ def fallback_clean_items(raw_entries: list[dict[str, str]]) -> list[dict[str, An
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--no-llm", action="store_true")
+    parser.add_argument("--provider", choices=["longcat", "zhipu"], default="longcat", help="Primary LLM provider (default: longcat)")
     parser.add_argument("--ym", type=str, default="2026-12")
     args = parser.parse_args()
 
@@ -366,9 +393,9 @@ def main() -> None:
     raw_all = douyin + bili + web + zhihu
     items: list[dict[str, Any]] = []
     if not args.no_llm and raw_all:
-        items = distill_with_llm(env, raw_all, ym_label)
+        items, llm_label = distill_with_llm(env, raw_all, ym_label, provider=args.provider)
         if items:
-            sources_used.append("AI 提炼")
+            sources_used.append(llm_label or "AI 提炼")
     if not items:
         items = fallback_clean_items(raw_all)
     if not items and existing.get("monthly", {}).get("items"):
