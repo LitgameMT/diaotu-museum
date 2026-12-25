@@ -378,15 +378,18 @@
     "fullBytes": 75172,
     "capturedAt": "2026-01-04 10:54:40",
     "sortTs": 1767495280,
-    "title": "抗压背锅吧",
-    "caption": "图片展示了抗压背锅吧的一个帖子，其中包含了多个用户的回复和一条关于QQ音乐的广告。用户“lahaia001”提到“偷换概念了”，而“杜罗马杜罗”则表示“你被捕了”。此外，还有一条来自“孙黑幕”的歌曲评论以及一条来自“贴吧用户G3J3U20”的回复。广告宣传的是QQ音乐扑淘商城超级会员的优惠活动。",
+    "title": "马杜罗你被捕了",
+    "caption": "马杜罗+疯狂动物城梗",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my01hutd"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-014",
