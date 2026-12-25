@@ -31,7 +31,12 @@
     ],
     "isTreasure": false,
     "aiDraft": null,
-    "humanVerified": true
+    "humanVerified": true,
+    "keywords": [
+      "原神",
+      "精灵",
+      "战斗"
+    ]
   },
   {
     "id": "DT-202611-002",
@@ -94,7 +99,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "呼啦圈"
+    ]
   },
   {
     "id": "DT-202611-004",
@@ -190,7 +198,13 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "入库",
+      "入米",
+      "鸣谢",
+      "原谢"
+    ]
   },
   {
     "id": "DT-202611-008",
@@ -506,7 +520,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "芬兰",
+      "中国劳工"
+    ]
   },
   {
     "id": "DT-202611-017",
@@ -611,7 +629,11 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "投资机会"
+    ]
   },
   {
     "id": "DT-202611-020",
@@ -644,7 +666,10 @@
       "EV-EVT-AI"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "奶蛙"
+    ]
   },
   {
     "id": "DT-202611-021",
@@ -1041,7 +1066,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "海贼王1197话"
+    ]
   },
   {
     "id": "DT-202611-033",
@@ -1446,7 +1474,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "华为",
+      "余承东",
+      "英伟达",
+      "黄仁勋"
+    ]
   },
   {
     "id": "DT-202611-046",
@@ -1477,7 +1511,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "查无此梗"
+    ]
   },
   {
     "id": "DT-202611-047",
@@ -1541,7 +1578,11 @@
       "EV-EVT-AI"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "黄仁勋",
+      "NVIDIA"
+    ]
   },
   {
     "id": "DT-202611-049",
@@ -1574,7 +1615,10 @@
       "EV-EVT-AI"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "影之刃零老黄剧情"
+    ]
   },
   {
     "id": "DT-202611-050",
@@ -1924,7 +1968,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "Adobe卖米"
+    ]
   },
   {
     "id": "DT-202611-061",
@@ -2088,7 +2135,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "虾滑冒充小鼠肿瘤论文原文"
+    ]
   },
   {
     "id": "DT-202611-066",
@@ -2119,7 +2169,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "nvidia",
+      "ceo"
+    ]
   },
   {
     "id": "DT-202611-067",
@@ -2192,7 +2246,11 @@
         "dk",
         "全球总决赛"
       ]
-    }
+    },
+    "keywords": [
+      "BLG",
+      "S16冠军"
+    ]
   },
   {
     "id": "DT-202611-069",
@@ -2326,7 +2384,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "黑嘴巨嘴鸟梗图"
+    ]
   },
   {
     "id": "DT-202611-073",
@@ -2608,7 +2669,10 @@
       "EV-EVT-AI"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "智能组织"
+    ]
   },
   {
     "id": "DT-202611-081",
@@ -2801,7 +2865,11 @@
       "matchedKeywords": [
         "knight"
       ]
-    }
+    },
+    "keywords": [
+      "黄仁勋",
+      "碧蓝航线"
+    ]
   },
   {
     "id": "DT-202611-087",
@@ -2832,7 +2900,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "侠盗猎车手5"
+    ]
   },
   {
     "id": "DT-202611-088",
@@ -3087,7 +3158,13 @@
       "matchedKeywords": [
         "knight"
       ]
-    }
+    },
+    "keywords": [
+      "英伟达",
+      "CEO",
+      "黄仁勋",
+      "定型文"
+    ]
   },
   {
     "id": "DT-202611-096",
@@ -3409,7 +3486,11 @@
       "EV-EVT-AI"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "黄仁勲",
+      "戒色"
+    ]
   },
   {
     "id": "DT-202611-106",
@@ -3473,7 +3554,12 @@
       "EV-EVT-AI"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "黄仁勋",
+      "辞职",
+      "GTA6"
+    ]
   },
   {
     "id": "DT-202611-108",
@@ -3537,7 +3623,10 @@
       "EV-EVT-AI"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "昇腾950"
+    ]
   },
   {
     "id": "DT-202611-110",
@@ -3568,7 +3657,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "皮卡丘",
+      "伊布",
+      "奥特曼",
+      "黑色夹克"
+    ]
   },
   {
     "id": "DT-202611-111",
@@ -3630,7 +3725,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "反杀奎桑提"
+    ]
   },
   {
     "id": "DT-202611-113",
@@ -3670,7 +3768,11 @@
       "matchedKeywords": [
         "梁文锋"
       ]
-    }
+    },
+    "keywords": [
+      "梁文锋",
+      "动漫"
+    ]
   },
   {
     "id": "DT-202611-114",
@@ -3739,7 +3841,12 @@
       "matchedKeywords": [
         "knight"
       ]
-    }
+    },
+    "keywords": [
+      "NVIDIA",
+      "Jensen",
+      "Huang"
+    ]
   },
   {
     "id": "DT-202611-116",
@@ -3810,7 +3917,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "Greta",
+      "Thunberg",
+      "Capitalism"
+    ]
   },
   {
     "id": "DT-202611-118",
@@ -4120,6 +4232,9 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "绝区零"
+    ]
   }
 ]

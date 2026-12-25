@@ -458,7 +458,10 @@
       "EV-IP-MYGO"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "电次"
+    ]
   },
   {
     "id": "DT-202212-014",
@@ -520,7 +523,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "AI生成对话",
+      "二次元"
+    ]
   },
   {
     "id": "DT-202212-016",
@@ -658,7 +665,11 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "雾雨魔理沙"
+    ]
   },
   {
     "id": "DT-202212-020",
@@ -751,7 +762,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "积分计算错误"
+    ]
   },
   {
     "id": "DT-202212-023",
@@ -813,7 +827,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "哗咔漫画"
+    ]
   },
   {
     "id": "DT-202212-025",
@@ -846,7 +863,10 @@
       "EV-EVT-PANDEMIC"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "家庭自制豆腐"
+    ]
   },
   {
     "id": "DT-202212-026",
@@ -939,7 +959,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "卡通小动物拿剑"
+    ]
   },
   {
     "id": "DT-202212-029",
@@ -1290,7 +1313,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "114514是什么意思"
+    ]
   },
   {
     "id": "DT-202212-040",
@@ -1455,7 +1481,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "AI大模型应用场景"
+    ]
   },
   {
     "id": "DT-202212-045",
@@ -1517,7 +1546,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "双十二购物节"
+    ]
   },
   {
     "id": "DT-202212-047",
@@ -1619,7 +1651,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "123肉棒人游戏"
+    ]
   },
   {
     "id": "DT-202212-050",
@@ -1754,7 +1789,10 @@
       "EV-EVT-PANDEMIC"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "布洛芬"
+    ]
   },
   {
     "id": "DT-202212-054",
@@ -2266,7 +2304,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "电脑芯片型号6"
+    ]
   },
   {
     "id": "DT-202212-069",

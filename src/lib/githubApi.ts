@@ -217,6 +217,127 @@ export async function commitEventsToGitHub(
   );
 }
 
+/**
+ * Git Data API 原子多文件单次提交：
+ * 将多个 JSON 文件打包进 1 个 Git Commit（只触发 1 次 GitHub Pages 部署，速度提升 3 倍以上！）。
+ * 若遭遇并发冲突 (409/422) 自动重试；若极端情况不支持则回退为串行 putRepoFile。
+ */
+export async function commitFilesAtomicToGitHub(
+  token: string,
+  config: MuseumConfig,
+  files: { path: string; content: string }[],
+  commitMessage: string
+): Promise<void> {
+  if (files.length === 0) return;
+  const apiBase = `https://api.github.com/repos/${config.repoOwner}/${config.repoName}`;
+  const branchRef = `heads/${config.repoBranch}`;
+  const headers = {
+    Authorization: `Bearer ${token.trim()}`,
+    Accept: 'application/vnd.github+json',
+    'Content-Type': 'application/json',
+  };
+
+  return runSerialized(`${config.repoOwner}/${config.repoName}@${config.repoBranch}:__atomic__`, async () => {
+    try {
+      // 并行创建所有 blob（只上传一次，409 重试时可直接复用！）
+      const blobShas = await Promise.all(
+        files.map(async (f) => {
+          const r = await fetch(`${apiBase}/git/blobs`, {
+            method: 'POST',
+            headers,
+            cache: 'no-store',
+            body: JSON.stringify({
+              content: utf8ToBase64(f.content),
+              encoding: 'base64',
+            }),
+          });
+          if (!r.ok) {
+            throw new Error(`blob ${f.path} 失败 (${r.status})`);
+          }
+          const d = await r.json();
+          return { path: f.path, sha: d.sha as string };
+        })
+      );
+
+      let lastErr = '';
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const refRes = await fetch(`${apiBase}/git/ref/${branchRef}?_ts=${Date.now()}`, {
+          headers,
+          cache: 'no-store',
+        });
+        if (!refRes.ok) throw new Error(`读取分支 HEAD 失败 (${refRes.status})`);
+        const refData = await refRes.json();
+        const baseCommitSha = refData.object.sha as string;
+
+        const commitRes = await fetch(`${apiBase}/git/commits/${baseCommitSha}?_ts=${Date.now()}`, {
+          headers,
+          cache: 'no-store',
+        });
+        if (!commitRes.ok) throw new Error(`读取基准 commit 失败 (${commitRes.status})`);
+        const commitData = await commitRes.json();
+        const baseTreeSha = commitData.tree.sha as string;
+
+        const treeRes = await fetch(`${apiBase}/git/trees`, {
+          method: 'POST',
+          headers,
+          cache: 'no-store',
+          body: JSON.stringify({
+            base_tree: baseTreeSha,
+            tree: blobShas.map((b) => ({
+              path: b.path,
+              mode: '100644',
+              type: 'blob',
+              sha: b.sha,
+            })),
+          }),
+        });
+        if (!treeRes.ok) throw new Error(`构建 tree 失败 (${treeRes.status})`);
+        const treeData = await treeRes.json();
+
+        const newCommitRes = await fetch(`${apiBase}/git/commits`, {
+          method: 'POST',
+          headers,
+          cache: 'no-store',
+          body: JSON.stringify({
+            message: commitMessage,
+            tree: treeData.sha,
+            parents: [baseCommitSha],
+          }),
+        });
+        if (!newCommitRes.ok) throw new Error(`创建 commit 失败 (${newCommitRes.status})`);
+        const newCommitData = await newCommitRes.json();
+
+        const patchRes = await fetch(`${apiBase}/git/refs/${branchRef}`, {
+          method: 'PATCH',
+          headers,
+          cache: 'no-store',
+          body: JSON.stringify({ sha: newCommitData.sha, force: false }),
+        });
+        if (patchRes.ok) {
+          // 同步清理单文件 SHA 缓存，避免混用时拿到旧 SHA
+          for (const f of files) {
+            fileShaCache.delete(`${config.repoOwner}/${config.repoName}@${config.repoBranch}:${f.path}`);
+          }
+          return;
+        }
+        lastErr = `更新分支指针失败 (${patchRes.status})`;
+        if (patchRes.status === 422 || patchRes.status === 409) {
+          await new Promise((r) => setTimeout(r, 300 * (attempt + 1)));
+          continue;
+        }
+        throw new Error(lastErr);
+      }
+      throw new Error(lastErr || '原子提交冲突重试耗尽');
+    } catch (atomicErr) {
+      // 兜底回退到逐文件安全提交
+      console.warn('[githubApi] atomic commit fallback:', atomicErr);
+      for (const f of files) {
+        await putRepoFile(token, config, f.path, f.content, commitMessage);
+      }
+    }
+  });
+}
+
 export async function commitExhibitPatchToGitHub(
   token: string,
   config: MuseumConfig,
@@ -226,27 +347,16 @@ export async function commitExhibitPatchToGitHub(
   catalogNo: string,
   searchIndexBuilder: (ym: string, items: ExhibitItem[]) => Promise<unknown>
 ): Promise<void> {
-  await putRepoFile(
-    token,
-    config,
-    `public/data/items/${ym}.json`,
-    JSON.stringify(items, null, 2),
-    `curate(${catalogNo}): edit title, caption, or tags via debug mode`
-  );
-  await putRepoFile(
-    token,
-    config,
-    'public/data/events.json',
-    JSON.stringify(events, null, 2),
-    `curate(${catalogNo}): sync event tags`
-  );
   const newIndex = await searchIndexBuilder(ym, items);
-  await putRepoFile(
+  await commitFilesAtomicToGitHub(
     token,
     config,
-    'public/data/search-index.json',
-    JSON.stringify(newIndex, null, 2),
-    `curate(${catalogNo}): rebuild search index`
+    [
+      { path: `public/data/items/${ym}.json`, content: JSON.stringify(items, null, 2) },
+      { path: 'public/data/events.json', content: JSON.stringify(events, null, 2) },
+      { path: 'public/data/search-index.json', content: JSON.stringify(newIndex) },
+    ],
+    `curate(${catalogNo}): edit metadata, tags, or keywords`
   );
 }
 
@@ -265,56 +375,15 @@ export async function deleteExhibitFromGitHub(
   }
 ): Promise<void> {
   const { ym, catalogNo, items, events, series, months, nextConfig, searchIndex } = payload;
-  await putRepoFile(
-    token,
-    config,
-    `public/data/items/${ym}.json`,
-    JSON.stringify(items, null, 2),
-    `curate(${catalogNo}): delete exhibit`
-  );
-  if (events) {
-    await putRepoFile(
-      token,
-      config,
-      'public/data/events.json',
-      JSON.stringify(events, null, 2),
-      `curate(${catalogNo}): remove deleted exhibit from events`
-    );
-  }
-  if (series) {
-    await putRepoFile(
-      token,
-      config,
-      'public/data/series.json',
-      JSON.stringify(series, null, 2),
-      `curate(${catalogNo}): remove deleted exhibit from series`
-    );
-  }
-  if (months) {
-    await putRepoFile(
-      token,
-      config,
-      'public/data/months.json',
-      JSON.stringify(months, null, 2),
-      `curate(${catalogNo}): update month counts after delete`
-    );
-  }
-  if (nextConfig) {
-    await putRepoFile(
-      token,
-      config,
-      'public/data/config.json',
-      JSON.stringify(nextConfig, null, 2),
-      `curate(${catalogNo}): clear deleted exhibit from homepage picks`
-    );
-  }
-  await putRepoFile(
-    token,
-    config,
-    'public/data/search-index.json',
-    JSON.stringify(searchIndex, null, 2),
-    `curate(${catalogNo}): rebuild search index after delete`
-  );
+  const files: { path: string; content: string }[] = [
+    { path: `public/data/items/${ym}.json`, content: JSON.stringify(items, null, 2) },
+  ];
+  if (events) files.push({ path: 'public/data/events.json', content: JSON.stringify(events, null, 2) });
+  if (series) files.push({ path: 'public/data/series.json', content: JSON.stringify(series, null, 2) });
+  if (months) files.push({ path: 'public/data/months.json', content: JSON.stringify(months, null, 2) });
+  if (nextConfig) files.push({ path: 'public/data/config.json', content: JSON.stringify(nextConfig, null, 2) });
+  files.push({ path: 'public/data/search-index.json', content: JSON.stringify(searchIndex) });
+  await commitFilesAtomicToGitHub(token, config, files, `curate(${catalogNo}): delete exhibit`);
 }
 
 export async function commitCuratedMonthToGitHub(

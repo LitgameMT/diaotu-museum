@@ -90,7 +90,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "我的英雄学院"
+    ]
   },
   {
     "id": "DT-202203-004",
@@ -402,7 +405,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "火影忍者",
+      "鸣人",
+      "表情",
+      "动作"
+    ]
   },
   {
     "id": "DT-202203-014",
@@ -495,7 +504,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "列夫·托尔斯泰",
+      "日记"
+    ]
   },
   {
     "id": "DT-202203-017",
@@ -557,7 +570,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "doge",
+      "meme"
+    ]
   },
   {
     "id": "DT-202203-019",
@@ -747,7 +764,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "和平精英",
+      "宣传广告"
+    ]
   },
   {
     "id": "DT-202203-025",

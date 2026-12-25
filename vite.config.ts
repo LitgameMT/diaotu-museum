@@ -63,6 +63,7 @@ function rebuildSearchIndex() {
         title: it.title || '',
         caption: it.caption || '',
         eventIds: it.eventIds || [],
+        ...(Array.isArray(it.keywords) && it.keywords.length > 0 ? { keywords: it.keywords } : {}),
         seriesId: it.seriesId || null,
         thumbPath: it.thumbPath,
         year: it.year,

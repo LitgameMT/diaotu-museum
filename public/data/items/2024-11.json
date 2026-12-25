@@ -61,7 +61,13 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "赛马娘",
+      "予想脑",
+      "黑帮",
+      "淘汰"
+    ]
   },
   {
     "id": "DT-202411-003",
@@ -218,7 +224,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "伊朗",
+      "真实承诺",
+      "以色列",
+      "拦截"
+    ]
   },
   {
     "id": "DT-202411-008",
@@ -249,7 +261,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "男子为保护怀孕妻子割肾"
+    ]
   },
   {
     "id": "DT-202411-009",
@@ -289,7 +304,13 @@
       "matchedKeywords": [
         "丰川祥子"
       ]
-    }
+    },
+    "keywords": [
+      "高松灯",
+      "丰川祥子",
+      "命运共同体",
+      "女鬼"
+    ]
   },
   {
     "id": "DT-202411-010",
@@ -322,7 +343,12 @@
       "EV-mxziheg6"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "脸肿汉化组",
+      "取保候审",
+      "英雄啊真的英雄"
+    ]
   },
   {
     "id": "DT-202411-011",
@@ -355,7 +381,11 @@
       "EV-EVT-PANDEMIC"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "时间焦虑",
+      "汤姆和杰瑞"
+    ]
   },
   {
     "id": "DT-202411-012",
@@ -514,7 +544,12 @@
       "EV-EVT-AI"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "仙剑奇侠传",
+      "技术进步"
+    ]
   },
   {
     "id": "DT-202411-017",
@@ -547,7 +582,10 @@
       "EV-IP-STARRAIL"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "煌雷龙"
+    ]
   },
   {
     "id": "DT-202411-018",
@@ -680,7 +718,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "派蒙",
+      "教皇",
+      "二创"
+    ]
   },
   {
     "id": "DT-202411-022",
@@ -1021,7 +1065,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "卡面"
+    ]
   },
   {
     "id": "DT-202411-033",
@@ -1238,7 +1286,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "藤野先生"
+    ]
   },
   {
     "id": "DT-202411-040",
@@ -1486,7 +1537,16 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "Rick",
+      "Astley",
+      "Never",
+      "Gonna",
+      "Give",
+      "You",
+      "Up"
+    ]
   },
   {
     "id": "DT-202411-048",
@@ -1517,7 +1577,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "金杰",
+      "上海大厦屏幕演讲"
+    ]
   },
   {
     "id": "DT-202411-049",
@@ -1588,7 +1652,10 @@
       "matchedKeywords": [
         "科比"
       ]
-    }
+    },
+    "keywords": [
+      "科比上飞机"
+    ]
   },
   {
     "id": "DT-202411-051",
@@ -1681,7 +1748,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "显存真不够了老大",
+      "低模"
+    ]
   },
   {
     "id": "DT-202411-054",
@@ -1712,7 +1783,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "知乎",
+      "惊天人的cosplay",
+      "特朗普",
+      "撞脸"
+    ]
   },
   {
     "id": "DT-202411-055",
@@ -1743,7 +1820,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "迈克尔·杰克逊性侵案"
+    ]
   },
   {
     "id": "DT-202411-056",
@@ -1807,7 +1887,11 @@
       "EV-IP-BOCCHI-UMA"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "死亡经历",
+      "投票"
+    ]
   },
   {
     "id": "DT-202411-058",
@@ -2042,7 +2126,12 @@
       "matchedKeywords": [
         "bang dream"
       ]
-    }
+    },
+    "keywords": [
+      "Bang",
+      "Dream",
+      "花雨棠"
+    ]
   },
   {
     "id": "DT-202411-065",
@@ -2073,7 +2162,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "特朗普",
+      "马斯克",
+      "迷因"
+    ]
   },
   {
     "id": "DT-202411-066",
@@ -2197,7 +2291,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "海贼王",
+      "菜单"
+    ]
   },
   {
     "id": "DT-202411-070",
@@ -2228,7 +2326,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "莫言",
+      "余华",
+      "文学对话"
+    ]
   },
   {
     "id": "DT-202411-071",
@@ -2520,7 +2623,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "单投",
+      "网络用语",
+      "单独发帖"
+    ]
   },
   {
     "id": "DT-202411-080",
@@ -2591,7 +2699,11 @@
       "matchedKeywords": [
         "长崎素世"
       ]
-    }
+    },
+    "keywords": [
+      "长崎素世",
+      "原神"
+    ]
   },
   {
     "id": "DT-202411-082",
@@ -2784,7 +2896,13 @@
       "matchedKeywords": [
         "三月七"
       ]
-    }
+    },
+    "keywords": [
+      "赤坂明",
+      "新作",
+      "2025春",
+      "钙片"
+    ]
   },
   {
     "id": "DT-202411-088",
@@ -2948,7 +3066,13 @@
       "EV-mxztmsgq"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "职阶星图",
+      "加点",
+      "手游",
+      "天赋"
+    ]
   },
   {
     "id": "DT-202411-093",
@@ -3329,7 +3453,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "你薛爷爷",
+      "薛仁贵",
+      "三箭定天山"
+    ]
   },
   {
     "id": "DT-202411-105",
@@ -3641,7 +3770,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "村井优",
+      "英语表达"
+    ]
   },
   {
     "id": "DT-202411-115",
@@ -3672,7 +3805,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "马斯克",
+      "政府效率部",
+      "最蠢支出"
+    ]
   },
   {
     "id": "DT-202411-116",
@@ -3705,7 +3843,12 @@
       "EV-EVT-SPORTS"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "齐鲁工业大学",
+      "火娃杯",
+      "闸机跨栏"
+    ]
   },
   {
     "id": "DT-202411-117",
@@ -3834,7 +3977,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "张学友",
+      "倒拔费玉清",
+      "名场面"
+    ]
   },
   {
     "id": "DT-202411-121",
@@ -3865,7 +4013,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "中国基因编辑士兵"
+    ]
   },
   {
     "id": "DT-202411-122",
@@ -3898,7 +4049,14 @@
       "EV-IP-MYGO"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "MyGO",
+      "罗森",
+      "联动",
+      "女仆装",
+      "二创"
+    ]
   },
   {
     "id": "DT-202411-123",
@@ -3969,7 +4127,15 @@
       "matchedKeywords": [
         "春日影"
       ]
-    }
+    },
+    "keywords": [
+      "MyGO",
+      "Ave",
+      "Mujica",
+      "歌名",
+      "错别字",
+      "找茬"
+    ]
   },
   {
     "id": "DT-202411-125",
@@ -4033,7 +4199,10 @@
       "EV-IP-BOCCHI-UMA"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "赛马娘"
+    ]
   },
   {
     "id": "DT-202411-127",
@@ -4157,7 +4326,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "偷摸大鸡",
+      "ともだち",
+      "空耳",
+      "原视频"
+    ]
   },
   {
     "id": "DT-202411-131",
@@ -4219,7 +4394,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "小天才",
+      "平板电脑",
+      "涉黄涉暴"
+    ]
   },
   {
     "id": "DT-202411-133",
@@ -4459,7 +4639,13 @@
         "原神",
         "原石"
       ]
-    }
+    },
+    "keywords": [
+      "原神",
+      "TGA2024",
+      "零提名",
+      "批评信"
+    ]
   },
   {
     "id": "DT-202411-140",
@@ -4585,7 +4771,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "育碧刺客信条制作人"
+    ]
   },
   {
     "id": "DT-202411-144",
@@ -4618,7 +4807,13 @@
       "EV-IP-MIYAZAKI"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "我躲过去了",
+      "坠楼",
+      "魂类",
+      "无敌帧"
+    ]
   },
   {
     "id": "DT-202411-145",
@@ -4689,7 +4884,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "残酷天使的行动纲领"
+    ]
   },
   {
     "id": "DT-202411-147",
@@ -4823,7 +5021,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "刀剑神域",
+      "桐人君一定也在某处战斗着",
+      "台词出处"
+    ]
   },
   {
     "id": "DT-202411-151",
@@ -4920,7 +5123,10 @@
       "EV-EVT-PANDEMIC"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "诺亚方舟邮轮"
+    ]
   },
   {
     "id": "DT-202411-154",
@@ -4984,7 +5190,12 @@
       "EV-EVT-SPORTS"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "韩金玉",
+      "乒乓球",
+      "广东财经大学"
+    ]
   },
   {
     "id": "DT-202411-156",
@@ -5015,7 +5226,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "花园口决堤"
+    ]
   },
   {
     "id": "DT-202411-157",
@@ -5079,7 +5293,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "伏地魔",
+      "黑魔法防御课"
+    ]
   },
   {
     "id": "DT-202411-159",
@@ -5298,7 +5516,14 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "银发",
+      "黑翼",
+      "星条旗",
+      "比基尼",
+      "动漫少女"
+    ]
   },
   {
     "id": "DT-202411-166",
@@ -5393,7 +5618,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "干我们这一行",
+      "最忌讳",
+      "同行"
+    ]
   },
   {
     "id": "DT-202411-169",
@@ -5557,7 +5787,14 @@
       "matchedKeywords": [
         "原神"
       ]
-    }
+    },
+    "keywords": [
+      "原神",
+      "360全家桶",
+      "灯神",
+      "三个愿望",
+      "漫画"
+    ]
   },
   {
     "id": "DT-202411-174",
@@ -5824,7 +6061,11 @@
       "matchedKeywords": [
         "春日影"
       ]
-    }
+    },
+    "keywords": [
+      "我的世界",
+      "嘴巴"
+    ]
   },
   {
     "id": "DT-202411-182",
@@ -5895,7 +6136,10 @@
       "matchedKeywords": [
         "赐福"
       ]
-    }
+    },
+    "keywords": [
+      "弔图博物馆"
+    ]
   },
   {
     "id": "DT-202411-184",
@@ -5928,7 +6172,11 @@
       "EV-IP-STARRAIL"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "散兵"
+    ]
   },
   {
     "id": "DT-202411-185",
@@ -5959,7 +6207,14 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "一休",
+      "大师兄",
+      "买够你拿",
+      "台语",
+      "谐音"
+    ]
   },
   {
     "id": "DT-202411-186",
@@ -6311,7 +6566,13 @@
       "matchedKeywords": [
         "mygo"
       ]
-    }
+    },
+    "keywords": [
+      "warhammer",
+      "series",
+      "music",
+      "in"
+    ]
   },
   {
     "id": "DT-202411-197",
@@ -6391,6 +6652,11 @@
       "matchedKeywords": [
         "原神"
       ]
-    }
+    },
+    "keywords": [
+      "理名",
+      "原神なう",
+      "iPad"
+    ]
   }
 ]

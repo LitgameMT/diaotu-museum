@@ -774,44 +774,64 @@ export const CuratePage: React.FC<Props> = ({
           {evFeedback && (
             <p className={`curate-ev-feedback is-${evFeedback.kind}`}>{evFeedback.text}</p>
           )}
-          {events.length > 0 && (
-            <div className="curate-event-chips">
-              {events.map((ev) => {
-                const isEditing = editingEventId === ev.id;
-                return (
-                  <div
-                    key={ev.id}
-                    className={`curate-event-chip is-editable ${isEditing ? 'is-editing' : ''}`}
-                    role="button"
-                    tabIndex={0}
-                    title="点击编辑此专题"
-                    onClick={() => handleStartEditEvent(ev)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        handleStartEditEvent(ev);
-                      }
+          {events.length > 0 && (() => {
+            const eventGroup = events.filter((e) => e.category !== 'ip');
+            const ipGroup = events.filter((e) => e.category === 'ip');
+            const renderChip = (ev: HistoricalEvent) => {
+              const isEditing = editingEventId === ev.id;
+              return (
+                <div
+                  key={ev.id}
+                  className={`curate-event-chip is-editable ${ev.category === 'ip' ? 'is-ip' : 'is-event'} ${isEditing ? 'is-editing' : ''}`}
+                  role="button"
+                  tabIndex={0}
+                  title="点击编辑此专题"
+                  onClick={() => handleStartEditEvent(ev)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      handleStartEditEvent(ev);
+                    }
+                  }}
+                >
+                  <span>
+                    {ev.title}（{ev.itemIds.length}）
+                  </span>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleDeleteEvent(ev.id);
                     }}
+                    aria-label="删除专题"
+                    title="删除专题"
                   >
-                    <span>
-                      {ev.category === 'ip' ? 'IP' : '事件'} · {ev.title}（{ev.itemIds.length}）
-                    </span>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleDeleteEvent(ev.id);
-                      }}
-                      aria-label="删除专题"
-                      title="删除专题"
-                    >
-                      <Trash2 size={13} />
-                    </button>
+                    <Trash2 size={13} />
+                  </button>
+                </div>
+              );
+            };
+            return (
+              <div className="curate-event-groups">
+                {eventGroup.length > 0 && (
+                  <div className="curate-ev-group">
+                    <div className="curate-ev-group-head is-event">
+                      重大事件（{eventGroup.length}）
+                    </div>
+                    <div className="curate-event-chips">{eventGroup.map(renderChip)}</div>
                   </div>
-                );
-              })}
-            </div>
-          )}
+                )}
+                {ipGroup.length > 0 && (
+                  <div className="curate-ev-group">
+                    <div className="curate-ev-group-head is-ip">
+                      IP 与圈层梗（{ipGroup.length}）
+                    </div>
+                    <div className="curate-event-chips">{ipGroup.map(renderChip)}</div>
+                  </div>
+                )}
+              </div>
+            );
+          })()}
         </section>
       </div>
 

@@ -20,7 +20,7 @@ import {
 import {
   commitConfigToGitHub,
   commitEventsToGitHub,
-  commitExhibitPatchToGitHub,
+  commitFilesAtomicToGitHub,
   deleteExhibitFromGitHub,
   getSavedGhToken,
   verifyGhToken,
@@ -105,6 +105,139 @@ export const App: React.FC = () => {
   const [activeYm, setActiveYm] = useState('');
   const [monthCache, setMonthCache] = useState<Record<string, ExhibitItem[]>>({});
   const [monthLoading, setMonthLoading] = useState(false);
+
+  // 后台防抖合并保存队列（0ms 立即更新界面，切下一张继续改不卡顿，多张合并成 1 次原子 Commit！）
+  const [saveQueueStatus, setSaveQueueStatus] = useState<{
+    state: 'idle' | 'pending' | 'syncing' | 'ok' | 'error';
+    count: number;
+    message: string;
+  }>({ state: 'idle', count: 0, message: '' });
+  const pendingSaveRef = React.useRef<{
+    itemsByYm: Map<string, ExhibitItem[]>;
+    catalogNos: Set<string>;
+    events: HistoricalEvent[] | null;
+    searchIndex: SearchEntry[] | null;
+    timer: number | null;
+    running: boolean;
+  }>({
+    itemsByYm: new Map(),
+    catalogNos: new Set(),
+    events: null,
+    searchIndex: null,
+    timer: null,
+    running: false,
+  });
+  const okHideTimerRef = React.useRef<number | null>(null);
+
+  const flushSaveQueue = useCallback(async () => {
+    const q = pendingSaveRef.current;
+    if (q.running) return;
+    if (q.itemsByYm.size === 0 && !q.events && !q.searchIndex) {
+      setSaveQueueStatus({ state: 'idle', count: 0, message: '' });
+      return;
+    }
+    if (q.timer) {
+      window.clearTimeout(q.timer);
+      q.timer = null;
+    }
+
+    const batchItems = new Map(q.itemsByYm);
+    const batchCats = Array.from(q.catalogNos);
+    const batchEvents = q.events;
+    const batchIndex = q.searchIndex;
+    q.itemsByYm.clear();
+    q.catalogNos.clear();
+    q.events = null;
+    q.searchIndex = null;
+    q.running = true;
+
+    const label = batchCats.length === 1 ? batchCats[0] : `${batchCats.length} 张展品`;
+    setSaveQueueStatus({ state: 'syncing', count: batchCats.length, message: `后台同步 ${label} 中…` });
+
+    try {
+      if (isLocalDev) {
+        for (const [ym, items] of batchItems.entries()) {
+          const r1 = await fetch('/__curate/save-month', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ym, items }),
+          });
+          if (!r1.ok) throw new Error(await r1.text());
+        }
+        if (batchEvents) {
+          const r2 = await fetch('/__curate/save-meta', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ events: batchEvents }),
+          });
+          if (!r2.ok) throw new Error(await r2.text());
+        }
+      } else {
+        const token = getSavedGhToken();
+        if (!config || !token) {
+          throw new Error('未连接 GitHub 令牌（当前仅浏览器生效）');
+        }
+        const files: { path: string; content: string }[] = [];
+        for (const [ym, items] of batchItems.entries()) {
+          files.push({ path: `public/data/items/${ym}.json`, content: JSON.stringify(items, null, 2) });
+        }
+        if (batchEvents) {
+          files.push({ path: 'public/data/events.json', content: JSON.stringify(batchEvents, null, 2) });
+        }
+        if (batchIndex) {
+          files.push({ path: 'public/data/search-index.json', content: JSON.stringify(batchIndex) });
+        }
+        await commitFilesAtomicToGitHub(
+          token,
+          config,
+          files,
+          `curate(${label}): batch save edits, tags, and keywords`
+        );
+      }
+
+      q.running = false;
+      // 如果同步期间又有新改动进来，继续冲刷下一批
+      if (q.itemsByYm.size > 0 || q.events || q.searchIndex) {
+        void flushSaveQueue();
+        return;
+      }
+      setSaveQueueStatus({
+        state: 'ok',
+        count: 0,
+        message: isLocalDev ? `已保存 ${label} 至本地 ✓` : `已原子提交 ${label} 至 GitHub ✓`,
+      });
+      if (okHideTimerRef.current) window.clearTimeout(okHideTimerRef.current);
+      okHideTimerRef.current = window.setTimeout(() => {
+        setSaveQueueStatus((prev) => (prev.state === 'ok' ? { state: 'idle', count: 0, message: '' } : prev));
+      }, 3200);
+    } catch (err: any) {
+      // 失败回填队列，允许用户一键重试不丢任何改动！
+      for (const [ym, items] of batchItems.entries()) {
+        if (!q.itemsByYm.has(ym)) q.itemsByYm.set(ym, items);
+      }
+      for (const c of batchCats) q.catalogNos.add(c);
+      if (batchEvents && !q.events) q.events = batchEvents;
+      if (batchIndex && !q.searchIndex) q.searchIndex = batchIndex;
+      q.running = false;
+      setSaveQueueStatus({
+        state: 'error',
+        count: q.catalogNos.size || batchCats.length,
+        message: `同步失败：${err?.message || err}`,
+      });
+    }
+  }, [config, isLocalDev]);
+
+  useEffect(() => {
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      const q = pendingSaveRef.current;
+      if (q.running || q.itemsByYm.size > 0 || q.events || q.searchIndex) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    };
+    window.addEventListener('beforeunload', onBeforeUnload);
+    return () => window.removeEventListener('beforeunload', onBeforeUnload);
+  }, []);
 
   useEffect(() => {
     loadBootstrapData()
@@ -360,12 +493,12 @@ export const App: React.FC = () => {
     [config, curatorAuthed, events, isCuratorMode, isLocalDev]
   );
 
-  // 馆长调试模式：保存单个展品的标题、考据注释、镇馆印记与专题标签
+  // 馆长调试模式：保存单个展品的标题、考据注释、镇馆印记、专题标签与索引关键词（0ms 立即响应 + 后台队列原子合并提交）
   const handleSaveExhibitEdit = useCallback(
     async (
       itemId: string,
       ym: string,
-      patch: { title: string; caption: string; isTreasure: boolean; eventIds: string[] }
+      patch: { title: string; caption: string; isTreasure: boolean; eventIds: string[]; keywords: string[] }
     ): Promise<{ persisted: 'local' | 'github' | 'browser'; message: string }> => {
       const existingList = monthCache[ym] || (await loadMonthItems(ym));
       const target = existingList.find((x) => x.id === itemId);
@@ -380,6 +513,7 @@ export const App: React.FC = () => {
               caption: patch.caption,
               isTreasure: patch.isTreasure,
               eventIds: patch.eventIds,
+              keywords: patch.keywords,
             }
           : it
       );
@@ -402,50 +536,48 @@ export const App: React.FC = () => {
               caption: patch.caption,
               isTreasure: patch.isTreasure,
               eventIds: patch.eventIds,
+              keywords: patch.keywords.length > 0 ? patch.keywords : undefined,
             }
           : row
       );
 
-      // 即时更新内存视图
+      // 0ms 即时更新内存视图（切换下一张也能立即看到并继续编辑！）
       setMonthCache((prev) => ({ ...prev, [ym]: nextItems }));
       setEvents(nextEvents);
       setSearchIndex(nextSearchIndex);
 
-      if (isLocalDev) {
-        const r1 = await fetch('/__curate/save-month', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ym, items: nextItems }),
-        });
-        if (!r1.ok) throw new Error(await r1.text());
-        const r2 = await fetch('/__curate/save-meta', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ events: nextEvents }),
-        });
-        if (!r2.ok) throw new Error(await r2.text());
-        return { persisted: 'local', message: '已写入本地仓库 JSON 并重建检索索引！' };
+      const hasToken = Boolean(getSavedGhToken());
+      if (!isLocalDev && (!config || !hasToken)) {
+        return {
+          persisted: 'browser',
+          message: '已在当前浏览器即时生效（如需永久写回仓库，请在右上角视角抽屉配置 GitHub 令牌）',
+        };
       }
 
-      if (config && ghToken && ghUser?.canPush) {
-        await commitExhibitPatchToGitHub(
-          ghToken,
-          config,
-          ym,
-          nextItems,
-          nextEvents,
-          target.catalogNo,
-          async () => nextSearchIndex
-        );
-        return { persisted: 'github', message: '已提交至 GitHub 仓库，线上部署约 1 分钟生效！' };
-      }
+      // 放入后台防抖合并队列：1.2s 内连续编辑多张会自动合成 1 次原子 Commit！
+      const q = pendingSaveRef.current;
+      q.itemsByYm.set(ym, nextItems);
+      q.catalogNos.add(target.catalogNo);
+      q.events = nextEvents;
+      q.searchIndex = nextSearchIndex;
+      if (q.timer) window.clearTimeout(q.timer);
+      if (okHideTimerRef.current) window.clearTimeout(okHideTimerRef.current);
+      setSaveQueueStatus({
+        state: q.running ? 'syncing' : 'pending',
+        count: q.catalogNos.size,
+        message: `待后台同步 ${q.catalogNos.size} 张（可继续修改下一张）`,
+      });
+      q.timer = window.setTimeout(() => {
+        q.timer = null;
+        void flushSaveQueue();
+      }, 1200);
 
       return {
-        persisted: 'browser',
-        message: '已在当前浏览器即时生效（如需永久写回仓库，请在右上角视角抽屉配置 GitHub 令牌）',
+        persisted: isLocalDev ? 'local' : 'github',
+        message: '已加入后台保存队列，可立即切换下一张继续编辑！',
       };
     },
-    [config, events, ghToken, ghUser, isLocalDev, monthCache, searchIndex]
+    [config, events, flushSaveQueue, isLocalDev, monthCache, searchIndex]
   );
 
   // 馆长专属：永久删除单个展品（严格校验馆长权限，非馆长拒绝执行）
@@ -905,6 +1037,7 @@ export const App: React.FC = () => {
             onSaveExhibitEdit={handleSaveExhibitEdit}
             onDeleteExhibit={handleDeleteExhibit}
             onCreateEvent={handleCreateQuickEvent}
+            onSearchWord={handleSearchWord}
           />
         )}
 
@@ -972,6 +1105,18 @@ export const App: React.FC = () => {
         onPickExhibit={(entry) => openExhibitById(entry.id)}
         onPickEvent={(eid) => navigate(`/events/${eid}`)}
       />
+
+      {saveQueueStatus.state !== 'idle' && (
+        <div className={`save-queue-toast is-${saveQueueStatus.state}`} role="status" aria-live="polite">
+          <span className="save-queue-dot" />
+          <span>{saveQueueStatus.message}</span>
+          {saveQueueStatus.state === 'error' && (
+            <button type="button" onClick={() => void flushSaveQueue()}>
+              重试
+            </button>
+          )}
+        </div>
+      )}
     </div>
   );
 };

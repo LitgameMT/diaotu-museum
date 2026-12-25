@@ -90,7 +90,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "我的世界",
+      "搜刮"
+    ]
   },
   {
     "id": "DT-202312-004",
@@ -121,7 +125,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "战地1",
+      "管理员",
+      "心态变化"
+    ]
   },
   {
     "id": "DT-202312-005",
@@ -216,7 +225,10 @@
       "EV-EVT-PANDEMIC"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "广州到佛山交通方式"
+    ]
   },
   {
     "id": "DT-202312-008",
@@ -256,7 +268,11 @@
       "matchedKeywords": [
         "米浴"
       ]
-    }
+    },
+    "keywords": [
+      "海绵宝宝",
+      "寿命"
+    ]
   },
   {
     "id": "DT-202312-009",
@@ -411,7 +427,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "小米Redmi手机"
+    ]
   },
   {
     "id": "DT-202312-014",
@@ -997,7 +1016,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "小男娘"
+    ]
   },
   {
     "id": "DT-202312-032",
@@ -1059,7 +1081,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "蜡笔小新",
+      "背影"
+    ]
   },
   {
     "id": "DT-202312-034",
@@ -1214,7 +1240,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "白色情人节"
+    ]
   },
   {
     "id": "DT-202312-039",
@@ -1340,7 +1369,12 @@
       "EV-EVT-PANDEMIC"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "Opera",
+      "GX",
+      "浏览器"
+    ]
   },
   {
     "id": "DT-202312-043",
@@ -1371,7 +1405,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "NMSL"
+    ]
   },
   {
     "id": "DT-202312-044",
@@ -1599,7 +1636,12 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "朱祁镇姐姐",
+      "红魔馆",
+      "门卫"
+    ]
   },
   {
     "id": "DT-202312-051",
@@ -1818,7 +1860,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "漫威",
+      "变种人",
+      "税务"
+    ]
   },
   {
     "id": "DT-202312-058",
@@ -2004,7 +2051,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "明日方舟",
+      "奥利贡",
+      "塔克林"
+    ]
   },
   {
     "id": "DT-202312-064",
@@ -2037,7 +2089,11 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "齐护符"
+    ]
   },
   {
     "id": "DT-202312-065",
@@ -2070,7 +2126,11 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "齐护符"
+    ]
   },
   {
     "id": "DT-202312-066",
@@ -2110,7 +2170,10 @@
       "matchedKeywords": [
         "科比"
       ]
-    }
+    },
+    "keywords": [
+      "小鹏飞行汽车"
+    ]
   },
   {
     "id": "DT-202312-067",
@@ -2203,7 +2266,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "ai生成",
+      "图像"
+    ]
   },
   {
     "id": "DT-202312-070",
@@ -2236,7 +2303,11 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "碎故事"
+    ]
   },
   {
     "id": "DT-202312-071",
@@ -2331,7 +2402,13 @@
       "EV-EVT-AI"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "腾讯",
+      "网易",
+      "游戏",
+      "竞争"
+    ]
   },
   {
     "id": "DT-202312-074",
@@ -2393,7 +2470,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "海贼王",
+      "路飞",
+      "创意食品"
+    ]
   },
   {
     "id": "DT-202312-076",
@@ -2455,7 +2537,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "京都动画纵火杀人案"
+    ]
   },
   {
     "id": "DT-202312-078",
@@ -2486,7 +2571,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "迪士尼",
+      "CEO",
+      "政治正确"
+    ]
   },
   {
     "id": "DT-202312-079",
@@ -2808,7 +2898,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "美少女战士",
+      "土萌萤"
+    ]
   },
   {
     "id": "DT-202312-089",
@@ -2870,7 +2964,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "野生萝莉是陷陈"
+    ]
   },
   {
     "id": "DT-202312-091",
@@ -2965,7 +3062,13 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "东方project",
+      "蕾米莉亚",
+      "丰聪耳神子",
+      "CP"
+    ]
   },
   {
     "id": "DT-202312-094",
@@ -3122,7 +3225,10 @@
       "EV-EVT-PANDEMIC"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "肥胖率增长原因"
+    ]
   },
   {
     "id": "DT-202312-099",
@@ -3155,7 +3261,10 @@
       "EV-EVT-PANDEMIC"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "手机依赖症"
+    ]
   },
   {
     "id": "DT-202312-100",
@@ -3186,7 +3295,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "菲律宾",
+      "以牙还牙"
+    ]
   },
   {
     "id": "DT-202312-101",
@@ -3289,7 +3402,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "银答"
+    ]
   },
   {
     "id": "DT-202312-104",
@@ -3444,7 +3560,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "司马迁",
+      "宫刑"
+    ]
   },
   {
     "id": "DT-202312-109",
@@ -3506,7 +3626,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "garterbelt",
+      "game"
+    ]
   },
   {
     "id": "DT-202312-111",
@@ -3630,7 +3754,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "怪物猎人崛起",
+      "夏日",
+      "DLC",
+      "力么亏板之歌"
+    ]
   },
   {
     "id": "DT-202312-115",
@@ -3661,7 +3791,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "写轮眼"
+    ]
   },
   {
     "id": "DT-202312-116",
@@ -3754,7 +3887,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "福瑞梗"
+    ]
   },
   {
     "id": "DT-202312-119",
@@ -4073,7 +4209,11 @@
       "matchedKeywords": [
         "俄乌"
       ]
-    }
+    },
+    "keywords": [
+      "俄乌冲突",
+      "无人机轰炸"
+    ]
   },
   {
     "id": "DT-202312-129",
@@ -4166,7 +4306,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "潘金莲",
+      "武松"
+    ]
   },
   {
     "id": "DT-202312-132",
@@ -4209,7 +4353,10 @@
         "gpt4",
         "openai"
       ]
-    }
+    },
+    "keywords": [
+      "ChatGPT问题"
+    ]
   },
   {
     "id": "DT-202312-133",
@@ -4240,7 +4387,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "睾丸",
+      "味觉感受器"
+    ]
   },
   {
     "id": "DT-202312-134",
@@ -4459,7 +4610,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "纳粹军装cosplay"
+    ]
   },
   {
     "id": "DT-202312-141",
@@ -4552,7 +4706,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "fiverr",
+      "社交媒体",
+      "点赞"
+    ]
   },
   {
     "id": "DT-202312-144",
@@ -4740,7 +4899,10 @@
       "EV-IP-STARRAIL"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "元梦之星"
+    ]
   },
   {
     "id": "DT-202312-152",
@@ -4771,7 +4933,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "元梦之星》诱导小学生旷课",
+      "网易蛋仔派对充值"
+    ]
   },
   {
     "id": "DT-202312-153",
@@ -4802,7 +4968,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "鬼车"
+    ]
   },
   {
     "id": "DT-202312-154",
@@ -4897,7 +5066,12 @@
       "EV-IP-STARRAIL"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "崩坏",
+      "星穹铁道",
+      "热成像"
+    ]
   },
   {
     "id": "DT-202312-157",
@@ -5459,7 +5633,10 @@
       "EV-EVT-PANDEMIC"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "咳嗽梗"
+    ]
   },
   {
     "id": "DT-202312-175",
@@ -6257,7 +6434,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "网络流行语",
+      "手指梗"
+    ]
   },
   {
     "id": "DT-202312-200",
@@ -6350,7 +6531,16 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "如果图中包含需要联网核实出处的具体网络梗",
+      "台词",
+      "角色",
+      "热事件",
+      "填一个简短中文搜索词（如：维吉尔",
+      "塑料椅",
+      "普通日常段子或无明确梗名留空"
+    ]
   },
   {
     "id": "DT-202312-203",
@@ -6383,7 +6573,10 @@
       "EV-EVT-GAOKAO"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "AI大模型学习"
+    ]
   },
   {
     "id": "DT-202312-204",

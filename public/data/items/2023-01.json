@@ -402,7 +402,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "游戏开发者态度演变"
+    ]
   },
   {
     "id": "DT-202301-014",
@@ -630,7 +633,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "电竞选手模仿游戏角色"
+    ]
   },
   {
     "id": "DT-202301-021",
@@ -661,7 +667,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "来打粉",
+      "假面骑士"
+    ]
   },
   {
     "id": "DT-202301-022",
@@ -847,7 +857,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "赛博朋克2077",
+      "小孩"
+    ]
   },
   {
     "id": "DT-202301-028",
@@ -1016,7 +1030,12 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "丁真",
+      "绚真之眼"
+    ]
   },
   {
     "id": "DT-202301-033",
@@ -1328,7 +1347,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "庄颜"
+    ]
   },
   {
     "id": "DT-202301-043",
@@ -1390,7 +1412,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "聊天记录"
+    ]
   },
   {
     "id": "DT-202301-045",
@@ -1421,7 +1447,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "张鲁一演技"
+    ]
   },
   {
     "id": "DT-202301-046",
@@ -1638,7 +1667,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "留空"
+    ]
   },
   {
     "id": "DT-202301-053",
@@ -1731,7 +1763,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "旅行者"
+    ]
   },
   {
     "id": "DT-202301-056",
@@ -2052,7 +2088,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "名侦探柯南",
+      "秋千",
+      "对话"
+    ]
   },
   {
     "id": "DT-202301-066",
@@ -2242,7 +2283,11 @@
       "EV-EVT-PANDEMIC"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "公司加班",
+      "社交媒体抱怨"
+    ]
   },
   {
     "id": "DT-202301-072",
@@ -2499,7 +2544,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "顶级黑客"
+    ]
   },
   {
     "id": "DT-202301-080",
@@ -2530,7 +2578,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "日本轻小说翻译难度"
+    ]
   },
   {
     "id": "DT-202301-081",
@@ -2592,7 +2643,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "路飞",
+      "海贼王"
+    ]
   },
   {
     "id": "DT-202301-083",
@@ -2654,7 +2709,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "鲁迅全集"
+    ]
   },
   {
     "id": "DT-202301-085",
@@ -3061,7 +3119,11 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "Moss"
+    ]
   },
   {
     "id": "DT-202301-098",

@@ -154,7 +154,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "佐々木李子"
+    ]
   },
   {
     "id": "DT-202504-006",
@@ -187,7 +190,12 @@
       "EV-IP-STARRAIL"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "崩坏",
+      "星穹铁道",
+      "原画集"
+    ]
   },
   {
     "id": "DT-202504-007",
@@ -439,7 +447,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "张献忠",
+      "四川历史评价"
+    ]
   },
   {
     "id": "DT-202504-015",
@@ -594,7 +606,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "峰哥亡命天涯",
+      "4月7日",
+      "关税",
+      "黑色星期一"
+    ]
   },
   {
     "id": "DT-202504-020",
@@ -758,7 +776,13 @@
       "matchedKeywords": [
         "俄罗斯"
       ]
-    }
+    },
+    "keywords": [
+      "俄罗斯",
+      "最伟大国家",
+      "台词",
+      "影视"
+    ]
   },
   {
     "id": "DT-202504-025",
@@ -851,7 +875,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "2025年4月7日",
+      "A股",
+      "暴跌",
+      "对等关税"
+    ]
   },
   {
     "id": "DT-202504-028",
@@ -882,7 +912,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "@realDonaldTrump"
+    ]
   },
   {
     "id": "DT-202504-029",
@@ -1223,7 +1256,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "这就是中国",
+      "真是一股邪恶的势力",
+      "张维为"
+    ]
   },
   {
     "id": "DT-202504-040",
@@ -1387,7 +1425,12 @@
       "matchedKeywords": [
         "豆包"
       ]
-    }
+    },
+    "keywords": [
+      "胖猫事件",
+      "4月11日",
+      "长江大桥"
+    ]
   },
   {
     "id": "DT-202504-045",
@@ -1949,7 +1992,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "我有点不舒服",
+      "查看伤情",
+      "游戏"
+    ]
   },
   {
     "id": "DT-202504-063",
@@ -2042,7 +2090,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "知音漫客",
+      "复活赛"
+    ]
   },
   {
     "id": "DT-202504-066",
@@ -2075,7 +2127,12 @@
       "EV-mxztmsgq"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "蔚蓝档案",
+      "心奈",
+      "七神瞬"
+    ]
   },
   {
     "id": "DT-202504-067",
@@ -2139,7 +2196,13 @@
       "EV-IP-STARRAIL"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "崩坏星穹铁道",
+      "缇宝",
+      "照骗",
+      "梗图"
+    ]
   },
   {
     "id": "DT-202504-069",
@@ -2398,7 +2461,11 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "孙悟空",
+      "叫声猴"
+    ]
   },
   {
     "id": "DT-202504-077",
@@ -2500,7 +2567,14 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "有刺",
+      "无刺",
+      "同价",
+      "13元",
+      "价签"
+    ]
   },
   {
     "id": "DT-202504-080",
@@ -2793,7 +2867,13 @@
       "EV-mxztmsgq"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "明日方舟",
+      "罗德岛",
+      "精神病",
+      "合影"
+    ]
   },
   {
     "id": "DT-202504-089",
@@ -2826,7 +2906,13 @@
       "EV-mxztmsgq"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "明日方舟",
+      "助战",
+      "爬行",
+      "二创"
+    ]
   },
   {
     "id": "DT-202504-090",
@@ -2899,7 +2985,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "网抑云"
+    ]
   },
   {
     "id": "DT-202504-092",
@@ -3180,7 +3269,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "不得阴阳颠倒炼",
+      "岂无水火淬锋芒",
+      "诛仙剑阵"
+    ]
   },
   {
     "id": "DT-202504-101",
@@ -3304,7 +3398,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "每日大赛",
+      "网络梗",
+      "含义"
+    ]
   },
   {
     "id": "DT-202504-105",

@@ -30,7 +30,12 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "游戏预告",
+      "实际画面"
+    ]
   },
   {
     "id": "DT-202208-002",
@@ -92,7 +97,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "雷军",
+      "小米",
+      "手机拍照"
+    ]
   },
   {
     "id": "DT-202208-004",
@@ -216,7 +226,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "佩洛西",
+      "安倍晋三"
+    ]
   },
   {
     "id": "DT-202208-008",
@@ -278,7 +292,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "汪峰",
+      "新专辑"
+    ]
   },
   {
     "id": "DT-202208-010",
@@ -466,7 +484,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "弹丸论破",
+      "角色扮演"
+    ]
   },
   {
     "id": "DT-202208-016",
@@ -825,7 +847,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "连裤袜",
+      "定义"
+    ]
   },
   {
     "id": "DT-202208-027",
@@ -1075,7 +1101,13 @@
       "EV-IP-LOL"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "伍声",
+      "ji",
+      "ba",
+      "yang"
+    ]
   },
   {
     "id": "DT-202208-035",
@@ -1239,7 +1271,12 @@
       "matchedKeywords": [
         "taki"
       ]
-    }
+    },
+    "keywords": [
+      "リコリコ",
+      "漫画",
+      "第8话"
+    ]
   },
   {
     "id": "DT-202208-040",
@@ -1877,7 +1914,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "游戏王",
+      "卡片调整"
+    ]
   },
   {
     "id": "DT-202208-060",
@@ -2034,7 +2075,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "任堂哥"
+    ]
   },
   {
     "id": "DT-202208-065",
@@ -2127,7 +2171,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "基因工程",
+      "生物融合"
+    ]
   },
   {
     "id": "DT-202208-068",
@@ -2222,7 +2270,10 @@
       "EV-EVT-PANDEMIC"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "9mm子弹弹道凝胶实验"
+    ]
   },
   {
     "id": "DT-202208-071",
@@ -2293,7 +2344,12 @@
       "matchedKeywords": [
         "赛马娘"
       ]
-    }
+    },
+    "keywords": [
+      "赛马娘",
+      "风都侦探",
+      "同一世界观"
+    ]
   },
   {
     "id": "DT-202208-073",
@@ -2521,7 +2577,11 @@
       "matchedKeywords": [
         "原神"
       ]
-    }
+    },
+    "keywords": [
+      "原神",
+      "披萨"
+    ]
   },
   {
     "id": "DT-202208-080",
@@ -2583,7 +2643,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "葫芦娃"
+    ]
   },
   {
     "id": "DT-202208-082",
@@ -2758,7 +2821,11 @@
       "matchedKeywords": [
         "密接"
       ]
-    }
+    },
+    "keywords": [
+      "绝命毒师",
+      "台词翻译"
+    ]
   },
   {
     "id": "DT-202208-087",
@@ -2913,6 +2980,9 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "小圆"
+    ]
   }
 ]

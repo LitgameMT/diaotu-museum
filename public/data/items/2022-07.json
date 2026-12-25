@@ -154,7 +154,10 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "我是L"
+    ]
   },
   {
     "id": "DT-202207-006",
@@ -495,7 +498,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "如何让角色保持不动"
+    ]
   },
   {
     "id": "DT-202207-017",
@@ -619,7 +626,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "Lycoris",
+      "Recoil",
+      "第二季"
+    ]
   },
   {
     "id": "DT-202207-021",
@@ -712,7 +724,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "冈妈"
+    ]
   },
   {
     "id": "DT-202207-024",
@@ -743,7 +759,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "安倍晋三",
+      "被暗杀"
+    ]
   },
   {
     "id": "DT-202207-025",
@@ -1292,7 +1312,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "高达破坏者",
+      "宣传绘"
+    ]
   },
   {
     "id": "DT-202207-042",
@@ -1529,7 +1553,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "玩具手表",
+      "销售排行"
+    ]
   },
   {
     "id": "DT-202207-049",
@@ -1781,7 +1809,11 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "女儿"
+    ]
   },
   {
     "id": "DT-202207-057",
@@ -1812,7 +1844,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "南京夏日祭阴谋论"
+    ]
   },
   {
     "id": "DT-202207-058",
@@ -1885,7 +1920,12 @@
         "米哈游",
         "宵宫"
       ]
-    }
+    },
+    "keywords": [
+      "原神",
+      "宵宫",
+      "南京大屠杀"
+    ]
   },
   {
     "id": "DT-202207-060",
@@ -2021,7 +2061,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "牛头人梗"
+    ]
   },
   {
     "id": "DT-202207-064",

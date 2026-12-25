@@ -154,7 +154,12 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "打架",
+      "床上"
+    ]
   },
   {
     "id": "DT-202202-006",
@@ -683,7 +688,10 @@
       "EV-EVT-PANDEMIC"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "公共厕所门锁不了"
+    ]
   },
   {
     "id": "DT-202202-023",
@@ -716,7 +724,10 @@
       "EV-EVT-RUUA"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "阿富汗女性着装规定"
+    ]
   },
   {
     "id": "DT-202202-024",
@@ -780,7 +791,10 @@
       "EV-EVT-SPORTS"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "冰墩墩"
+    ]
   },
   {
     "id": "DT-202202-026",
@@ -981,7 +995,11 @@
       "matchedKeywords": [
         "乌克兰"
       ]
-    }
+    },
+    "keywords": [
+      "Steam",
+      "区域名变更"
+    ]
   },
   {
     "id": "DT-202202-032",
@@ -1236,7 +1254,11 @@
       "matchedKeywords": [
         "基辅"
       ]
-    }
+    },
+    "keywords": [
+      "原神",
+      "基辅"
+    ]
   },
   {
     "id": "DT-202202-039",

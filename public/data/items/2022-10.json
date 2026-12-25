@@ -61,7 +61,12 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "动画",
+      "场景"
+    ]
   },
   {
     "id": "DT-202210-003",
@@ -443,7 +448,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "人民币",
+      "印度卢比",
+      "汇率"
+    ]
   },
   {
     "id": "DT-202210-015",
@@ -538,7 +548,10 @@
       "EV-EVT-PANDEMIC"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "GPS皮带"
+    ]
   },
   {
     "id": "DT-202210-018",
@@ -662,7 +675,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "新员工入职第一天主动加班"
+    ]
   },
   {
     "id": "DT-202210-022",
@@ -852,7 +868,12 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "jojo奇妙冒险",
+      "乔鲁诺·乔巴拿",
+      "白猫"
+    ]
   },
   {
     "id": "DT-202210-028",
@@ -885,7 +906,11 @@
       "EV-EVT-AI"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "AI",
+      "卡通玩偶"
+    ]
   },
   {
     "id": "DT-202210-029",
@@ -1228,7 +1253,10 @@
       "EV-EVT-PANDEMIC"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "澳大利亚移民"
+    ]
   },
   {
     "id": "DT-202210-040",
@@ -1259,7 +1287,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "新弹丸游戏广告"
+    ]
   },
   {
     "id": "DT-202210-041",
@@ -1321,7 +1352,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "v圈",
+      "罗志祥"
+    ]
   },
   {
     "id": "DT-202210-043",
@@ -1352,7 +1387,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "冰糖"
+    ]
   },
   {
     "id": "DT-202210-044",
@@ -1742,7 +1780,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "纳粹标志"
+    ]
   },
   {
     "id": "DT-202210-056",
@@ -1835,7 +1876,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "美国珍珠港"
+    ]
   },
   {
     "id": "DT-202210-059",
@@ -2021,7 +2065,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "图片中没有明显的网络梗",
+      "台词",
+      "角色或热事件的直接线索",
+      "因此无需进行搜索查询。"
+    ]
   },
   {
     "id": "DT-202210-065",
@@ -2209,7 +2259,12 @@
       "EV-EVT-AI"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "RTX",
+      "4090",
+      "显卡"
+    ]
   },
   {
     "id": "DT-202210-071",
@@ -2304,7 +2359,12 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "云堇",
+      "刻晴"
+    ]
   },
   {
     "id": "DT-202210-074",
@@ -2527,7 +2587,11 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "红发女性角色"
+    ]
   },
   {
     "id": "DT-202210-081",
@@ -2560,7 +2624,10 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神"
+    ]
   },
   {
     "id": "DT-202210-082",
@@ -2591,7 +2658,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "最终幻想XIV",
+      "盗版"
+    ]
   },
   {
     "id": "DT-202210-083",
@@ -2746,7 +2817,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "丁真"
+    ]
   },
   {
     "id": "DT-202210-088",
@@ -2994,7 +3068,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "终结者",
+      "天网"
+    ]
   },
   {
     "id": "DT-202210-096",
@@ -3025,7 +3103,14 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "rtx",
+      "4090",
+      "gtx",
+      "3090",
+      "comparison"
+    ]
   },
   {
     "id": "DT-202210-097",
@@ -3056,7 +3141,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "弹丸论破"
+    ]
   },
   {
     "id": "DT-202210-098",
@@ -3087,7 +3175,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "爱迪生",
+      "放弃",
+      "二战"
+    ]
   },
   {
     "id": "DT-202210-099",
@@ -3277,7 +3370,10 @@
       "EV-EVT-PANDEMIC"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "检测阳性"
+    ]
   },
   {
     "id": "DT-202210-105",
@@ -3835,7 +3931,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "我的世界",
+      "游戏"
+    ]
   },
   {
     "id": "DT-202210-123",
@@ -4249,7 +4349,11 @@
       "EV-IP-STARRAIL"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "明日方舟",
+      "手办"
+    ]
   },
   {
     "id": "DT-202210-136",
@@ -4320,7 +4424,10 @@
       "matchedKeywords": [
         "ai绘画"
       ]
-    }
+    },
+    "keywords": [
+      "AI绘画版权"
+    ]
   },
   {
     "id": "DT-202210-138",

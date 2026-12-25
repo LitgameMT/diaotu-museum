@@ -30,7 +30,13 @@
       "EV-EVT-AI"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "AI",
+      "天使",
+      "六图",
+      "金身雕像"
+    ]
   },
   {
     "id": "DT-202601-002",
@@ -62,7 +68,12 @@
     "eventIds": [],
     "isTreasure": false,
     "aiDraft": null,
-    "humanVerified": true
+    "humanVerified": true,
+    "keywords": [
+      "阿斯拖福",
+      "群公主",
+      "我要哭了"
+    ]
   },
   {
     "id": "DT-202601-003",
@@ -198,7 +209,13 @@
       "matchedKeywords": [
         "原神"
       ]
-    }
+    },
+    "keywords": [
+      "FGO",
+      "2.0终章",
+      "十年努力",
+      "什么都没发生"
+    ]
   },
   {
     "id": "DT-202601-008",
@@ -266,7 +283,13 @@
     ],
     "isTreasure": false,
     "aiDraft": null,
-    "humanVerified": true
+    "humanVerified": true,
+    "keywords": [
+      "丰川祥子",
+      "橘雪莉",
+      "星街彗星",
+      "格纹"
+    ]
   },
   {
     "id": "DT-202601-010",
@@ -300,7 +323,12 @@
     ],
     "isTreasure": false,
     "aiDraft": null,
-    "humanVerified": true
+    "humanVerified": true,
+    "keywords": [
+      "马杜罗",
+      "被捕",
+      "三角洲特种部队"
+    ]
   },
   {
     "id": "DT-202601-011",
@@ -455,7 +483,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "恶女不才"
+    ]
   },
   {
     "id": "DT-202601-016",
@@ -745,7 +776,14 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "重橙",
+      "Flash",
+      "Player",
+      "停运",
+      "2026年1月"
+    ]
   },
   {
     "id": "DT-202601-025",
@@ -776,7 +814,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "土龙"
+    ]
   },
   {
     "id": "DT-202601-026",
@@ -807,7 +848,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "绝区零"
+    ]
   },
   {
     "id": "DT-202601-027",
@@ -838,7 +882,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "生物爹"
+    ]
   },
   {
     "id": "DT-202601-028",
@@ -1150,7 +1198,11 @@
       "EV-mxztmsgq"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "结婚"
+    ]
   },
   {
     "id": "DT-202601-038",
@@ -1212,7 +1264,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "特朗普",
+      "阿司匹林"
+    ]
   },
   {
     "id": "DT-202601-040",
@@ -1307,7 +1363,14 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "夜视仪",
+      "士兵",
+      "WAKE",
+      "UP",
+      "起床"
+    ]
   },
   {
     "id": "DT-202601-043",
@@ -1573,7 +1636,15 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "蒙眼",
+      "断头台",
+      "旋转台",
+      "白发",
+      "蓝蝴蝶结",
+      "动漫"
+    ]
   },
   {
     "id": "DT-202601-051",
@@ -1768,7 +1839,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "麦当劳",
+      "鸡块",
+      "联动"
+    ]
   },
   {
     "id": "DT-202601-057",
@@ -1799,7 +1875,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "角色介绍"
+    ]
   },
   {
     "id": "DT-202601-058",
@@ -1925,7 +2005,12 @@
       "EV-IP-MYGO"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "仓谷美铃",
+      "雪天留宿",
+      "制作人"
+    ]
   },
   {
     "id": "DT-202601-062",
@@ -2027,7 +2112,14 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "蔚蓝档案",
+      "白发",
+      "狐耳",
+      "水手服",
+      "角色"
+    ]
   },
   {
     "id": "DT-202601-065",
@@ -2060,7 +2152,14 @@
       "EV-mxztmsgq"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "Fate",
+      "Prototype",
+      "苍银的碎片",
+      "官图",
+      "Berserker"
+    ]
   },
   {
     "id": "DT-202601-066",
@@ -2255,7 +2354,15 @@
       "matchedKeywords": [
         "grok"
       ]
-    }
+    },
+    "keywords": [
+      "Not",
+      "Elon",
+      "Musk",
+      "Grok",
+      "logo",
+      "蓝鸟"
+    ]
   },
   {
     "id": "DT-202601-072",
@@ -2445,7 +2552,14 @@
     "eventIds": [],
     "isTreasure": false,
     "aiDraft": null,
-    "humanVerified": true
+    "humanVerified": true,
+    "keywords": [
+      "石中剑",
+      "失窃",
+      "湖区",
+      "国家公园",
+      "2017"
+    ]
   },
   {
     "id": "DT-202601-078",
@@ -2478,7 +2592,14 @@
       "EV-mxztmsgq"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "终末地",
+      "神圣泰拉",
+      "调剂",
+      "战锤40K",
+      "忠诚"
+    ]
   },
   {
     "id": "DT-202601-079",
@@ -2546,7 +2667,11 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "公主连结",
+      "公主连结公会战"
+    ]
   },
   {
     "id": "DT-202601-081",
@@ -2755,7 +2880,11 @@
       "EV-IP-STARRAIL"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "明日方舟",
+      "博士"
+    ]
   },
   {
     "id": "DT-202601-087",
@@ -2820,7 +2949,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "东方project",
+      "角色识别"
+    ]
   },
   {
     "id": "DT-202601-089",
@@ -2853,7 +2986,11 @@
       "EV-EVT-GAOKAO"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "竹取物语",
+      "百合姬"
+    ]
   },
   {
     "id": "DT-202601-090",
@@ -2981,7 +3118,15 @@
     ],
     "isTreasure": false,
     "aiDraft": null,
-    "humanVerified": true
+    "humanVerified": true,
+    "keywords": [
+      "哭泣少女乐队",
+      "动画",
+      "OP",
+      "终末地",
+      "拉电线",
+      "电力运输"
+    ]
   },
   {
     "id": "DT-202601-094",
@@ -3012,7 +3157,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "莫比乌斯环"
+    ]
   },
   {
     "id": "DT-202601-095",
@@ -3046,7 +3194,14 @@
       "EV-mxztmsgq"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "soFree",
+      "兽设",
+      "老虎",
+      "坠机",
+      "蒙古"
+    ]
   },
   {
     "id": "DT-202601-096",
@@ -3077,7 +3232,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "明日方舟终末地",
+      "佩丽",
+      "80米电线",
+      "管理员"
+    ]
   },
   {
     "id": "DT-202601-097",
@@ -3139,7 +3300,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "明日方舟",
+      "角色头饰"
+    ]
   },
   {
     "id": "DT-202601-099",
@@ -3365,7 +3530,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "百事可乐",
+      "文献来源"
+    ]
   },
   {
     "id": "DT-202601-106",
@@ -3489,7 +3658,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "超绝最可爱天使酱",
+      "糖糖",
+      "主播"
+    ]
   },
   {
     "id": "DT-202601-110",
@@ -3613,7 +3787,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "假面骑士",
+      "铠甲勇士"
+    ]
   },
   {
     "id": "DT-202601-114",
@@ -3644,7 +3822,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "勇士骑士",
+      "热搜",
+      "铠甲勇士",
+      "假面骑士"
+    ]
   },
   {
     "id": "DT-202601-115",
@@ -3779,7 +3963,13 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "四川男同",
+      "原神",
+      "角色名",
+      "不能改名"
+    ]
   },
   {
     "id": "DT-202601-119",
@@ -3810,7 +4000,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "成龙"
+    ]
   },
   {
     "id": "DT-202601-120",
@@ -3872,7 +4065,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "明日方舟终末地",
+      "佩丽卡",
+      "卫卫",
+      "管理员"
+    ]
   },
   {
     "id": "DT-202601-122",

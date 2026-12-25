@@ -61,7 +61,11 @@
       "EV-EVT-PANDEMIC"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "哈尔滨",
+      "下雪"
+    ]
   },
   {
     "id": "DT-202409-003",
@@ -127,7 +131,13 @@
       "EV-IP-BMWF"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "黑神话悟空",
+      "巨头",
+      "红身",
+      "妖王"
+    ]
   },
   {
     "id": "DT-202409-005",
@@ -191,7 +201,13 @@
       "EV-IP-BMWF"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "怨猿丁真",
+      "一眼丁真",
+      "鉴定为",
+      "黑神话悟空"
+    ]
   },
   {
     "id": "DT-202409-007",
@@ -386,7 +402,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "NGA",
+      "晴风村",
+      "板块",
+      "传销"
+    ]
   },
   {
     "id": "DT-202409-013",
@@ -419,7 +441,13 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "黑神话悟空",
+      "天命人",
+      "代餐",
+      "孙悟空"
+    ]
   },
   {
     "id": "DT-202409-014",
@@ -450,7 +478,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "勇者梅尔"
+    ]
   },
   {
     "id": "DT-202409-015",
@@ -525,7 +556,11 @@
         "mygo",
         "千早爱音"
       ]
-    }
+    },
+    "keywords": [
+      "原神",
+      "cos"
+    ]
   },
   {
     "id": "DT-202409-017",
@@ -870,7 +905,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "崩坏3",
+      "八重樱"
+    ]
   },
   {
     "id": "DT-202409-028",
@@ -994,7 +1033,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "天堂大法師",
+      "情趣夢天堂"
+    ]
   },
   {
     "id": "DT-202409-032",
@@ -1034,7 +1077,13 @@
       "matchedKeywords": [
         "组一辈子"
       ]
-    }
+    },
+    "keywords": [
+      "高松灯",
+      "石头",
+      "昆虫",
+      "一生乐队"
+    ]
   },
   {
     "id": "DT-202409-033",
@@ -1662,7 +1711,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "西游记",
+      "哪吒"
+    ]
   },
   {
     "id": "DT-202409-052",
@@ -1817,7 +1870,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "卫宫切嗣",
+      "Fate"
+    ]
   },
   {
     "id": "DT-202409-057",
@@ -1850,7 +1907,10 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "一人之下"
+    ]
   },
   {
     "id": "DT-202409-058",
@@ -1943,7 +2003,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "钢铁侠老鼠梗"
+    ]
   },
   {
     "id": "DT-202409-061",
@@ -2150,7 +2213,11 @@
         "mygo",
         "千早爱音"
       ]
-    }
+    },
+    "keywords": [
+      "邦邦",
+      "二创"
+    ]
   },
   {
     "id": "DT-202409-067",
@@ -2181,7 +2248,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "韩红",
+      "人偶",
+      "紧致人生"
+    ]
   },
   {
     "id": "DT-202409-068",
@@ -2402,7 +2474,12 @@
       "EV-mxztc3fn"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "西行寺幽幽子",
+      "人类",
+      "好吃"
+    ]
   },
   {
     "id": "DT-202409-075",
@@ -2442,7 +2519,12 @@
       "matchedKeywords": [
         "黑神话"
       ]
-    }
+    },
+    "keywords": [
+      "黑神话吧",
+      "无有因",
+      "经验加三"
+    ]
   },
   {
     "id": "DT-202409-076",
@@ -2473,7 +2555,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "瘦瘦的奶龙",
+      "亚古兽",
+      "数码宝贝"
+    ]
   },
   {
     "id": "DT-202409-077",
@@ -2545,7 +2632,14 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "雑踏",
+      "僕らの街",
+      "gohasprings",
+      "动画",
+      "点单"
+    ]
   },
   {
     "id": "DT-202409-079",
@@ -2607,7 +2701,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "星际战士2",
+      "用户协议",
+      "宠物",
+      "博德之门3"
+    ]
   },
   {
     "id": "DT-202409-081",
@@ -2897,7 +2997,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "Batman",
+      "Dazai",
+      "Osamu"
+    ]
   },
   {
     "id": "DT-202409-090",
@@ -3127,7 +3232,13 @@
       "EV-IP-BMWF"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "黑神话悟空",
+      "三昧神风",
+      "黄风大圣",
+      "法宝"
+    ]
   },
   {
     "id": "DT-202409-097",
@@ -3189,7 +3300,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "虞美人"
+    ]
   },
   {
     "id": "DT-202409-099",
@@ -3291,7 +3405,13 @@
       "matchedKeywords": [
         "四妹"
       ]
-    }
+    },
+    "keywords": [
+      "黑神话悟空",
+      "四妹",
+      "嫁妆",
+      "结局"
+    ]
   },
   {
     "id": "DT-202409-102",
@@ -3384,7 +3504,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "刺客信条",
+      "黑神话悟空"
+    ]
   },
   {
     "id": "DT-202409-105",
@@ -3707,7 +3831,10 @@
       "EV-EVT-AI"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "御剑罗翔"
+    ]
   },
   {
     "id": "DT-202409-115",
@@ -3957,7 +4084,11 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "甘雨"
+    ]
   },
   {
     "id": "DT-202409-123",
@@ -3988,7 +4119,14 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "Bungie",
+      "Discord",
+      "星鸣特工",
+      "Emari",
+      "初版人设"
+    ]
   },
   {
     "id": "DT-202409-124",
@@ -4052,7 +4190,13 @@
       "EV-IP-BMWF"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "孙悟空",
+      "六根",
+      "分尸",
+      "六耳猕猴"
+    ]
   },
   {
     "id": "DT-202409-126",
@@ -4145,7 +4289,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "年龄差",
+      "游戏"
+    ]
   },
   {
     "id": "DT-202409-129",
@@ -4176,7 +4325,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "GBC",
+      "大专乐队哭泣少女",
+      "仁菜",
+      "辍学"
+    ]
   },
   {
     "id": "DT-202409-130",
@@ -4209,7 +4364,12 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "DT-202409-130",
+      "可莉",
+      "弔图博物馆"
+    ]
   },
   {
     "id": "DT-202409-131",
@@ -4240,7 +4400,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "BanG",
+      "Dream!"
+    ]
   },
   {
     "id": "DT-202409-132",
@@ -4373,7 +4537,13 @@
       "matchedKeywords": [
         "英高"
       ]
-    }
+    },
+    "keywords": [
+      "千早爱音",
+      "养鱼",
+      "留英高材生",
+      "邦邦"
+    ]
   },
   {
     "id": "DT-202409-136",
@@ -4468,7 +4638,11 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "河原木桃香"
+    ]
   },
   {
     "id": "DT-202409-139",
@@ -4539,7 +4713,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "安和昴",
+      "仁菜",
+      "千早愛音",
+      "ハーメンライフワーク"
+    ]
   },
   {
     "id": "DT-202409-141",
@@ -4570,7 +4750,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "TOGENASHI",
+      "TOGEARI",
+      "RUPA"
+    ]
   },
   {
     "id": "DT-202409-142",
@@ -4734,7 +4919,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "小马宝莉",
+      "不会笑的鹅"
+    ]
   },
   {
     "id": "DT-202409-147",
@@ -5056,7 +5245,14 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "战神",
+      "轻推WASD",
+      "操作提示",
+      "诸神黄昏",
+      "PC"
+    ]
   },
   {
     "id": "DT-202409-157",
@@ -5180,7 +5376,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "AI奶龙",
+      "少女失踪案",
+      "漫画"
+    ]
   },
   {
     "id": "DT-202409-161",
@@ -5308,7 +5509,12 @@
       "EV-EVT-PANDEMIC"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "岗位盲盒",
+      "安恒信息",
+      "延迟退休"
+    ]
   },
   {
     "id": "DT-202409-165",
@@ -5370,7 +5576,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "沃尔夫冈·阿马德乌斯·莫扎特"
+    ]
   },
   {
     "id": "DT-202409-167",
@@ -5432,7 +5641,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "西游记",
+      "哪吒",
+      "李靖"
+    ]
   },
   {
     "id": "DT-202409-169",
@@ -5589,7 +5803,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "假面骑士",
+      "攻击性"
+    ]
   },
   {
     "id": "DT-202409-174",
@@ -5620,7 +5838,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "战神",
+      "wasd",
+      "控制"
+    ]
   },
   {
     "id": "DT-202409-175",
@@ -5720,7 +5943,12 @@
       "matchedKeywords": [
         "剑圣"
       ]
-    }
+    },
+    "keywords": [
+      "鬼泣",
+      "角色扮演",
+      "游戏"
+    ]
   },
   {
     "id": "DT-202409-178",
@@ -5844,7 +6072,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "鲁迅",
+      "胡适"
+    ]
   },
   {
     "id": "DT-202409-182",
@@ -5968,7 +6200,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "蔡曼猜想"
+    ]
   },
   {
     "id": "DT-202409-186",
@@ -5999,7 +6234,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "星际战士2"
+    ]
   },
   {
     "id": "DT-202409-187",
@@ -6228,7 +6466,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "Monster",
+      "Hunter",
+      "Wilds"
+    ]
   },
   {
     "id": "DT-202409-194",
@@ -6523,7 +6766,12 @@
       "matchedKeywords": [
         "大白"
       ]
-    }
+    },
+    "keywords": [
+      "关了灯比0还吵",
+      "开了灯比1难找",
+      "蚊子"
+    ]
   },
   {
     "id": "DT-202409-203",
@@ -6618,7 +6866,12 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "高桥李依",
+      "原神",
+      "cos"
+    ]
   },
   {
     "id": "DT-202409-206",
@@ -7032,6 +7285,11 @@
       "EV-IP-STARRAIL"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "芙卡",
+      "崩坏",
+      "星穹铁道"
+    ]
   }
 ]

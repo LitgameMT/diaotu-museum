@@ -28,7 +28,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "奥特曼",
+      "黑暗形态"
+    ]
   },
   {
     "id": "DT-202101-002",
@@ -473,7 +477,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "隐秘而伟大",
+      "顾耀东"
+    ]
   },
   {
     "id": "DT-202101-016",
@@ -535,7 +543,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "Dior",
+      "口红",
+      "动漫口红"
+    ]
   },
   {
     "id": "DT-202101-018",
@@ -659,6 +672,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "七瀬いおり",
+      "肖战"
+    ]
   }
 ]

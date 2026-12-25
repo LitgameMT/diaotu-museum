@@ -28,7 +28,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "jk制服"
+    ]
   },
   {
     "id": "DT-202205-002",
@@ -130,7 +133,10 @@
       "matchedKeywords": [
         "俄罗斯"
       ]
-    }
+    },
+    "keywords": [
+      "俄罗斯轮盘赌"
+    ]
   },
   {
     "id": "DT-202205-005",
@@ -194,7 +200,10 @@
       "EV-EVT-GAOKAO"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "AI考试机器人"
+    ]
   },
   {
     "id": "DT-202205-007",
@@ -227,7 +236,10 @@
       "EV-EVT-PANDEMIC"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "防诈骗漫画"
+    ]
   },
   {
     "id": "DT-202205-008",
@@ -298,7 +310,11 @@
       "matchedKeywords": [
         "防疫"
       ]
-    }
+    },
+    "keywords": [
+      "芭芭拉·菲勒",
+      "涉毒"
+    ]
   },
   {
     "id": "DT-202205-010",
@@ -464,7 +480,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "东方Project",
+      "琪露诺"
+    ]
   },
   {
     "id": "DT-202205-015",

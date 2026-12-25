@@ -558,7 +558,7 @@ def rebuild_search_index() -> None:
         if not mp.exists():
             continue
         for it in load_json(mp, []):
-            idx.append({
+            entry = {
                 "id": it["id"],
                 "catalogNo": it["catalogNo"],
                 "ym": it["ym"],
@@ -571,7 +571,10 @@ def rebuild_search_index() -> None:
                 "month": it["month"],
                 "animated": it.get("animated", False),
                 "isTreasure": it.get("isTreasure", False),
-            })
+            }
+            if it.get("keywords"):
+                entry["keywords"] = it["keywords"]
+            idx.append(entry)
     save_json(DATA_DIR / "search-index.json", idx)
 
 

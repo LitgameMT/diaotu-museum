@@ -99,7 +99,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "婴语翻译机"
+    ]
   },
   {
     "id": "DT-202310-004",
@@ -161,7 +164,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "赛马娘",
+      "Pretty",
+      "Derby"
+    ]
   },
   {
     "id": "DT-202310-006",
@@ -192,7 +200,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "芙兰朵露",
+      "东方Project"
+    ]
   },
   {
     "id": "DT-202310-007",
@@ -411,7 +423,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "车万人",
+      "网络用语"
+    ]
   },
   {
     "id": "DT-202310-014",
@@ -659,7 +675,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "黄月英",
+      "司马懿",
+      "三国演义"
+    ]
   },
   {
     "id": "DT-202310-022",
@@ -692,7 +713,11 @@
       "EV-EVT-AI"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "金山雪",
+      "茶叶"
+    ]
   },
   {
     "id": "DT-202310-023",
@@ -816,7 +841,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "程序员玩偶装扮"
+    ]
   },
   {
     "id": "DT-202310-027",
@@ -882,7 +910,11 @@
       "EV-IP-LOL"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "edg",
+      "战队"
+    ]
   },
   {
     "id": "DT-202310-029",
@@ -1130,7 +1162,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "成龙女仆"
+    ]
   },
   {
     "id": "DT-202310-037",
@@ -1454,7 +1489,12 @@
         "faker",
         "uzi"
       ]
-    }
+    },
+    "keywords": [
+      "张艺兴",
+      "Uzi",
+      "歌词"
+    ]
   },
   {
     "id": "DT-202310-047",
@@ -1609,7 +1649,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "AI大模型"
+    ]
   },
   {
     "id": "DT-202310-052",
@@ -1783,7 +1826,11 @@
       "matchedKeywords": [
         "黄泉"
       ]
-    }
+    },
+    "keywords": [
+      "原神",
+      "角色介绍"
+    ]
   },
   {
     "id": "DT-202310-057",
@@ -1814,7 +1861,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "典韦",
+      "双戟",
+      "南阳"
+    ]
   },
   {
     "id": "DT-202310-058",
@@ -1845,7 +1897,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "牛郎",
+      "织女",
+      "南阳"
+    ]
   },
   {
     "id": "DT-202310-059",
@@ -1876,7 +1933,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "1983年严打"
+    ]
   },
   {
     "id": "DT-202310-060",
@@ -2095,7 +2155,12 @@
       "EV-EVT-PANDEMIC"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "8天假期",
+      "vs",
+      "7天假期"
+    ]
   },
   {
     "id": "DT-202310-067",
@@ -2166,7 +2231,10 @@
       "matchedKeywords": [
         "赛马娘"
       ]
-    }
+    },
+    "keywords": [
+      "赛马娘社区"
+    ]
   },
   {
     "id": "DT-202310-069",
@@ -2321,7 +2389,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "东方Project",
+      "魔理沙",
+      "灵梦"
+    ]
   },
   {
     "id": "DT-202310-074",
@@ -2476,7 +2549,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "Opera",
+      "GX",
+      "浏览器"
+    ]
   },
   {
     "id": "DT-202310-079",
@@ -2540,7 +2618,10 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "fumo"
+    ]
   },
   {
     "id": "DT-202310-081",
@@ -2885,7 +2966,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "稗田阿礼"
+    ]
   },
   {
     "id": "DT-202310-092",
@@ -2916,7 +3000,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "新仙剑奇侠传"
+    ]
   },
   {
     "id": "DT-202310-093",
@@ -2978,7 +3065,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神"
+    ]
   },
   {
     "id": "DT-202310-095",
@@ -3071,7 +3161,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神璃月港灵"
+    ]
   },
   {
     "id": "DT-202310-098",
@@ -3102,7 +3195,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "贵様",
+      "敬语"
+    ]
   },
   {
     "id": "DT-202310-099",
@@ -3383,7 +3480,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "qq群发屏蔽"
+    ]
   },
   {
     "id": "DT-202310-108",
@@ -3797,7 +3897,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "张维为",
+      "基尼系数"
+    ]
   },
   {
     "id": "DT-202310-121",
@@ -3952,7 +4056,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "华莱士汉堡"
+    ]
   },
   {
     "id": "DT-202310-126",
@@ -4642,7 +4749,10 @@
       "matchedKeywords": [
         "lck"
       ]
-    }
+    },
+    "keywords": [
+      "神碑"
+    ]
   },
   {
     "id": "DT-202310-147",
@@ -5385,7 +5495,11 @@
       "matchedKeywords": [
         "乌兹"
       ]
-    }
+    },
+    "keywords": [
+      "习近平",
+      "乌兹别克斯坦"
+    ]
   },
   {
     "id": "DT-202310-170",
@@ -5635,7 +5749,11 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "兔儿跳",
+      "弹丸论破"
+    ]
   },
   {
     "id": "DT-202310-178",
@@ -5701,7 +5819,12 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "张献忠",
+      "配色"
+    ]
   },
   {
     "id": "DT-202310-180",
@@ -6013,7 +6136,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "随机生成的密码含义"
+    ]
   },
   {
     "id": "DT-202310-190",
@@ -6137,7 +6263,15 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "apex",
+      "legends",
+      "new",
+      "hero",
+      "abstract",
+      "design"
+    ]
   },
   {
     "id": "DT-202310-194",
@@ -6199,7 +6333,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "赛罗奥特曼"
+    ]
   },
   {
     "id": "DT-202310-196",
@@ -6323,7 +6460,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "乙武洋匡"
+    ]
   },
   {
     "id": "DT-202310-200",
@@ -6643,7 +6783,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "HS2资源"
+    ]
   },
   {
     "id": "DT-202310-210",
@@ -6674,7 +6817,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "天线宝宝"
+    ]
   },
   {
     "id": "DT-202310-211",
@@ -6738,7 +6884,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "祥林嫂"
+    ]
   },
   {
     "id": "DT-202310-213",
@@ -6990,7 +7139,10 @@
       "EV-IP-LOL"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "影之诗"
+    ]
   },
   {
     "id": "DT-202310-221",
@@ -7207,7 +7359,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "建政梗"
+    ]
   },
   {
     "id": "DT-202310-228",
@@ -7557,7 +7712,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "弹丸论破"
+    ]
   },
   {
     "id": "DT-202310-239",
@@ -7712,7 +7870,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "游戏王",
+      "装可怜",
+      "吃不饱饭",
+      "小卡片"
+    ]
   },
   {
     "id": "DT-202310-244",

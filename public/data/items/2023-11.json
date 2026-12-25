@@ -30,7 +30,11 @@
       "EV-IP-MYGO"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "初音未来",
+      "痛包"
+    ]
   },
   {
     "id": "DT-202311-002",
@@ -249,7 +253,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "魔幻手机"
+    ]
   },
   {
     "id": "DT-202311-009",
@@ -701,7 +708,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "转转",
+      "FUMO"
+    ]
   },
   {
     "id": "DT-202311-023",
@@ -825,7 +836,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "东方",
+      "project",
+      "灵梦",
+      "博丽灵梦"
+    ]
   },
   {
     "id": "DT-202311-027",
@@ -868,7 +885,11 @@
         "rng",
         "乌兹"
       ]
-    }
+    },
+    "keywords": [
+      "RNG",
+      "Uzi"
+    ]
   },
   {
     "id": "DT-202311-028",
@@ -899,7 +920,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "进击的巨人",
+      "海贼王"
+    ]
   },
   {
     "id": "DT-202311-029",
@@ -1054,7 +1079,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "火影忍者",
+      "电竞"
+    ]
   },
   {
     "id": "DT-202311-034",
@@ -1982,7 +2011,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "植物大战僵尸"
+    ]
   },
   {
     "id": "DT-202311-063",
@@ -2170,7 +2202,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "朱元璋逼和尚吃肉"
+    ]
   },
   {
     "id": "DT-202311-069",
@@ -2263,7 +2298,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "丁真珍珠"
+    ]
   },
   {
     "id": "DT-202311-072",
@@ -2418,7 +2456,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "蔡徐坤篮球教学"
+    ]
   },
   {
     "id": "DT-202311-077",
@@ -2532,7 +2573,13 @@
         "faker",
         "全球总决赛"
       ]
-    }
+    },
+    "keywords": [
+      "faker",
+      "lol",
+      "s13",
+      "全球总决赛"
+    ]
   },
   {
     "id": "DT-202311-080",
@@ -2594,7 +2641,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "卡琳娜抱着孔子"
+    ]
   },
   {
     "id": "DT-202311-082",
@@ -2625,7 +2675,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "孔子",
+      "巴厘岛"
+    ]
   },
   {
     "id": "DT-202311-083",
@@ -2780,7 +2834,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "ChatGLM"
+    ]
   },
   {
     "id": "DT-202311-088",
@@ -2811,7 +2868,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "富士康",
+      "五天八小时工作制"
+    ]
   },
   {
     "id": "DT-202311-089",
@@ -2944,7 +3005,14 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "take",
+      "me",
+      "i'm",
+      "yours",
+      "纹身"
+    ]
   },
   {
     "id": "DT-202311-093",
@@ -3194,7 +3262,11 @@
       "EV-IP-MYGO"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "精灵宝可梦",
+      "GO"
+    ]
   },
   {
     "id": "DT-202311-101",
@@ -3338,7 +3410,11 @@
       "matchedKeywords": [
         "直升机"
       ]
-    }
+    },
+    "keywords": [
+      "科比",
+      "直升机事故"
+    ]
   },
   {
     "id": "DT-202311-105",
@@ -3379,7 +3455,11 @@
         "lck",
         "faker"
       ]
-    }
+    },
+    "keywords": [
+      "英雄联盟",
+      "英雄头雕"
+    ]
   },
   {
     "id": "DT-202311-106",
@@ -3716,7 +3796,11 @@
       "matchedKeywords": [
         "原神"
       ]
-    }
+    },
+    "keywords": [
+      "原神",
+      "最终幻想14"
+    ]
   },
   {
     "id": "DT-202311-116",
@@ -3778,7 +3862,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "四方城"
+    ]
   },
   {
     "id": "DT-202311-118",
@@ -3840,7 +3928,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "主播女孩重度依赖",
+      "作者"
+    ]
   },
   {
     "id": "DT-202311-120",
@@ -3902,7 +3994,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "手语",
+      "女同性恋"
+    ]
   },
   {
     "id": "DT-202311-122",
@@ -3966,7 +4062,11 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "卡通人物"
+    ]
   },
   {
     "id": "DT-202311-124",
@@ -4059,7 +4159,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "弹丸论破",
+      "游戏截图"
+    ]
   },
   {
     "id": "DT-202311-127",
@@ -4265,7 +4369,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "东京食尸鬼",
+      "金木研"
+    ]
   },
   {
     "id": "DT-202311-133",
@@ -4408,7 +4516,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "猫和老鼠",
+      "女主人"
+    ]
   },
   {
     "id": "DT-202311-137",
@@ -4705,7 +4817,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "荒野大镖客2"
+    ]
   },
   {
     "id": "DT-202311-146",
@@ -4798,7 +4913,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "男娘",
+      "哪吒"
+    ]
   },
   {
     "id": "DT-202311-149",
@@ -4831,7 +4950,11 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "怪物猎人",
+      "太刀"
+    ]
   },
   {
     "id": "DT-202311-150",

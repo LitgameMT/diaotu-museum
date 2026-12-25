@@ -28,7 +28,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "成就系统"
+    ]
   },
   {
     "id": "DT-202603-002",
@@ -90,7 +94,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "凹凸世界",
+      "阴毛"
+    ]
   },
   {
     "id": "DT-202603-004",
@@ -183,7 +191,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "特朗普",
+      "伊朗战争"
+    ]
   },
   {
     "id": "DT-202603-007",
@@ -737,7 +749,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "乔碧萝",
+      "虚拟主播"
+    ]
   },
   {
     "id": "DT-202603-024",
@@ -903,7 +919,11 @@
       "EV-EVT-AI"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "Ciao",
+      "外卖骑手"
+    ]
   },
   {
     "id": "DT-202603-029",
@@ -1058,7 +1078,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "拿破仑蛋糕",
+      "希特勒馒头"
+    ]
   },
   {
     "id": "DT-202603-034",
@@ -1275,7 +1299,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "代号砰砰",
+      "角色扮演"
+    ]
   },
   {
     "id": "DT-202603-041",
@@ -1594,7 +1622,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "希尔薇",
+      "处女",
+      "国gal",
+      "绿帽"
+    ]
   },
   {
     "id": "DT-202603-051",
@@ -1656,7 +1690,15 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "bill",
+      "clinton",
+      "princess",
+      "dress",
+      "stephen",
+      "hawking"
+    ]
   },
   {
     "id": "DT-202603-053",
@@ -1689,7 +1731,12 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "温迪",
+      "刻晴"
+    ]
   },
   {
     "id": "DT-202603-054",
@@ -1853,7 +1900,11 @@
       "matchedKeywords": [
         "豆包"
       ]
-    }
+    },
+    "keywords": [
+      "豆包",
+      "AI"
+    ]
   },
   {
     "id": "DT-202603-059",
@@ -1884,7 +1935,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "光之美少女",
+      "冰淇淋"
+    ]
   },
   {
     "id": "DT-202603-060",
@@ -2041,7 +2096,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "伊朗轰炸事件"
+    ]
   },
   {
     "id": "DT-202603-065",
@@ -2198,7 +2256,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "日本",
+      "石油储备"
+    ]
   },
   {
     "id": "DT-202603-070",
@@ -2300,7 +2362,13 @@
       "matchedKeywords": [
         "俄罗斯"
       ]
-    }
+    },
+    "keywords": [
+      "Jeffrey",
+      "Epstein",
+      "War",
+      "Thunder"
+    ]
   },
   {
     "id": "DT-202603-073",
@@ -2564,7 +2632,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "朝鲜导弹演习"
+    ]
   },
   {
     "id": "DT-202603-081",
@@ -2752,7 +2823,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "留空"
+    ]
   },
   {
     "id": "DT-202603-087",
@@ -3174,7 +3248,10 @@
         "mygo",
         "mujica"
       ]
-    }
+    },
+    "keywords": [
+      "东方project主题咖啡店"
+    ]
   },
   {
     "id": "DT-202603-100",
@@ -3561,7 +3638,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "青岛啤酒",
+      "日本制造"
+    ]
   },
   {
     "id": "DT-202603-112",
@@ -3595,7 +3676,11 @@
       "EV-EVT-AI"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "张雪峰",
+      "新闻学"
+    ]
   },
   {
     "id": "DT-202603-113",
@@ -3667,7 +3752,11 @@
         "minecraft",
         "史蒂夫"
       ]
-    }
+    },
+    "keywords": [
+      "Minecraft",
+      "合成天下"
+    ]
   },
   {
     "id": "DT-202603-115",
@@ -3698,6 +3787,9 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "导员封号"
+    ]
   }
 ]

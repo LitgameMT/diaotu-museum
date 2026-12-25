@@ -28,7 +28,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "西游记",
+      "插画"
+    ]
   },
   {
     "id": "DT-202204-002",
@@ -245,7 +249,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "塑料椅"
+    ]
   },
   {
     "id": "DT-202204-009",
@@ -276,7 +283,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "痛枪"
+    ]
   },
   {
     "id": "DT-202204-010",

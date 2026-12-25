@@ -59,7 +59,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "阿联酋航天"
+    ]
   },
   {
     "id": "DT-202211-003",
@@ -121,7 +124,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "魔理沙"
+    ]
   },
   {
     "id": "DT-202211-005",
@@ -254,7 +260,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "csgo",
+      "少女前线",
+      "mod",
+      "下载"
+    ]
   },
   {
     "id": "DT-202211-009",
@@ -347,7 +359,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "阿尔梅特"
+    ]
   },
   {
     "id": "DT-202211-012",
@@ -595,7 +610,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "孙悟空",
+      "东方Project"
+    ]
   },
   {
     "id": "DT-202211-020",
@@ -626,7 +645,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "John",
+      "Wick",
+      "努力休息"
+    ]
   },
   {
     "id": "DT-202211-021",
@@ -657,7 +681,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "张怀民"
+    ]
   },
   {
     "id": "DT-202211-022",
@@ -946,7 +973,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "拜登点赞关注"
+    ]
   },
   {
     "id": "DT-202211-031",
@@ -1256,7 +1286,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "暴雪"
+    ]
   },
   {
     "id": "DT-202211-041",
@@ -1506,7 +1539,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "泰坦尼克号看电影不哭"
+    ]
   },
   {
     "id": "DT-202211-049",
@@ -1829,7 +1865,12 @@
         "科比",
         "卡塔尔"
       ]
-    }
+    },
+    "keywords": [
+      "科比",
+      "阿根廷",
+      "世界杯"
+    ]
   },
   {
     "id": "DT-202211-059",
@@ -2201,6 +2242,9 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "超级转换形态"
+    ]
   }
 ]

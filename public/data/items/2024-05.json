@@ -59,7 +59,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "明日方舟",
+      "指甲油",
+      "彩蛋"
+    ]
   },
   {
     "id": "DT-202405-003",
@@ -99,7 +104,10 @@
       "matchedKeywords": [
         "科比"
       ]
-    }
+    },
+    "keywords": [
+      "科比"
+    ]
   },
   {
     "id": "DT-202405-004",
@@ -161,7 +169,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "红发背包少年",
+      "紫发蓝围巾",
+      "登山",
+      "动漫"
+    ]
   },
   {
     "id": "DT-202405-006",
@@ -349,7 +363,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "勇者斗恶龙"
+    ]
   },
   {
     "id": "DT-202405-012",
@@ -568,7 +585,13 @@
       "EV-IP-MYGO"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "MyGO",
+      "抱着多大的觉悟",
+      "祥子",
+      "台词"
+    ]
   },
   {
     "id": "DT-202405-019",
@@ -694,7 +717,11 @@
       "EV-IP-STARRAIL"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "弹丸论破",
+      "手牵手"
+    ]
   },
   {
     "id": "DT-202405-023",
@@ -829,7 +856,11 @@
         "原神",
         "米哈游"
       ]
-    }
+    },
+    "keywords": [
+      "原神",
+      "狱国"
+    ]
   },
   {
     "id": "DT-202405-027",
@@ -934,7 +965,12 @@
       "EV-IP-MYGO"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "aygo",
+      "吴京",
+      "二次创作"
+    ]
   },
   {
     "id": "DT-202405-030",
@@ -965,7 +1001,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "香菜",
+      "味觉",
+      "基因"
+    ]
   },
   {
     "id": "DT-202405-031",
@@ -1091,7 +1132,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "日语口音误解"
+    ]
   },
   {
     "id": "DT-202405-035",
@@ -1215,7 +1259,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "日元",
+      "贬值",
+      "避险货币"
+    ]
   },
   {
     "id": "DT-202405-039",
@@ -1279,7 +1328,12 @@
       "EV-IP-STARRAIL"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "崩坏",
+      "星穹铁道",
+      "角色互动"
+    ]
   },
   {
     "id": "DT-202405-041",
@@ -1341,7 +1395,14 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "流浪地球",
+      "以色列科学团队",
+      "反犹主义意识法案",
+      "众议院",
+      "2024年5月"
+    ]
   },
   {
     "id": "DT-202405-043",
@@ -1405,7 +1466,11 @@
       "EV-IP-STARRAIL"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "崩坏星穹铁道",
+      "手头动作"
+    ]
   },
   {
     "id": "DT-202405-045",
@@ -1531,7 +1596,11 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "东方幻想乡"
+    ]
   },
   {
     "id": "DT-202405-049",
@@ -1593,7 +1662,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "jojo奇妙冒险",
+      "五条悟",
+      "宿傩"
+    ]
   },
   {
     "id": "DT-202405-051",
@@ -1665,7 +1739,12 @@
         "mygo",
         "千早爱音"
       ]
-    }
+    },
+    "keywords": [
+      "朱元璋",
+      "MyGO",
+      "刘伯温"
+    ]
   },
   {
     "id": "DT-202405-053",
@@ -1698,7 +1777,11 @@
       "EV-EVT-SPORTS"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "成都剑道",
+      "张伦伟"
+    ]
   },
   {
     "id": "DT-202405-054",
@@ -1729,7 +1812,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "天蚕土豆",
+      "直播",
+      "王者荣耀",
+      "万相之王"
+    ]
   },
   {
     "id": "DT-202405-055",
@@ -1822,7 +1911,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "B站",
+      "推荐页",
+      "长截图",
+      "弔图梗"
+    ]
   },
   {
     "id": "DT-202405-058",
@@ -1884,7 +1979,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "海绵宝宝",
+      "章鱼哥"
+    ]
   },
   {
     "id": "DT-202405-060",
@@ -2110,7 +2209,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "星野爱"
+    ]
   },
   {
     "id": "DT-202405-067",
@@ -2329,7 +2431,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "海绵宝宝",
+      "章鱼哥"
+    ]
   },
   {
     "id": "DT-202405-074",
@@ -2360,7 +2466,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "海绵宝宝",
+      "章鱼哥"
+    ]
   },
   {
     "id": "DT-202405-075",
@@ -2391,7 +2501,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "二次元男搭讪"
+    ]
   },
   {
     "id": "DT-202405-076",
@@ -2431,7 +2544,13 @@
       "matchedKeywords": [
         "48小时"
       ]
-    }
+    },
+    "keywords": [
+      "MyGO",
+      "卖狗",
+      "谐音",
+      "昵称"
+    ]
   },
   {
     "id": "DT-202405-077",
@@ -2535,7 +2654,11 @@
       "EV-EVT-AI"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "AI",
+      "自我意识"
+    ]
   },
   {
     "id": "DT-202405-080",
@@ -2700,7 +2823,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "论文致谢",
+      "初音未来",
+      "妻子"
+    ]
   },
   {
     "id": "DT-202405-085",
@@ -2731,7 +2859,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "初音未来",
+      "病娇",
+      "电钻",
+      "异色瞳"
+    ]
   },
   {
     "id": "DT-202405-086",
@@ -2857,7 +2991,13 @@
       "EV-mxztmsgq"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "学马仕",
+      "APP",
+      "邀请码",
+      "3D渲染"
+    ]
   },
   {
     "id": "DT-202405-090",
@@ -2888,7 +3028,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "米哥",
+      "徕卡",
+      "镜头",
+      "工业激光"
+    ]
   },
   {
     "id": "DT-202405-091",
@@ -3159,7 +3305,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神"
+    ]
   },
   {
     "id": "DT-202405-099",
@@ -3192,7 +3341,13 @@
       "EV-IP-BMWF"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "云冈石窟",
+      "大佛击掌",
+      "召回石猴",
+      "德国游客"
+    ]
   },
   {
     "id": "DT-202405-100",
@@ -3256,7 +3411,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "女裝男子",
+      "獨角獸",
+      "處女",
+      "多美的畫面"
+    ]
   },
   {
     "id": "DT-202405-102",
@@ -3384,7 +3545,13 @@
       "EV-mxztc3fn"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "东方",
+      "稗田阿求",
+      "草之书",
+      "三途川"
+    ]
   },
   {
     "id": "DT-202405-106",
@@ -3417,7 +3584,11 @@
       "EV-mxztc3fn"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "八意永琳"
+    ]
   },
   {
     "id": "DT-202405-107",
@@ -3773,7 +3944,11 @@
       "EV-mxztc3fn"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "东方Project",
+      "角色"
+    ]
   },
   {
     "id": "DT-202405-118",
@@ -3956,7 +4131,10 @@
         "长崎素世",
         "丰川祥子"
       ]
-    }
+    },
+    "keywords": [
+      "长崎素世"
+    ]
   },
   {
     "id": "DT-202405-123",
@@ -4080,7 +4258,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "日本10代男性",
+      "YouTube",
+      "配信"
+    ]
   },
   {
     "id": "DT-202405-127",

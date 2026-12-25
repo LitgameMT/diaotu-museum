@@ -802,7 +802,11 @@
       "EV-IP-STARRAIL"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "星宿之神",
+      "原神"
+    ]
   },
   {
     "id": "DT-202406-025",
@@ -906,7 +910,10 @@
       "matchedKeywords": [
         "黑神话"
       ]
-    }
+    },
+    "keywords": [
+      "黑神话：悟空"
+    ]
   },
   {
     "id": "DT-202406-028",
@@ -939,7 +946,11 @@
       "EV-mxztmsgq"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "调侃"
+    ]
   },
   {
     "id": "DT-202406-029",
@@ -1325,7 +1336,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "长崎原子弹爆炸"
+    ]
   },
   {
     "id": "DT-202406-041",
@@ -1418,7 +1432,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "东方Project",
+      "雾雨魔理沙",
+      "橡胶挂件"
+    ]
   },
   {
     "id": "DT-202406-044",
@@ -1515,7 +1534,13 @@
       "EV-IP-STARRAIL"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "星穹铁道",
+      "流萤",
+      "我将点燃上海",
+      "白玉兰广场"
+    ]
   },
   {
     "id": "DT-202406-047",
@@ -1651,7 +1676,11 @@
         "宫崎英高",
         "英高"
       ]
-    }
+    },
+    "keywords": [
+      "原神",
+      "宫崎英高"
+    ]
   },
   {
     "id": "DT-202406-051",
@@ -1682,7 +1711,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "福州仓山万达",
+      "化粪池",
+      "暴雨"
+    ]
   },
   {
     "id": "DT-202406-052",
@@ -1746,7 +1780,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "米迦勒之舞"
+    ]
   },
   {
     "id": "DT-202406-054",
@@ -1810,7 +1847,14 @@
       "EV-mxztc3fn"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "东方project",
+      "多目",
+      "黑布",
+      "cos",
+      "抽象"
+    ]
   },
   {
     "id": "DT-202406-056",
@@ -1874,7 +1918,13 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "以下哪个是妖魔鬼怪",
+      "埃洛伊",
+      "质量效应",
+      "星空"
+    ]
   },
   {
     "id": "DT-202406-058",
@@ -1905,7 +1955,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "流萤的秘密基地"
+    ]
   },
   {
     "id": "DT-202406-059",
@@ -1967,7 +2020,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "unity3d引擎"
+    ]
   },
   {
     "id": "DT-202406-061",
@@ -2101,7 +2157,13 @@
       "matchedKeywords": [
         "八重神子"
       ]
-    }
+    },
+    "keywords": [
+      "八重神子",
+      "万花筒",
+      "曼陀罗",
+      "12"
+    ]
   },
   {
     "id": "DT-202406-065",
@@ -2163,7 +2225,14 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "HeLiCOPtEr",
+      "KOBe",
+      "科比",
+      "直升机",
+      "化学方程式"
+    ]
   },
   {
     "id": "DT-202406-067",
@@ -2194,7 +2263,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "河川"
+    ]
   },
   {
     "id": "DT-202406-068",
@@ -2225,7 +2297,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "灌篮高手",
+      "流川枫"
+    ]
   },
   {
     "id": "DT-202406-069",
@@ -2297,7 +2373,13 @@
         "宫崎英高",
         "英高"
       ]
-    }
+    },
+    "keywords": [
+      "宫崎英高",
+      "小时候",
+      "狗咬",
+      "舞狮"
+    ]
   },
   {
     "id": "DT-202406-071",
@@ -2527,7 +2609,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "影视解说营销号"
+    ]
   },
   {
     "id": "DT-202406-078",
@@ -2561,7 +2646,12 @@
       "EV-mxztmsgq"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "法环",
+      "竞争对手"
+    ]
   },
   {
     "id": "DT-202406-079",
@@ -2594,7 +2684,13 @@
       "EV-EVT-GAOKAO"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "B站15周年",
+      "2022入站",
+      "播放量前10",
+      "张雪峰"
+    ]
   },
   {
     "id": "DT-202406-080",
@@ -2656,7 +2752,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "杀死月亮与玫瑰",
+      "胃痉挛",
+      "已老实求放过"
+    ]
   },
   {
     "id": "DT-202406-082",
@@ -2697,7 +2798,13 @@
         "高三"
       ]
     },
-    "humanVerified": true
+    "humanVerified": true,
+    "keywords": [
+      "高考",
+      "黑板报",
+      "艾尔登法环",
+      "白发"
+    ]
   },
   {
     "id": "DT-202406-083",
@@ -2790,7 +2897,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "鸣人",
+      "火焰"
+    ]
   },
   {
     "id": "DT-202406-086",
@@ -2821,7 +2932,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "弹丸论破",
+      "台词"
+    ]
   },
   {
     "id": "DT-202406-087",

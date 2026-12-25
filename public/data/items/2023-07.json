@@ -28,7 +28,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "Nivea",
+      "沐浴露",
+      "pH"
+    ]
   },
   {
     "id": "DT-202307-002",
@@ -90,7 +95,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "猫和老鼠",
+      "圣诞帽"
+    ]
   },
   {
     "id": "DT-202307-004",
@@ -183,7 +192,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "初音未来"
+    ]
   },
   {
     "id": "DT-202307-007",
@@ -214,7 +226,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "洛天依"
+    ]
   },
   {
     "id": "DT-202307-008",
@@ -402,7 +417,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "游戏王",
+      "卡片"
+    ]
   },
   {
     "id": "DT-202307-014",
@@ -538,7 +557,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "火影忍者",
+      "面具"
+    ]
   },
   {
     "id": "DT-202307-018",
@@ -569,7 +592,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "Bourrier"
+    ]
   },
   {
     "id": "DT-202307-019",
@@ -631,7 +657,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "恋与制作人",
+      "动漫角色"
+    ]
   },
   {
     "id": "DT-202307-021",
@@ -693,7 +723,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "东京食尸鬼",
+      "火柴梗"
+    ]
   },
   {
     "id": "DT-202307-023",
@@ -912,7 +946,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "中国网络作家",
+      "威士忌",
+      "BBC"
+    ]
   },
   {
     "id": "DT-202307-030",
@@ -952,7 +991,12 @@
       "matchedKeywords": [
         "原神"
       ]
-    }
+    },
+    "keywords": [
+      "原神",
+      "动画角色",
+      "设计争议"
+    ]
   },
   {
     "id": "DT-202307-031",
@@ -1076,7 +1120,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "司药误把砒霜当滑石粉"
+    ]
   },
   {
     "id": "DT-202307-035",
@@ -1149,7 +1196,12 @@
       "EV-IP-STARRAIL"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "崩坏",
+      "星穹铁道",
+      "可爱"
+    ]
   },
   {
     "id": "DT-202307-037",
@@ -1304,7 +1356,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "铃奈庵",
+      "反转",
+      "魔理沙"
+    ]
   },
   {
     "id": "DT-202307-042",
@@ -1432,7 +1489,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "汤姆",
+      "猫和老鼠"
+    ]
   },
   {
     "id": "DT-202307-046",
@@ -1494,7 +1555,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "奥特曼",
+      "牛顿"
+    ]
   },
   {
     "id": "DT-202307-048",
@@ -1556,7 +1621,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "假面骑士",
+      "天津",
+      "恋童癖"
+    ]
   },
   {
     "id": "DT-202307-050",
@@ -1596,7 +1666,11 @@
       "matchedKeywords": [
         "我的世界"
       ]
-    }
+    },
+    "keywords": [
+      "兔子",
+      "双子宫"
+    ]
   },
   {
     "id": "DT-202307-051",
@@ -1784,7 +1858,12 @@
       "EV-IP-BOCCHI-UMA"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "赛马娘",
+      "Pretty",
+      "Derby"
+    ]
   },
   {
     "id": "DT-202307-057",
@@ -2158,7 +2237,12 @@
       "EV-IP-STARRAIL"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "永雏塔菲",
+      "崩坏",
+      "星穹铁道"
+    ]
   },
   {
     "id": "DT-202307-069",
@@ -2282,7 +2366,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "GranBlueFantasy",
+      "脑出血"
+    ]
   },
   {
     "id": "DT-202307-073",
@@ -2344,7 +2432,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "华盛顿州沃尔玛枪击案"
+    ]
   },
   {
     "id": "DT-202307-075",
@@ -2899,7 +2990,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "动漫纹身"
+    ]
   },
   {
     "id": "DT-202307-092",
@@ -2961,7 +3055,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "外资银行薪酬管理"
+    ]
   },
   {
     "id": "DT-202307-094",
@@ -3089,7 +3186,12 @@
       "EV-IP-MYGO"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "怪物猎人世界",
+      "邦邦",
+      "二次创作"
+    ]
   },
   {
     "id": "DT-202307-098",
@@ -3325,7 +3427,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "陈睿",
+      "吃花椒"
+    ]
   },
   {
     "id": "DT-202307-105",
@@ -3356,7 +3462,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "美妆区up性侵"
+    ]
   },
   {
     "id": "DT-202307-106",
@@ -3555,7 +3664,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神"
+    ]
   },
   {
     "id": "DT-202307-112",
@@ -3648,7 +3760,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "科比",
+      "复活"
+    ]
   },
   {
     "id": "DT-202307-115",
@@ -3969,7 +4085,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "交通信号灯找茬游戏"
+    ]
   },
   {
     "id": "DT-202307-125",
@@ -4000,7 +4119,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "ai生成",
+      "二次元",
+      "同人图"
+    ]
   },
   {
     "id": "DT-202307-126",
@@ -4033,7 +4157,11 @@
       "EV-IP-STARRAIL"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "碧蓝航线",
+      "Cosplay"
+    ]
   },
   {
     "id": "DT-202307-127",
@@ -4175,7 +4303,11 @@
       "matchedKeywords": [
         "谷爱凌"
       ]
-    }
+    },
+    "keywords": [
+      "奥本海默",
+      "打火机"
+    ]
   },
   {
     "id": "DT-202307-131",
@@ -4708,7 +4840,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "汤姆和杰瑞"
+    ]
   },
   {
     "id": "DT-202307-147",
@@ -4956,7 +5091,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "美国陆军现役部队人数"
+    ]
   },
   {
     "id": "DT-202307-155",
@@ -5058,7 +5196,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "阿加莎·克里斯蒂",
+      "别墅"
+    ]
   },
   {
     "id": "DT-202307-158",
@@ -5120,7 +5262,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "我社保",
+      "游戏梗"
+    ]
   },
   {
     "id": "DT-202307-160",
@@ -5160,7 +5306,10 @@
       "matchedKeywords": [
         "高考"
       ]
-    }
+    },
+    "keywords": [
+      "明明妹妹是不能做女友的"
+    ]
   },
   {
     "id": "DT-202307-161",
@@ -5222,7 +5371,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "xvideos",
+      "twitter"
+    ]
   },
   {
     "id": "DT-202307-163",
@@ -5480,7 +5633,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "丁真",
+      "English"
+    ]
   },
   {
     "id": "DT-202307-171",
@@ -5542,7 +5699,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "阴阳师",
+      "宝草",
+      "cosplay"
+    ]
   },
   {
     "id": "DT-202307-173",
@@ -5706,7 +5868,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "嫦娥"
+    ]
   },
   {
     "id": "DT-202307-178",
@@ -5737,7 +5902,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "东京铁塔",
+      "Twitter"
+    ]
   },
   {
     "id": "DT-202307-179",
@@ -5861,7 +6030,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "无职转生Ⅱ"
+    ]
   },
   {
     "id": "DT-202307-183",
@@ -5892,7 +6064,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "杜苏芮",
+      "台风"
+    ]
   },
   {
     "id": "DT-202307-184",
@@ -6619,7 +6795,10 @@
       "EV-EVT-PANDEMIC"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "身份证照片创意"
+    ]
   },
   {
     "id": "DT-202307-207",
@@ -6909,7 +7088,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "喜羊羊与灰太狼"
+    ]
   },
   {
     "id": "DT-202307-216",

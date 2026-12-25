@@ -401,7 +401,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "Bushiroad",
+      "AI"
+    ]
   },
   {
     "id": "DT-202512-012",
@@ -432,7 +436,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "日本艺人演出取消"
+    ]
   },
   {
     "id": "DT-202512-013",
@@ -473,7 +480,13 @@
       "matchedKeywords": [
         "原神"
       ]
-    }
+    },
+    "keywords": [
+      "福岛核污水",
+      "日本水产品",
+      "进口禁令",
+      "原神"
+    ]
   },
   {
     "id": "DT-202512-014",
@@ -650,7 +663,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "弹丸论破",
+      "黑白配"
+    ]
   },
   {
     "id": "DT-202512-019",
@@ -681,7 +698,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "欧金金"
+    ]
   },
   {
     "id": "DT-202512-020",
@@ -836,7 +856,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "高市早苗",
+      "进击的巨人"
+    ]
   },
   {
     "id": "DT-202512-025",
@@ -1086,7 +1110,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "餐前低血糖"
+    ]
   },
   {
     "id": "DT-202512-033",
@@ -1179,7 +1206,14 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "高市早苗",
+      "2025年12月",
+      "台湾",
+      "参议院",
+      "改口"
+    ]
   },
   {
     "id": "DT-202512-036",
@@ -1212,7 +1246,11 @@
       "EV-mxztmsgq"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "中专妹",
+      "二游"
+    ]
   },
   {
     "id": "DT-202512-037",
@@ -1400,7 +1438,12 @@
       "EV-mxztmsgq"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "崩坏",
+      "星穹铁道",
+      "职业梗"
+    ]
   },
   {
     "id": "DT-202512-043",
@@ -1462,7 +1505,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "张学良",
+      "蒋介石",
+      "抗日"
+    ]
   },
   {
     "id": "DT-202512-045",
@@ -1596,7 +1644,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "杜康酒",
+      "阿紫",
+      "成都",
+      "不当言论"
+    ]
   },
   {
     "id": "DT-202512-049",
@@ -1926,7 +1980,12 @@
       "matchedKeywords": [
         "王楚钦"
       ]
-    }
+    },
+    "keywords": [
+      "王楚钦",
+      "我想跟作者聊聊天",
+      "小狮子"
+    ]
   },
   {
     "id": "DT-202512-059",
@@ -1957,7 +2016,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "霍格沃茨之遗"
+    ]
   },
   {
     "id": "DT-202512-060",
@@ -2112,7 +2174,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "JF医疗公司",
+      "手术机器人",
+      "鹌鹑蛋",
+      "国产"
+    ]
   },
   {
     "id": "DT-202512-065",
@@ -2267,7 +2335,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "好丽友派"
+    ]
   },
   {
     "id": "DT-202512-070",
@@ -2519,7 +2590,10 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "古明地觉"
+    ]
   },
   {
     "id": "DT-202512-077",
@@ -2550,7 +2624,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "霍格沃茨之遗",
+      "分班系统"
+    ]
   },
   {
     "id": "DT-202512-078",
@@ -2684,7 +2762,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "甲沟炎"
+    ]
   },
   {
     "id": "DT-202512-082",
@@ -2715,7 +2796,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "弹丸论破",
+      "卡通人物"
+    ]
   },
   {
     "id": "DT-202512-083",
@@ -2746,7 +2831,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "特拉法尔加·罗",
+      "海贼王"
+    ]
   },
   {
     "id": "DT-202512-084",
@@ -2875,7 +2964,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "人民日报",
+      "结婚人数",
+      "9连降"
+    ]
   },
   {
     "id": "DT-202512-088",
@@ -2937,7 +3031,15 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "烈焰升腾",
+      "The",
+      "Fire",
+      "Rises",
+      "CN-TFR",
+      "解散"
+    ]
   },
   {
     "id": "DT-202512-090",
@@ -3092,7 +3194,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "2026春晚",
+      "四叠马",
+      "死爹妈"
+    ]
   },
   {
     "id": "DT-202512-095",
@@ -3154,7 +3261,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "女人都是美国编出来的",
+      "400人群",
+      "聊天记录"
+    ]
   },
   {
     "id": "DT-202512-097",
@@ -3249,7 +3361,13 @@
       "EV-mxztmsgq"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "明日方舟",
+      "阿米娅",
+      "生日愿望",
+      "凯尔希"
+    ]
   },
   {
     "id": "DT-202512-100",
@@ -3382,7 +3500,12 @@
       "matchedKeywords": [
         "原神"
       ]
-    }
+    },
+    "keywords": [
+      "旮旯给木",
+      "galgame",
+      "谐音"
+    ]
   },
   {
     "id": "DT-202512-104",
@@ -3570,7 +3693,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "微博视频出处"
+    ]
   },
   {
     "id": "DT-202512-110",
@@ -3601,7 +3727,14 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "印度",
+      "猴哥",
+      "6岁女童",
+      "巴格帕特",
+      "黑神话"
+    ]
   },
   {
     "id": "DT-202512-111",

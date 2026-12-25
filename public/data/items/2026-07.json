@@ -123,7 +123,11 @@
       "EV-EVT-AI"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "奥创",
+      "反派"
+    ]
   },
   {
     "id": "DT-202607-005",
@@ -156,7 +160,11 @@
       "EV-EVT-AI"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "熊二",
+      "疑惑"
+    ]
   },
   {
     "id": "DT-202607-006",
@@ -187,7 +195,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "四渡赤水",
+      "电影"
+    ]
   },
   {
     "id": "DT-202607-007",
@@ -320,7 +332,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "福岛学生",
+      "不发光"
+    ]
   },
   {
     "id": "DT-202607-011",
@@ -385,7 +401,13 @@
     "eventIds": [],
     "isTreasure": false,
     "aiDraft": null,
-    "humanVerified": true
+    "humanVerified": true,
+    "keywords": [
+      "丘成桐竞赛",
+      "金奖",
+      "李博韬",
+      "北川羌族自治县"
+    ]
   },
   {
     "id": "DT-202607-013",
@@ -580,7 +602,14 @@
       "matchedKeywords": [
         "grok"
       ]
-    }
+    },
+    "keywords": [
+      "KFC",
+      "西班牙",
+      "Los",
+      "Glaseados",
+      "数字格式"
+    ]
   },
   {
     "id": "DT-202607-019",
@@ -611,7 +640,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "莫迪",
+      "早苗",
+      "塑料姐妹花"
+    ]
   },
   {
     "id": "DT-202607-020",
@@ -644,7 +678,10 @@
       "EV-EVT-PANDEMIC"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "蒙脱石散"
+    ]
   },
   {
     "id": "DT-202607-021",
@@ -927,7 +964,11 @@
       "EV-EVT-GAOKAO"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "北大",
+      "对魔忍"
+    ]
   },
   {
     "id": "DT-202607-030",
@@ -1029,7 +1070,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "魔都钢蛋",
+      "铁木真",
+      "直播",
+      "IP属地"
+    ]
   },
   {
     "id": "DT-202607-033",
@@ -1060,7 +1107,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "四十肩",
+      "frozen_investor",
+      "毒男"
+    ]
   },
   {
     "id": "DT-202607-034",
@@ -1091,7 +1143,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "FPS游戏更新"
+    ]
   },
   {
     "id": "DT-202607-035",
@@ -1186,7 +1241,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "神偷奶爸",
+      "小黄人"
+    ]
   },
   {
     "id": "DT-202607-038",
@@ -1288,7 +1347,10 @@
       "matchedKeywords": [
         "冯骥"
       ]
-    }
+    },
+    "keywords": [
+      "亚空间神人"
+    ]
   },
   {
     "id": "DT-202607-041",
@@ -1507,7 +1569,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "贵港",
+      "洪水",
+      "彩礼",
+      "救援"
+    ]
   },
   {
     "id": "DT-202607-048",
@@ -1640,7 +1708,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "重庆",
+      "2026年7月",
+      "高温",
+      "扶梯停运"
+    ]
   },
   {
     "id": "DT-202607-052",
@@ -1733,7 +1807,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "剑星》性别争议",
+      "恋与深空》角色批评"
+    ]
   },
   {
     "id": "DT-202607-055",
@@ -1773,7 +1851,12 @@
       "matchedKeywords": [
         "mygo"
       ]
-    }
+    },
+    "keywords": [
+      "高市早苗",
+      "日元汇率",
+      "贬值"
+    ]
   },
   {
     "id": "DT-202607-056",
@@ -2110,7 +2193,12 @@
       "matchedKeywords": [
         "牢大"
       ]
-    }
+    },
+    "keywords": [
+      "牢大",
+      "曼巴",
+      "科比"
+    ]
   },
   {
     "id": "DT-202607-066",
@@ -2179,7 +2267,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "有一种帅气叫做青"
+    ]
   },
   {
     "id": "DT-202607-068",
@@ -2241,7 +2332,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "福州",
+      "1小时4000次闪电",
+      "萝莉控",
+      "谐音"
+    ]
   },
   {
     "id": "DT-202607-070",
@@ -2365,7 +2462,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "轮椅",
+      "力量"
+    ]
   },
   {
     "id": "DT-202607-074",
@@ -2522,7 +2623,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "番茄炒茄子"
+    ]
   },
   {
     "id": "DT-202607-079",
@@ -2615,7 +2719,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "尼古喵喵",
+      "动画",
+      "抽烟"
+    ]
   },
   {
     "id": "DT-202607-082",
@@ -2656,7 +2765,11 @@
         "mygo",
         "mujica"
       ]
-    }
+    },
+    "keywords": [
+      "超时空辉夜姬",
+      "动画"
+    ]
   },
   {
     "id": "DT-202607-083",
@@ -2791,7 +2904,12 @@
       "EV-EVT-AI"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "v4正式版",
+      "梁圣",
+      "良子"
+    ]
   },
   {
     "id": "DT-202607-087",
@@ -2895,7 +3013,14 @@
       "matchedKeywords": [
         "一模"
       ]
-    }
+    },
+    "keywords": [
+      "DeepSeek",
+      "V4",
+      "发布",
+      "GPT",
+      "Image"
+    ]
   },
   {
     "id": "DT-202607-090",
@@ -2926,7 +3051,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "爱泼斯坦岛",
+      "罗莉"
+    ]
   },
   {
     "id": "DT-202607-091",
@@ -3174,7 +3303,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "半扇猪",
+      "上下五千年",
+      "文案"
+    ]
   },
   {
     "id": "DT-202607-099",
@@ -3309,7 +3443,14 @@
         "claude",
         "prompt"
       ]
-    }
+    },
+    "keywords": [
+      "DeepSeek",
+      "V4",
+      "Pro",
+      "Claude",
+      "F5"
+    ]
   },
   {
     "id": "DT-202607-103",
@@ -3349,7 +3490,14 @@
       "matchedKeywords": [
         "claude"
       ]
-    }
+    },
+    "keywords": [
+      "蒸馏",
+      "Claude",
+      "Kimi",
+      "DeepSeek",
+      "后门"
+    ]
   },
   {
     "id": "DT-202607-104",
@@ -3616,7 +3764,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "五河士道"
+    ]
   },
   {
     "id": "DT-202607-112",
@@ -3647,7 +3798,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "忍者",
+      "礼仪"
+    ]
   },
   {
     "id": "DT-202607-113",
@@ -3911,7 +4066,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "邓煜",
+      "菲尔兹奖"
+    ]
   },
   {
     "id": "DT-202607-121",
@@ -4039,7 +4198,13 @@
       "EV-mxztc3fn"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "邓煜",
+      "获奖",
+      "鼠标垫",
+      "A4纸"
+    ]
   },
   {
     "id": "DT-202607-125",
@@ -4163,7 +4328,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "制作人",
+      "爆典",
+      "娼妓",
+      "女侠"
+    ]
   },
   {
     "id": "DT-202607-129",
@@ -4194,7 +4365,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "菜总",
+      "榕榕",
+      "福州"
+    ]
   },
   {
     "id": "DT-202607-130",
@@ -4289,7 +4465,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "铠甲勇士",
+      "作者"
+    ]
   },
   {
     "id": "DT-202607-133",
@@ -4322,7 +4502,10 @@
       "EV-mxztc3fn"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "法西寺幽幽子"
+    ]
   },
   {
     "id": "DT-202607-134",
@@ -4424,7 +4607,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "兽人大调查",
+      "神族"
+    ]
   },
   {
     "id": "DT-202607-137",
@@ -4496,7 +4683,12 @@
         "gpt-5",
         "豆包"
       ]
-    }
+    },
+    "keywords": [
+      "gpt-5.6-sol",
+      "豆包",
+      "套壳"
+    ]
   },
   {
     "id": "DT-202607-139",
@@ -4560,7 +4752,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "BOSS直聘",
+      "送葬",
+      "贴吧",
+      "职前兔"
+    ]
   },
   {
     "id": "DT-202607-141",
@@ -4663,7 +4861,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "罗技",
+      "侮辱性广告",
+      "被罚20万"
+    ]
   },
   {
     "id": "DT-202607-144",
@@ -4756,7 +4959,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "zkin",
+      "每日大赛",
+      "公众号",
+      "簸箕"
+    ]
   },
   {
     "id": "DT-202607-147",

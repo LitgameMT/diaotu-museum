@@ -154,7 +154,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "理查德·费曼"
+    ]
   },
   {
     "id": "DT-202012-006",
@@ -227,7 +230,10 @@
       "EV-my2bv4de"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "疫情期间情侣隔离梗"
+    ]
   },
   {
     "id": "DT-202012-008",

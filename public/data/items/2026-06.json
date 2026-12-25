@@ -514,7 +514,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "温总理",
+      "网吧",
+      "小学生"
+    ]
   },
   {
     "id": "DT-202606-017",
@@ -576,7 +581,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "罗永浩",
+      "平台"
+    ]
   },
   {
     "id": "DT-202606-019",
@@ -901,7 +910,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "酷拉皮卡"
+    ]
   },
   {
     "id": "DT-202606-029",
@@ -1036,7 +1048,12 @@
       "EV-IP-MC"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "我的世界",
+      "仙人掌",
+      "骷髅"
+    ]
   },
   {
     "id": "DT-202606-033",
@@ -1224,7 +1241,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "坎宁汉姆定律"
+    ]
   },
   {
     "id": "DT-202606-039",
@@ -1326,7 +1346,11 @@
       "matchedKeywords": [
         "一模"
       ]
-    }
+    },
+    "keywords": [
+      "视觉错觉",
+      "圆形大小比较"
+    ]
   },
   {
     "id": "DT-202606-042",
@@ -1359,7 +1383,10 @@
       "EV-EVT-AI"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "肇事逃逸责任"
+    ]
   },
   {
     "id": "DT-202606-043",
@@ -1642,7 +1669,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "成龙",
+      "电影"
+    ]
   },
   {
     "id": "DT-202606-052",
@@ -1839,7 +1870,10 @@
       "matchedKeywords": [
         "deepseek"
       ]
-    }
+    },
+    "keywords": [
+      "DeepSeek"
+    ]
   },
   {
     "id": "DT-202606-058",
@@ -1872,7 +1906,11 @@
       "EV-EVT-AI"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "卡通角色"
+    ]
   },
   {
     "id": "DT-202606-059",
@@ -2111,7 +2149,10 @@
       "EV-EVT-PANDEMIC"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "宝妈自学西医"
+    ]
   },
   {
     "id": "DT-202606-066",
@@ -2244,7 +2285,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "eva",
+      "魔城美景"
+    ]
   },
   {
     "id": "DT-202606-070",
@@ -2439,7 +2484,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "火影忍者",
+      "鸣人",
+      "佐良娜"
+    ]
   },
   {
     "id": "DT-202606-076",
@@ -2656,7 +2706,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "Jeep越野专用轮胎"
+    ]
   },
   {
     "id": "DT-202606-083",
@@ -2782,7 +2835,10 @@
       "EV-EVT-GAOKAO"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "死对头"
+    ]
   },
   {
     "id": "DT-202606-087",
@@ -2915,6 +2971,10 @@
       "matchedKeywords": [
         "大白"
       ]
-    }
+    },
+    "keywords": [
+      "死侍",
+      "第四部"
+    ]
   }
 ]

@@ -92,7 +92,11 @@
       "EV-EVT-PANDEMIC"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "北京烤鸭",
+      "新春"
+    ]
   },
   {
     "id": "DT-202306-005",
@@ -385,7 +389,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "鹿晗",
+      "片尾曲"
+    ]
   },
   {
     "id": "DT-202306-014",
@@ -447,7 +455,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "former",
+      "child"
+    ]
   },
   {
     "id": "DT-202306-016",
@@ -602,7 +614,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "东方Project",
+      "游戏发展"
+    ]
   },
   {
     "id": "DT-202306-021",
@@ -699,7 +715,11 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "入境"
+    ]
   },
   {
     "id": "DT-202306-024",
@@ -730,7 +750,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "SCI论文评审"
+    ]
   },
   {
     "id": "DT-202306-025",
@@ -1487,7 +1510,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "国产计算器",
+      "质量"
+    ]
   },
   {
     "id": "DT-202306-049",
@@ -1611,7 +1638,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "GPT-4"
+    ]
   },
   {
     "id": "DT-202306-053",
@@ -1642,7 +1672,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "珍德鼠尼鸭"
+    ]
   },
   {
     "id": "DT-202306-054",
@@ -2184,7 +2217,11 @@
       "matchedKeywords": [
         "人工智能"
       ]
-    }
+    },
+    "keywords": [
+      "东方project",
+      "数学谜题"
+    ]
   },
   {
     "id": "DT-202306-069",
@@ -2287,7 +2324,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "gjiegie"
+    ]
   },
   {
     "id": "DT-202306-072",
@@ -2413,7 +2453,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "女生泼开水男同学毁容"
+    ]
   },
   {
     "id": "DT-202306-076",
@@ -2599,7 +2642,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "珍珠港事件"
+    ]
   },
   {
     "id": "DT-202306-082",
@@ -2630,7 +2676,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "911事件真相",
+      "苏联解体时间",
+      "德国攻占柏林"
+    ]
   },
   {
     "id": "DT-202306-083",
@@ -2856,7 +2907,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "火影忍者",
+      "海贼王",
+      "妖精的尾巴",
+      "二次元梗"
+    ]
   },
   {
     "id": "DT-202306-090",
@@ -2889,7 +2946,12 @@
       "EV-IP-MYGO"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "among",
+      "us",
+      "东京食尸鬼"
+    ]
   },
   {
     "id": "DT-202306-091",
@@ -3075,7 +3137,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "Erebus雕像",
+      "Re:Zero艾米莉亚"
+    ]
   },
   {
     "id": "DT-202306-097",
@@ -3146,7 +3212,10 @@
       "matchedKeywords": [
         "高考"
       ]
-    }
+    },
+    "keywords": [
+      "北京政法职业学院录取分数线"
+    ]
   },
   {
     "id": "DT-202306-099",
@@ -3394,7 +3463,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "杭州师范大学偷拍事件"
+    ]
   },
   {
     "id": "DT-202306-107",
@@ -3425,7 +3497,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "Galgame",
+      "恋爱技巧"
+    ]
   },
   {
     "id": "DT-202306-108",
@@ -3458,7 +3534,12 @@
       "EV-IP-STARRAIL"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "崩坏",
+      "星穹铁道",
+      "50万"
+    ]
   },
   {
     "id": "DT-202306-109",
@@ -3613,7 +3694,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "太吾绘卷",
+      "社交媒体承诺"
+    ]
   },
   {
     "id": "DT-202306-114",
@@ -3801,7 +3886,10 @@
       "EV-EVT-PANDEMIC"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "疫情期间生活方式变化"
+    ]
   },
   {
     "id": "DT-202306-120",
@@ -3872,7 +3960,11 @@
       "matchedKeywords": [
         "chatgpt"
       ]
-    }
+    },
+    "keywords": [
+      "ChatGPT",
+      "参考文献"
+    ]
   },
   {
     "id": "DT-202306-122",
@@ -4337,7 +4429,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "女生赔300拒不道歉"
+    ]
   },
   {
     "id": "DT-202306-137",
@@ -4492,7 +4587,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "肯德基",
+      "微博"
+    ]
   },
   {
     "id": "DT-202306-142",
@@ -4523,7 +4622,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "jojo替身使者"
+    ]
   },
   {
     "id": "DT-202306-143",
@@ -4554,7 +4656,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "AI生成图像"
+    ]
   },
   {
     "id": "DT-202306-144",
@@ -4616,7 +4721,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "张女士偷拍门"
+    ]
   },
   {
     "id": "DT-202306-146",
@@ -5052,7 +5160,10 @@
       "EV-EVT-GAOKAO"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "一分钟捡井盖"
+    ]
   },
   {
     "id": "DT-202306-160",
@@ -5785,7 +5896,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "lewis",
+      "carroll"
+    ]
   },
   {
     "id": "DT-202306-183",
@@ -5971,7 +6086,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "婚纱现代变化"
+    ]
   },
   {
     "id": "DT-202306-189",
@@ -6002,7 +6120,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "Oshi",
+      "No",
+      "Ko"
+    ]
   },
   {
     "id": "DT-202306-190",
@@ -6250,7 +6373,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "飞天意大利面教"
+    ]
   },
   {
     "id": "DT-202306-198",
@@ -6312,7 +6438,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "超人",
+      "蔡徐坤"
+    ]
   },
   {
     "id": "DT-202306-200",
@@ -6653,7 +6783,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "泰坦尼克号观光潜艇失踪"
+    ]
   },
   {
     "id": "DT-202306-211",
@@ -6818,7 +6951,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "泰坦尼克号观光潜艇失踪"
+    ]
   },
   {
     "id": "DT-202306-216",
@@ -7223,7 +7359,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "E-henta"
+    ]
   },
   {
     "id": "DT-202306-229",
@@ -7285,7 +7424,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "满洲女学生扶跌倒老人"
+    ]
   },
   {
     "id": "DT-202306-231",
@@ -7347,7 +7489,14 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "曾玉",
+      "丁真",
+      "偶像大师",
+      "王源"
+    ]
   },
   {
     "id": "DT-202306-233",
@@ -7480,7 +7629,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "蜡笔小新"
+    ]
   },
   {
     "id": "DT-202306-237",
@@ -7635,7 +7787,14 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "蝙蝠侠",
+      "为什么我会这么累",
+      "超人",
+      "宇宙",
+      "孤独"
+    ]
   },
   {
     "id": "DT-202306-242",
@@ -7737,7 +7896,11 @@
       "matchedKeywords": [
         "原神"
       ]
-    }
+    },
+    "keywords": [
+      "呋喃",
+      "呋喃朵露"
+    ]
   },
   {
     "id": "DT-202306-245",
@@ -7799,7 +7962,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "海绵宝宝"
+    ]
   },
   {
     "id": "DT-202306-247",
@@ -7872,7 +8038,10 @@
       "matchedKeywords": [
         "高考"
       ]
-    }
+    },
+    "keywords": [
+      "湖南理科状元"
+    ]
   },
   {
     "id": "DT-202306-249",
@@ -7965,7 +8134,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "哈利·波特",
+      "台词"
+    ]
   },
   {
     "id": "DT-202306-252",
@@ -8027,7 +8200,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "nmsl"
+    ]
   },
   {
     "id": "DT-202306-254",
@@ -8160,7 +8336,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "Worm:Win32",
+      "Autorun.AER"
+    ]
   },
   {
     "id": "DT-202306-258",
@@ -8315,7 +8495,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "哗咔漫画"
+    ]
   },
   {
     "id": "DT-202306-262",
@@ -8470,7 +8653,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "有机梗"
+    ]
   },
   {
     "id": "DT-202306-267",
@@ -8532,7 +8718,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "r69"
+    ]
   },
   {
     "id": "DT-202306-269",
@@ -8687,7 +8876,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "乳交",
+      "象形文字"
+    ]
   },
   {
     "id": "DT-202306-274",
@@ -8782,7 +8975,11 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "男主"
+    ]
   },
   {
     "id": "DT-202306-277",
@@ -9424,7 +9621,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "TF2",
+      "椰子"
+    ]
   },
   {
     "id": "DT-202306-297",
@@ -9703,7 +9904,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "AI大模型发展历程"
+    ]
   },
   {
     "id": "DT-202306-306",

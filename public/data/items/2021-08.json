@@ -183,7 +183,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "墨菲定律"
+    ]
   },
   {
     "id": "DT-202108-007",
@@ -326,7 +329,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "蝙蝠侠",
+      "雕像"
+    ]
   },
   {
     "id": "DT-202108-011",
@@ -809,7 +816,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "Dio",
+      "JoJo's",
+      "Bizarre",
+      "Adventure"
+    ]
   },
   {
     "id": "DT-202108-026",
@@ -840,7 +853,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "Live2D"
+    ]
   },
   {
     "id": "DT-202108-027",
@@ -935,7 +951,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "Serum",
+      "Sylenth1",
+      "音色叠加"
+    ]
   },
   {
     "id": "DT-202108-030",
@@ -1028,7 +1049,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "蜘蛛侠",
+      "盘丝洞"
+    ]
   },
   {
     "id": "DT-202108-033",
@@ -1059,6 +1084,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "甘道夫",
+      "空城计"
+    ]
   }
 ]

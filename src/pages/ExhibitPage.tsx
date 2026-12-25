@@ -48,7 +48,7 @@ interface Props {
   onSaveExhibitEdit?: (
     itemId: string,
     ym: string,
-    patch: { title: string; caption: string; isTreasure: boolean; eventIds: string[] }
+    patch: { title: string; caption: string; isTreasure: boolean; eventIds: string[]; keywords: string[] }
   ) => Promise<{ persisted: 'local' | 'github' | 'browser'; message: string }>;
   onDeleteExhibit?: (
     itemId: string,
@@ -59,6 +59,7 @@ interface Props {
     category: 'event' | 'ip';
     coverId?: string;
   }) => Promise<{ event: HistoricalEvent; persisted: 'local' | 'github' | 'browser'; message: string }>;
+  onSearchWord?: (word: string) => void;
 }
 
 function inferYmFromId(id: string): string | null {
@@ -155,6 +156,7 @@ export const ExhibitPage: React.FC<Props> = ({
   onSaveExhibitEdit,
   onDeleteExhibit,
   onCreateEvent,
+  onSearchWord,
 }) => {
   const inferredYm = inferYmFromId(exhibitId);
   const [monthItems, setMonthItems] = useState<ExhibitItem[]>(() =>
@@ -172,6 +174,8 @@ export const ExhibitPage: React.FC<Props> = ({
   const [debugCaption, setDebugCaption] = useState('');
   const [debugTreasure, setDebugTreasure] = useState(false);
   const [debugEventIds, setDebugEventIds] = useState<string[]>([]);
+  const [debugKeywords, setDebugKeywords] = useState<string[]>([]);
+  const [debugKwInput, setDebugKwInput] = useState('');
   const [debugSaving, setDebugSaving] = useState(false);
 
   // 调试模式内联创建新专题标签
@@ -288,8 +292,11 @@ export const ExhibitPage: React.FC<Props> = ({
     setDebugCaption(active.caption || '');
     setDebugTreasure(Boolean(active.isTreasure));
     setDebugEventIds([...(active.eventIds || [])]);
+    setDebugKeywords([...(active.keywords || [])]);
+    setDebugKwInput('');
+    setDebugSaving(false);
     setConfirmDelete(false);
-  }, [active?.id, active?.title, active?.caption, active?.isTreasure, active?.eventIds?.join(',')]);
+  }, [active?.id, active?.title, active?.caption, active?.isTreasure, active?.eventIds?.join(','), active?.keywords?.join('|')]);
 
   const neighborItems = useMemo(() => {
     if (!targetItem || monthItems.length === 0) return { prev: null as ExhibitItem | null, next: null as ExhibitItem | null };
@@ -524,8 +531,28 @@ export const ExhibitPage: React.FC<Props> = ({
     }
   };
 
+  const parseKwTokens = (raw: string): string[] =>
+    raw
+      .split(/[\s,，、;；/|]+/)
+      .map((s) => s.trim())
+      .filter((s) => s.length >= 1 && s.length <= 24);
+
+  const commitKwInput = () => {
+    const tokens = parseKwTokens(debugKwInput);
+    if (tokens.length === 0) return;
+    setDebugKeywords((prev) => Array.from(new Set([...prev, ...tokens])));
+    setDebugKwInput('');
+  };
+
   const handleSaveDebug = async () => {
     if (!onSaveExhibitEdit || !active) return;
+    // 自动合并输入框中尚未回车的关键词
+    const extraKws = parseKwTokens(debugKwInput);
+    const mergedKws = Array.from(new Set([...debugKeywords, ...extraKws]));
+    if (extraKws.length > 0) {
+      setDebugKeywords(mergedKws);
+      setDebugKwInput('');
+    }
     setDebugSaving(true);
     setFeedback('');
     try {
@@ -534,8 +561,9 @@ export const ExhibitPage: React.FC<Props> = ({
         caption: debugCaption.trim(),
         isTreasure: debugTreasure,
         eventIds: debugEventIds,
+        keywords: mergedKws,
       });
-      setFeedback(`已保存展品修改：${res.message}`);
+      setFeedback(res.message);
     } catch (e: any) {
       setFeedback(`保存失败：${e?.message || e}`);
     } finally {
@@ -966,32 +994,87 @@ export const ExhibitPage: React.FC<Props> = ({
                       </button>
                     </div>
                   )}
-                  <div className="ep-debug-tag-grid">
-                    {events.map((ev) => {
+                  {(() => {
+                    const eventList = events.filter((e) => e.category !== 'ip');
+                    const ipList = events.filter((e) => e.category === 'ip');
+                    const renderTagBtn = (ev: HistoricalEvent) => {
                       const activeTag = debugEventIds.includes(ev.id);
                       return (
                         <button
                           key={ev.id}
                           type="button"
-                          className={`ep-debug-tag-btn ${activeTag ? 'is-on' : ''}`}
+                          className={`ep-debug-tag-btn ${ev.category === 'ip' ? 'is-ip' : 'is-event'} ${activeTag ? 'is-on' : ''}`}
                           onClick={() => toggleDebugEvent(ev.id)}
                         >
                           {activeTag ? '✓ ' : '+ '}
                           {ev.title}
                         </button>
                       );
-                    })}
-                    {onCreateEvent && !showNewTag && (
-                      <button
-                        type="button"
-                        className="ep-debug-tag-btn ep-debug-tag-plus"
-                        onClick={() => setShowNewTag(true)}
-                        title="直接创建新专题标签"
-                        aria-label="新建专题标签"
-                      >
-                        <Plus size={14} />
-                      </button>
-                    )}
+                    };
+                    return (
+                      <div className="ep-debug-tag-groups">
+                        {eventList.length > 0 && (
+                          <div className="ep-debug-tag-group">
+                            <span className="ep-debug-sublabel is-event">重大事件</span>
+                            <div className="ep-debug-tag-grid">{eventList.map(renderTagBtn)}</div>
+                          </div>
+                        )}
+                        <div className="ep-debug-tag-group">
+                          <span className="ep-debug-sublabel is-ip">IP 与圈层梗</span>
+                          <div className="ep-debug-tag-grid">
+                            {ipList.map(renderTagBtn)}
+                            {onCreateEvent && !showNewTag && (
+                              <button
+                                type="button"
+                                className="ep-debug-tag-btn ep-debug-tag-plus"
+                                onClick={() => setShowNewTag(true)}
+                                title="直接创建新专题标签"
+                                aria-label="新建专题标签"
+                              >
+                                <Plus size={14} />
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })()}
+                </div>
+
+                <div className="ep-debug-kw-block">
+                  <span className="ep-debug-label">索引关键词（回车或空格添加，点 × 删除）</span>
+                  {debugKeywords.length > 0 && (
+                    <div className="ep-debug-kw-chips">
+                      {debugKeywords.map((kw) => (
+                        <span key={kw} className="ep-debug-kw-chip">
+                          <span>{kw}</span>
+                          <button
+                            type="button"
+                            onClick={() => setDebugKeywords((prev) => prev.filter((x) => x !== kw))}
+                            aria-label={`移除关键词 ${kw}`}
+                          >
+                            <X size={11} />
+                          </button>
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  <div className="ep-debug-kw-input-row">
+                    <input
+                      type="text"
+                      value={debugKwInput}
+                      onChange={(e) => setDebugKwInput(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ',') {
+                          e.preventDefault();
+                          commitKwInput();
+                        }
+                      }}
+                      placeholder="输入关键词，支持空格/逗号批量添加"
+                    />
+                    <button type="button" className="btn-ghost compact" onClick={commitKwInput}>
+                      添加
+                    </button>
                   </div>
                 </div>
 
@@ -1007,11 +1090,11 @@ export const ExhibitPage: React.FC<Props> = ({
                 <button
                   type="button"
                   className="btn-primary compact ep-debug-save-btn"
-                  disabled={debugSaving || deleting}
+                  disabled={deleting}
                   onClick={handleSaveDebug}
                 >
                   <Save size={14} />
-                  <span>{debugSaving ? '保存中...' : '保存标题 / 注释 / 标签'}</span>
+                  <span>{debugSaving ? '加入队列...' : '保存并后台同步'}</span>
                 </button>
 
                 {onDeleteExhibit && (
@@ -1077,6 +1160,24 @@ export const ExhibitPage: React.FC<Props> = ({
                         onClick={() => onOpenEvent(ev.id)}
                       >
                         #{ev.title} ↗
+                      </button>
+                    ))}
+                  </dd>
+                </div>
+              )}
+              {(active.keywords && active.keywords.length > 0) && (
+                <div>
+                  <dt>索引关键词</dt>
+                  <dd className="ep-dossier-tags">
+                    {active.keywords.map((kw) => (
+                      <button
+                        key={kw}
+                        type="button"
+                        className="ep-kw-link"
+                        onClick={() => onSearchWord?.(kw)}
+                        title={`检索全馆包含「${kw}」的展品`}
+                      >
+                        {kw}
                       </button>
                     ))}
                   </dd>

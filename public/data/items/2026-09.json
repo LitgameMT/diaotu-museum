@@ -68,7 +68,12 @@
       "matchedKeywords": [
         "grok"
       ]
-    }
+    },
+    "keywords": [
+      "iPhone",
+      "18",
+      "Pro颜色"
+    ]
   },
   {
     "id": "DT-202609-003",
@@ -273,7 +278,11 @@
       "EV-EVT-AI"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "codex",
+      "ai"
+    ]
   },
   {
     "id": "DT-202609-009",
@@ -430,7 +439,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "星宇集团",
+      "劳动仲裁"
+    ]
   },
   {
     "id": "DT-202609-014",
@@ -494,7 +507,11 @@
       "EV-EVT-GAOKAO"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "张雪峰",
+      "冰系"
+    ]
   },
   {
     "id": "DT-202609-016",
@@ -662,7 +679,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "贵阳婚介公司"
+    ]
   },
   {
     "id": "DT-202609-021",
@@ -765,7 +785,13 @@
         "ai生成",
         "豆包"
       ]
-    }
+    },
+    "keywords": [
+      "dlss",
+      "on",
+      "off",
+      "comparison"
+    ]
   },
   {
     "id": "DT-202609-024",
@@ -796,7 +822,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "米酷版猫不抓猫"
+    ]
   },
   {
     "id": "DT-202609-025",
@@ -898,7 +927,11 @@
       "matchedKeywords": [
         "deepseek"
       ]
-    }
+    },
+    "keywords": [
+      "DeepSeek",
+      "吉祥物"
+    ]
   },
   {
     "id": "DT-202609-028",
@@ -960,7 +993,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "彩虹六号"
+    ]
   },
   {
     "id": "DT-202609-030",
@@ -1210,7 +1246,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "超级英雄",
+      "犯罪率"
+    ]
   },
   {
     "id": "DT-202609-038",
@@ -1491,7 +1531,11 @@
       "EV-mxziheg6"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "cosplayer"
+    ]
   },
   {
     "id": "DT-202609-046",
@@ -1626,7 +1670,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "大众汽车车门损坏"
+    ]
   },
   {
     "id": "DT-202609-050",
@@ -1821,7 +1868,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "杀死那个石家庄人"
+    ]
   },
   {
     "id": "DT-202609-056",
@@ -1854,7 +1904,10 @@
       "EV-IP-MC"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "Minecraft食物清单"
+    ]
   },
   {
     "id": "DT-202609-057",
@@ -2104,7 +2157,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "时代峰峻",
+      "TF",
+      "三代"
+    ]
   },
   {
     "id": "DT-202609-065",
@@ -2602,7 +2660,10 @@
       "matchedKeywords": [
         "deepseek"
       ]
-    }
+    },
+    "keywords": [
+      "DeepSeek公司"
+    ]
   },
   {
     "id": "DT-202609-080",
@@ -2819,7 +2880,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "雨宫天"
+    ]
   },
   {
     "id": "DT-202609-087",
@@ -2912,7 +2977,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "天衣",
+      "VPN"
+    ]
   },
   {
     "id": "DT-202609-090",
@@ -3222,7 +3291,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "谭瑞松"
+    ]
   },
   {
     "id": "DT-202609-100",
@@ -3253,7 +3325,13 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "Slay",
+      "the",
+      "Spire",
+      "社区中心封禁"
+    ]
   },
   {
     "id": "DT-202609-101",
@@ -3315,7 +3393,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "飞屋环游记",
+      "小人"
+    ]
   },
   {
     "id": "DT-202609-103",
@@ -3346,7 +3428,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "钉宫理惠",
+      "荒木飞吕彦"
+    ]
   },
   {
     "id": "DT-202609-104",
@@ -3474,7 +3560,10 @@
       "EV-EVT-AI"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "AI大模型自我反思"
+    ]
   },
   {
     "id": "DT-202609-108",
@@ -3567,7 +3656,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "英伟达股票"
+    ]
   },
   {
     "id": "DT-202609-111",

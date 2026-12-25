@@ -162,7 +162,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "抖音",
+      "官方账号"
+    ]
   },
   {
     "id": "DT-202604-006",
@@ -392,7 +396,10 @@
       "EV-EVT-PANDEMIC"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "日本核辐射问题"
+    ]
   },
   {
     "id": "DT-202604-013",
@@ -454,7 +461,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "网红主播",
+      "obs",
+      "盗版软件"
+    ]
   },
   {
     "id": "DT-202604-015",
@@ -613,7 +625,11 @@
       "EV-EVT-GAOKAO"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "ChatGPT",
+      "高考作文"
+    ]
   },
   {
     "id": "DT-202604-020",
@@ -968,7 +984,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "洛克王国",
+      "小智",
+      "真司"
+    ]
   },
   {
     "id": "DT-202604-031",
@@ -999,7 +1020,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "赛博朋克2077",
+      "周边"
+    ]
   },
   {
     "id": "DT-202604-032",
@@ -1070,7 +1095,12 @@
       "matchedKeywords": [
         "俄罗斯"
       ]
-    }
+    },
+    "keywords": [
+      "拜登",
+      "社交媒体",
+      "贴子"
+    ]
   },
   {
     "id": "DT-202604-034",
@@ -1855,7 +1885,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "llookup手办"
+    ]
   },
   {
     "id": "DT-202604-059",
@@ -1917,6 +1950,9 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "刷异色"
+    ]
   }
 ]

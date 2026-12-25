@@ -122,6 +122,8 @@ export interface ExhibitItem {
   seriesId: string | null;
   seriesOrder: number | null;
   eventIds: string[];
+  /** 索引关键词（源自 AI 验核 searchQuery 或馆长手工编辑，展示在文物登记卡并参与检索） */
+  keywords?: string[];
   isTreasure: boolean;
   aiDraft: {
     suggestedTitle?: string;
@@ -164,6 +166,7 @@ export interface SearchEntry {
   title: string;
   caption: string;
   eventIds: string[];
+  keywords?: string[];
   seriesId: string | null;
   thumbPath: string;
   year: number;

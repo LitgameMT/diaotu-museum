@@ -513,7 +513,12 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "游戏角色",
+      "头像"
+    ]
   },
   {
     "id": "DT-202201-017",
@@ -767,7 +772,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "航海王",
+      "娜美",
+      "动画"
+    ]
   },
   {
     "id": "DT-202201-025",
@@ -800,7 +810,10 @@
       "EV-EVT-PANDEMIC"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "网恋诈骗"
+    ]
   },
   {
     "id": "DT-202201-026",
@@ -1212,7 +1225,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "弹丸论破",
+      "场景"
+    ]
   },
   {
     "id": "DT-202201-039",
@@ -1710,7 +1727,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "黑客帝国"
+    ]
   },
   {
     "id": "DT-202201-055",
@@ -1834,7 +1854,11 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "欧姆定律",
+      "数学公式"
+    ]
   },
   {
     "id": "DT-202201-059",
@@ -2022,7 +2046,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "魔法少女小圆"
+    ]
   },
   {
     "id": "DT-202201-065",
@@ -2343,7 +2370,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "卢本伟"
+    ]
   },
   {
     "id": "DT-202201-075",
@@ -2436,7 +2466,10 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神剧本"
+    ]
   },
   {
     "id": "DT-202201-078",
@@ -3029,7 +3062,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "复仇者联盟",
+      "COD",
+      "双关语"
+    ]
   },
   {
     "id": "DT-202201-097",
@@ -3405,7 +3443,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "人类生理学",
+      "吐舌头",
+      "眼睛运动"
+    ]
   },
   {
     "id": "DT-202201-109",
@@ -3748,7 +3791,12 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "精灵宝可梦",
+      "十万伏特",
+      "技能"
+    ]
   },
   {
     "id": "DT-202201-120",
@@ -4288,6 +4336,9 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "手柄连接电脑"
+    ]
   }
 ]

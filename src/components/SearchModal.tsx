@@ -69,7 +69,8 @@ export const SearchModal: React.FC<Props> = ({
           x.catalogNo.toLowerCase().includes(q) ||
           x.ym.includes(q) ||
           (x.title || '').toLowerCase().includes(q) ||
-          (x.caption || '').toLowerCase().includes(q)
+          (x.caption || '').toLowerCase().includes(q) ||
+          (x.keywords || []).some((k) => k.toLowerCase().includes(q))
       )
       .slice(0, 24);
   }, [searchIndex, query]);
