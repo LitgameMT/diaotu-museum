@@ -1,44 +1,5 @@
 [
   {
-    "id": "DT-202601-001",
-    "catalogNo": "DT-202601-001",
-    "year": 2026,
-    "month": 1,
-    "ym": "2026-01",
-    "order": 1,
-    "sha1": "9a39c2ca46",
-    "originalName": "-386eae09ccd05dd0.jpg",
-    "origExt": ".jpg",
-    "thumbPath": "thumb/2026-01/001-9a39c2ca46.webp",
-    "fullPath": "full/2026-01/001-9a39c2ca46.webp",
-    "fullExt": ".webp",
-    "width": 750,
-    "height": 8983,
-    "animated": false,
-    "origBytes": 684260,
-    "thumbBytes": 7672,
-    "fullBytes": 41240,
-    "capturedAt": "2022-11-08 08:03:00",
-    "sortTs": 1667865780,
-    "title": "AI天使六连生成图",
-    "caption": "六张“天使”并非同一角色：白翼、黑翼、金翼与头冠光环各自漂移，衣甲越排越薄，是AI按关键词拼贴天使符号；底部巨型金身同屏，像把“造神”流程演成对照。",
-    "material": "电子包浆 JPG 图像",
-    "condition": "品相端正，轻微压缩痕",
-    "seriesId": null,
-    "seriesOrder": null,
-    "eventIds": [
-      "EV-EVT-AI"
-    ],
-    "isTreasure": false,
-    "aiDraft": null,
-    "keywords": [
-      "AI",
-      "天使",
-      "六图",
-      "金身雕像"
-    ]
-  },
-  {
     "id": "DT-202601-002",
     "catalogNo": "DT-202601-002",
     "year": 2026,
