@@ -252,7 +252,9 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2by1pz"
+    ],
     "isTreasure": false,
     "aiDraft": null
   },
