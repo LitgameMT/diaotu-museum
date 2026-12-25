@@ -30,7 +30,8 @@
       "EV-mxziheg6"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "humanVerified": true
   },
   {
     "id": "DT-202611-002",
@@ -61,7 +62,8 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "humanVerified": true
   },
   {
     "id": "DT-202611-003",

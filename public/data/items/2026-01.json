@@ -126,7 +126,8 @@
       "EV-mxziheg6"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "humanVerified": true
   },
   {
     "id": "DT-202601-005",
@@ -230,7 +231,8 @@
       "EV-my01hutd"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "humanVerified": true
   },
   {
     "id": "DT-202601-009",
@@ -263,7 +265,8 @@
       "EV-IP-MYGO"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "humanVerified": true
   },
   {
     "id": "DT-202601-010",
@@ -296,7 +299,8 @@
       "EV-my01hutd"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "humanVerified": true
   },
   {
     "id": "DT-202601-011",
@@ -1136,13 +1140,15 @@
     "fullBytes": 29758,
     "capturedAt": "2026-01-08 18:15:51",
     "sortTs": 1767867351,
-    "title": "《原神》游戏内角色“甘雨”的虚拟婚礼",
-    "caption": "这张图片展示了《原神》这款热门游戏的玩家们对于游戏内角色“甘雨”虚拟婚礼的反应。虽然《原神》本身并不包含结婚系统，但玩家的创意使得这一虚拟婚礼成为了一种独特的社交活动。",
+    "title": "乙游家园系统解锁婚姻模式",
+    "caption": "图中为《恋与深空》家园系统更新实录：男主赖在新解锁的双人沙发上，被吐槽该主动干点家务。乙姐把同居玩法直接等同结婚，群友锐评纸片人终究没法和乙姐领证，点破乙游玩家深度代入、为虚拟老公提前进入婚后骂战生态的群像。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-mxztmsgq"
+    ],
     "isTreasure": false,
     "aiDraft": null
   },
@@ -1417,8 +1423,8 @@
     "fullBytes": 43770,
     "capturedAt": "2026-01-12 22:14:19",
     "sortTs": 1768227259,
-    "title": "联动观看奶奶",
-    "caption": "图片展示了一个聊天对话，其中有人提到要“联动”才能看到自己的奶奶，引发了其他人的反应和调侃。",
+    "title": "乐奈联动限定祖母",
+    "caption": "要乐奈，邦邦Ave Mujica那位偷团子的野生吉他手，被编排成“联动复刻方能得见祖母”，又以“跟奶奶切割”光速撤回；群友“震撼首发”“没绷住”接力——拿限定联动的稀缺逻辑认亲，又当场绝交，荒诞闭环。",
     "material": "电子包浆 JPG 图像",
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
@@ -1909,13 +1915,15 @@
     "fullBytes": 99820,
     "capturedAt": "2026-01-14 09:43:49",
     "sortTs": 1768355029,
-    "title": "《原神》玩家自嘲梗",
-    "caption": "图片展示了《原神》游戏中一个玩家的自嘲对话截图。该玩家在游戏中误以为自己扮演的是角色“美玲”，而非主角“凯申”。这一错误认知引发了其他玩家的好奇和调侃，他们纷纷询问这位玩家所使用的具体版本或皮肤。这个场景反映了游戏玩家之间因误解而产生的有趣互动。",
+    "title": "雪夜留宿异闻录：美玲与凯申",
+    "caption": "邦邦系（ガルパ）SS短剧：玩家＝プロデューサー，雪夜中计被仓谷美铃留宿，一句“温暖我安然入眠”盖棺。热评顿悟：本奔皮卡丘当小智，却成“美玲的凯申”——美玲谐宋美龄，凯申戏称蒋介石，甘当她家属；满屏“哪个美玲”接力辨人。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
     "aiDraft": null
   },
@@ -2042,13 +2050,15 @@
     "fullBytes": 54574,
     "capturedAt": "2026-01-15 13:51:55",
     "sortTs": 1768456315,
-    "title": "官方插画中的神秘吸引力",
-    "caption": "这幅画描绘了三个穿着校服的学生和一个神秘的生物，背景是夜晚的场景。这种官方插图的画风和氛围给人一种莫名的吸引力。图片下方有两条评论，第一条提到“凶面三人组”，第二条提到了“HAQ42”。这些元素共同构成了一个有趣且引人入胜的画面。",
+    "title": "苍银官图：正面扛B叔，后景三人行",
+    "caption": "《苍银的碎片》官图：绫香一行居前，巨躯Berserker赫拉克勒斯（FSN“B叔”原型）压场。热评读成“正面独扛B叔、后景三人do”；回复点破Prototype众角本是FSN角色原型，“年轻的自己、反正是自己不亏”，把edge顺成自嘲。",
     "material": "电子包浆 JPG 图像",
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-mxztmsgq"
+    ],
     "isTreasure": false,
     "aiDraft": null
   },
@@ -2458,14 +2468,14 @@
     "fullBytes": 170030,
     "capturedAt": "2026-01-22 14:04:45",
     "sortTs": 1769061885,
-    "title": "《明日方舟》玩家调配",
-    "caption": "这幅作品描绘了《明日方舟》游戏中一个有趣的场景，一位玩家因人数已满而被系统调剂至“神圣泰拉”，画面中有五位角色在互动，他们的表情各不相同，增添了游戏的趣味性和故事性。",
+    "title": "终末地满员，调剂至神圣泰拉",
+    "caption": "方舟世界本名'泰拉'，恰与战锤40K帝都'神圣泰拉'撞名：预约满员即按高考'调剂'把人发配过去——'忠诚！还是忠诚！'排队者秒变帝皇炮灰，三位鹰翼'圣女'还补刀'特别指导仅限今晚'。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [
-      "EV-IP-STARRAIL"
+      "EV-mxztmsgq"
     ],
     "isTreasure": false,
     "aiDraft": null
@@ -3025,13 +3035,16 @@
     "fullBytes": 80954,
     "capturedAt": "2026-01-28 12:10:18",
     "sortTs": 1769573418,
-    "title": "《原神》角色与广告结合",
-    "caption": "图片展示了一个来自游戏《原神》的角色，她有着银色的头发和红色的眼睛，穿着黑色的衣服。背景似乎是在室内环境。图片下方有一个视频广告的截图，显示了一道风景画和一段文字“喜欢乡下的小日子，却只能在成都拼...”，这段文字可能暗示了某种生活情境或情感表达。",
+    "title": "扫福瑞×3：认领坠机蒙古虎",
+    "caption": "《原神》枫原万叶被字幕扣成'你是扫福瑞*3'：'扫福'硬接扫描furry，三连如弹幕复读。热评soFree大哭认领兽设'坠机在蒙古的老虎'——虎本属东北亚、蒙古无虎，偏安排空难，地理错位＋含泪萌悼，正是福瑞控自嘲fursona；'乡下小日子/成都拼'的县城广告又戳回打工现实。",
     "material": "电子包浆 JPG 图像",
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-GENSHIN",
+      "EV-mxztmsgq"
+    ],
     "isTreasure": false,
     "aiDraft": null
   },
@@ -3756,8 +3769,8 @@
     "fullBytes": 22448,
     "capturedAt": "2026-01-31 00:24:55",
     "sortTs": 1769790295,
-    "title": "《原神》玩家无奈改名的搞笑瞬间",
-    "caption": "图片展示了两个玩家的在线状态和昵称更改请求被拒的吐槽，其中一位玩家使用了“四川男同”作为昵称，另一位则表示无法更改游戏内的名字，体现了游戏中的一些小插曲。",
+    "title": "落子无悔：原神改名无门",
+    "caption": "原神角色名一经创建便永久锁定，无法更改；这位旅行者索性把扩列暗号写进大名『四川男同加我#1825』，签名只能哀嚎『完蛋了，这游戏不给改名』——社死程度不亚于把联系方式刻进游戏身份证。",
     "material": "电子包浆 JPG 图像",
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
