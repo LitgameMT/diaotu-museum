@@ -412,15 +412,18 @@
     "fullBytes": 60118,
     "capturedAt": "2026-01-04 10:54:55",
     "sortTs": 1767495295,
-    "title": "神秘交易",
-    "caption": "图片中展示了一个夜晚的场景，两名男子被一名身穿军装的士兵押解着站在一架飞机前。其中一名男子的面部被模糊处理了。日期标记显示为2026年1月3日。",
+    "title": "两级反转",
+    "caption": "马杜罗生擒美军，我怎么会做这种梦？",
     "material": "电子包浆 JPG 图像",
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my01hutd"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-015",
