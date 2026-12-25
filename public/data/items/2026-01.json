@@ -344,15 +344,18 @@
     "fullBytes": 41664,
     "capturedAt": "2026-01-04 10:01:29",
     "sortTs": 1767492089,
-    "title": "弔图博物馆之《颠倒乾坤》",
+    "title": "空摘老马",
     "caption": "这幅图片通过将两个知名人物的头部与卡通形象的身体结合，创造出一种荒诞和幽默的效果。背景是一片绿色的草地，增加了画面的生动性和趣味性。",
     "material": "电子包浆 JPG 图像",
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my01hutd"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-013",
