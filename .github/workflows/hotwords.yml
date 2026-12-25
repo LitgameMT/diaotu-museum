@@ -32,7 +32,7 @@ jobs:
           python -u scripts/fetch_hotwords.py --ym "$YM"
       - name: Commit if changed
         run: |
-          TARGET_PATHS="public/data/hotwords.json scripts/data/meme_lexicon_compact.json scripts/data/discovered_candidates.json scripts/data/revived_watchlist.json scripts/data/corpus_pool scripts/data/snapshots"
+          TARGET_PATHS="public/data/hotwords.json scripts/data/meme_lexicon_compact.json scripts/data/discovered_candidates.json scripts/data/revived_watchlist.json scripts/data/snapshots"
           git add -A $TARGET_PATHS
           if git diff --cached --quiet; then
             echo "No hotwords change."

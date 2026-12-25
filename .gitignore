@@ -4,3 +4,5 @@ dist
 *.local
 scripts/_*
 scripts/.ai_cache
+docs/hotwords-handoff.md
+scripts/data/corpus_pool/
