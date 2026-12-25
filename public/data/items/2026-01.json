@@ -3030,8 +3030,8 @@
     "caption": "这幅画展示了一个关于三角函数和复数的幽默场景。左侧是正弦函数sin x的简单表示，右侧则是对应的泰勒级数展开式以及其与e的幂次相关的表达式。对话框中的文字增加了趣味性，其中一方说‘所以我把自己画成这种简单的风格。’另一方问‘如果我长成这样，你还愿意听我说话吗？’这暗示了数学公式的复杂性和人们对其直观理解的渴望。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
-    "seriesId": null,
-    "seriesOrder": null,
+    "seriesId": "SR-202601-gmu4",
+    "seriesOrder": 1,
     "eventIds": [],
     "isTreasure": false,
     "aiDraft": null
@@ -3061,8 +3061,8 @@
     "caption": "积分式是 F(s) 的素颜本体：∫_{-∞}^{+∞} f(t)e^{-st}dt 一现形就劝退；左边却自陈“才画成这种简单风格”。笑点正是拉普拉斯变换的看家本领——把复杂积分化成简洁 F(s)，先化简，才有人愿意听它说话。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
-    "seriesId": null,
-    "seriesOrder": null,
+    "seriesId": "SR-202601-gmu4",
+    "seriesOrder": 2,
     "eventIds": [],
     "isTreasure": false,
     "aiDraft": null
