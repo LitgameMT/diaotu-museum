@@ -4133,17 +4133,18 @@
     "fullBytes": 88296,
     "capturedAt": "2026-01-31 14:30:12",
     "sortTs": 1769841012,
-    "title": "《原神》中的烤肉盛宴",
-    "caption": "在《原神》的游戏场景中，一位红发角色正在享受烤肉大餐，旁边还有其他两个角色围观。这个场景展现了游戏中的烹饪系统以及角色的日常生活。",
+    "title": "终末地伙食",
+    "caption": "有脚子吃",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [
-      "EV-IP-GENSHIN"
+      "EV-my2c49gm"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-125",
