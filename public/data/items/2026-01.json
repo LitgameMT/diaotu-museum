@@ -1759,15 +1759,18 @@
     "fullBytes": 108350,
     "capturedAt": "2026-01-13 14:50:19",
     "sortTs": 1768287019,
-    "title": "穿越时空的华丽服饰",
-    "caption": "一位身着传统华服的女性，头戴金色的繁复头饰，手持玉玺，背景是现代混凝土墙，形成古今交融的有趣对比。",
+    "title": "羊称帝了",
+    "caption": "切割之后，新游羊宫妃那就是老资历了",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-055",
