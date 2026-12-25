@@ -3351,9 +3351,12 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2c49gm"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-101",
@@ -3377,14 +3380,15 @@
     "capturedAt": "2026-01-28 22:33:01",
     "sortTs": 1769610781,
     "title": "即使断了手脚依然奋战不止的英雄",
-    "caption": "这幅图展示了四个来自不同动漫和游戏的角色的场景。左上角是《进击的巨人》中的艾伦·耶格尔，尽管失去了双手，但仍然坚定地战斗着。右上角是《海贼王》中的索隆，他的一只手臂也是假肢。左下角是《火影忍者》中的宇智波佐助，他的脸上涂满了写轮眼图案，手持武器准备战斗。右下角是《植物大战僵尸》中的一个僵尸角色，看起来也在努力前进。",
+    "caption": "四张都是好样的",
     "material": "电子包浆 JPG 图像",
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-102",
