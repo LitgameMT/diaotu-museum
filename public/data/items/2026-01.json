@@ -978,15 +978,18 @@
     "fullBytes": 66064,
     "capturedAt": "2026-01-07 17:09:03",
     "sortTs": 1767776943,
-    "title": "军火商的幽默",
-    "caption": "图片中展示了一个穿着绿色迷彩服的人被绑在一个类似机械装置上，旁边有一些管道和设备。这个场景看起来像是在进行某种实验或者惩罚。结合帖子内容，这可能是在调侃某人被“抓捕”并“审讯”的场景。",
+    "title": "这下老马可惨了",
+    "caption": "老马被不可描述（应该是假的）",
     "material": "电子包浆 JPG 图像",
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my01hutd"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-032",
