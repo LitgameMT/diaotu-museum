@@ -349,7 +349,9 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2by1pz"
+    ],
     "isTreasure": false,
     "aiDraft": null
   },
