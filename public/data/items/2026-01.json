@@ -2899,7 +2899,8 @@
     ],
     "isTreasure": false,
     "aiDraft": null,
-    "humanVerified": true
+    "humanVerified": true,
+    "keywords": []
   },
   {
     "id": "DT-202601-088",
