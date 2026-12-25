@@ -2923,13 +2923,15 @@
     "fullBytes": 90088,
     "capturedAt": "2026-01-26 04:10:18",
     "sortTs": 1769371818,
-    "title": "萌新初探东方Project，大佬指路角色识别",
-    "caption": "图片展示了多个来自《东方Project》的角色形象，包括金发女性、穿蓝色连衣裙的女性、粉色长发的女性、绿色头发的男性、戴帽子的卡通女孩、灰色毛绒玩具和黑色长发女性。这些角色都是该系列游戏中的著名人物。",
+    "title": "这是东方吗？",
+    "caption": "有几个应该是吧",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2rqmhp"
+    ],
     "isTreasure": false,
     "aiDraft": null,
     "keywords": [
