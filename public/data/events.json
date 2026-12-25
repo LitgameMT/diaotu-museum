@@ -2286,5 +2286,19 @@
     "coverId": "DT-202601-021",
     "accent": "#b43326",
     "itemIds": []
+  },
+  {
+    "id": "EV-my2qtb1w",
+    "title": "东方project",
+    "category": "ip",
+    "aliases": [
+      "东方project"
+    ],
+    "subtitle": "2026",
+    "period": "2026",
+    "description": "",
+    "coverId": "DT-202601-056",
+    "accent": "#b43326",
+    "itemIds": []
   }
 ]
