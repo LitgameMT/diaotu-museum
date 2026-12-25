@@ -3784,8 +3784,8 @@
     "caption": "帝皇侠五行合一称天道，逢魔时王时停若蚁。'虫子''苍蝇'实刺假面骑士昆虫原型，跨作品战力对骂，特摄圈关公战秦琼。",
     "material": "电子包浆 JPG 图像",
     "condition": "清晰完好，如初见般鲜活",
-    "seriesId": null,
-    "seriesOrder": null,
+    "seriesId": "SR-202601-wut3",
+    "seriesOrder": 1,
     "eventIds": [],
     "isTreasure": false,
     "aiDraft": null,
@@ -3819,8 +3819,8 @@
     "caption": "群聊正吐槽铠甲勇士、假面骑士的皮套如虫似塑料，「勇士骑士」本指二者抄袭之争；评论偏把「勇士」当籍贯：金州勇士即NBA球队（检索可见骑士胜勇士、库里30分赛报），荆州勇士则讥刘备借荆州不还，夷陵被陆逊火烧连营，落得「活该」。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
-    "seriesId": null,
-    "seriesOrder": null,
+    "seriesId": "SR-202601-wut3",
+    "seriesOrder": 2,
     "eventIds": [],
     "isTreasure": false,
     "aiDraft": null,
@@ -3830,37 +3830,6 @@
       "铠甲勇士",
       "假面骑士"
     ]
-  },
-  {
-    "id": "DT-202601-115",
-    "catalogNo": "DT-202601-115",
-    "year": 2026,
-    "month": 1,
-    "ym": "2026-01",
-    "order": 115,
-    "sha1": "3cf63bb564",
-    "originalName": "Image_1055444830243288.jpg",
-    "origExt": ".jpg",
-    "thumbPath": "thumb/2026-01/115-3cf63bb564.webp",
-    "fullPath": "full/2026-01/115-3cf63bb564.webp",
-    "fullExt": ".webp",
-    "width": 551,
-    "height": 1280,
-    "animated": false,
-    "origBytes": 73637,
-    "thumbBytes": 16644,
-    "fullBytes": 64858,
-    "capturedAt": "2026-01-30 19:33:42",
-    "sortTs": 1769772822,
-    "title": "每日荐游君推荐的游戏",
-    "caption": "图片展示了每日荐游君转发的关于一款名为《Bushiadro《40只帕鲁兽》》的游戏的微博帖子，该游戏将于7月30日发售并支持中文。下方有多个卡通形象和游戏卡牌，可能是游戏中出现的角色或元素。",
-    "material": "电子包浆 JPG 图像",
-    "condition": "品相端正，轻微压缩痕",
-    "seriesId": null,
-    "seriesOrder": null,
-    "eventIds": [],
-    "isTreasure": false,
-    "aiDraft": null
   },
   {
     "id": "DT-202601-116",
@@ -3883,15 +3852,18 @@
     "fullBytes": 92960,
     "capturedAt": "2026-01-30 22:19:25",
     "sortTs": 1769782765,
-    "title": "北京道馆二店开业",
-    "caption": "图片展示了两个巨大的卡通形象雕塑，一个是皮卡丘，另一个是鸡蛋形状的雕塑。皮卡丘戴着帽子，站在一个标有“地平线”字样的台子上。鸡蛋雕塑旁边有一个告示牌，上面写着“今日暂停营业”。背景中有几个人在观看这些雕塑。",
+    "title": "生不逢时",
+    "caption": "道馆二店刚开业，就碰上高市早苗不当言论导致中日关系恶化",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2syxif"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-117",
@@ -3961,7 +3933,7 @@
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [
-      "EV-IP-GENSHIN"
+      "EV-my2c49gm"
     ],
     "isTreasure": false,
     "aiDraft": null,
@@ -3993,8 +3965,8 @@
     "fullBytes": 101508,
     "capturedAt": "2026-01-31 01:16:38",
     "sortTs": 1769793398,
-    "title": "成龙大哥的低调出行",
-    "caption": "这张照片捕捉到了一位国际知名的武打明星——成龙先生，他在一家普通店铺前的合影场景。尽管成龙在国际上享有盛誉，曾凭借其精湛的演技和动作设计赢得多项大奖，包括奥斯卡终身成就奖，但他在这张照片中的出现却显得颇为低调。有趣的是，这家店的员工似乎并未认出他的身份，这一幕形成了鲜明的对比，令人忍俊不禁。",
+    "title": "跟风拍照",
+    "caption": "杰森黄变杰克陈",
     "material": "电子包浆 JPG 图像",
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
@@ -4064,7 +4036,9 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2c49gm"
+    ],
     "isTreasure": false,
     "aiDraft": null,
     "keywords": [
@@ -4159,17 +4133,18 @@
     "fullBytes": 88296,
     "capturedAt": "2026-01-31 14:30:12",
     "sortTs": 1769841012,
-    "title": "《原神》中的烤肉盛宴",
-    "caption": "在《原神》的游戏场景中，一位红发角色正在享受烤肉大餐，旁边还有其他两个角色围观。这个场景展现了游戏中的烹饪系统以及角色的日常生活。",
+    "title": "终末地伙食",
+    "caption": "有脚子吃",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [
-      "EV-IP-GENSHIN"
+      "EV-my2c49gm"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-125",
@@ -4192,15 +4167,16 @@
     "fullBytes": 70374,
     "capturedAt": "2026-01-31 14:31:59",
     "sortTs": 1769841119,
-    "title": "",
-    "caption": "",
+    "title": "主体休假",
+    "caption": "最支持将军的一集",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
-    "seriesId": null,
-    "seriesOrder": null,
+    "seriesId": "SR-202601-30e1",
+    "seriesOrder": 1,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-126",
@@ -4227,8 +4203,8 @@
     "caption": "图片展示了一位穿着黑色西装的男士站在公告板前，似乎在认真阅读上面的通知。旁边有其他几位身穿制服的人士。公告板上写着一些文字，其中提到了“挪用周末拼凑连休”。这位男士看起来有些困惑或不解，他转头看向旁边的厂长，询问了一个看似无关的问题。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
-    "seriesId": null,
-    "seriesOrder": null,
+    "seriesId": "SR-202601-30e1",
+    "seriesOrder": 2,
     "eventIds": [],
     "isTreasure": false,
     "aiDraft": null
@@ -4254,14 +4230,17 @@
     "fullBytes": 88180,
     "capturedAt": "2026-01-31 20:12:22",
     "sortTs": 1769861542,
-    "title": "安全生产事故处罚决定",
-    "caption": "这是一份关于某企业在2026年1月22日发生的安全事故的行政处罚决定书。文件详细列出了企业的多项违法行为，包括未执行停电作业程序、作业人员未佩戴绝缘防护用具等，并引用了相关法律法规作为依据。最终，企业被罚款50,000元人民币。",
+    "title": "终末地惩罚",
+    "caption": "管理员都敢碰？",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2c49gm"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   }
 ]
