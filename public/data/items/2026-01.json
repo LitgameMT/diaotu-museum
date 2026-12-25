@@ -2779,15 +2779,14 @@
     "fullBytes": 59978,
     "capturedAt": "2026-01-25 20:38:45",
     "sortTs": 1769344725,
-    "title": "《艾尔登法环》中的救援难题",
+    "title": "善良的王",
     "caption": "玩家在游戏中遇到无法用大斧劈开铁链的困境，引发网友热议和讨论。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [
-      "EV-IP-MIYAZAKI",
-      "EV-IP-GENSHIN"
+      "EV-IP-MIYAZAKI"
     ],
     "isTreasure": false,
     "aiDraft": {
@@ -2797,7 +2796,8 @@
       "matchedKeywords": [
         "艾尔登法环"
       ]
-    }
+    },
+    "keywords": []
   },
   {
     "id": "DT-202601-085",
