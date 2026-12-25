@@ -2414,14 +2414,18 @@
     "capturedAt": "2026-01-21 16:02:50",
     "sortTs": 1768982570,
     "title": "《历史游戏》",
-    "caption": "这幅图片通过六个不同的场景和相应的文字描述，幽默地描绘了历史上一些著名人物的结局。左上角是“玩元神的下场：仓皇北逃”，右上角是“玩鸣潮的下场：景山自缢”，左下角是“玩崩铁的下场：火车爆炸”，右下角是“玩方周的下场：箭射周王”，中间左侧是“玩决渠令的下场：海岛奇兵”，中间右侧是“玩终末帝的下场成为新中国公民”。这些场景分别代表了不同历史时期和背景下的悲剧性结局",
+    "caption": "谐音梗扣钱",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2c49gm",
+      "EV-mxztmsgq"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-075",
