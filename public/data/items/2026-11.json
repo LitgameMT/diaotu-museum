@@ -358,7 +358,8 @@
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [
-      "EV-IP-BMWF"
+      "EV-IP-BMWF",
+      "EV-EVT-AI"
     ],
     "isTreasure": false,
     "aiDraft": {
