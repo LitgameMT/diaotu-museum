@@ -1105,7 +1105,7 @@
     "fullBytes": 95648,
     "capturedAt": "2026-01-08 11:43:19",
     "sortTs": 1767843799,
-    "title": "博物馆里的神秘面具",
+    "title": "光学摄影的极致",
     "caption": "在昏暗灯光下的博物馆里，一位游客被一张巨大的神秘面具所吸引，仿佛它有着自己的故事和秘密。",
     "material": "高保真截图 PNG",
     "condition": "包浆浓厚，历经多次转发",
@@ -1113,7 +1113,8 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-036",
