@@ -3418,7 +3418,8 @@
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [
-      "EV-IP-STARRAIL"
+      "EV-my2c49gm",
+      "EV-my2rqmhp"
     ],
     "isTreasure": false,
     "aiDraft": {
@@ -3428,7 +3429,8 @@
       "matchedKeywords": [
         "流萤"
       ]
-    }
+    },
+    "keywords": []
   },
   {
     "id": "DT-202601-103",
