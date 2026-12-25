@@ -3752,9 +3752,12 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2c49gm"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-113",
