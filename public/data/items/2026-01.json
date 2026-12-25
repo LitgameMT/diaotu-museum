@@ -3030,8 +3030,8 @@
     "caption": "这幅画展示了一个关于三角函数和复数的幽默场景。左侧是正弦函数sin x的简单表示，右侧则是对应的泰勒级数展开式以及其与e的幂次相关的表达式。对话框中的文字增加了趣味性，其中一方说‘所以我把自己画成这种简单的风格。’另一方问‘如果我长成这样，你还愿意听我说话吗？’这暗示了数学公式的复杂性和人们对其直观理解的渴望。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
-    "seriesId": null,
-    "seriesOrder": null,
+    "seriesId": "SR-202601-gmu4",
+    "seriesOrder": 1,
     "eventIds": [],
     "isTreasure": false,
     "aiDraft": null
@@ -3061,8 +3061,8 @@
     "caption": "积分式是 F(s) 的素颜本体：∫_{-∞}^{+∞} f(t)e^{-st}dt 一现形就劝退；左边却自陈“才画成这种简单风格”。笑点正是拉普拉斯变换的看家本领——把复杂积分化成简洁 F(s)，先化简，才有人愿意听它说话。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
-    "seriesId": null,
-    "seriesOrder": null,
+    "seriesId": "SR-202601-gmu4",
+    "seriesOrder": 2,
     "eventIds": [],
     "isTreasure": false,
     "aiDraft": null
@@ -3096,7 +3096,8 @@
     "seriesOrder": null,
     "eventIds": [
       "EV-IP-BOCCHI-UMA",
-      "EV-mxztmsgq"
+      "EV-mxztmsgq",
+      "EV-my2c49gm"
     ],
     "isTreasure": false,
     "aiDraft": null,
@@ -3165,15 +3166,14 @@
     "fullBytes": 80954,
     "capturedAt": "2026-01-28 12:10:18",
     "sortTs": 1769573418,
-    "title": "扫福瑞×3：认领坠机蒙古虎",
-    "caption": "《原神》枫原万叶被字幕扣成'你是扫福瑞*3'：'扫福'硬接扫描furry，三连如弹幕复读。热评soFree大哭认领兽设'坠机在蒙古的老虎'——虎本属东北亚、蒙古无虎，偏安排空难，地理错位＋含泪萌悼，正是福瑞控自嘲fursona；'乡下小日子/成都拼'的县城广告又戳回打工现实。",
+    "title": "老虎兽设",
+    "caption": "看了100遍没看懂",
     "material": "电子包浆 JPG 图像",
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [
-      "EV-IP-GENSHIN",
-      "EV-mxztmsgq"
+      "EV-my2sj7td"
     ],
     "isTreasure": false,
     "aiDraft": null,
@@ -3212,7 +3212,9 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2c49gm"
+    ],
     "isTreasure": false,
     "aiDraft": null,
     "keywords": [
@@ -3280,7 +3282,9 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2c49gm"
+    ],
     "isTreasure": false,
     "aiDraft": null,
     "keywords": [
@@ -3309,7 +3313,7 @@
     "fullBytes": 73330,
     "capturedAt": "2026-01-28 22:31:18",
     "sortTs": 1769610678,
-    "title": "家庭关系中的幽默对话",
+    "title": "脑子要烧了",
     "caption": "图片展示了一段关于家庭关系的幽默对话，涉及到父母和祖父母的身份混淆。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
@@ -3317,7 +3321,8 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-100",
@@ -3346,9 +3351,12 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2c49gm"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-101",
@@ -3372,14 +3380,15 @@
     "capturedAt": "2026-01-28 22:33:01",
     "sortTs": 1769610781,
     "title": "即使断了手脚依然奋战不止的英雄",
-    "caption": "这幅图展示了四个来自不同动漫和游戏的角色的场景。左上角是《进击的巨人》中的艾伦·耶格尔，尽管失去了双手，但仍然坚定地战斗着。右上角是《海贼王》中的索隆，他的一只手臂也是假肢。左下角是《火影忍者》中的宇智波佐助，他的脸上涂满了写轮眼图案，手持武器准备战斗。右下角是《植物大战僵尸》中的一个僵尸角色，看起来也在努力前进。",
+    "caption": "四张都是好样的",
     "material": "电子包浆 JPG 图像",
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-102",
@@ -3409,7 +3418,8 @@
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [
-      "EV-IP-STARRAIL"
+      "EV-my2c49gm",
+      "EV-my2rqmhp"
     ],
     "isTreasure": false,
     "aiDraft": {
@@ -3419,7 +3429,8 @@
       "matchedKeywords": [
         "流萤"
       ]
-    }
+    },
+    "keywords": []
   },
   {
     "id": "DT-202601-103",
@@ -3442,15 +3453,16 @@
     "fullBytes": 98346,
     "capturedAt": "2026-01-29 19:49:23",
     "sortTs": 1769687363,
-    "title": "地雷妹的手和正常人的手",
-    "caption": "图片展示了两种不同的手部状态。上方显示了一个人的手被烫伤后的反应，下方则展示了一排整齐排列的热狗。",
+    "title": "地雷妹手被烫到",
+    "caption": "改花刀容易烤熟",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-104",
@@ -3474,14 +3486,15 @@
     "capturedAt": "2026-01-29 21:11:55",
     "sortTs": 1769692315,
     "title": "《这些年我的变化》",
-    "caption": "这幅画展示了两只卡通小猪，分别标注了年份2020和2026，形象地表达了时间的流逝和个人成长的概念。",
+    "caption": "没胖，我真没胖",
     "material": "电子包浆 JPG 图像",
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-105",
@@ -3505,7 +3518,7 @@
     "capturedAt": "2026-01-29 21:12:44",
     "sortTs": 1769692364,
     "title": "“百事可乐”一词最早出自谁笔下？",
-    "caption": "根据初步考据，“百事可乐”一词最早出现在北宋文学家苏轼的《与鞠持正书》中。苏轼在这封信中提到一种名为白石芝的药物，其味道类似于可乐。虽然现代意义上的百事可乐与古代的药物并无直接关联，但这一记载为我们提供了关于该词汇早期使用的线索。",
+    "caption": "根据初步考据，“百事可乐”一词最早出现在北宋文学家苏轼的《与鞠持正书》中。",
     "material": "电子包浆 JPG 图像",
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
@@ -3539,15 +3552,18 @@
     "fullBytes": 69806,
     "capturedAt": "2026-01-29 21:49:17",
     "sortTs": 1769694557,
-    "title": "羊村大冒险",
-    "caption": "这幅漫画描绘了一个充满童趣的场景，一群卡通风格的绵羊在草地上玩耍和互动。其中一只绵羊似乎正在使用某种设备进行通话，而其他绵羊则表现出好奇和兴奋的表情。",
+    "title": "懒羊羊出走羊村",
+    "caption": "一字不改",
     "material": "高保真截图 PNG",
     "condition": "馆藏级原画，纤毫毕现",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2sj7td"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-107",
@@ -3636,8 +3652,8 @@
     "caption": "图中不是绑绳，是《主播女孩重度依赖》超天酱举臂亮出小臂缝合伤痕求关注。评论区直接炸锅：'私底下好失望''真名糖糖'——恰是角色设定：线上超绝最可爱天使酱，线下阴沉本体糖糖，双面人格是笑点本体。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
-    "seriesId": null,
-    "seriesOrder": null,
+    "seriesId": "SR-202601-pjvx",
+    "seriesOrder": 1,
     "eventIds": [],
     "isTreasure": false,
     "aiDraft": null,
@@ -3672,8 +3688,8 @@
     "caption": "图片中的人展示了他手臂上的伤痕，似乎在询问观众哪些伤痕是真切的，哪些是通过化妆或其他方式制造的。",
     "material": "电子包浆 JPG 图像",
     "condition": "包浆浓厚，历经多次转发",
-    "seriesId": null,
-    "seriesOrder": null,
+    "seriesId": "SR-202601-pjvx",
+    "seriesOrder": 2,
     "eventIds": [],
     "isTreasure": false,
     "aiDraft": null
@@ -3736,9 +3752,12 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2c49gm"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-113",
