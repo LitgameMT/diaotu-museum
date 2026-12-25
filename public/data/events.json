@@ -2391,5 +2391,19 @@
       "DT-202611-008",
       "DT-202611-009"
     ]
+  },
+  {
+    "id": "EV-my2c49gm",
+    "title": "明日方舟\\终末地",
+    "category": "ip",
+    "aliases": [
+      "明日方舟\\终末地"
+    ],
+    "subtitle": "2026",
+    "period": "2026",
+    "description": "",
+    "coverId": "DT-202602-010",
+    "accent": "#b43326",
+    "itemIds": []
   }
 ]
