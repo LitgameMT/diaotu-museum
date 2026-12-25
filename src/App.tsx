@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { Eye, Menu, Moon, Search, Shuffle, Sun, X } from 'lucide-react';
 import type {
   ExhibitItem,
@@ -12,9 +12,11 @@ import type {
 } from './types';
 import {
   applyCurationOverride,
+  getCachedMonthItems,
   loadBootstrapData,
   loadLocalCurationOverride,
   loadMonthItems,
+  primeMonthCache,
   saveLocalCurationOverride,
 } from './lib/data';
 import {
@@ -31,10 +33,18 @@ import { SearchModal } from './components/SearchModal';
 import { ViewModeDrawer, type ViewMode } from './components/ViewModeDrawer';
 import { HomePage } from './pages/HomePage';
 import { TimelinePage } from './pages/TimelinePage';
-import { EventsPage } from './pages/EventsPage';
-import { CuratePage } from './pages/CuratePage';
-import { ContributePage } from './pages/ContributePage';
 import { ExhibitPage } from './pages/ExhibitPage';
+
+// 按需代码分包：非首屏页面（专题展厅、策展台、馆外征集）首次进入再加载，首页首包大幅瘦身
+const EventsPage = React.lazy(() =>
+  import('./pages/EventsPage').then((m) => ({ default: m.EventsPage }))
+);
+const CuratePage = React.lazy(() =>
+  import('./pages/CuratePage').then((m) => ({ default: m.CuratePage }))
+);
+const ContributePage = React.lazy(() =>
+  import('./pages/ContributePage').then((m) => ({ default: m.ContributePage }))
+);
 
 type Route =
   | { page: 'home' }
@@ -100,6 +110,7 @@ export const App: React.FC = () => {
   const [events, setEvents] = useState<HistoricalEvent[]>([]);
   const [seriesList, setSeriesList] = useState<ExhibitSeries[]>([]);
   const [searchIndex, setSearchIndex] = useState<SearchEntry[]>([]);
+  const searchById = useMemo(() => new Map(searchIndex.map((x) => [x.id, x])), [searchIndex]);
   const [loadError, setLoadError] = useState('');
 
   const [activeYm, setActiveYm] = useState('');
@@ -542,6 +553,7 @@ export const App: React.FC = () => {
       );
 
       // 0ms 即时更新内存视图（切换下一张也能立即看到并继续编辑！）
+      primeMonthCache(ym, nextItems);
       setMonthCache((prev) => ({ ...prev, [ym]: nextItems }));
       setEvents(nextEvents);
       setSearchIndex(nextSearchIndex);
@@ -670,6 +682,7 @@ export const App: React.FC = () => {
       }
 
       // 持久化成功后再更新前端状态
+      primeMonthCache(ym, nextItems);
       setMonthCache((prev) => ({ ...prev, [ym]: nextItems }));
       if (eventsChanged) setEvents(nextEvents);
       if (seriesChanged) setSeriesList(nextSeries);
@@ -769,9 +782,14 @@ export const App: React.FC = () => {
     }
   }, [activeYm, months, navigate]);
 
-  // 按需加载月份展品
+  // 按需加载月份展品（复用模块级单例缓存，切月零重复请求）
   useEffect(() => {
     if (!activeYm || monthCache[activeYm]) return;
+    const hit = getCachedMonthItems(activeYm);
+    if (hit) {
+      setMonthCache((prev) => (prev[activeYm] ? prev : { ...prev, [activeYm]: hit }));
+      return;
+    }
     let cancelled = false;
     setMonthLoading(true);
     loadMonthItems(activeYm)
@@ -789,6 +807,7 @@ export const App: React.FC = () => {
   }, [activeYm, monthCache]);
 
   const handleCacheMonth = useCallback((ym: string, items: ExhibitItem[]) => {
+    primeMonthCache(ym, items);
     setMonthCache((prev) => (prev[ym] ? prev : { ...prev, [ym]: items }));
   }, []);
 
@@ -998,22 +1017,25 @@ export const App: React.FC = () => {
         )}
 
         {route.page === 'events' && (
-          <EventsPage
-            config={config}
-            events={events}
-            months={months}
-            seriesList={seriesList}
-            searchIndex={searchIndex}
-            activeEventId={route.eventId || null}
-            onSelectEvent={(eid) => navigate(eid ? `/events/${eid}` : '/events')}
-            onOpenExhibit={(item) => openExhibitById(item.id)}
-            onGoCurate={() => navigate('/curate')}
-          />
+          <Suspense fallback={<main className="container hall-main"><div className="hall-loading">正在开启专题展厅…</div></main>}>
+            <EventsPage
+              config={config}
+              events={events}
+              months={months}
+              seriesList={seriesList}
+              searchIndex={searchIndex}
+              activeEventId={route.eventId || null}
+              onSelectEvent={(eid) => navigate(eid ? `/events/${eid}` : '/events')}
+              onOpenExhibit={(item) => openExhibitById(item.id)}
+              onGoCurate={() => navigate('/curate')}
+            />
+          </Suspense>
         )}
 
         {route.page === 'exhibit' && (
           <ExhibitPage
             exhibitId={route.id}
+            searchEntry={searchById.get(route.id) || null}
             config={config}
             events={events}
             seriesList={seriesList}
@@ -1042,28 +1064,33 @@ export const App: React.FC = () => {
         )}
 
         {route.page === 'contribute' && (
-          <ContributePage config={config} months={months} events={events} />
+          <Suspense fallback={<main className="container hall-main"><div className="hall-loading">正在开启馆外征集…</div></main>}>
+            <ContributePage config={config} months={months} events={events} />
+          </Suspense>
         )}
 
         {route.page === 'curate' && (
-          <CuratePage
-            config={config}
-            months={months}
-            events={events}
-            seriesList={seriesList}
-            searchIndex={searchIndex}
-            onUpdateHomepageConfig={handleUpdateHomepageConfig}
-            onCreateEvent={handleCreateQuickEvent}
-            onUpdateEvent={handleUpdateEvent}
-            onDataUpdated={(next) => {
-              if (next.months) setMonths(next.months);
-              if (next.events) setEvents(next.events);
-              if (next.series) setSeriesList(next.series);
-              if (next.ym && next.items) {
-                setMonthCache((prev) => ({ ...prev, [next.ym!]: next.items! }));
-              }
-            }}
-          />
+          <Suspense fallback={<main className="container hall-main"><div className="hall-loading">正在开启策展台…</div></main>}>
+            <CuratePage
+              config={config}
+              months={months}
+              events={events}
+              seriesList={seriesList}
+              searchIndex={searchIndex}
+              onUpdateHomepageConfig={handleUpdateHomepageConfig}
+              onCreateEvent={handleCreateQuickEvent}
+              onUpdateEvent={handleUpdateEvent}
+              onDataUpdated={(next) => {
+                if (next.months) setMonths(next.months);
+                if (next.events) setEvents(next.events);
+                if (next.series) setSeriesList(next.series);
+                if (next.ym && next.items) {
+                  primeMonthCache(next.ym, next.items);
+                  setMonthCache((prev) => ({ ...prev, [next.ym!]: next.items! }));
+                }
+              }}
+            />
+          </Suspense>
         )}
       </div>
 

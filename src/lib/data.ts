@@ -23,12 +23,96 @@ export function resolveAssetUrl(config: MuseumConfig | null, year: number, relPa
   return (base.endsWith('/') ? base : base + '/') + clean;
 }
 
-export async function fetchJson<T>(path: string): Promise<T> {
-  const res = await fetch(`./data/${path}`, { cache: 'no-cache' });
+export async function fetchJson<T>(path: string, cacheMode: RequestCache = 'default'): Promise<T> {
+  const res = await fetch(`./data/${path}`, { cache: cacheMode });
   if (!res.ok) {
     throw new Error(`加载数据失败: ${path} (${res.status})`);
   }
   return res.json() as Promise<T>;
+}
+
+// 模块级单例月份缓存 + 并发请求去重：全站跨馆调阅同一月份永远只请求一次
+const monthMemoryCache = new Map<string, ExhibitItem[]>();
+const inFlightMonthLoads = new Map<string, Promise<ExhibitItem[]>>();
+
+export function getCachedMonthItems(ym: string): ExhibitItem[] | null {
+  return monthMemoryCache.get(ym) || null;
+}
+
+export function primeMonthCache(ym: string, items: ExhibitItem[]): void {
+  monthMemoryCache.set(ym, items);
+}
+
+export function loadMonthItems(ym: string): Promise<ExhibitItem[]> {
+  const hit = monthMemoryCache.get(ym);
+  if (hit) return Promise.resolve(hit);
+  const inflight = inFlightMonthLoads.get(ym);
+  if (inflight) return inflight;
+  const p = fetchJson<ExhibitItem[]>(`items/${ym}.json`, 'default')
+    .then((items) => {
+      monthMemoryCache.set(ym, items);
+      return items;
+    })
+    .finally(() => {
+      inFlightMonthLoads.delete(ym);
+    });
+  inFlightMonthLoads.set(ym, p);
+  return p;
+}
+
+export function prefetchMonthItems(ym: string): void {
+  if (!ym || monthMemoryCache.has(ym) || inFlightMonthLoads.has(ym)) return;
+  void loadMonthItems(ym).catch(() => {});
+}
+
+/**
+ * 限流并发跨馆调阅 + 渐进回调：避免一次性打爆 40+ 并发连接，同时每完成一批立即上屏
+ */
+export async function loadMonthsProgressive(
+  yms: string[],
+  concurrency: number,
+  onProgress: (loadedSoFar: ExhibitItem[][], done: number, total: number) => void,
+  isCancelled: () => boolean
+): Promise<ExhibitItem[][]> {
+  const unique = Array.from(new Set(yms.filter(Boolean)));
+  const results: ExhibitItem[][] = [];
+  if (unique.length === 0) {
+    onProgress([], 0, 0);
+    return results;
+  }
+
+  // 先立刻把命中的本地内存缓存吐出（0ms 首屏上屏！）
+  const missing: string[] = [];
+  for (const ym of unique) {
+    const cached = monthMemoryCache.get(ym);
+    if (cached) results.push(cached);
+    else missing.push(ym);
+  }
+  let done = results.length;
+  if (results.length > 0 && !isCancelled()) {
+    onProgress([...results], done, unique.length);
+  }
+
+  let cursor = 0;
+  const worker = async () => {
+    while (cursor < missing.length && !isCancelled()) {
+      const ym = missing[cursor++];
+      try {
+        const chunk = await loadMonthItems(ym);
+        results.push(chunk);
+      } catch {
+        // 单月失败不拖垮整个专题
+      }
+      done++;
+      if (!isCancelled()) {
+        onProgress([...results], done, unique.length);
+      }
+    }
+  };
+  await Promise.all(
+    Array.from({ length: Math.min(concurrency, missing.length) }, () => worker())
+  );
+  return results;
 }
 
 export async function loadBootstrapData(): Promise<{
@@ -40,23 +124,19 @@ export async function loadBootstrapData(): Promise<{
   hotwords: HotwordsData | null;
 }> {
   const [config, months, events, series, searchIndex, hotwords] = await Promise.all([
-    fetchJson<MuseumConfig>('config.json'),
-    fetchJson<MonthMeta[]>('months.json'),
-    fetchJson<HistoricalEvent[]>('events.json'),
-    fetchJson<ExhibitSeries[]>('series.json'),
-    fetchJson<SearchEntry[]>('search-index.json'),
+    fetchJson<MuseumConfig>('config.json', 'no-cache'),
+    fetchJson<MonthMeta[]>('months.json', 'no-cache'),
+    fetchJson<HistoricalEvent[]>('events.json', 'no-cache'),
+    fetchJson<ExhibitSeries[]>('series.json', 'no-cache'),
+    fetchJson<SearchEntry[]>('search-index.json', 'default'),
     loadHotwords(),
   ]);
   return { config, months, events, series, searchIndex, hotwords };
 }
 
-export async function loadMonthItems(ym: string): Promise<ExhibitItem[]> {
-  return fetchJson<ExhibitItem[]>(`items/${ym}.json`);
-}
-
 export async function loadHotwords(): Promise<HotwordsData | null> {
   try {
-    return await fetchJson<HotwordsData>('hotwords.json');
+    return await fetchJson<HotwordsData>('hotwords.json', 'no-cache');
   } catch {
     return null;
   }

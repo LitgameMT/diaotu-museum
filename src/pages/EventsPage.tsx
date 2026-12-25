@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import type {
   EventCategory,
@@ -9,9 +9,11 @@ import type {
   MuseumConfig,
   SearchEntry,
 } from '../types';
-import { groupIntoUnits, loadMonthItems, resolveAssetUrl } from '../lib/data';
+import { groupIntoUnits, loadMonthsProgressive, prefetchMonthItems, resolveAssetUrl } from '../lib/data';
 import { SeriesExhibitCard, SingleExhibitCard } from '../components/GalleryCard';
 import { CuratorChibi, SealStamp } from '../components/MuseumIcons';
+
+const PAGE_BATCH = 60;
 
 interface Props {
   config: MuseumConfig;
@@ -33,7 +35,7 @@ const CATEGORY_LABEL: Record<EventCategory, string> = {
 export const EventsPage: React.FC<Props> = ({
   config,
   events,
-  months,
+  months: _months,
   seriesList,
   searchIndex,
   activeEventId,
@@ -42,46 +44,100 @@ export const EventsPage: React.FC<Props> = ({
   onGoCurate,
 }) => {
   const [catFilter, setCatFilter] = useState<'all' | EventCategory>('all');
-  const activeEvent = activeEventId ? events.find((e) => e.id === activeEventId) || null : null;
+  const eventsById = useMemo(() => new Map(events.map((e) => [e.id, e])), [events]);
+  const searchById = useMemo(() => new Map(searchIndex.map((s) => [s.id, s])), [searchIndex]);
+
+  const activeEvent = activeEventId ? eventsById.get(activeEventId) || null : null;
   const [loadedItems, setLoadedItems] = useState<ExhibitItem[]>([]);
   const [loading, setLoading] = useState(false);
+  const [progressText, setProgressText] = useState('');
+  const [visibleCount, setVisibleCount] = useState(PAGE_BATCH);
+  const sentinelRef = useRef<HTMLDivElement>(null);
+
+  // 预计算每个专题涉及的月份列表，供悬停预加载与跨馆渐进调阅复用
+  const monthsByEventId = useMemo(() => {
+    const map = new Map<string, string[]>();
+    for (const ev of events) {
+      const ymSet = new Set<string>();
+      for (const id of ev.itemIds) {
+        const hit = searchById.get(id);
+        if (hit) ymSet.add(hit.ym);
+      }
+      map.set(ev.id, Array.from(ymSet).sort().reverse()); // 最新月份优先上屏！
+    }
+    return map;
+  }, [events, searchById]);
 
   useEffect(() => {
+    setVisibleCount(PAGE_BATCH);
     if (!activeEvent) {
       setLoadedItems([]);
-      return;
-    }
-    let cancelled = false;
-    setLoading(true);
-    const idSet = new Set(activeEvent.itemIds);
-    const neededMonths = Array.from(
-      new Set(searchIndex.filter((s) => idSet.has(s.id)).map((s) => s.ym))
-    );
-    if (neededMonths.length === 0) {
-      setLoadedItems([]);
+      setProgressText('');
       setLoading(false);
       return;
     }
-    Promise.all(neededMonths.map((ym) => loadMonthItems(ym).catch(() => [])))
-      .then((chunks) => {
+    let cancelled = false;
+    const idSet = new Set(activeEvent.itemIds);
+    const neededMonths = monthsByEventId.get(activeEvent.id) || [];
+    if (neededMonths.length === 0) {
+      setLoadedItems([]);
+      setProgressText('');
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
+    setProgressText(`正在调阅 0 / ${neededMonths.length} 个月展馆…`);
+    void loadMonthsProgressive(
+      neededMonths,
+      6,
+      (chunks, done, total) => {
         if (cancelled) return;
-        const flat = chunks.flat().filter((it) => idSet.has(it.id) || (it.eventIds || []).includes(activeEvent.id));
+        const flat = chunks
+          .flat()
+          .filter((it) => idSet.has(it.id) || (it.eventIds || []).includes(activeEvent.id));
         flat.sort((a, b) => a.sortTs - b.sortTs);
         setLoadedItems(flat);
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
+        if (done > 0) setLoading(false);
+        setProgressText(done < total ? `已调阅 ${done} / ${total} 个月（持续载入更多…）` : '');
+      },
+      () => cancelled
+    ).finally(() => {
+      if (!cancelled) {
+        setLoading(false);
+        setProgressText('');
+      }
+    });
     return () => {
       cancelled = true;
     };
-  }, [activeEvent, searchIndex, months]);
+  }, [activeEvent?.id, monthsByEventId]);
+
+  const units = useMemo(
+    () => (activeEvent ? groupIntoUnits(loadedItems, seriesList, 'asc') : []),
+    [activeEvent, loadedItems, seriesList]
+  );
+
+  useEffect(() => {
+    if (!activeEvent || visibleCount >= units.length) return;
+    const node = sentinelRef.current;
+    if (!node) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setVisibleCount((c) => Math.min(units.length, c + PAGE_BATCH));
+        }
+      },
+      { rootMargin: '600px' }
+    );
+    io.observe(node);
+    return () => io.disconnect();
+  }, [activeEvent, visibleCount, units.length]);
 
   const majorEvents = useMemo(() => events.filter((e) => (e.category || 'event') === 'event'), [events]);
   const ipEvents = useMemo(() => events.filter((e) => e.category === 'ip'), [events]);
 
   if (activeEvent) {
-    const units = groupIntoUnits(loadedItems, seriesList, 'asc');
+    const visibleUnits = units.slice(0, visibleCount);
     const cat = activeEvent.category || 'event';
     return (
       <main className="container hall-main">
@@ -96,7 +152,9 @@ export const EventsPage: React.FC<Props> = ({
             <div>
               <h1>{activeEvent.title}</h1>
               <p className="hall-subtitle tabular">
-                {CATEGORY_LABEL[cat]} · {activeEvent.period} · 跨月汇集 {loadedItems.length} 件展品
+                {CATEGORY_LABEL[cat]} · {activeEvent.period} · 跨月汇集 {loadedItems.length}
+                {activeEvent.itemIds.length > loadedItems.length ? ` / ${activeEvent.itemIds.length}` : ''} 件展品
+                {progressText ? ` · ${progressText}` : ''}
               </p>
             </div>
           </div>
@@ -110,39 +168,59 @@ export const EventsPage: React.FC<Props> = ({
           )}
         </div>
 
-        {loading ? (
-          <div className="hall-loading">正在跨馆调阅文物...</div>
+        {loading && loadedItems.length === 0 ? (
+          <div className="hall-loading">{progressText || '正在跨馆调阅文物...'}</div>
         ) : units.length === 0 ? (
           <div className="hall-empty">
             本专题已设立展厅，暂未批量归入展品。你可在「策展台」勾选对应梗图归入，或用 AI 策展脚本按关键词自动归集。
           </div>
         ) : (
-          <div className="exhibit-grid">
-            {units.map((u) =>
-              u.kind === 'series' ? (
-                <SeriesExhibitCard
-                  key={`series-${u.seriesId}`}
-                  items={u.items}
-                  series={u.series}
-                  config={config}
-                  events={events}
-                  onClick={() => onOpenExhibit(u.items[0])}
-                />
-              ) : (
-                <SingleExhibitCard
-                  key={u.item.id}
-                  item={u.item}
-                  config={config}
-                  events={events}
-                  onClick={() => onOpenExhibit(u.item)}
-                />
-              )
+          <>
+            <div className="exhibit-grid">
+              {visibleUnits.map((u) =>
+                u.kind === 'series' ? (
+                  <SeriesExhibitCard
+                    key={`series-${u.seriesId}`}
+                    items={u.items}
+                    series={u.series}
+                    config={config}
+                    eventsById={eventsById}
+                    onClick={() => onOpenExhibit(u.items[0])}
+                  />
+                ) : (
+                  <SingleExhibitCard
+                    key={u.item.id}
+                    item={u.item}
+                    config={config}
+                    eventsById={eventsById}
+                    onClick={() => onOpenExhibit(u.item)}
+                  />
+                )
+              )}
+            </div>
+            {visibleCount < units.length && (
+              <div ref={sentinelRef} className="hall-load-more">
+                <button
+                  type="button"
+                  className="btn-ghost compact"
+                  onClick={() => setVisibleCount((c) => Math.min(units.length, c + PAGE_BATCH))}
+                >
+                  继续加载（已展示 {visibleCount} / {units.length} 组）
+                </button>
+              </div>
             )}
-          </div>
+          </>
         )}
       </main>
     );
   }
+
+  const prefetchEventMonths = (evId: string) => {
+    const list = monthsByEventId.get(evId) || [];
+    for (const ym of list.slice(0, 3)) {
+      prefetchMonthItems(ym);
+    }
+  };
 
   const renderGroup = (title: string, subtitle: string, list: HistoricalEvent[]) => {
     const populated = list.filter((ev) => ev.itemIds.length > 0);
@@ -157,12 +235,14 @@ export const EventsPage: React.FC<Props> = ({
         {populated.length > 0 && (
           <div className="event-showcase-grid">
             {populated.map((ev) => {
-              const cover = searchIndex.find((x) => x.id === ev.coverId);
+              const cover = searchById.get(ev.coverId);
               return (
                 <button
                   key={ev.id}
                   type="button"
                   className="event-banner-card"
+                  onMouseEnter={() => prefetchEventMonths(ev.id)}
+                  onFocus={() => prefetchEventMonths(ev.id)}
                   onClick={() => onSelectEvent(ev.id)}
                 >
                   <div className="event-banner-media">
@@ -171,6 +251,7 @@ export const EventsPage: React.FC<Props> = ({
                         src={resolveAssetUrl(config, cover.year, cover.thumbPath)}
                         alt={ev.title}
                         loading="lazy"
+                        decoding="async"
                       />
                     ) : (
                       <div className="event-banner-placeholder">

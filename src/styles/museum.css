@@ -1120,6 +1120,14 @@ a {
   min-width: 0;
   max-width: 100%;
   color: inherit;
+  content-visibility: auto;
+  contain-intrinsic-size: 260px 320px;
+}
+
+.hall-load-more {
+  display: flex;
+  justify-content: center;
+  padding: 24px 0 8px;
 }
 
 .exhibit-frame {

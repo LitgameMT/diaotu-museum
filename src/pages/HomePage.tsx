@@ -43,13 +43,14 @@ export const HomePage: React.FC<Props> = ({
     return Array.from(map.entries()).sort((a, b) => a[0] - b[0]);
   }, [months]);
 
+  const searchById = useMemo(() => new Map(searchIndex.map((x) => [x.id, x])), [searchIndex]);
+
   // 首页「镇馆之宝」展墙: 全部展示馆长手动置顶的 featuredTreasureIds（不限数量！），不足 8 张再用 isTreasure / 均匀抽样补齐
   const wallPicks = useMemo(() => {
     if (searchIndex.length === 0) return [];
-    const byId = new Map(searchIndex.map((x) => [x.id, x]));
     const chosen: SearchEntry[] = [];
     for (const id of config.featuredTreasureIds || []) {
-      const hit = byId.get(id);
+      const hit = searchById.get(id);
       if (hit && !chosen.some((x) => x.id === hit.id)) {
         chosen.push(hit);
       }
@@ -66,7 +67,7 @@ export const HomePage: React.FC<Props> = ({
       }
     }
     return chosen;
-  }, [searchIndex, config.featuredTreasureIds]);
+  }, [searchIndex, searchById, config.featuredTreasureIds]);
 
   const isWallMarquee = wallPicks.length > 8;
   const wallScrollRef = useRef<HTMLDivElement>(null);
@@ -392,7 +393,7 @@ export const HomePage: React.FC<Props> = ({
               .sort((a, b) => b.itemIds.length - a.itemIds.length)
               .slice(0, 6)
               .map((ev) => {
-                const coverEntry = searchIndex.find((x) => x.id === ev.coverId);
+                const coverEntry = searchById.get(ev.coverId);
                 return (
                   <button
                     key={ev.id}

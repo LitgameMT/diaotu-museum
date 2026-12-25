@@ -1,9 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDownWideNarrow, ArrowUpNarrowWide, Calendar, Layers } from 'lucide-react';
 import type { ExhibitItem, ExhibitSeries, HistoricalEvent, MonthMeta, MuseumConfig } from '../types';
-import { groupIntoUnits, resolveAssetUrl } from '../lib/data';
+import { groupIntoUnits, prefetchMonthItems, resolveAssetUrl } from '../lib/data';
 import { SeriesExhibitCard, SingleExhibitCard } from '../components/GalleryCard';
 import { SealStamp } from '../components/MuseumIcons';
+
+const PAGE_BATCH = 60;
 
 interface Props {
   config: MuseumConfig;
@@ -33,6 +35,10 @@ export const TimelinePage: React.FC<Props> = ({
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
   const [eventFilter, setEventFilter] = useState<string>('all');
   const [onlySeries, setOnlySeries] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(PAGE_BATCH);
+  const sentinelRef = useRef<HTMLDivElement>(null);
+
+  const eventsById = useMemo(() => new Map(events.map((e) => [e.id, e])), [events]);
 
   const years = useMemo(() => Array.from(new Set(months.map((m) => m.year))).sort((a, b) => a - b), [months]);
   const activeMonth = useMemo(() => months.find((m) => m.key === activeYm) || months[0], [months, activeYm]);
@@ -42,6 +48,22 @@ export const TimelinePage: React.FC<Props> = ({
   useEffect(() => {
     activeYearRef.current?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
   }, [activeYear]);
+
+  // 切换月份或筛选时重置分批计数，并静默预加载相邻上下月 JSON（跨月翻馆 0ms 瞬开！）
+  useEffect(() => {
+    setVisibleCount(PAGE_BATCH);
+  }, [activeYm, eventFilter, onlySeries, sortOrder]);
+
+  useEffect(() => {
+    if (!activeMonth) return;
+    const idx = months.findIndex((m) => m.key === activeMonth.key);
+    const t = window.setTimeout(() => {
+      if (idx > 0) prefetchMonthItems(months[idx - 1].key);
+      if (idx >= 0 && idx < months.length - 1) prefetchMonthItems(months[idx + 1].key);
+    }, 350);
+    return () => window.clearTimeout(t);
+  }, [activeMonth, months]);
+
   const monthsInYear = useMemo(() => months.filter((m) => m.year === activeYear), [months, activeYear]);
 
   // 该月关联到的高频专题关键词（按件数倒序）
@@ -54,12 +76,12 @@ export const TimelinePage: React.FC<Props> = ({
     }
     return Array.from(idCount.entries())
       .map(([eid, count]) => {
-        const ev = events.find((e) => e.id === eid);
+        const ev = eventsById.get(eid);
         return ev ? { ev, count } : null;
       })
       .filter((x): x is { ev: HistoricalEvent; count: number } => Boolean(x))
       .sort((a, b) => b.count - a.count);
-  }, [items, events]);
+  }, [items, eventsById]);
 
   const annotatedCount = useMemo(
     () => items.filter((it) => it.caption?.trim() || it.title?.trim()).length,
@@ -81,6 +103,25 @@ export const TimelinePage: React.FC<Props> = ({
     () => groupIntoUnits(items, seriesList, 'asc').filter((u) => u.kind === 'series').length,
     [items, seriesList]
   );
+
+  // 触底自动追加下一批卡片（大月 450+ 张也能首帧瞬开！）
+  useEffect(() => {
+    if (visibleCount >= units.length) return;
+    const node = sentinelRef.current;
+    if (!node) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setVisibleCount((c) => Math.min(units.length, c + PAGE_BATCH));
+        }
+      },
+      { rootMargin: '600px' }
+    );
+    io.observe(node);
+    return () => io.disconnect();
+  }, [visibleCount, units.length]);
+
+  const visibleUnits = useMemo(() => units.slice(0, visibleCount), [units, visibleCount]);
 
   return (
     <main className="container hall-main">
@@ -232,28 +273,41 @@ export const TimelinePage: React.FC<Props> = ({
       ) : units.length === 0 ? (
         <div className="hall-empty">当前筛选条件下没有匹配展品，可切换至「全部」。</div>
       ) : (
-        <div className="exhibit-grid">
-          {units.map((u) =>
-            u.kind === 'series' ? (
-              <SeriesExhibitCard
-                key={`series-${u.seriesId}`}
-                items={u.items}
-                series={u.series}
-                config={config}
-                events={events}
-                onClick={() => onOpenExhibit(u.items[0])}
-              />
-            ) : (
-              <SingleExhibitCard
-                key={u.item.id}
-                item={u.item}
-                config={config}
-                events={events}
-                onClick={() => onOpenExhibit(u.item)}
-              />
-            )
+        <>
+          <div className="exhibit-grid">
+            {visibleUnits.map((u) =>
+              u.kind === 'series' ? (
+                <SeriesExhibitCard
+                  key={`series-${u.seriesId}`}
+                  items={u.items}
+                  series={u.series}
+                  config={config}
+                  eventsById={eventsById}
+                  onClick={() => onOpenExhibit(u.items[0])}
+                />
+              ) : (
+                <SingleExhibitCard
+                  key={u.item.id}
+                  item={u.item}
+                  config={config}
+                  eventsById={eventsById}
+                  onClick={() => onOpenExhibit(u.item)}
+                />
+              )
+            )}
+          </div>
+          {visibleCount < units.length && (
+            <div ref={sentinelRef} className="hall-load-more">
+              <button
+                type="button"
+                className="btn-ghost compact"
+                onClick={() => setVisibleCount((c) => Math.min(units.length, c + PAGE_BATCH))}
+              >
+                继续加载（已展示 {visibleCount} / {units.length} 组）
+              </button>
+            </div>
           )}
-        </div>
+        </>
       )}
 
       {/* 底部翻月引导 */}

@@ -20,14 +20,15 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
-import type { ExhibitItem, ExhibitSeries, HistoricalEvent, MuseumConfig, ThemeMode } from '../types';
-import { formatBytes, getDisplayTitle, loadMonthItems, resolveAssetUrl } from '../lib/data';
+import type { ExhibitItem, ExhibitSeries, HistoricalEvent, MuseumConfig, SearchEntry, ThemeMode } from '../types';
+import { formatBytes, getCachedMonthItems, getDisplayTitle, loadMonthItems, resolveAssetUrl } from '../lib/data';
 import { exportArtifactCardPng } from '../lib/cardExporter';
 import { SealStamp } from '../components/MuseumIcons';
 import { GiscusPanel } from '../components/GiscusPanel';
 
 interface Props {
   exhibitId: string;
+  searchEntry?: SearchEntry | null;
   config: MuseumConfig;
   events: HistoricalEvent[];
   seriesList: ExhibitSeries[];
@@ -140,6 +141,7 @@ const CarouselSlide: React.FC<{
 
 export const ExhibitPage: React.FC<Props> = ({
   exhibitId,
+  searchEntry = null,
   config,
   events,
   seriesList,
@@ -159,10 +161,14 @@ export const ExhibitPage: React.FC<Props> = ({
   onSearchWord,
 }) => {
   const inferredYm = inferYmFromId(exhibitId);
-  const [monthItems, setMonthItems] = useState<ExhibitItem[]>(() =>
-    inferredYm && monthCache[inferredYm] ? monthCache[inferredYm] : []
-  );
-  const [loading, setLoading] = useState(true);
+  const [monthItems, setMonthItems] = useState<ExhibitItem[]>(() => {
+    if (!inferredYm) return [];
+    return monthCache[inferredYm] || getCachedMonthItems(inferredYm) || [];
+  });
+  const [loading, setLoading] = useState(() => {
+    if (!inferredYm) return false;
+    return !(monthCache[inferredYm] || getCachedMonthItems(inferredYm));
+  });
   const [pageIdx, setPageIdx] = useState(0);
   const [desktopMode, setDesktopMode] = useState<'page' | 'strip'>('page');
   const [exporting, setExporting] = useState(false);
@@ -218,8 +224,16 @@ export const ExhibitPage: React.FC<Props> = ({
       setLoading(false);
       return;
     }
+    const memHit = getCachedMonthItems(inferredYm);
+    if (memHit) {
+      setMonthItems(memHit);
+      onCacheMonth(inferredYm, memHit);
+      setLoading(false);
+      return;
+    }
     let cancelled = false;
-    setLoading(true);
+    // 有 searchEntry 时不阻塞整页白屏，0ms 直接先展示缩略图/标题/注释/标签！
+    setLoading(!searchEntry);
     loadMonthItems(inferredYm)
       .then((list) => {
         if (cancelled) return;
@@ -232,7 +246,7 @@ export const ExhibitPage: React.FC<Props> = ({
     return () => {
       cancelled = true;
     };
-  }, [exhibitId, inferredYm, monthCache, onCacheMonth]);
+  }, [exhibitId, inferredYm, monthCache, onCacheMonth, searchEntry]);
 
   useEffect(() => {
     return () => {
@@ -240,9 +254,46 @@ export const ExhibitPage: React.FC<Props> = ({
     };
   }, []);
 
+  // 当整月 JSON 尚在后台加载时，用 searchEntry 即时构造零等待预览对象（跨馆秒开核心！）
+  const fallbackPreviewItem = useMemo<ExhibitItem | null>(() => {
+    if (!searchEntry || searchEntry.id !== exhibitId) return null;
+    return {
+      id: searchEntry.id,
+      catalogNo: searchEntry.catalogNo,
+      year: searchEntry.year,
+      month: searchEntry.month,
+      ym: searchEntry.ym,
+      order: 1,
+      sha1: '',
+      originalName: '',
+      origExt: '',
+      thumbPath: searchEntry.thumbPath,
+      fullPath: searchEntry.thumbPath,
+      fullExt: '.webp',
+      width: 0,
+      height: 0,
+      animated: searchEntry.animated,
+      origBytes: 0,
+      thumbBytes: 0,
+      fullBytes: 0,
+      capturedAt: searchEntry.ym,
+      sortTs: 0,
+      title: searchEntry.title,
+      caption: searchEntry.caption,
+      material: '电子馆藏图像',
+      condition: '正在补全原图档案…',
+      seriesId: searchEntry.seriesId,
+      seriesOrder: null,
+      eventIds: searchEntry.eventIds || [],
+      keywords: searchEntry.keywords || [],
+      isTreasure: searchEntry.isTreasure,
+      aiDraft: null,
+    };
+  }, [searchEntry, exhibitId]);
+
   const targetItem = useMemo(
-    () => monthItems.find((it) => it.id === exhibitId) || null,
-    [monthItems, exhibitId]
+    () => monthItems.find((it) => it.id === exhibitId) || fallbackPreviewItem,
+    [monthItems, exhibitId, fallbackPreviewItem]
   );
 
   const seriesItems = useMemo(() => {
