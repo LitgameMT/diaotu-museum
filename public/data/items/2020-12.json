@@ -187,7 +187,8 @@
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [
-      "EV-EVT-AI"
+      "EV-EVT-AI",
+      "EV-IP-STARRAIL"
     ],
     "isTreasure": false,
     "aiDraft": {
@@ -197,7 +198,8 @@
       "matchedKeywords": [
         "人工智能"
       ]
-    }
+    },
+    "keywords": []
   },
   {
     "id": "DT-202012-007",
