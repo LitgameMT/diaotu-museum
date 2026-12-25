@@ -2524,7 +2524,10 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-mxztmsgq",
+      "EV-my2reudn"
+    ],
     "isTreasure": false,
     "aiDraft": null,
     "humanVerified": true,
