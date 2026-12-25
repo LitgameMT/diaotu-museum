@@ -3552,15 +3552,18 @@
     "fullBytes": 69806,
     "capturedAt": "2026-01-29 21:49:17",
     "sortTs": 1769694557,
-    "title": "羊村大冒险",
-    "caption": "这幅漫画描绘了一个充满童趣的场景，一群卡通风格的绵羊在草地上玩耍和互动。其中一只绵羊似乎正在使用某种设备进行通话，而其他绵羊则表现出好奇和兴奋的表情。",
+    "title": "懒羊羊出走羊村",
+    "caption": "一字不改",
     "material": "高保真截图 PNG",
     "condition": "馆藏级原画，纤毫毕现",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2sj7td"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-107",
