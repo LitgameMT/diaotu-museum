@@ -127,7 +127,8 @@ function localMuseumPlugin(): Plugin {
           try {
             const body = await readJsonBody(req);
             const patches: any[] = Array.isArray(body.patches) ? body.patches : [];
-            if (patches.length === 0) {
+            const seriesOps: any[] = Array.isArray(body.seriesOps) ? body.seriesOps : [];
+            if (patches.length === 0 && seriesOps.length === 0) {
               return sendJson(res, 200, { ok: true, applied: 0 });
             }
             const byYm = new Map<string, any[]>();
@@ -137,28 +138,38 @@ function localMuseumPlugin(): Plugin {
               arr.push(p);
               byYm.set(p.ym, arr);
             }
+            const srByYm = new Map<string, any[]>();
+            for (const op of seriesOps) {
+              if (!op?.ym || !/^\d{4}-\d{2}$/.test(op.ym)) continue;
+              const arr = srByYm.get(op.ym) || [];
+              arr.push(op);
+              srByYm.set(op.ym, arr);
+            }
+            const allYms = new Set<string>([...byYm.keys(), ...srByYm.keys()]);
             const evPath = path.join(DATA_DIR, 'events.json');
+            const srPath = path.join(DATA_DIR, 'series.json');
             const events = fs.existsSync(evPath) ? JSON.parse(fs.readFileSync(evPath, 'utf-8')) : [];
+            let seriesList: any[] = fs.existsSync(srPath) ? JSON.parse(fs.readFileSync(srPath, 'utf-8')) : [];
             let applied = 0;
-            for (const [ym, plist] of byYm.entries()) {
+            for (const ym of allYms) {
               const mp = path.join(ITEMS_DIR, `${ym}.json`);
               if (!fs.existsSync(mp)) continue;
-              const items = JSON.parse(fs.readFileSync(mp, 'utf-8'));
-              const pmap = new Map(plist.map((x) => [x.itemId, x]));
+              let items: any[] = JSON.parse(fs.readFileSync(mp, 'utf-8'));
               let changed = false;
-              for (const it of items) {
-                const p = pmap.get(it.id);
-                if (!p) continue;
-                if (typeof p.title === 'string') it.title = p.title;
-                if (typeof p.caption === 'string') it.caption = p.caption;
-                if (typeof p.isTreasure === 'boolean') it.isTreasure = p.isTreasure;
-                if (Array.isArray(p.eventIds)) it.eventIds = p.eventIds;
-                if (Array.isArray(p.keywords)) it.keywords = p.keywords;
-                changed = true;
-                applied++;
-              }
-              if (changed) {
-                fs.writeFileSync(mp, JSON.stringify(items, null, 2), 'utf-8');
+              const plist = byYm.get(ym) || [];
+              if (plist.length > 0) {
+                const pmap = new Map(plist.map((x) => [x.itemId, x]));
+                for (const it of items) {
+                  const p = pmap.get(it.id);
+                  if (!p) continue;
+                  if (typeof p.title === 'string') it.title = p.title;
+                  if (typeof p.caption === 'string') it.caption = p.caption;
+                  if (typeof p.isTreasure === 'boolean') it.isTreasure = p.isTreasure;
+                  if (Array.isArray(p.eventIds)) it.eventIds = p.eventIds;
+                  if (Array.isArray(p.keywords)) it.keywords = p.keywords;
+                  changed = true;
+                  applied++;
+                }
                 for (const p of plist) {
                   const eids = Array.isArray(p.eventIds) ? p.eventIds : [];
                   for (const ev of events) {
@@ -169,9 +180,82 @@ function localMuseumPlugin(): Plugin {
                   }
                 }
               }
+              const sops = srByYm.get(ym) || [];
+              for (const op of sops) {
+                const validIdSet = new Set(items.map((x: any) => x.id));
+                const cleanOrderedIds = Array.from(
+                  new Set((Array.isArray(op.orderedIds) ? op.orderedIds : []).filter((id: string) => validIdSet.has(id)))
+                ) as string[];
+                const dissolve = Boolean(op.dissolve) || cleanOrderedIds.length < 2;
+                const existingSid: string | null = op.existingSeriesId || null;
+                const targetSid: string | null = dissolve ? null : (op.targetSid || existingSid);
+                const selectedSet = new Set(cleanOrderedIds);
+                const affectedOtherSids = new Set<string>();
+                for (const it of items) {
+                  if (!it.seriesId) continue;
+                  if (existingSid && it.seriesId === existingSid && !selectedSet.has(it.id)) {
+                    affectedOtherSids.add(it.seriesId);
+                  }
+                  if (it.seriesId !== targetSid && selectedSet.has(it.id)) {
+                    affectedOtherSids.add(it.seriesId);
+                  }
+                }
+                if (dissolve && existingSid) affectedOtherSids.add(existingSid);
+                const orderPosMap = new Map(cleanOrderedIds.map((id, i) => [id, i + 1]));
+                items = items.map((it: any) => {
+                  if (!dissolve && targetSid && orderPosMap.has(it.id)) {
+                    return { ...it, seriesId: targetSid, seriesOrder: orderPosMap.get(it.id) };
+                  }
+                  if (existingSid && it.seriesId === existingSid) {
+                    return { ...it, seriesId: null, seriesOrder: null };
+                  }
+                  return it;
+                });
+                const orphanSids = new Set<string>();
+                const nextSeries: any[] = [];
+                let foundExisting = false;
+                for (const s of seriesList) {
+                  if (!dissolve && targetSid && s.id === targetSid) {
+                    foundExisting = true;
+                    nextSeries.push({ ...s, title: op.title || '', caption: op.caption || '', ym, itemIds: cleanOrderedIds });
+                    continue;
+                  }
+                  if (dissolve && existingSid && s.id === existingSid) continue;
+                  if (affectedOtherSids.has(s.id)) {
+                    const remain = (s.itemIds || []).filter((id: string) => !selectedSet.has(id) && validIdSet.has(id));
+                    if (remain.length < 2) {
+                      orphanSids.add(s.id);
+                      continue;
+                    }
+                    nextSeries.push({ ...s, itemIds: remain });
+                    continue;
+                  }
+                  nextSeries.push(s);
+                }
+                if (!dissolve && targetSid && !foundExisting) {
+                  const unionEvents = Array.from(
+                    new Set(items.filter((it: any) => selectedSet.has(it.id)).flatMap((it: any) => it.eventIds || []))
+                  );
+                  nextSeries.push({ id: targetSid, title: op.title || '', caption: op.caption || '', ym, itemIds: cleanOrderedIds, eventIds: unionEvents });
+                }
+                if (orphanSids.size > 0) {
+                  items = items.map((it: any) => (it.seriesId && orphanSids.has(it.seriesId) ? { ...it, seriesId: null, seriesOrder: null } : it));
+                }
+                seriesList = nextSeries;
+                changed = true;
+                applied++;
+              }
+              if (changed) {
+                fs.writeFileSync(mp, JSON.stringify(items, null, 2), 'utf-8');
+              }
             }
-            if (applied > 0 && events.length > 0) {
-              fs.writeFileSync(evPath, JSON.stringify(events, null, 2), 'utf-8');
+            if (applied > 0) {
+              if (patches.length > 0 && events.length > 0) {
+                fs.writeFileSync(evPath, JSON.stringify(events, null, 2), 'utf-8');
+              }
+              if (seriesOps.length > 0) {
+                fs.writeFileSync(srPath, JSON.stringify(seriesList, null, 2), 'utf-8');
+              }
               rebuildSearchIndex();
             }
             return sendJson(res, 200, { ok: true, applied });

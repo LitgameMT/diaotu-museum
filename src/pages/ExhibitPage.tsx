@@ -319,8 +319,9 @@ export const ExhibitPage: React.FC<Props> = ({
     }
   }, [targetItem, seriesItems]);
 
+  const safePageIdx = Math.min(Math.max(0, pageIdx), Math.max(0, seriesItems.length - 1));
   const isSeries = seriesItems.length > 1;
-  const active = seriesItems[pageIdx] || targetItem;
+  const active = seriesItems[safePageIdx] || targetItem;
   const isTallImage = Boolean(
     active && active.width > 0 && active.height > 0 && active.height / active.width >= 1.8
   );
@@ -354,23 +355,45 @@ export const ExhibitPage: React.FC<Props> = ({
 
   const neighborItems = useMemo(() => {
     if (!targetItem || monthItems.length === 0) return { prev: null as ExhibitItem | null, next: null as ExhibitItem | null };
+    if (isSeries && targetItem.seriesId) {
+      const sid = targetItem.seriesId;
+      const firstId = seriesItems[0]?.id || targetItem.id;
+      const lastId = seriesItems[seriesItems.length - 1]?.id || targetItem.id;
+      const firstIdx = monthItems.findIndex((x) => x.id === firstId);
+      const lastIdx = monthItems.findIndex((x) => x.id === lastId);
+      let prev: ExhibitItem | null = null;
+      for (let i = firstIdx - 1; i >= 0; i--) {
+        if (monthItems[i].seriesId !== sid) {
+          prev = monthItems[i];
+          break;
+        }
+      }
+      let next: ExhibitItem | null = null;
+      for (let i = lastIdx + 1; i < monthItems.length; i++) {
+        if (monthItems[i].seriesId !== sid) {
+          next = monthItems[i];
+          break;
+        }
+      }
+      return { prev, next };
+    }
     const idx = monthItems.findIndex((x) => x.id === targetItem.id);
     return {
       prev: idx > 0 ? monthItems[idx - 1] : null,
       next: idx >= 0 && idx < monthItems.length - 1 ? monthItems[idx + 1] : null,
     };
-  }, [monthItems, targetItem]);
+  }, [monthItems, targetItem, isSeries, seriesItems]);
 
   // 真实相邻的上一张/下一张展品对象（供三栏滑动轨道直接渲染衔接）
   const prevItem: ExhibitItem | null = isSeries
-    ? pageIdx > 0
-      ? seriesItems[pageIdx - 1]
+    ? safePageIdx > 0
+      ? seriesItems[safePageIdx - 1]
       : neighborItems.prev
     : neighborItems.prev;
 
   const nextItem: ExhibitItem | null = isSeries
-    ? pageIdx < seriesItems.length - 1
-      ? seriesItems[pageIdx + 1]
+    ? safePageIdx < seriesItems.length - 1
+      ? seriesItems[safePageIdx + 1]
       : neighborItems.next
     : neighborItems.next;
 
@@ -390,12 +413,12 @@ export const ExhibitPage: React.FC<Props> = ({
   }, [targetItem?.id, monthItems, config]);
 
   const commitPrev = () => {
-    if (isSeries && pageIdx > 0) setPageIdx((i) => i - 1);
+    if (isSeries && safePageIdx > 0) setPageIdx((i) => Math.max(0, i - 1));
     else if (neighborItems.prev) onOpenExhibitId(neighborItems.prev.id);
   };
 
   const commitNext = () => {
-    if (isSeries && pageIdx < seriesItems.length - 1) setPageIdx((i) => i + 1);
+    if (isSeries && safePageIdx < seriesItems.length - 1) setPageIdx((i) => Math.min(seriesItems.length - 1, i + 1));
     else if (neighborItems.next) onOpenExhibitId(neighborItems.next.id);
   };
 
@@ -491,8 +514,11 @@ export const ExhibitPage: React.FC<Props> = ({
   const relatedItems = useMemo(() => {
     if (!targetItem || monthItems.length === 0) return [];
     const idx = monthItems.findIndex((x) => x.id === targetItem.id);
-    const start = Math.max(0, idx - 4);
-    return monthItems.slice(start, idx + 7).filter((x) => x.id !== targetItem.id).slice(0, 6);
+    const start = Math.max(0, idx - 5);
+    return monthItems
+      .slice(start, idx + 8)
+      .filter((x) => x.id !== targetItem.id && (!targetItem.seriesId || x.seriesId !== targetItem.seriesId))
+      .slice(0, 6);
   }, [monthItems, targetItem]);
 
   if (loading) {
@@ -828,7 +854,7 @@ export const ExhibitPage: React.FC<Props> = ({
                   />
                   {isSeries && (
                     <span className="ep-page-counter tabular">
-                      {pageIdx + 1} / {seriesItems.length}
+                      {safePageIdx + 1} / {seriesItems.length}
                     </span>
                   )}
                 </div>
@@ -848,7 +874,7 @@ export const ExhibitPage: React.FC<Props> = ({
                   </div>
                   {isSeries && (
                     <span className="ep-page-counter tabular">
-                      {pageIdx + 1} / {seriesItems.length}
+                      {safePageIdx + 1} / {seriesItems.length}
                     </span>
                   )}
                 </div>
@@ -870,7 +896,7 @@ export const ExhibitPage: React.FC<Props> = ({
                     <button
                       key={it.id}
                       type="button"
-                      className={`rail-thumb ${i === pageIdx ? 'active' : ''}`}
+                      className={`rail-thumb ${i === safePageIdx ? 'active' : ''}`}
                       onClick={() => setPageIdx(i)}
                       aria-label={`跳至第 ${i + 1} 页`}
                     >
@@ -912,13 +938,13 @@ export const ExhibitPage: React.FC<Props> = ({
           <div className="ep-mobile-pager">
             <button type="button" className="btn-ghost compact" disabled={!prevItem} onClick={() => slideTo(-1)}>
               <ChevronLeft size={15} />
-              {isSeries && pageIdx > 0 ? '上一页' : '上一件'}
+              {isSeries && safePageIdx > 0 ? '上一页' : '上一件'}
             </button>
             <span className="tabular ep-mobile-pager-text">
-              {isSeries ? `${pageIdx + 1} / ${seriesItems.length}` : `#${String(targetItem.order).padStart(3, '0')}`}
+              {isSeries ? `${safePageIdx + 1} / ${seriesItems.length}` : `#${String(targetItem.order).padStart(3, '0')}`}
             </span>
             <button type="button" className="btn-ghost compact" disabled={!nextItem} onClick={() => slideTo(1)}>
-              {isSeries && pageIdx < seriesItems.length - 1 ? '下一页' : '下一件'}
+              {isSeries && safePageIdx < seriesItems.length - 1 ? '下一页' : '下一件'}
               <ChevronRight size={15} />
             </button>
           </div>
@@ -1266,7 +1292,7 @@ export const ExhibitPage: React.FC<Props> = ({
                 <div>
                   <dt>系列页数</dt>
                   <dd className="tabular">
-                    第 {pageIdx + 1} 页 / 共 {seriesItems.length} 页
+                    第 {safePageIdx + 1} 页 / 共 {seriesItems.length} 页
                   </dd>
                 </div>
               )}
@@ -1319,7 +1345,7 @@ export const ExhibitPage: React.FC<Props> = ({
         >
           <div className="ep-fs-toolbar">
             <span className="ep-fs-counter-inline tabular">
-              {isSeries ? `${pageIdx + 1} / ${seriesItems.length} · ` : ''}
+              {isSeries ? `${safePageIdx + 1} / ${seriesItems.length} · ` : ''}
               {active.catalogNo}
             </span>
             <div className="ep-fs-btn-group">

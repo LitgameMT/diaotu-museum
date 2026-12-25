@@ -73,6 +73,7 @@ function parseHash(): Route {
 
 const BATCH_WINDOW_MS = 60_000; // 1 分钟固定合并窗口
 const PENDING_PATCHES_KEY = 'diaotu-pending-edits-v1';
+const PENDING_SERIES_OPS_KEY = 'diaotu-pending-series-ops-v1';
 
 interface PendingExhibitPatch {
   itemId: string;
@@ -83,6 +84,18 @@ interface PendingExhibitPatch {
   isTreasure: boolean;
   eventIds: string[];
   keywords: string[];
+  updatedAt: number;
+}
+
+interface PendingSeriesOp {
+  opId: string;
+  ym: string;
+  existingSeriesId: string | null;
+  targetSid: string | null;
+  orderedIds: string[];
+  title: string;
+  caption: string;
+  dissolve: boolean;
   updatedAt: number;
 }
 
@@ -105,6 +118,120 @@ function savePendingPatches(map: Record<string, PendingExhibitPatch>): void {
       localStorage.setItem(PENDING_PATCHES_KEY, JSON.stringify(map));
     }
   } catch {}
+}
+
+function loadPendingSeriesOps(): PendingSeriesOp[] {
+  try {
+    const raw = localStorage.getItem(PENDING_SERIES_OPS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as PendingSeriesOp[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function savePendingSeriesOps(ops: PendingSeriesOp[]): void {
+  try {
+    if (ops.length === 0) {
+      localStorage.removeItem(PENDING_SERIES_OPS_KEY);
+    } else {
+      localStorage.setItem(PENDING_SERIES_OPS_KEY, JSON.stringify(ops));
+    }
+  } catch {}
+}
+
+/** 纯函数：将单条组图操作应用到某月 items 与全局 seriesList 上（内存/持久化/重启恢复共用同一套逻辑） */
+function applySeriesOp(
+  baseItems: ExhibitItem[],
+  baseSeries: ExhibitSeries[],
+  op: PendingSeriesOp
+): { items: ExhibitItem[]; series: ExhibitSeries[] } {
+  const { ym, existingSeriesId, targetSid, orderedIds, title, caption, dissolve } = op;
+  const validIdSet = new Set(baseItems.map((x) => x.id));
+  const cleanOrderedIds = Array.from(new Set(orderedIds.filter((id) => validIdSet.has(id))));
+  const isDissolve = dissolve || cleanOrderedIds.length < 2 || !targetSid;
+
+  const selectedSet = new Set(cleanOrderedIds);
+  const affectedOtherSids = new Set<string>();
+  for (const it of baseItems) {
+    if (!it.seriesId) continue;
+    if (existingSeriesId && it.seriesId === existingSeriesId && !selectedSet.has(it.id)) {
+      affectedOtherSids.add(it.seriesId);
+    }
+    if (it.seriesId !== targetSid && selectedSet.has(it.id)) {
+      affectedOtherSids.add(it.seriesId);
+    }
+  }
+  if (isDissolve && existingSeriesId) affectedOtherSids.add(existingSeriesId);
+
+  const orderPosMap = new Map(cleanOrderedIds.map((id, i) => [id, i + 1]));
+  let nextItems: ExhibitItem[] = baseItems.map((it) => {
+    if (!isDissolve && targetSid && orderPosMap.has(it.id)) {
+      return { ...it, seriesId: targetSid, seriesOrder: orderPosMap.get(it.id)! };
+    }
+    if (existingSeriesId && it.seriesId === existingSeriesId) {
+      return { ...it, seriesId: null, seriesOrder: null };
+    }
+    return it;
+  });
+
+  const orphanSids = new Set<string>();
+  const nextSeries: ExhibitSeries[] = [];
+  let foundExisting = false;
+  for (const s of baseSeries) {
+    if (!isDissolve && targetSid && s.id === targetSid) {
+      foundExisting = true;
+      nextSeries.push({ ...s, title, caption, ym, itemIds: cleanOrderedIds });
+      continue;
+    }
+    if (isDissolve && existingSeriesId && s.id === existingSeriesId) {
+      continue;
+    }
+    if (affectedOtherSids.has(s.id)) {
+      const remain = s.itemIds.filter((id) => !selectedSet.has(id) && validIdSet.has(id));
+      if (remain.length < 2) {
+        orphanSids.add(s.id);
+        continue;
+      }
+      nextSeries.push({ ...s, itemIds: remain });
+      continue;
+    }
+    nextSeries.push(s);
+  }
+
+  if (!isDissolve && targetSid && !foundExisting) {
+    const unionEvents = Array.from(
+      new Set(
+        nextItems
+          .filter((it) => selectedSet.has(it.id))
+          .flatMap((it) => it.eventIds || [])
+      )
+    );
+    nextSeries.push({
+      id: targetSid,
+      title,
+      caption,
+      ym,
+      itemIds: cleanOrderedIds,
+      eventIds: unionEvents,
+    });
+  }
+
+  if (orphanSids.size > 0) {
+    nextItems = nextItems.map((it) =>
+      it.seriesId && orphanSids.has(it.seriesId) ? { ...it, seriesId: null, seriesOrder: null } : it
+    );
+  }
+
+  return { items: nextItems, series: nextSeries };
+}
+
+function formatQueueLabel(patchCount: number, seriesOpCount: number): string {
+  const parts: string[] = [];
+  if (patchCount > 0) parts.push(`${patchCount} 张展品`);
+  if (seriesOpCount > 0) parts.push(`${seriesOpCount} 组组图`);
+  return parts.join(' + ') || '0 项';
 }
 
 export const App: React.FC = () => {
@@ -167,12 +294,14 @@ export const App: React.FC = () => {
   }>({ state: 'idle', count: 0, countdownSec: 0, message: '' });
   const pendingSaveRef = React.useRef<{
     patches: Record<string, PendingExhibitPatch>;
+    seriesOps: PendingSeriesOp[];
     flushAt: number;
     timer: number | null;
     tickTimer: number | null;
     running: boolean;
   }>({
     patches: loadPendingPatches(),
+    seriesOps: loadPendingSeriesOps(),
     flushAt: 0,
     timer: null,
     tickTimer: null,
@@ -193,7 +322,8 @@ export const App: React.FC = () => {
     const q = pendingSaveRef.current;
     if (q.running) return;
     const patchList = Object.values(q.patches);
-    if (patchList.length === 0) {
+    const opList = [...q.seriesOps];
+    if (patchList.length === 0 && opList.length === 0) {
       stopCountdownTick();
       q.flushAt = 0;
       setSaveQueueStatus({ state: 'idle', count: 0, countdownSec: 0, message: '' });
@@ -205,22 +335,26 @@ export const App: React.FC = () => {
     }
     stopCountdownTick();
 
-    // 拍下本次提交快照（同步期间若有新改动会留在新的 q.patches 里不丢失）
+    // 拍下本次提交快照（同步期间若有新改动/新合并组图会留在队列中不丢失）
     const batchMap: Record<string, PendingExhibitPatch> = {};
     for (const p of patchList) batchMap[p.itemId] = p;
     const batchIds = Object.keys(batchMap);
-    const batchCats = patchList.map((p) => p.catalogNo);
-    const label = batchCats.length === 1 ? batchCats[0] : `${batchCats.length} 张展品`;
+    const batchOpIds = new Set(opList.map((o) => o.opId));
+    const totalCount = batchIds.length + opList.length;
+    const label =
+      batchIds.length === 1 && opList.length === 0
+        ? patchList[0].catalogNo
+        : formatQueueLabel(batchIds.length, opList.length);
     q.running = true;
     q.flushAt = 0;
-    setSaveQueueStatus({ state: 'syncing', count: batchCats.length, countdownSec: 0, message: `后台合并提交 ${label} 中…` });
+    setSaveQueueStatus({ state: 'syncing', count: totalCount, countdownSec: 0, message: `后台合并提交 ${label} 中…` });
 
     try {
       if (isLocalDev) {
         const res = await fetch('/__curate/flush-patches', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ patches: patchList }),
+          body: JSON.stringify({ patches: patchList, seriesOps: opList }),
           keepalive: true,
         });
         if (!res.ok) throw new Error(await res.text());
@@ -229,86 +363,124 @@ export const App: React.FC = () => {
         if (!config || !token) {
           throw new Error('未连接 GitHub 令牌（已暂存本机，连接后自动提交）');
         }
-        // 按月份读取最新基线并精准打入 patch（避免依赖可能过期的旧快照）
+        // 按月份合并 patch + seriesOps（使用当前已叠加好最新状态的内存基线）
         const byYm = new Map<string, PendingExhibitPatch[]>();
         for (const p of patchList) {
           const arr = byYm.get(p.ym) || [];
           arr.push(p);
           byYm.set(p.ym, arr);
         }
+        const srByYm = new Map<string, PendingSeriesOp[]>();
+        for (const op of opList) {
+          const arr = srByYm.get(op.ym) || [];
+          arr.push(op);
+          srByYm.set(op.ym, arr);
+        }
+        const affectedYms = new Set<string>([...byYm.keys(), ...srByYm.keys()]);
         const files: { path: string; content: string }[] = [];
-        for (const [ym, plist] of byYm.entries()) {
-          const baseItems = monthCache[ym] || getCachedMonthItems(ym) || (await loadMonthItems(ym));
-          const pmap = new Map(plist.map((x) => [x.itemId, x]));
-          const mergedItems = baseItems.map((it) => {
-            const p = pmap.get(it.id);
-            if (!p) return it;
-            return {
-              ...it,
-              title: p.title,
-              caption: p.caption,
-              isTreasure: p.isTreasure,
-              eventIds: p.eventIds,
-              keywords: p.keywords,
-            };
-          });
+        const updatedItemSeriesMap = new Map<string, string | null>();
+        let mergedSeries = seriesList;
+
+        for (const ym of affectedYms) {
+          let mergedItems = [...(monthCache[ym] || getCachedMonthItems(ym) || (await loadMonthItems(ym)))];
+          const plist = byYm.get(ym) || [];
+          if (plist.length > 0) {
+            const pmap = new Map(plist.map((x) => [x.itemId, x]));
+            mergedItems = mergedItems.map((it) => {
+              const p = pmap.get(it.id);
+              if (!p) return it;
+              return {
+                ...it,
+                title: p.title,
+                caption: p.caption,
+                isTreasure: p.isTreasure,
+                eventIds: p.eventIds,
+                keywords: p.keywords,
+              };
+            });
+          }
+          const sops = srByYm.get(ym) || [];
+          for (const op of sops) {
+            const res = applySeriesOp(mergedItems, mergedSeries, op);
+            mergedItems = res.items;
+            mergedSeries = res.series;
+          }
+          for (const it of mergedItems) {
+            updatedItemSeriesMap.set(it.id, it.seriesId || null);
+          }
           primeMonthCache(ym, mergedItems);
           files.push({ path: `public/data/items/${ym}.json`, content: JSON.stringify(mergedItems, null, 2) });
         }
 
-        // 基于最新 events 与 searchIndex 应用本批所有 patch
-        const mergedEvents = events.map((ev) => {
-          let itemIds = [...ev.itemIds];
-          let coverId = ev.coverId;
-          for (const p of patchList) {
-            const shouldHave = p.eventIds.includes(ev.id);
-            const hasNow = itemIds.includes(p.itemId);
-            if (shouldHave && !hasNow) {
-              itemIds.push(p.itemId);
-              if (!coverId) coverId = p.itemId;
-            } else if (!shouldHave && hasNow) {
-              itemIds = itemIds.filter((x) => x !== p.itemId);
+        if (patchList.length > 0) {
+          const mergedEvents = events.map((ev) => {
+            let itemIds = [...ev.itemIds];
+            let coverId = ev.coverId;
+            for (const p of patchList) {
+              const shouldHave = p.eventIds.includes(ev.id);
+              const hasNow = itemIds.includes(p.itemId);
+              if (shouldHave && !hasNow) {
+                itemIds.push(p.itemId);
+                if (!coverId) coverId = p.itemId;
+              } else if (!shouldHave && hasNow) {
+                itemIds = itemIds.filter((x) => x !== p.itemId);
+              }
             }
-          }
-          itemIds = Array.from(new Set(itemIds)).sort();
-          return { ...ev, itemIds, coverId };
-        });
+            itemIds = Array.from(new Set(itemIds)).sort();
+            return { ...ev, itemIds, coverId };
+          });
+          files.push({ path: 'public/data/events.json', content: JSON.stringify(mergedEvents, null, 2) });
+        }
+
+        if (opList.length > 0) {
+          files.push({ path: 'public/data/series.json', content: JSON.stringify(mergedSeries, null, 2) });
+        }
+
         const mergedIndex = searchIndex.map((row) => {
           const p = batchMap[row.id];
-          if (!p) return row;
+          const hasSeriesChange = updatedItemSeriesMap.has(row.id);
+          if (!p && !hasSeriesChange) return row;
           return {
             ...row,
-            title: p.title,
-            caption: p.caption,
-            isTreasure: p.isTreasure,
-            eventIds: p.eventIds,
-            keywords: p.keywords.length > 0 ? p.keywords : undefined,
+            ...(p
+              ? {
+                  title: p.title,
+                  caption: p.caption,
+                  isTreasure: p.isTreasure,
+                  eventIds: p.eventIds,
+                  keywords: p.keywords.length > 0 ? p.keywords : undefined,
+                }
+              : {}),
+            ...(hasSeriesChange ? { seriesId: updatedItemSeriesMap.get(row.id) || null } : {}),
           };
         });
-
-        files.push({ path: 'public/data/events.json', content: JSON.stringify(mergedEvents, null, 2) });
         files.push({ path: 'public/data/search-index.json', content: JSON.stringify(mergedIndex) });
 
         await commitFilesAtomicToGitHub(
           token,
           config,
           files,
-          `curate(${label}): batch save edits, tags, and keywords`
+          `curate(${label}): batch save edits, tags, keywords, and series`
         );
       }
 
-      // 提交成功：只移除「未在同步途中被再次编辑」的条目！
+      // 提交成功：只移除「未在同步途中被再次编辑」的条目与本次已提交的组图操作！
       for (const id of batchIds) {
         const cur = q.patches[id];
         if (cur && cur.updatedAt === batchMap[id].updatedAt) {
           delete q.patches[id];
         }
       }
+      q.seriesOps = q.seriesOps.filter((o) => !batchOpIds.has(o.opId));
       savePendingPatches(q.patches);
+      savePendingSeriesOps(q.seriesOps);
       q.running = false;
 
-      if (Object.keys(q.patches).length > 0) {
-        // 同步期间又有了新改动，再安排一轮 60s 合并窗口
+      const remainPatches = Object.keys(q.patches).length;
+      const remainOps = q.seriesOps.length;
+      const remainTotal = remainPatches + remainOps;
+      if (remainTotal > 0) {
+        const remLabel = formatQueueLabel(remainPatches, remainOps);
         q.flushAt = Date.now() + BATCH_WINDOW_MS;
         q.timer = window.setTimeout(() => {
           q.timer = null;
@@ -316,16 +488,22 @@ export const App: React.FC = () => {
         }, BATCH_WINDOW_MS);
         setSaveQueueStatus({
           state: 'pending',
-          count: Object.keys(q.patches).length,
+          count: remainTotal,
           countdownSec: 60,
-          message: `待合并同步 ${Object.keys(q.patches).length} 张 · 60s 后自动提交`,
+          message: `待合并同步 ${remLabel} · 60s 后自动提交`,
         });
         q.tickTimer = window.setInterval(() => {
           const rem = Math.max(0, Math.ceil((q.flushAt - Date.now()) / 1000));
-          const cnt = Object.keys(q.patches).length;
+          const pCnt = Object.keys(q.patches).length;
+          const oCnt = q.seriesOps.length;
           setSaveQueueStatus((prev) =>
             prev.state === 'pending'
-              ? { ...prev, count: cnt, countdownSec: rem, message: `待合并同步 ${cnt} 张 · ${rem}s 后自动提交` }
+              ? {
+                  ...prev,
+                  count: pCnt + oCnt,
+                  countdownSec: rem,
+                  message: `待合并同步 ${formatQueueLabel(pCnt, oCnt)} · ${rem}s 后自动提交`,
+                }
               : prev
           );
         }, 1000);
@@ -344,38 +522,41 @@ export const App: React.FC = () => {
       }, 3600);
     } catch (err: any) {
       q.running = false;
+      const remTotal = Object.keys(q.patches).length + q.seriesOps.length;
       setSaveQueueStatus({
         state: 'error',
-        count: Object.keys(q.patches).length,
+        count: remTotal,
         countdownSec: 0,
         message: `同步失败（改动已暂存本机不丢失）：${err?.message || err}`,
       });
     }
-  }, [config, events, isLocalDev, monthCache, searchIndex]);
+  }, [config, events, isLocalDev, monthCache, searchIndex, seriesList]);
 
   // 切后台 / 关闭页面时尽力立即冲刷提交；本地模式使用 keepalive 小包确保关页也能落盘！
   useEffect(() => {
     const tryBeaconFlush = () => {
       const q = pendingSaveRef.current;
       const plist = Object.values(q.patches);
-      if (plist.length === 0) return;
+      const olist = [...q.seriesOps];
+      if (plist.length === 0 && olist.length === 0) return;
       if (isLocalDev) {
         try {
           fetch('/__curate/flush-patches', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ patches: plist }),
+            body: JSON.stringify({ patches: plist, seriesOps: olist }),
             keepalive: true,
           }).then((r) => {
             if (r.ok) {
               q.patches = {};
+              q.seriesOps = [];
               savePendingPatches({});
+              savePendingSeriesOps([]);
             }
           }).catch(() => {});
         } catch {}
         return;
       }
-      // 线上模式：直接触发一次原子提交（若只是切标签页/最小化会在后台完整跑完；若强杀则留在 localStorage 下次打开自动补交！）
       if (!q.running) {
         void flushSaveQueue();
       }
@@ -387,7 +568,7 @@ export const App: React.FC = () => {
     const onBeforeUnload = (e: BeforeUnloadEvent) => {
       if (isLocalDev) return;
       const q = pendingSaveRef.current;
-      if (q.running || Object.keys(q.patches).length > 0) {
+      if (q.running || Object.keys(q.patches).length > 0 || q.seriesOps.length > 0) {
         e.preventDefault();
         e.returnValue = '';
       }
@@ -406,10 +587,12 @@ export const App: React.FC = () => {
     loadBootstrapData()
       .then((data) => {
         const mergedCfg = applyCurationOverride(data.config, loadLocalCurationOverride());
-        // 检查上次关页面前是否有未同步完的持久化 patch，0ms 叠加到界面防回闪！
+        // 检查上次关页面前是否有未同步完的持久化 patch 与组图操作，0ms 叠加到界面防回闪！
         const savedPatches = loadPendingPatches();
+        const savedSeriesOps = loadPendingSeriesOps();
         const patchList = Object.values(savedPatches);
         let initEvents = data.events;
+        let initSeries = data.series;
         let initIndex = data.searchIndex;
         if (patchList.length > 0) {
           initEvents = data.events.map((ev) => {
@@ -422,7 +605,56 @@ export const App: React.FC = () => {
             }
             return { ...ev, itemIds: Array.from(new Set(itemIds)).sort() };
           });
-          initIndex = data.searchIndex.map((row) => {
+          pendingSaveRef.current.patches = savedPatches;
+        }
+        if (savedSeriesOps.length > 0) {
+          // 按顺序把未提交的组图变更重放到 initSeries 和 initIndex 上（完整月 items 在按月加载时重放）
+          const idxSeriesOverride = new Map<string, string | null>();
+          for (const op of savedSeriesOps) {
+            const fakeItems: ExhibitItem[] = initIndex
+              .filter((r) => r.ym === op.ym)
+              .map((r) => ({
+                id: r.id,
+                catalogNo: r.catalogNo,
+                year: r.year,
+                month: r.month,
+                ym: r.ym,
+                order: 0,
+                sha1: '',
+                originalName: '',
+                origExt: '',
+                thumbPath: r.thumbPath,
+                fullPath: r.thumbPath,
+                fullExt: '',
+                width: 0,
+                height: 0,
+                animated: r.animated,
+                origBytes: 0,
+                thumbBytes: 0,
+                fullBytes: 0,
+                capturedAt: '',
+                sortTs: 0,
+                title: r.title,
+                caption: r.caption,
+                material: '',
+                condition: '',
+                seriesId: idxSeriesOverride.has(r.id) ? idxSeriesOverride.get(r.id)! : r.seriesId,
+                seriesOrder: null,
+                eventIds: r.eventIds,
+                isTreasure: r.isTreasure,
+                aiDraft: null,
+              }));
+            const applied = applySeriesOp(fakeItems, initSeries, op);
+            initSeries = applied.series;
+            for (const it of applied.items) idxSeriesOverride.set(it.id, it.seriesId);
+          }
+          initIndex = initIndex.map((row) =>
+            idxSeriesOverride.has(row.id) ? { ...row, seriesId: idxSeriesOverride.get(row.id) || null } : row
+          );
+          pendingSaveRef.current.seriesOps = savedSeriesOps;
+        }
+        if (patchList.length > 0) {
+          initIndex = initIndex.map((row) => {
             const p = savedPatches[row.id];
             return p
               ? {
@@ -435,13 +667,12 @@ export const App: React.FC = () => {
                 }
               : row;
           });
-          pendingSaveRef.current.patches = savedPatches;
         }
         setConfig(mergedCfg);
         setHotwords(data.hotwords);
         setMonths(data.months);
         setEvents(initEvents);
-        setSeriesList(data.series);
+        setSeriesList(initSeries);
         setSearchIndex(initIndex);
         const initialYm = data.months[data.months.length - 1]?.key || '';
         setActiveYm((prev) => prev || initialYm);
@@ -453,14 +684,16 @@ export const App: React.FC = () => {
   // 启动后若检测到上次未同步的持久化改动，自动补交至 GitHub / 本地！
   useEffect(() => {
     if (!bootstrapDoneRef.current || !config) return;
-    const count = Object.keys(pendingSaveRef.current.patches).length;
+    const pCnt = Object.keys(pendingSaveRef.current.patches).length;
+    const oCnt = pendingSaveRef.current.seriesOps.length;
+    const count = pCnt + oCnt;
     if (count === 0) return;
     if (!isLocalDev && !getSavedGhToken()) {
       setSaveQueueStatus({
         state: 'pending',
         count,
         countdownSec: 0,
-        message: `检测到 ${count} 张本机待同步改动（连接 GitHub 令牌后自动提交）`,
+        message: `检测到 ${formatQueueLabel(pCnt, oCnt)}本机待同步改动（连接 GitHub 令牌后自动提交）`,
       });
       return;
     }
@@ -782,8 +1015,10 @@ export const App: React.FC = () => {
         };
       }
 
-      // 固定 60 秒合并窗口：首笔改动启动倒计时，期间连改多张不重置，第 60s 统一原子提交 1 次！
-      const cnt = Object.keys(q.patches).length;
+      // 固定 60 秒合并窗口：首笔改动启动倒计时，期间连改多张/合并组图不重置，第 60s 统一原子提交 1 次！
+      const pCnt = Object.keys(q.patches).length;
+      const oCnt = q.seriesOps.length;
+      const cnt = pCnt + oCnt;
       if (okHideTimerRef.current) window.clearTimeout(okHideTimerRef.current);
       if (!q.running && !q.timer) {
         q.flushAt = Date.now() + BATCH_WINDOW_MS;
@@ -794,10 +1029,16 @@ export const App: React.FC = () => {
         stopCountdownTick();
         q.tickTimer = window.setInterval(() => {
           const rem = Math.max(0, Math.ceil((q.flushAt - Date.now()) / 1000));
-          const curCnt = Object.keys(q.patches).length;
+          const curP = Object.keys(q.patches).length;
+          const curO = q.seriesOps.length;
           setSaveQueueStatus((prev) =>
             prev.state === 'pending'
-              ? { ...prev, count: curCnt, countdownSec: rem, message: `待合并同步 ${curCnt} 张 · ${rem}s 后自动提交` }
+              ? {
+                  ...prev,
+                  count: curP + curO,
+                  countdownSec: rem,
+                  message: `待合并同步 ${formatQueueLabel(curP, curO)} · ${rem}s 后自动提交`,
+                }
               : prev
           );
         }, 1000);
@@ -808,8 +1049,8 @@ export const App: React.FC = () => {
         count: cnt,
         countdownSec: rem,
         message: q.running
-          ? `后台同步中（另有 ${cnt} 张排队合并）…`
-          : `待合并同步 ${cnt} 张 · ${rem}s 后自动提交`,
+          ? `后台同步中（另有 ${formatQueueLabel(pCnt, oCnt)} 排队合并）…`
+          : `待合并同步 ${formatQueueLabel(pCnt, oCnt)} · ${rem}s 后自动提交`,
       });
 
       return {
@@ -929,7 +1170,7 @@ export const App: React.FC = () => {
     [config, curatorAuthed, events, isCuratorMode, isLocalDev, monthCache, months, searchIndex, seriesList]
   );
 
-  // 馆长专属：在一览视角合并 / 更新 / 解散组图（单次原子提交 items/{ym}.json + series.json + search-index.json）
+  // 馆长专属：在一览视角合并 / 更新 / 解散组图（0ms 即时生效 + 共享 60 秒后台原子合并队列，绝不硬控！）
   const handleCommitMergeSeries = useCallback(
     async (
       payload: MergeSeriesPayload
@@ -944,176 +1185,102 @@ export const App: React.FC = () => {
       }
       const { ym, existingSeriesId, orderedIds, title, caption } = payload;
       const rawItems = monthCache[ym] || (await loadMonthItems(ym));
-      // 叠加本机尚未同步的 patch，避免合并组图覆盖刚刚编辑过的标题/注释/标签
-      const patches = pendingSaveRef.current.patches;
-      const baseItems = rawItems.map((it) => {
-        const p = patches[it.id];
-        if (!p || p.ym !== ym) return it;
-        return {
-          ...it,
-          title: p.title,
-          caption: p.caption,
-          isTreasure: p.isTreasure,
-          eventIds: p.eventIds,
-          keywords: p.keywords,
-        };
-      });
-
-      const validIdSet = new Set(baseItems.map((x) => x.id));
+      const validIdSet = new Set(rawItems.map((x) => x.id));
       const cleanOrderedIds = Array.from(new Set(orderedIds.filter((id) => validIdSet.has(id))));
       const dissolve = cleanOrderedIds.length < 2;
-
       const targetSid = dissolve
         ? null
         : existingSeriesId || `SR-${ym.replace('-', '')}-${Date.now().toString(36).slice(-4)}`;
 
-      const selectedSet = new Set(cleanOrderedIds);
-      const affectedOtherSids = new Set<string>();
-      for (const it of baseItems) {
-        if (!it.seriesId) continue;
-        if (existingSeriesId && it.seriesId === existingSeriesId && !selectedSet.has(it.id)) {
-          affectedOtherSids.add(it.seriesId);
-        }
-        if (it.seriesId !== targetSid && selectedSet.has(it.id)) {
-          affectedOtherSids.add(it.seriesId);
-        }
-      }
-      if (dissolve && existingSeriesId) affectedOtherSids.add(existingSeriesId);
+      const op: PendingSeriesOp = {
+        opId: `SO-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+        ym,
+        existingSeriesId,
+        targetSid,
+        orderedIds: cleanOrderedIds,
+        title,
+        caption,
+        dissolve,
+        updatedAt: Date.now(),
+      };
 
-      // 1) 更新每件展品的 seriesId / seriesOrder
-      const orderPosMap = new Map(cleanOrderedIds.map((id, i) => [id, i + 1]));
-      let nextItems: ExhibitItem[] = baseItems.map((it) => {
-        if (!dissolve && targetSid && orderPosMap.has(it.id)) {
-          return { ...it, seriesId: targetSid, seriesOrder: orderPosMap.get(it.id)! };
-        }
-        if (existingSeriesId && it.seriesId === existingSeriesId) {
-          return { ...it, seriesId: null, seriesOrder: null };
-        }
-        return it;
-      });
-
-      // 2) 维护 seriesList（剔除被移出的旧成员，解散不足 2 张的孤儿旧系列）
-      const orphanSids = new Set<string>();
-      let nextSeries: ExhibitSeries[] = [];
-      let foundExisting = false;
-      for (const s of seriesList) {
-        if (!dissolve && targetSid && s.id === targetSid) {
-          foundExisting = true;
-          nextSeries.push({
-            ...s,
-            title,
-            caption,
-            ym,
-            itemIds: cleanOrderedIds,
-          });
-          continue;
-        }
-        if (dissolve && existingSeriesId && s.id === existingSeriesId) {
-          continue;
-        }
-        if (affectedOtherSids.has(s.id)) {
-          const remain = s.itemIds.filter((id) => !selectedSet.has(id) && validIdSet.has(id));
-          if (remain.length < 2) {
-            orphanSids.add(s.id);
-            continue;
-          }
-          nextSeries.push({ ...s, itemIds: remain });
-          continue;
-        }
-        nextSeries.push(s);
-      }
-
-      if (!dissolve && targetSid && !foundExisting) {
-        const unionEvents = Array.from(
-          new Set(
-            nextItems
-              .filter((it) => selectedSet.has(it.id))
-              .flatMap((it) => it.eventIds || [])
-          )
-        );
-        nextSeries.push({
-          id: targetSid,
-          title,
-          caption,
-          ym,
-          itemIds: cleanOrderedIds,
-          eventIds: unionEvents,
-        });
-      }
-
-      if (orphanSids.size > 0) {
-        nextItems = nextItems.map((it) =>
-          it.seriesId && orphanSids.has(it.seriesId) ? { ...it, seriesId: null, seriesOrder: null } : it
-        );
-      }
-
-      // 3) 同步更新 searchIndex 中的 seriesId
-      const itemSeriesMap = new Map(nextItems.map((it) => [it.id, it.seriesId]));
+      // 0ms 即时应用到内存视图（切页/继续合并/编辑标签全程零等待）
+      const applied = applySeriesOp(rawItems, seriesList, op);
+      const itemSeriesMap = new Map(applied.items.map((it) => [it.id, it.seriesId]));
       const nextSearchIndex = searchIndex.map((row) =>
         itemSeriesMap.has(row.id) ? { ...row, seriesId: itemSeriesMap.get(row.id) || null } : row
       );
 
-      let persisted: 'local' | 'github' | 'browser' = 'browser';
-      let message = '';
-
-      if (isLocalDev) {
-        const r1 = await fetch('/__curate/save-month', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ym, items: nextItems }),
-        });
-        if (!r1.ok) throw new Error(await r1.text());
-        const r2 = await fetch('/__curate/save-meta', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ series: nextSeries }),
-        });
-        if (!r2.ok) throw new Error(await r2.text());
-        persisted = 'local';
-        message = dissolve
-          ? '已解散原组图并恢复为单张展示（已写入本地数据）'
-          : `已${existingSeriesId ? '更新' : '合并'} ${cleanOrderedIds.length} 张图片为组图（已写入本地数据）`;
-      } else {
-        const token = getSavedGhToken();
-        if (!config || !token) {
-          persisted = 'browser';
-          message = dissolve
-            ? '已在当前浏览器解散原组图（连接 GitHub 令牌后可全网同步）'
-            : `已在当前浏览器合并 ${cleanOrderedIds.length} 张组图（连接 GitHub 令牌后可全网同步）`;
-        } else {
-          const msg = dissolve
-            ? `curate(${ym}): dissolve series ${existingSeriesId}`
-            : `curate(${ym}): ${existingSeriesId ? 'update' : 'merge'} series ${targetSid} (${cleanOrderedIds.length} items)`;
-          await commitFilesAtomicToGitHub(
-            token,
-            config,
-            [
-              { path: `public/data/items/${ym}.json`, content: JSON.stringify(nextItems, null, 2) },
-              { path: 'public/data/series.json', content: JSON.stringify(nextSeries, null, 2) },
-              { path: 'public/data/search-index.json', content: JSON.stringify(nextSearchIndex) },
-            ],
-            msg
-          );
-          persisted = 'github';
-          message = dissolve
-            ? '已解散原组图并同步至 GitHub 仓库（约 1 分钟生效）'
-            : `已${existingSeriesId ? '更新' : '合并'} ${cleanOrderedIds.length} 张为组图并同步至 GitHub 仓库 ✓`;
-        }
-      }
-
-      primeMonthCache(ym, nextItems);
-      setMonthCache((prev) => ({ ...prev, [ym]: nextItems }));
-      setSeriesList(nextSeries);
+      primeMonthCache(ym, applied.items);
+      setMonthCache((prev) => ({ ...prev, [ym]: applied.items }));
+      setSeriesList(applied.series);
       setSearchIndex(nextSearchIndex);
 
+      // 0ms 写入持久化队列（关页面不丢，下次打开自动补交！）
+      const q = pendingSaveRef.current;
+      q.seriesOps = [...q.seriesOps, op];
+      savePendingSeriesOps(q.seriesOps);
+
+      const hasToken = Boolean(getSavedGhToken());
+      if (!isLocalDev && (!config || !hasToken)) {
+        return {
+          persisted: 'browser',
+          message: dissolve
+            ? '已在当前浏览器解散原组图（连接 GitHub 令牌后自动合并同步）'
+            : `已在当前浏览器合并 ${cleanOrderedIds.length} 张组图（连接 GitHub 令牌后自动合并同步）`,
+          seriesId: targetSid,
+          dissolved: dissolve,
+        };
+      }
+
+      // 共享固定 60 秒合并窗口，不重置倒计时
+      const pCnt = Object.keys(q.patches).length;
+      const oCnt = q.seriesOps.length;
+      const cnt = pCnt + oCnt;
+      if (okHideTimerRef.current) window.clearTimeout(okHideTimerRef.current);
+      if (!q.running && !q.timer) {
+        q.flushAt = Date.now() + BATCH_WINDOW_MS;
+        q.timer = window.setTimeout(() => {
+          q.timer = null;
+          void flushSaveQueue();
+        }, BATCH_WINDOW_MS);
+        stopCountdownTick();
+        q.tickTimer = window.setInterval(() => {
+          const rem = Math.max(0, Math.ceil((q.flushAt - Date.now()) / 1000));
+          const curP = Object.keys(q.patches).length;
+          const curO = q.seriesOps.length;
+          setSaveQueueStatus((prev) =>
+            prev.state === 'pending'
+              ? {
+                  ...prev,
+                  count: curP + curO,
+                  countdownSec: rem,
+                  message: `待合并同步 ${formatQueueLabel(curP, curO)} · ${rem}s 后自动提交`,
+                }
+              : prev
+          );
+        }, 1000);
+      }
+      const rem = q.flushAt > 0 ? Math.max(0, Math.ceil((q.flushAt - Date.now()) / 1000)) : 0;
+      setSaveQueueStatus({
+        state: q.running ? 'syncing' : 'pending',
+        count: cnt,
+        countdownSec: rem,
+        message: q.running
+          ? `后台同步中（另有 ${formatQueueLabel(pCnt, oCnt)} 排队合并）…`
+          : `待合并同步 ${formatQueueLabel(pCnt, oCnt)} · ${rem}s 后自动提交`,
+      });
+
       return {
-        persisted,
-        message,
+        persisted: isLocalDev ? 'local' : 'github',
+        message: dissolve
+          ? `已解散原组图并加入 1 分钟合并队列（${rem || 60}s 后自动提交）`
+          : `已${existingSeriesId ? '更新' : '合并'} ${cleanOrderedIds.length} 张组图，已加入 1 分钟合并队列（${rem || 60}s 后自动提交）`,
         seriesId: targetSid,
         dissolved: dissolve,
       };
     },
-    [config, curatorAuthed, isCuratorMode, isLocalDev, monthCache, searchIndex, seriesList]
+    [config, curatorAuthed, flushSaveQueue, isCuratorMode, isLocalDev, monthCache, searchIndex, seriesList]
   );
 
   useEffect(() => {
@@ -1202,8 +1369,9 @@ export const App: React.FC = () => {
 
   const applyPendingToMonth = useCallback((ym: string, items: ExhibitItem[]): ExhibitItem[] => {
     const patches = pendingSaveRef.current.patches;
+    const sops = pendingSaveRef.current.seriesOps.filter((o) => o.ym === ym);
     let changed = false;
-    const out = items.map((it) => {
+    let out = items.map((it) => {
       const p = patches[it.id];
       if (!p || p.ym !== ym) return it;
       changed = true;
@@ -1216,8 +1384,17 @@ export const App: React.FC = () => {
         keywords: p.keywords,
       };
     });
+    if (sops.length > 0) {
+      let tempSeries = [...seriesList];
+      for (const op of sops) {
+        const applied = applySeriesOp(out, tempSeries, op);
+        out = applied.items;
+        tempSeries = applied.series;
+      }
+      changed = true;
+    }
     return changed ? out : items;
-  }, []);
+  }, [seriesList]);
 
   // 按需加载月份展品（复用模块级单例缓存，切月零重复请求，并叠加未同步 patch 防回闪）
   useEffect(() => {
