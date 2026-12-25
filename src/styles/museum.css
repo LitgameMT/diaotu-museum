@@ -2200,6 +2200,12 @@ a {
   cursor: pointer;
 }
 
+.save-queue-toast button.save-queue-flush-btn {
+  border-color: #1f5e8c;
+  background: #1f5e8c;
+  color: #fbf8f2;
+}
+
 .curate-event-chip button {
   background: none;
   border: none;

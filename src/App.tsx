@@ -66,6 +66,42 @@ function parseHash(): Route {
   return { page: 'home' };
 }
 
+const BATCH_WINDOW_MS = 60_000; // 1 分钟固定合并窗口
+const PENDING_PATCHES_KEY = 'diaotu-pending-edits-v1';
+
+interface PendingExhibitPatch {
+  itemId: string;
+  ym: string;
+  catalogNo: string;
+  title: string;
+  caption: string;
+  isTreasure: boolean;
+  eventIds: string[];
+  keywords: string[];
+  updatedAt: number;
+}
+
+function loadPendingPatches(): Record<string, PendingExhibitPatch> {
+  try {
+    const raw = localStorage.getItem(PENDING_PATCHES_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? (parsed as Record<string, PendingExhibitPatch>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function savePendingPatches(map: Record<string, PendingExhibitPatch>): void {
+  try {
+    if (Object.keys(map).length === 0) {
+      localStorage.removeItem(PENDING_PATCHES_KEY);
+    } else {
+      localStorage.setItem(PENDING_PATCHES_KEY, JSON.stringify(map));
+    }
+  } catch {}
+}
+
 export const App: React.FC = () => {
   const [theme, setTheme] = useState<ThemeMode>(() => {
     try {
@@ -117,87 +153,137 @@ export const App: React.FC = () => {
   const [monthCache, setMonthCache] = useState<Record<string, ExhibitItem[]>>({});
   const [monthLoading, setMonthLoading] = useState(false);
 
-  // 后台防抖合并保存队列（0ms 立即更新界面，切下一张继续改不卡顿，多张合并成 1 次原子 Commit！）
+  // 后台 60 秒合并保存队列（精简 patch 持久化到 localStorage，关页面也不丢，下次打开自动补交！）
   const [saveQueueStatus, setSaveQueueStatus] = useState<{
     state: 'idle' | 'pending' | 'syncing' | 'ok' | 'error';
     count: number;
+    countdownSec: number;
     message: string;
-  }>({ state: 'idle', count: 0, message: '' });
+  }>({ state: 'idle', count: 0, countdownSec: 0, message: '' });
   const pendingSaveRef = React.useRef<{
-    itemsByYm: Map<string, ExhibitItem[]>;
-    catalogNos: Set<string>;
-    events: HistoricalEvent[] | null;
-    searchIndex: SearchEntry[] | null;
+    patches: Record<string, PendingExhibitPatch>;
+    flushAt: number;
     timer: number | null;
+    tickTimer: number | null;
     running: boolean;
   }>({
-    itemsByYm: new Map(),
-    catalogNos: new Set(),
-    events: null,
-    searchIndex: null,
+    patches: loadPendingPatches(),
+    flushAt: 0,
     timer: null,
+    tickTimer: null,
     running: false,
   });
   const okHideTimerRef = React.useRef<number | null>(null);
+  const bootstrapDoneRef = React.useRef(false);
+
+  const stopCountdownTick = () => {
+    const q = pendingSaveRef.current;
+    if (q.tickTimer) {
+      window.clearInterval(q.tickTimer);
+      q.tickTimer = null;
+    }
+  };
 
   const flushSaveQueue = useCallback(async () => {
     const q = pendingSaveRef.current;
     if (q.running) return;
-    if (q.itemsByYm.size === 0 && !q.events && !q.searchIndex) {
-      setSaveQueueStatus({ state: 'idle', count: 0, message: '' });
+    const patchList = Object.values(q.patches);
+    if (patchList.length === 0) {
+      stopCountdownTick();
+      q.flushAt = 0;
+      setSaveQueueStatus({ state: 'idle', count: 0, countdownSec: 0, message: '' });
       return;
     }
     if (q.timer) {
       window.clearTimeout(q.timer);
       q.timer = null;
     }
+    stopCountdownTick();
 
-    const batchItems = new Map(q.itemsByYm);
-    const batchCats = Array.from(q.catalogNos);
-    const batchEvents = q.events;
-    const batchIndex = q.searchIndex;
-    q.itemsByYm.clear();
-    q.catalogNos.clear();
-    q.events = null;
-    q.searchIndex = null;
-    q.running = true;
-
+    // 拍下本次提交快照（同步期间若有新改动会留在新的 q.patches 里不丢失）
+    const batchMap: Record<string, PendingExhibitPatch> = {};
+    for (const p of patchList) batchMap[p.itemId] = p;
+    const batchIds = Object.keys(batchMap);
+    const batchCats = patchList.map((p) => p.catalogNo);
     const label = batchCats.length === 1 ? batchCats[0] : `${batchCats.length} 张展品`;
-    setSaveQueueStatus({ state: 'syncing', count: batchCats.length, message: `后台同步 ${label} 中…` });
+    q.running = true;
+    q.flushAt = 0;
+    setSaveQueueStatus({ state: 'syncing', count: batchCats.length, countdownSec: 0, message: `后台合并提交 ${label} 中…` });
 
     try {
       if (isLocalDev) {
-        for (const [ym, items] of batchItems.entries()) {
-          const r1 = await fetch('/__curate/save-month', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ ym, items }),
-          });
-          if (!r1.ok) throw new Error(await r1.text());
-        }
-        if (batchEvents) {
-          const r2 = await fetch('/__curate/save-meta', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ events: batchEvents }),
-          });
-          if (!r2.ok) throw new Error(await r2.text());
-        }
+        const res = await fetch('/__curate/flush-patches', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ patches: patchList }),
+          keepalive: true,
+        });
+        if (!res.ok) throw new Error(await res.text());
       } else {
         const token = getSavedGhToken();
         if (!config || !token) {
-          throw new Error('未连接 GitHub 令牌（当前仅浏览器生效）');
+          throw new Error('未连接 GitHub 令牌（已暂存本机，连接后自动提交）');
+        }
+        // 按月份读取最新基线并精准打入 patch（避免依赖可能过期的旧快照）
+        const byYm = new Map<string, PendingExhibitPatch[]>();
+        for (const p of patchList) {
+          const arr = byYm.get(p.ym) || [];
+          arr.push(p);
+          byYm.set(p.ym, arr);
         }
         const files: { path: string; content: string }[] = [];
-        for (const [ym, items] of batchItems.entries()) {
-          files.push({ path: `public/data/items/${ym}.json`, content: JSON.stringify(items, null, 2) });
+        for (const [ym, plist] of byYm.entries()) {
+          const baseItems = monthCache[ym] || getCachedMonthItems(ym) || (await loadMonthItems(ym));
+          const pmap = new Map(plist.map((x) => [x.itemId, x]));
+          const mergedItems = baseItems.map((it) => {
+            const p = pmap.get(it.id);
+            if (!p) return it;
+            return {
+              ...it,
+              title: p.title,
+              caption: p.caption,
+              isTreasure: p.isTreasure,
+              eventIds: p.eventIds,
+              keywords: p.keywords,
+            };
+          });
+          primeMonthCache(ym, mergedItems);
+          files.push({ path: `public/data/items/${ym}.json`, content: JSON.stringify(mergedItems, null, 2) });
         }
-        if (batchEvents) {
-          files.push({ path: 'public/data/events.json', content: JSON.stringify(batchEvents, null, 2) });
-        }
-        if (batchIndex) {
-          files.push({ path: 'public/data/search-index.json', content: JSON.stringify(batchIndex) });
-        }
+
+        // 基于最新 events 与 searchIndex 应用本批所有 patch
+        const mergedEvents = events.map((ev) => {
+          let itemIds = [...ev.itemIds];
+          let coverId = ev.coverId;
+          for (const p of patchList) {
+            const shouldHave = p.eventIds.includes(ev.id);
+            const hasNow = itemIds.includes(p.itemId);
+            if (shouldHave && !hasNow) {
+              itemIds.push(p.itemId);
+              if (!coverId) coverId = p.itemId;
+            } else if (!shouldHave && hasNow) {
+              itemIds = itemIds.filter((x) => x !== p.itemId);
+            }
+          }
+          itemIds = Array.from(new Set(itemIds)).sort();
+          return { ...ev, itemIds, coverId };
+        });
+        const mergedIndex = searchIndex.map((row) => {
+          const p = batchMap[row.id];
+          if (!p) return row;
+          return {
+            ...row,
+            title: p.title,
+            caption: p.caption,
+            isTreasure: p.isTreasure,
+            eventIds: p.eventIds,
+            keywords: p.keywords.length > 0 ? p.keywords : undefined,
+          };
+        });
+
+        files.push({ path: 'public/data/events.json', content: JSON.stringify(mergedEvents, null, 2) });
+        files.push({ path: 'public/data/search-index.json', content: JSON.stringify(mergedIndex) });
+
         await commitFilesAtomicToGitHub(
           token,
           config,
@@ -206,65 +292,175 @@ export const App: React.FC = () => {
         );
       }
 
+      // 提交成功：只移除「未在同步途中被再次编辑」的条目！
+      for (const id of batchIds) {
+        const cur = q.patches[id];
+        if (cur && cur.updatedAt === batchMap[id].updatedAt) {
+          delete q.patches[id];
+        }
+      }
+      savePendingPatches(q.patches);
       q.running = false;
-      // 如果同步期间又有新改动进来，继续冲刷下一批
-      if (q.itemsByYm.size > 0 || q.events || q.searchIndex) {
-        void flushSaveQueue();
+
+      if (Object.keys(q.patches).length > 0) {
+        // 同步期间又有了新改动，再安排一轮 60s 合并窗口
+        q.flushAt = Date.now() + BATCH_WINDOW_MS;
+        q.timer = window.setTimeout(() => {
+          q.timer = null;
+          void flushSaveQueue();
+        }, BATCH_WINDOW_MS);
+        setSaveQueueStatus({
+          state: 'pending',
+          count: Object.keys(q.patches).length,
+          countdownSec: 60,
+          message: `待合并同步 ${Object.keys(q.patches).length} 张 · 60s 后自动提交`,
+        });
+        q.tickTimer = window.setInterval(() => {
+          const rem = Math.max(0, Math.ceil((q.flushAt - Date.now()) / 1000));
+          const cnt = Object.keys(q.patches).length;
+          setSaveQueueStatus((prev) =>
+            prev.state === 'pending'
+              ? { ...prev, count: cnt, countdownSec: rem, message: `待合并同步 ${cnt} 张 · ${rem}s 后自动提交` }
+              : prev
+          );
+        }, 1000);
         return;
       }
+
       setSaveQueueStatus({
         state: 'ok',
         count: 0,
-        message: isLocalDev ? `已保存 ${label} 至本地 ✓` : `已原子提交 ${label} 至 GitHub ✓`,
+        countdownSec: 0,
+        message: isLocalDev ? `已合并保存 ${label} 至本地 ✓` : `已合并提交 ${label} 至 GitHub ✓`,
       });
       if (okHideTimerRef.current) window.clearTimeout(okHideTimerRef.current);
       okHideTimerRef.current = window.setTimeout(() => {
-        setSaveQueueStatus((prev) => (prev.state === 'ok' ? { state: 'idle', count: 0, message: '' } : prev));
-      }, 3200);
+        setSaveQueueStatus((prev) => (prev.state === 'ok' ? { state: 'idle', count: 0, countdownSec: 0, message: '' } : prev));
+      }, 3600);
     } catch (err: any) {
-      // 失败回填队列，允许用户一键重试不丢任何改动！
-      for (const [ym, items] of batchItems.entries()) {
-        if (!q.itemsByYm.has(ym)) q.itemsByYm.set(ym, items);
-      }
-      for (const c of batchCats) q.catalogNos.add(c);
-      if (batchEvents && !q.events) q.events = batchEvents;
-      if (batchIndex && !q.searchIndex) q.searchIndex = batchIndex;
       q.running = false;
       setSaveQueueStatus({
         state: 'error',
-        count: q.catalogNos.size || batchCats.length,
-        message: `同步失败：${err?.message || err}`,
+        count: Object.keys(q.patches).length,
+        countdownSec: 0,
+        message: `同步失败（改动已暂存本机不丢失）：${err?.message || err}`,
       });
     }
-  }, [config, isLocalDev]);
+  }, [config, events, isLocalDev, monthCache, searchIndex]);
 
+  // 切后台 / 关闭页面时尽力立即冲刷提交；本地模式使用 keepalive 小包确保关页也能落盘！
   useEffect(() => {
-    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+    const tryBeaconFlush = () => {
       const q = pendingSaveRef.current;
-      if (q.running || q.itemsByYm.size > 0 || q.events || q.searchIndex) {
+      const plist = Object.values(q.patches);
+      if (plist.length === 0) return;
+      if (isLocalDev) {
+        try {
+          fetch('/__curate/flush-patches', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ patches: plist }),
+            keepalive: true,
+          }).then((r) => {
+            if (r.ok) {
+              q.patches = {};
+              savePendingPatches({});
+            }
+          }).catch(() => {});
+        } catch {}
+        return;
+      }
+      // 线上模式：直接触发一次原子提交（若只是切标签页/最小化会在后台完整跑完；若强杀则留在 localStorage 下次打开自动补交！）
+      if (!q.running) {
+        void flushSaveQueue();
+      }
+    };
+    const onVisChange = () => {
+      if (document.visibilityState === 'hidden') tryBeaconFlush();
+    };
+    const onPageHide = () => tryBeaconFlush();
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (isLocalDev) return;
+      const q = pendingSaveRef.current;
+      if (q.running || Object.keys(q.patches).length > 0) {
         e.preventDefault();
         e.returnValue = '';
       }
     };
+    document.addEventListener('visibilitychange', onVisChange);
+    window.addEventListener('pagehide', onPageHide);
     window.addEventListener('beforeunload', onBeforeUnload);
-    return () => window.removeEventListener('beforeunload', onBeforeUnload);
-  }, []);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisChange);
+      window.removeEventListener('pagehide', onPageHide);
+      window.removeEventListener('beforeunload', onBeforeUnload);
+    };
+  }, [flushSaveQueue, isLocalDev]);
 
   useEffect(() => {
     loadBootstrapData()
       .then((data) => {
         const mergedCfg = applyCurationOverride(data.config, loadLocalCurationOverride());
+        // 检查上次关页面前是否有未同步完的持久化 patch，0ms 叠加到界面防回闪！
+        const savedPatches = loadPendingPatches();
+        const patchList = Object.values(savedPatches);
+        let initEvents = data.events;
+        let initIndex = data.searchIndex;
+        if (patchList.length > 0) {
+          initEvents = data.events.map((ev) => {
+            let itemIds = [...ev.itemIds];
+            for (const p of patchList) {
+              const should = p.eventIds.includes(ev.id);
+              const has = itemIds.includes(p.itemId);
+              if (should && !has) itemIds.push(p.itemId);
+              if (!should && has) itemIds = itemIds.filter((x) => x !== p.itemId);
+            }
+            return { ...ev, itemIds: Array.from(new Set(itemIds)).sort() };
+          });
+          initIndex = data.searchIndex.map((row) => {
+            const p = savedPatches[row.id];
+            return p
+              ? {
+                  ...row,
+                  title: p.title,
+                  caption: p.caption,
+                  isTreasure: p.isTreasure,
+                  eventIds: p.eventIds,
+                  keywords: p.keywords.length > 0 ? p.keywords : undefined,
+                }
+              : row;
+          });
+          pendingSaveRef.current.patches = savedPatches;
+        }
         setConfig(mergedCfg);
         setHotwords(data.hotwords);
         setMonths(data.months);
-        setEvents(data.events);
+        setEvents(initEvents);
         setSeriesList(data.series);
-        setSearchIndex(data.searchIndex);
+        setSearchIndex(initIndex);
         const initialYm = data.months[data.months.length - 1]?.key || '';
         setActiveYm((prev) => prev || initialYm);
+        bootstrapDoneRef.current = true;
       })
       .catch((err) => setLoadError(String(err?.message || err)));
   }, []);
+
+  // 启动后若检测到上次未同步的持久化改动，自动补交至 GitHub / 本地！
+  useEffect(() => {
+    if (!bootstrapDoneRef.current || !config) return;
+    const count = Object.keys(pendingSaveRef.current.patches).length;
+    if (count === 0) return;
+    if (!isLocalDev && !getSavedGhToken()) {
+      setSaveQueueStatus({
+        state: 'pending',
+        count,
+        countdownSec: 0,
+        message: `检测到 ${count} 张本机待同步改动（连接 GitHub 令牌后自动提交）`,
+      });
+      return;
+    }
+    void flushSaveQueue();
+  }, [config, ghToken, isLocalDev, flushSaveQueue]);
 
   const handleUpdateHomepageConfig = useCallback(
     async (patch: {
@@ -558,35 +754,62 @@ export const App: React.FC = () => {
       setEvents(nextEvents);
       setSearchIndex(nextSearchIndex);
 
+      // 0ms 写入持久化 patch（即使立刻关页面也不丢，下次打开自动补交！）
+      const q = pendingSaveRef.current;
+      q.patches[itemId] = {
+        itemId,
+        ym,
+        catalogNo: target.catalogNo,
+        title: patch.title,
+        caption: patch.caption,
+        isTreasure: patch.isTreasure,
+        eventIds: patch.eventIds,
+        keywords: patch.keywords,
+        updatedAt: Date.now(),
+      };
+      savePendingPatches(q.patches);
+
       const hasToken = Boolean(getSavedGhToken());
       if (!isLocalDev && (!config || !hasToken)) {
         return {
           persisted: 'browser',
-          message: '已在当前浏览器即时生效（如需永久写回仓库，请在右上角视角抽屉配置 GitHub 令牌）',
+          message: '已暂存当前浏览器（连接 GitHub 令牌后将自动合并提交）',
         };
       }
 
-      // 放入后台防抖合并队列：1.2s 内连续编辑多张会自动合成 1 次原子 Commit！
-      const q = pendingSaveRef.current;
-      q.itemsByYm.set(ym, nextItems);
-      q.catalogNos.add(target.catalogNo);
-      q.events = nextEvents;
-      q.searchIndex = nextSearchIndex;
-      if (q.timer) window.clearTimeout(q.timer);
+      // 固定 60 秒合并窗口：首笔改动启动倒计时，期间连改多张不重置，第 60s 统一原子提交 1 次！
+      const cnt = Object.keys(q.patches).length;
       if (okHideTimerRef.current) window.clearTimeout(okHideTimerRef.current);
+      if (!q.running && !q.timer) {
+        q.flushAt = Date.now() + BATCH_WINDOW_MS;
+        q.timer = window.setTimeout(() => {
+          q.timer = null;
+          void flushSaveQueue();
+        }, BATCH_WINDOW_MS);
+        stopCountdownTick();
+        q.tickTimer = window.setInterval(() => {
+          const rem = Math.max(0, Math.ceil((q.flushAt - Date.now()) / 1000));
+          const curCnt = Object.keys(q.patches).length;
+          setSaveQueueStatus((prev) =>
+            prev.state === 'pending'
+              ? { ...prev, count: curCnt, countdownSec: rem, message: `待合并同步 ${curCnt} 张 · ${rem}s 后自动提交` }
+              : prev
+          );
+        }, 1000);
+      }
+      const rem = q.flushAt > 0 ? Math.max(0, Math.ceil((q.flushAt - Date.now()) / 1000)) : 0;
       setSaveQueueStatus({
         state: q.running ? 'syncing' : 'pending',
-        count: q.catalogNos.size,
-        message: `待后台同步 ${q.catalogNos.size} 张（可继续修改下一张）`,
+        count: cnt,
+        countdownSec: rem,
+        message: q.running
+          ? `后台同步中（另有 ${cnt} 张排队合并）…`
+          : `待合并同步 ${cnt} 张 · ${rem}s 后自动提交`,
       });
-      q.timer = window.setTimeout(() => {
-        q.timer = null;
-        void flushSaveQueue();
-      }, 1200);
 
       return {
         persisted: isLocalDev ? 'local' : 'github',
-        message: '已加入后台保存队列，可立即切换下一张继续编辑！',
+        message: `已加入 1 分钟合并队列（${rem || 60}s 后自动提交，关页也不会丢失）！`,
       };
     },
     [config, events, flushSaveQueue, isLocalDev, monthCache, searchIndex]
@@ -782,12 +1005,32 @@ export const App: React.FC = () => {
     }
   }, [activeYm, months, navigate]);
 
-  // 按需加载月份展品（复用模块级单例缓存，切月零重复请求）
+  const applyPendingToMonth = useCallback((ym: string, items: ExhibitItem[]): ExhibitItem[] => {
+    const patches = pendingSaveRef.current.patches;
+    let changed = false;
+    const out = items.map((it) => {
+      const p = patches[it.id];
+      if (!p || p.ym !== ym) return it;
+      changed = true;
+      return {
+        ...it,
+        title: p.title,
+        caption: p.caption,
+        isTreasure: p.isTreasure,
+        eventIds: p.eventIds,
+        keywords: p.keywords,
+      };
+    });
+    return changed ? out : items;
+  }, []);
+
+  // 按需加载月份展品（复用模块级单例缓存，切月零重复请求，并叠加未同步 patch 防回闪）
   useEffect(() => {
     if (!activeYm || monthCache[activeYm]) return;
     const hit = getCachedMonthItems(activeYm);
     if (hit) {
-      setMonthCache((prev) => (prev[activeYm] ? prev : { ...prev, [activeYm]: hit }));
+      const merged = applyPendingToMonth(activeYm, hit);
+      setMonthCache((prev) => (prev[activeYm] ? prev : { ...prev, [activeYm]: merged }));
       return;
     }
     let cancelled = false;
@@ -795,7 +1038,8 @@ export const App: React.FC = () => {
     loadMonthItems(activeYm)
       .then((list) => {
         if (!cancelled) {
-          setMonthCache((prev) => ({ ...prev, [activeYm]: list }));
+          const merged = applyPendingToMonth(activeYm, list);
+          setMonthCache((prev) => ({ ...prev, [activeYm]: merged }));
         }
       })
       .finally(() => {
@@ -804,12 +1048,16 @@ export const App: React.FC = () => {
     return () => {
       cancelled = true;
     };
-  }, [activeYm, monthCache]);
+  }, [activeYm, monthCache, applyPendingToMonth]);
 
-  const handleCacheMonth = useCallback((ym: string, items: ExhibitItem[]) => {
-    primeMonthCache(ym, items);
-    setMonthCache((prev) => (prev[ym] ? prev : { ...prev, [ym]: items }));
-  }, []);
+  const handleCacheMonth = useCallback(
+    (ym: string, items: ExhibitItem[]) => {
+      const merged = applyPendingToMonth(ym, items);
+      primeMonthCache(ym, merged);
+      setMonthCache((prev) => (prev[ym] ? prev : { ...prev, [ym]: merged }));
+    },
+    [applyPendingToMonth]
+  );
 
   const handleRandomVisit = useCallback(() => {
     if (searchIndex.length === 0) return;
@@ -1137,6 +1385,15 @@ export const App: React.FC = () => {
         <div className={`save-queue-toast is-${saveQueueStatus.state}`} role="status" aria-live="polite">
           <span className="save-queue-dot" />
           <span>{saveQueueStatus.message}</span>
+          {saveQueueStatus.state === 'pending' && (
+            <button
+              type="button"
+              className="save-queue-flush-btn"
+              onClick={() => void flushSaveQueue()}
+            >
+              立即提交
+            </button>
+          )}
           {saveQueueStatus.state === 'error' && (
             <button type="button" onClick={() => void flushSaveQueue()}>
               重试

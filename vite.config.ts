@@ -123,6 +123,63 @@ function localMuseumPlugin(): Plugin {
           });
         }
 
+        if (req.method === 'POST' && urlPath === '/flush-patches') {
+          try {
+            const body = await readJsonBody(req);
+            const patches: any[] = Array.isArray(body.patches) ? body.patches : [];
+            if (patches.length === 0) {
+              return sendJson(res, 200, { ok: true, applied: 0 });
+            }
+            const byYm = new Map<string, any[]>();
+            for (const p of patches) {
+              if (!p?.ym || !/^\d{4}-\d{2}$/.test(p.ym) || !p?.itemId) continue;
+              const arr = byYm.get(p.ym) || [];
+              arr.push(p);
+              byYm.set(p.ym, arr);
+            }
+            const evPath = path.join(DATA_DIR, 'events.json');
+            const events = fs.existsSync(evPath) ? JSON.parse(fs.readFileSync(evPath, 'utf-8')) : [];
+            let applied = 0;
+            for (const [ym, plist] of byYm.entries()) {
+              const mp = path.join(ITEMS_DIR, `${ym}.json`);
+              if (!fs.existsSync(mp)) continue;
+              const items = JSON.parse(fs.readFileSync(mp, 'utf-8'));
+              const pmap = new Map(plist.map((x) => [x.itemId, x]));
+              let changed = false;
+              for (const it of items) {
+                const p = pmap.get(it.id);
+                if (!p) continue;
+                if (typeof p.title === 'string') it.title = p.title;
+                if (typeof p.caption === 'string') it.caption = p.caption;
+                if (typeof p.isTreasure === 'boolean') it.isTreasure = p.isTreasure;
+                if (Array.isArray(p.eventIds)) it.eventIds = p.eventIds;
+                if (Array.isArray(p.keywords)) it.keywords = p.keywords;
+                changed = true;
+                applied++;
+              }
+              if (changed) {
+                fs.writeFileSync(mp, JSON.stringify(items, null, 2), 'utf-8');
+                for (const p of plist) {
+                  const eids = Array.isArray(p.eventIds) ? p.eventIds : [];
+                  for (const ev of events) {
+                    const should = eids.includes(ev.id);
+                    const has = Array.isArray(ev.itemIds) && ev.itemIds.includes(p.itemId);
+                    if (should && !has) ev.itemIds = Array.from(new Set([...(ev.itemIds || []), p.itemId])).sort();
+                    if (!should && has) ev.itemIds = ev.itemIds.filter((x: string) => x !== p.itemId);
+                  }
+                }
+              }
+            }
+            if (applied > 0 && events.length > 0) {
+              fs.writeFileSync(evPath, JSON.stringify(events, null, 2), 'utf-8');
+              rebuildSearchIndex();
+            }
+            return sendJson(res, 200, { ok: true, applied });
+          } catch (e: any) {
+            return sendJson(res, 500, { error: String(e?.message || e) });
+          }
+        }
+
         if (req.method === 'POST' && urlPath === '/save-month') {
           try {
             const body = await readJsonBody(req);
