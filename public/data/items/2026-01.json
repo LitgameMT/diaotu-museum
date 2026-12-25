@@ -2567,7 +2567,8 @@
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [
-      "EV-mxztmsgq"
+      "EV-mxztmsgq",
+      "EV-my2c49gm"
     ],
     "isTreasure": false,
     "aiDraft": null,
@@ -2607,12 +2608,13 @@
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [
-      "EV-IP-STARRAIL",
-      "EV-mxztmsgq"
+      "EV-mxztmsgq",
+      "EV-my2c49gm"
     ],
     "isTreasure": false,
     "aiDraft": null,
-    "humanVerified": true
+    "humanVerified": true,
+    "keywords": []
   },
   {
     "id": "DT-202601-080",
