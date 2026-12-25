@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import type {
+  BrowseContext,
   EventCategory,
   ExhibitItem,
   ExhibitSeries,
@@ -23,7 +24,7 @@ interface Props {
   searchIndex: SearchEntry[];
   activeEventId: string | null;
   onSelectEvent: (eventId: string | null) => void;
-  onOpenExhibit: (item: ExhibitItem) => void;
+  onOpenExhibit: (item: ExhibitItem, ctx?: BrowseContext) => void;
   onGoCurate: () => void;
 }
 
@@ -117,6 +118,30 @@ export const EventsPage: React.FC<Props> = ({
     [activeEvent, loadedItems, seriesList]
   );
 
+  // 严格按专题展厅当前展示顺序构造翻页列表
+  const eventOrderedIds = useMemo(() => {
+    const ids: string[] = [];
+    for (const u of units) {
+      if (u.kind === 'series') {
+        for (const it of u.items) ids.push(it.id);
+      } else {
+        ids.push(u.item.id);
+      }
+    }
+    return ids;
+  }, [units]);
+
+  const buildEventCtx = (): BrowseContext | undefined => {
+    if (!activeEvent) return undefined;
+    return {
+      source: 'event',
+      label: `专题：${activeEvent.title}`,
+      itemIds: eventOrderedIds,
+      returnHash: `/events/${activeEvent.id}`,
+      strict: true,
+    };
+  };
+
   useEffect(() => {
     if (!activeEvent || visibleCount >= units.length) return;
     const node = sentinelRef.current;
@@ -185,7 +210,7 @@ export const EventsPage: React.FC<Props> = ({
                     series={u.series}
                     config={config}
                     eventsById={eventsById}
-                    onClick={() => onOpenExhibit(u.items[0])}
+                    onClick={() => onOpenExhibit(u.items[0], buildEventCtx())}
                   />
                 ) : (
                   <SingleExhibitCard
@@ -193,7 +218,7 @@ export const EventsPage: React.FC<Props> = ({
                     item={u.item}
                     config={config}
                     eventsById={eventsById}
-                    onClick={() => onOpenExhibit(u.item)}
+                    onClick={() => onOpenExhibit(u.item, buildEventCtx())}
                   />
                 )
               )}

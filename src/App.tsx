@@ -1,6 +1,7 @@
 import React, { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { Eye, Menu, Moon, Search, Shuffle, Sun, X } from 'lucide-react';
 import type {
+  BrowseContext,
   ExhibitItem,
   ExhibitSeries,
   HistoricalEvent,
@@ -9,6 +10,7 @@ import type {
   MuseumConfig,
   SearchEntry,
   ThemeMode,
+  TimelineFilterState,
 } from './types';
 import {
   applyCurationOverride,
@@ -234,6 +236,46 @@ function formatQueueLabel(patchCount: number, seriesOpCount: number): string {
   return parts.join(' + ') || '0 项';
 }
 
+const TIMELINE_STATE_KEY = 'diaotu-timeline-state-v1';
+const BROWSE_CTX_KEY = 'diaotu-browse-ctx-v1';
+
+const DEFAULT_TIMELINE_STATE: TimelineFilterState = {
+  scope: '',
+  eventFilter: 'all',
+  onlySeries: false,
+  sortOrder: 'desc',
+  page: 1,
+};
+
+function loadTimelineState(): TimelineFilterState {
+  try {
+    const raw = sessionStorage.getItem(TIMELINE_STATE_KEY);
+    if (!raw) return DEFAULT_TIMELINE_STATE;
+    const p = JSON.parse(raw);
+    return {
+      scope: typeof p?.scope === 'string' ? p.scope : '',
+      eventFilter: typeof p?.eventFilter === 'string' ? p.eventFilter : 'all',
+      onlySeries: Boolean(p?.onlySeries),
+      sortOrder: p?.sortOrder === 'asc' ? 'asc' : 'desc',
+      page: typeof p?.page === 'number' && p.page >= 1 ? Math.floor(p.page) : 1,
+    };
+  } catch {
+    return DEFAULT_TIMELINE_STATE;
+  }
+}
+
+function loadBrowseContext(): BrowseContext | null {
+  try {
+    const raw = sessionStorage.getItem(BROWSE_CTX_KEY);
+    if (!raw) return null;
+    const p = JSON.parse(raw);
+    if (!p || !Array.isArray(p.itemIds) || typeof p.returnHash !== 'string') return null;
+    return p as BrowseContext;
+  } catch {
+    return null;
+  }
+}
+
 export const App: React.FC = () => {
   const [theme, setTheme] = useState<ThemeMode>(() => {
     try {
@@ -282,8 +324,28 @@ export const App: React.FC = () => {
   const [loadError, setLoadError] = useState('');
 
   const [activeYm, setActiveYm] = useState('');
+  const [timelineState, setTimelineState] = useState<TimelineFilterState>(loadTimelineState);
+  const [browseContext, setBrowseContext] = useState<BrowseContext | null>(loadBrowseContext);
   const [monthCache, setMonthCache] = useState<Record<string, ExhibitItem[]>>({});
   const [monthLoading, setMonthLoading] = useState(false);
+
+  const handleChangeTimelineState = useCallback((patch: Partial<TimelineFilterState>) => {
+    setTimelineState((prev) => {
+      const next = { ...prev, ...patch };
+      try {
+        sessionStorage.setItem(TIMELINE_STATE_KEY, JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  }, []);
+
+  const updateBrowseContext = useCallback((ctx: BrowseContext | null) => {
+    setBrowseContext(ctx);
+    try {
+      if (ctx) sessionStorage.setItem(BROWSE_CTX_KEY, JSON.stringify(ctx));
+      else sessionStorage.removeItem(BROWSE_CTX_KEY);
+    } catch {}
+  }, []);
 
   // 后台 60 秒合并保存队列（精简 patch 持久化到 localStorage，关页面也不丢，下次打开自动补交！）
   const [saveQueueStatus, setSaveQueueStatus] = useState<{
@@ -1335,13 +1397,16 @@ export const App: React.FC = () => {
     setMobileOpen(false);
   }, []);
 
-  const openExhibitById = useCallback((id: string) => {
+  const openExhibitById = useCallback((id: string, ctx?: BrowseContext | null) => {
     const currentHash = window.location.hash.replace(/^#/, '');
     if (currentHash && !currentHash.startsWith('/exhibit/')) {
       lastListHashRef.current = currentHash;
     }
+    if (ctx !== undefined) {
+      updateBrowseContext(ctx);
+    }
     navigate(`/exhibit/${encodeURIComponent(id)}`);
-  }, [navigate]);
+  }, [navigate, updateBrowseContext]);
 
   // 详情页内左右滑动/切换上下张时，用 replaceState 替换 URL，绝不污染 history 栈！
   const replaceExhibitById = useCallback((id: string) => {
@@ -1352,6 +1417,10 @@ export const App: React.FC = () => {
   }, []);
 
   const handleBackFromExhibit = useCallback((fallbackYm?: string) => {
+    if (browseContext?.returnHash && !browseContext.returnHash.startsWith('/exhibit/')) {
+      window.location.hash = browseContext.returnHash;
+      return;
+    }
     if (lastListHashRef.current && !lastListHashRef.current.startsWith('/exhibit/')) {
       window.location.hash = lastListHashRef.current;
       return;
@@ -1365,7 +1434,7 @@ export const App: React.FC = () => {
     } else {
       navigate(`/timeline/${activeYm || months[months.length - 1]?.key || ''}`);
     }
-  }, [activeYm, months, navigate]);
+  }, [browseContext, activeYm, months, navigate]);
 
   const applyPendingToMonth = useCallback((ym: string, items: ExhibitItem[]): ExhibitItem[] => {
     const patches = pendingSaveRef.current.patches;
@@ -1396,9 +1465,9 @@ export const App: React.FC = () => {
     return changed ? out : items;
   }, [seriesList]);
 
-  // 按需加载月份展品（复用模块级单例缓存，切月零重复请求，并叠加未同步 patch 防回闪）
+  // 按需加载月份展品（全年模式 YYYY 跳过单月 fetch，由 TimelinePage 并发渐进加载）
   useEffect(() => {
-    if (!activeYm || monthCache[activeYm]) return;
+    if (!activeYm || !/^\d{4}-\d{2}$/.test(activeYm) || monthCache[activeYm]) return;
     const hit = getCachedMonthItems(activeYm);
     if (hit) {
       const merged = applyPendingToMonth(activeYm, hit);
@@ -1434,7 +1503,7 @@ export const App: React.FC = () => {
   const handleRandomVisit = useCallback(() => {
     if (searchIndex.length === 0) return;
     const pick = searchIndex[Math.floor(Math.random() * searchIndex.length)];
-    openExhibitById(pick.id);
+    openExhibitById(pick.id, null);
   }, [searchIndex, openExhibitById]);
 
   if (loadError) {
@@ -1608,10 +1677,11 @@ export const App: React.FC = () => {
             onEnterTimeline={(ym) => {
               const target = ym || months[months.length - 1]?.key || '';
               setActiveYm(target);
+              handleChangeTimelineState({ scope: target, eventFilter: 'all', onlySeries: false, page: 1 });
               navigate(`/timeline/${target}`);
             }}
             onOpenEvents={(eid) => navigate(eid ? `/events/${eid}` : '/events')}
-            onPickEntry={(entry) => openExhibitById(entry.id)}
+            onPickEntry={(entry) => openExhibitById(entry.id, null)}
             onRandomVisit={handleRandomVisit}
             onSearchWord={handleSearchWord}
             onHotwordsUpdated={(next) => setHotwords(next)}
@@ -1627,11 +1697,15 @@ export const App: React.FC = () => {
             loading={monthLoading && !monthCache[activeYm]}
             seriesList={seriesList}
             events={events}
+            filterState={timelineState}
+            onChangeFilterState={handleChangeTimelineState}
+            monthCache={monthCache}
+            onCacheMonth={handleCacheMonth}
             onSelectMonth={(ym) => {
               setActiveYm(ym);
               navigate(`/timeline/${ym}`);
             }}
-            onOpenExhibit={(item) => openExhibitById(item.id)}
+            onOpenExhibit={(item, ctx) => openExhibitById(item.id, ctx ?? null)}
             onOpenEvent={(eid) => navigate(`/events/${eid}`)}
             isCuratorMode={isCuratorMode}
             mergeAnchorId={route.mergeAnchorId || null}
@@ -1658,7 +1732,7 @@ export const App: React.FC = () => {
               searchIndex={searchIndex}
               activeEventId={route.eventId || null}
               onSelectEvent={(eid) => navigate(eid ? `/events/${eid}` : '/events')}
-              onOpenExhibit={(item) => openExhibitById(item.id)}
+              onOpenExhibit={(item, ctx) => openExhibitById(item.id, ctx ?? null)}
               onGoCurate={() => navigate('/curate')}
             />
           </Suspense>
@@ -1668,6 +1742,8 @@ export const App: React.FC = () => {
           <ExhibitPage
             exhibitId={route.id}
             searchEntry={searchById.get(route.id) || null}
+            searchIndexMap={searchById}
+            browseContext={browseContext}
             config={config}
             events={events}
             months={months}
@@ -1678,6 +1754,7 @@ export const App: React.FC = () => {
             onBack={handleBackFromExhibit}
             onOpenMonth={(ym) => {
               setActiveYm(ym);
+              handleChangeTimelineState({ scope: ym, eventFilter: 'all', onlySeries: false, page: 1 });
               navigate(`/timeline/${ym}`);
             }}
             onOpenEvent={(eid) => navigate(`/events/${eid}`)}
@@ -1768,7 +1845,7 @@ export const App: React.FC = () => {
         searchIndex={searchIndex}
         events={events}
         config={config}
-        onPickExhibit={(entry) => openExhibitById(entry.id)}
+        onPickExhibit={(entry) => openExhibitById(entry.id, null)}
         onPickEvent={(eid) => navigate(`/events/${eid}`)}
       />
 

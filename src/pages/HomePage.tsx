@@ -56,13 +56,14 @@ export const HomePage: React.FC<Props> = ({
       }
     }
     if (chosen.length < 8) {
-      for (const t of searchIndex.filter((x) => x.isTreasure)) {
+      // 优先补充最新年份/月份的镇馆与最新藏品
+      const newestFirst = [...searchIndex].reverse();
+      for (const t of newestFirst.filter((x) => x.isTreasure)) {
         if (chosen.length >= 8) break;
         if (!chosen.some((x) => x.id === t.id)) chosen.push(t);
       }
-      const step = Math.max(1, Math.floor(searchIndex.length / 8));
-      for (let i = 0; i < searchIndex.length && chosen.length < 8; i += step) {
-        const cand = searchIndex[i];
+      for (const cand of newestFirst) {
+        if (chosen.length >= 8) break;
         if (!chosen.some((x) => x.id === cand.id)) chosen.push(cand);
       }
     }

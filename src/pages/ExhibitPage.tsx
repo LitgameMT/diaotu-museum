@@ -21,7 +21,7 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
-import type { ExhibitItem, ExhibitSeries, HistoricalEvent, MonthMeta, MuseumConfig, SearchEntry, ThemeMode } from '../types';
+import type { BrowseContext, ExhibitItem, ExhibitSeries, HistoricalEvent, MonthMeta, MuseumConfig, SearchEntry, ThemeMode } from '../types';
 import { formatBytes, getCachedMonthItems, getDisplayTitle, loadMonthItems, resolveAssetUrl } from '../lib/data';
 import { exportArtifactCardPng } from '../lib/cardExporter';
 import { SealStamp } from '../components/MuseumIcons';
@@ -30,6 +30,8 @@ import { GiscusPanel } from '../components/GiscusPanel';
 interface Props {
   exhibitId: string;
   searchEntry?: SearchEntry | null;
+  searchIndexMap?: Map<string, SearchEntry>;
+  browseContext?: BrowseContext | null;
   config: MuseumConfig;
   events: HistoricalEvent[];
   months?: MonthMeta[];
@@ -145,6 +147,8 @@ const CarouselSlide: React.FC<{
 export const ExhibitPage: React.FC<Props> = ({
   exhibitId,
   searchEntry = null,
+  searchIndexMap,
+  browseContext = null,
   config,
   events,
   months = [],
@@ -259,42 +263,56 @@ export const ExhibitPage: React.FC<Props> = ({
     };
   }, []);
 
+  const buildPreviewFromSearch = (entry: SearchEntry): ExhibitItem => ({
+    id: entry.id,
+    catalogNo: entry.catalogNo,
+    year: entry.year,
+    month: entry.month,
+    ym: entry.ym,
+    order: 1,
+    sha1: '',
+    originalName: '',
+    origExt: '',
+    thumbPath: entry.thumbPath,
+    fullPath: entry.thumbPath,
+    fullExt: '.webp',
+    width: 0,
+    height: 0,
+    animated: entry.animated,
+    origBytes: 0,
+    thumbBytes: 0,
+    fullBytes: 0,
+    capturedAt: entry.ym,
+    sortTs: 0,
+    title: entry.title,
+    caption: entry.caption,
+    material: '电子馆藏图像',
+    condition: '正在补全原图档案…',
+    seriesId: entry.seriesId,
+    seriesOrder: null,
+    eventIds: entry.eventIds || [],
+    keywords: entry.keywords || [],
+    isTreasure: entry.isTreasure,
+    aiDraft: null,
+  });
+
   // 当整月 JSON 尚在后台加载时，用 searchEntry 即时构造零等待预览对象（跨馆秒开核心！）
   const fallbackPreviewItem = useMemo<ExhibitItem | null>(() => {
     if (!searchEntry || searchEntry.id !== exhibitId) return null;
-    return {
-      id: searchEntry.id,
-      catalogNo: searchEntry.catalogNo,
-      year: searchEntry.year,
-      month: searchEntry.month,
-      ym: searchEntry.ym,
-      order: 1,
-      sha1: '',
-      originalName: '',
-      origExt: '',
-      thumbPath: searchEntry.thumbPath,
-      fullPath: searchEntry.thumbPath,
-      fullExt: '.webp',
-      width: 0,
-      height: 0,
-      animated: searchEntry.animated,
-      origBytes: 0,
-      thumbBytes: 0,
-      fullBytes: 0,
-      capturedAt: searchEntry.ym,
-      sortTs: 0,
-      title: searchEntry.title,
-      caption: searchEntry.caption,
-      material: '电子馆藏图像',
-      condition: '正在补全原图档案…',
-      seriesId: searchEntry.seriesId,
-      seriesOrder: null,
-      eventIds: searchEntry.eventIds || [],
-      keywords: searchEntry.keywords || [],
-      isTreasure: searchEntry.isTreasure,
-      aiDraft: null,
-    };
+    return buildPreviewFromSearch(searchEntry);
   }, [searchEntry, exhibitId]);
+
+  const resolveExhibitById = (id: string | null): ExhibitItem | null => {
+    if (!id) return null;
+    const ym = inferYmFromId(id);
+    if (ym) {
+      const list = monthCache[ym] || getCachedMonthItems(ym);
+      const hit = list?.find((x) => x.id === id);
+      if (hit) return hit;
+    }
+    const se = searchIndexMap?.get(id);
+    return se ? buildPreviewFromSearch(se) : null;
+  };
 
   const targetItem = useMemo(
     () => monthItems.find((it) => it.id === exhibitId) || fallbackPreviewItem,
@@ -386,16 +404,58 @@ export const ExhibitPage: React.FC<Props> = ({
     };
   }, [monthItems, targetItem, isSeries, seriesItems]);
 
+  // 判断是否处于某个展厅/筛选上下文内（严格按展厅顺序翻页，绝不混入展厅外的图片）
+  const ctxPos = useMemo(() => {
+    if (!browseContext || !browseContext.itemIds.length) return -1;
+    return browseContext.itemIds.indexOf(exhibitId);
+  }, [browseContext, exhibitId]);
+  const inContext = ctxPos >= 0 && Boolean(browseContext);
+  const ctxStrict = Boolean(inContext && browseContext?.strict);
+  const ctxSortOrder: 'asc' | 'desc' = browseContext?.sortOrder || 'asc';
+
+  const ctxNeighborIds = useMemo(() => {
+    if (!inContext || !browseContext) return { prevId: null as string | null, nextId: null as string | null };
+    const list = browseContext.itemIds;
+    const currentSid = isSeries && targetItem?.seriesId ? targetItem.seriesId : null;
+    const isSameSeries = (id: string) => {
+      if (!currentSid) return false;
+      if (seriesItems.some((x) => x.id === id)) return true;
+      const se = searchIndexMap?.get(id);
+      return se?.seriesId === currentSid;
+    };
+    let prevId: string | null = null;
+    for (let i = ctxPos - 1; i >= 0; i--) {
+      if (!isSameSeries(list[i])) {
+        prevId = list[i];
+        break;
+      }
+    }
+    let nextId: string | null = null;
+    for (let i = ctxPos + 1; i < list.length; i++) {
+      if (!isSameSeries(list[i])) {
+        nextId = list[i];
+        break;
+      }
+    }
+    return { prevId, nextId };
+  }, [inContext, browseContext, ctxPos, isSeries, targetItem?.seriesId, seriesItems, searchIndexMap]);
+
   const orderedMonthKeys = useMemo(
     () => Array.from(new Set(months.map((m) => m.key))).sort(),
     [months]
   );
   const currentMonthPos = inferredYm ? orderedMonthKeys.indexOf(inferredYm) : -1;
-  const prevMonthKey = currentMonthPos > 0 ? orderedMonthKeys[currentMonthPos - 1] : null;
-  const nextMonthKey =
-    currentMonthPos >= 0 && currentMonthPos < orderedMonthKeys.length - 1
-      ? orderedMonthKeys[currentMonthPos + 1]
-      : null;
+  // 按浏览方向决定边界跨月目标：倒序浏览时「下一张」往更早月份走，「上一张」往更新月份走
+  const prevMonthKey = ctxStrict
+    ? null
+    : ctxSortOrder === 'desc'
+      ? (currentMonthPos >= 0 && currentMonthPos < orderedMonthKeys.length - 1 ? orderedMonthKeys[currentMonthPos + 1] : null)
+      : (currentMonthPos > 0 ? orderedMonthKeys[currentMonthPos - 1] : null);
+  const nextMonthKey = ctxStrict
+    ? null
+    : ctxSortOrder === 'desc'
+      ? (currentMonthPos > 0 ? orderedMonthKeys[currentMonthPos - 1] : null)
+      : (currentMonthPos >= 0 && currentMonthPos < orderedMonthKeys.length - 1 ? orderedMonthKeys[currentMonthPos + 1] : null);
 
   const prevMonthItems = prevMonthKey
     ? monthCache[prevMonthKey] || getCachedMonthItems(prevMonthKey) || null
@@ -403,79 +463,112 @@ export const ExhibitPage: React.FC<Props> = ({
   const nextMonthItems = nextMonthKey
     ? monthCache[nextMonthKey] || getCachedMonthItems(nextMonthKey) || null
     : null;
-  const prevCrossItem =
-    prevMonthItems && prevMonthItems.length > 0 ? prevMonthItems[prevMonthItems.length - 1] : null;
-  const nextCrossItem =
-    nextMonthItems && nextMonthItems.length > 0 ? nextMonthItems[0] : null;
+  const prevCrossItem = prevMonthItems && prevMonthItems.length > 0
+    ? (ctxSortOrder === 'desc' ? prevMonthItems[0] : prevMonthItems[prevMonthItems.length - 1])
+    : null;
+  const nextCrossItem = nextMonthItems && nextMonthItems.length > 0
+    ? (ctxSortOrder === 'desc' ? nextMonthItems[nextMonthItems.length - 1] : nextMonthItems[0])
+    : null;
 
-  // 真实相邻的上一张/下一张展品对象（供三栏滑动轨道直接渲染衔接，月末/年末自动衔接下月/下年第一张！）
+  const basePrevItem = inContext ? resolveExhibitById(ctxNeighborIds.prevId) : neighborItems.prev;
+  const baseNextItem = inContext ? resolveExhibitById(ctxNeighborIds.nextId) : neighborItems.next;
+
+  // 真实相邻的上一张/下一张展品对象（供三栏滑动轨道直接渲染衔接）
   const prevItem: ExhibitItem | null = isSeries
     ? safePageIdx > 0
       ? seriesItems[safePageIdx - 1]
-      : neighborItems.prev || prevCrossItem
-    : neighborItems.prev || prevCrossItem;
+      : basePrevItem || prevCrossItem
+    : basePrevItem || prevCrossItem;
 
   const nextItem: ExhibitItem | null = isSeries
     ? safePageIdx < seriesItems.length - 1
       ? seriesItems[safePageIdx + 1]
-      : neighborItems.next || nextCrossItem
-    : neighborItems.next || nextCrossItem;
+      : baseNextItem || nextCrossItem
+    : baseNextItem || nextCrossItem;
+
+  // 预取上下文前后跨月展品的所属月份 JSON
+  useEffect(() => {
+    if (!inContext) return;
+    for (const id of [ctxNeighborIds.prevId, ctxNeighborIds.nextId]) {
+      const ym = id ? inferYmFromId(id) : null;
+      if (ym && ym !== inferredYm && !monthCache[ym] && !getCachedMonthItems(ym)) {
+        loadMonthItems(ym)
+          .then((list) => onCacheMonth(ym, list))
+          .catch(() => {});
+      }
+    }
+  }, [inContext, ctxNeighborIds.prevId, ctxNeighborIds.nextId, inferredYm, monthCache, onCacheMonth]);
 
   // 靠近月初/月末时静默预取相邻月份 JSON，跨月/跨年翻页 0ms 瞬开
   useEffect(() => {
-    if (!targetItem || monthItems.length === 0) return;
+    if (ctxStrict || !targetItem || monthItems.length === 0) return;
     const idx = monthItems.findIndex((x) => x.id === targetItem.id);
     if (idx < 0) return;
-    if (idx <= 3 && prevMonthKey && !prevMonthItems) {
+    if ((idx <= 3 || idx >= monthItems.length - 4) && prevMonthKey && !prevMonthItems) {
       loadMonthItems(prevMonthKey)
         .then((list) => onCacheMonth(prevMonthKey, list))
         .catch(() => {});
     }
-    if (idx >= monthItems.length - 4 && nextMonthKey && !nextMonthItems) {
+    if ((idx <= 3 || idx >= monthItems.length - 4) && nextMonthKey && !nextMonthItems) {
       loadMonthItems(nextMonthKey)
         .then((list) => onCacheMonth(nextMonthKey, list))
         .catch(() => {});
     }
-  }, [targetItem?.id, monthItems, prevMonthKey, nextMonthKey, prevMonthItems, nextMonthItems, onCacheMonth]);
+  }, [ctxStrict, targetItem?.id, monthItems, prevMonthKey, nextMonthKey, prevMonthItems, nextMonthItems, onCacheMonth]);
 
   // 静默预加载前后各 2 张的高清大图，滑动翻页零等待
   useEffect(() => {
-    if (!targetItem || monthItems.length === 0) return;
-    const idx = monthItems.findIndex((x) => x.id === targetItem.id);
-    if (idx < 0) return;
-    const around = [idx - 2, idx - 1, idx + 1, idx + 2]
-      .filter((i) => i >= 0 && i < monthItems.length)
-      .map((i) => monthItems[i]);
+    const around: ExhibitItem[] = [];
+    if (inContext && browseContext) {
+      for (const offset of [-2, -1, 1, 2]) {
+        const id = browseContext.itemIds[ctxPos + offset];
+        const hit = id ? resolveExhibitById(id) : null;
+        if (hit && hit.fullPath !== hit.thumbPath) around.push(hit);
+      }
+    } else if (targetItem && monthItems.length > 0) {
+      const idx = monthItems.findIndex((x) => x.id === targetItem.id);
+      if (idx >= 0) {
+        for (const i of [idx - 2, idx - 1, idx + 1, idx + 2]) {
+          if (i >= 0 && i < monthItems.length) around.push(monthItems[i]);
+        }
+      }
+    }
     for (const it of around) {
       const img = new Image();
       img.decoding = 'async';
       img.src = resolveAssetUrl(config, it.year, it.fullPath);
     }
-  }, [targetItem?.id, monthItems, config]);
+  }, [inContext, browseContext, ctxPos, targetItem?.id, monthItems, config]);
 
-  const canGoPrev = Boolean(prevItem || prevMonthKey);
-  const canGoNext = Boolean(nextItem || nextMonthKey);
+  const canGoPrev = Boolean(prevItem || (!ctxStrict && prevMonthKey));
+  const canGoNext = Boolean(nextItem || (!ctxStrict && nextMonthKey));
 
   const commitPrev = () => {
     if (isSeries && safePageIdx > 0) setPageIdx((i) => Math.max(0, i - 1));
-    else if (neighborItems.prev) onOpenExhibitId(neighborItems.prev.id);
-    else if (prevCrossItem) onOpenExhibitId(prevCrossItem.id);
-    else if (prevMonthKey) {
+    else if (inContext && ctxNeighborIds.prevId) onOpenExhibitId(ctxNeighborIds.prevId);
+    else if (!inContext && neighborItems.prev) onOpenExhibitId(neighborItems.prev.id);
+    else if (!ctxStrict && prevCrossItem) onOpenExhibitId(prevCrossItem.id);
+    else if (!ctxStrict && prevMonthKey) {
       void loadMonthItems(prevMonthKey).then((list) => {
         onCacheMonth(prevMonthKey, list);
-        if (list.length > 0) onOpenExhibitId(list[list.length - 1].id);
+        if (list.length > 0) {
+          onOpenExhibitId(ctxSortOrder === 'desc' ? list[0].id : list[list.length - 1].id);
+        }
       });
     }
   };
 
   const commitNext = () => {
     if (isSeries && safePageIdx < seriesItems.length - 1) setPageIdx((i) => Math.min(seriesItems.length - 1, i + 1));
-    else if (neighborItems.next) onOpenExhibitId(neighborItems.next.id);
-    else if (nextCrossItem) onOpenExhibitId(nextCrossItem.id);
-    else if (nextMonthKey) {
+    else if (inContext && ctxNeighborIds.nextId) onOpenExhibitId(ctxNeighborIds.nextId);
+    else if (!inContext && neighborItems.next) onOpenExhibitId(neighborItems.next.id);
+    else if (!ctxStrict && nextCrossItem) onOpenExhibitId(nextCrossItem.id);
+    else if (!ctxStrict && nextMonthKey) {
       void loadMonthItems(nextMonthKey).then((list) => {
         onCacheMonth(nextMonthKey, list);
-        if (list.length > 0) onOpenExhibitId(list[0].id);
+        if (list.length > 0) {
+          onOpenExhibitId(ctxSortOrder === 'desc' ? list[list.length - 1].id : list[0].id);
+        }
       });
     }
   };
@@ -575,6 +668,20 @@ export const ExhibitPage: React.FC<Props> = ({
   };
 
   const relatedItems = useMemo(() => {
+    if (inContext && browseContext) {
+      const out: ExhibitItem[] = [];
+      const currentSid = targetItem?.seriesId || null;
+      for (let d = -4; d <= 6 && out.length < 6; d++) {
+        if (d === 0) continue;
+        const id = browseContext.itemIds[ctxPos + d];
+        if (!id) continue;
+        const it = resolveExhibitById(id);
+        if (!it) continue;
+        if (currentSid && it.seriesId === currentSid) continue;
+        out.push(it);
+      }
+      return out;
+    }
     if (!targetItem || monthItems.length === 0) return [];
     const idx = monthItems.findIndex((x) => x.id === targetItem.id);
     const start = Math.max(0, idx - 5);
@@ -582,7 +689,7 @@ export const ExhibitPage: React.FC<Props> = ({
       .slice(start, idx + 8)
       .filter((x) => x.id !== targetItem.id && (!targetItem.seriesId || x.seriesId !== targetItem.seriesId))
       .slice(0, 6);
-  }, [monthItems, targetItem]);
+  }, [inContext, browseContext, ctxPos, monthItems, targetItem, monthCache, searchIndexMap]);
 
   if (loading) {
     return (
@@ -814,6 +921,11 @@ export const ExhibitPage: React.FC<Props> = ({
             <span>返回</span>
           </button>
           <span className="ep-topbar-id tabular">{active.catalogNo}</span>
+          {inContext && browseContext && (
+            <span className="ep-ctx-pill tabular" title="当前按展厅内顺序翻页">
+              {browseContext.label} · {ctxPos + 1} / {browseContext.itemIds.length}
+            </span>
+          )}
         </div>
 
         <div className="ep-topbar-right">
@@ -1384,7 +1496,7 @@ export const ExhibitPage: React.FC<Props> = ({
 
           {relatedItems.length > 0 && (
             <section className="ep-related">
-              <h2 className="dossier-subtitle">同月相邻切片</h2>
+              <h2 className="dossier-subtitle">{inContext ? '本展厅相邻切片' : '同月相邻切片'}</h2>
               <div className="ep-related-grid">
                 {relatedItems.map((it) => (
                   <button

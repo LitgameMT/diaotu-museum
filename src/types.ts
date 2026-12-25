@@ -181,3 +181,22 @@ export type GalleryUnit =
   | { kind: 'series'; seriesId: string; series: ExhibitSeries | null; items: ExhibitItem[] };
 
 export type ThemeMode = 'light' | 'dark';
+
+/** 基本陈列持久化筛选与分页状态（进入详情页后返回完整保留） */
+export interface TimelineFilterState {
+  scope: string;       // 'YYYY-MM' 或 'YYYY'（全年）
+  eventFilter: string; // 'all' | 'annotated' | eventId
+  onlySeries: boolean;
+  sortOrder: 'asc' | 'desc';
+  page: number;
+}
+
+/** 展厅浏览上下文（从专题展厅或筛选列表进入详情页时严格沿用该顺序） */
+export interface BrowseContext {
+  source: 'event' | 'year' | 'timeline';
+  label: string;
+  itemIds: string[];
+  returnHash: string;
+  strict: boolean;     // true = 严禁跳出 itemIds；false = 边界处可跨月/跨年衔接
+  sortOrder?: 'asc' | 'desc';
+}

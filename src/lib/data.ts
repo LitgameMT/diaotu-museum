@@ -184,7 +184,11 @@ export function groupIntoUnits(
   seriesList: ExhibitSeries[],
   sortOrder: 'asc' | 'desc' = 'asc'
 ): GalleryUnit[] {
-  const ordered = [...items].sort((a, b) => (sortOrder === 'asc' ? a.order - b.order : b.order - a.order));
+  const ordered = [...items].sort((a, b) => {
+    const ymCmp = a.ym.localeCompare(b.ym);
+    if (ymCmp !== 0) return sortOrder === 'asc' ? ymCmp : -ymCmp;
+    return sortOrder === 'asc' ? a.order - b.order : b.order - a.order;
+  });
   const seriesMap = new Map(seriesList.map((s) => [s.id, s]));
   const bucket = new Map<string, ExhibitItem[]>();
   for (const it of ordered) {

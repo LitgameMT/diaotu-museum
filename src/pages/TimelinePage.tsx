@@ -14,8 +14,16 @@ import {
   Unlink2,
   X,
 } from 'lucide-react';
-import type { ExhibitItem, ExhibitSeries, HistoricalEvent, MonthMeta, MuseumConfig } from '../types';
-import { getDisplayTitle, groupIntoUnits, prefetchMonthItems, resolveAssetUrl } from '../lib/data';
+import type {
+  BrowseContext,
+  ExhibitItem,
+  ExhibitSeries,
+  HistoricalEvent,
+  MonthMeta,
+  MuseumConfig,
+  TimelineFilterState,
+} from '../types';
+import { getDisplayTitle, groupIntoUnits, loadMonthsProgressive, prefetchMonthItems, resolveAssetUrl } from '../lib/data';
 import { SeriesExhibitCard, SingleExhibitCard } from '../components/GalleryCard';
 import { SealStamp } from '../components/MuseumIcons';
 
@@ -39,8 +47,12 @@ interface Props {
   seriesList: ExhibitSeries[];
   events: HistoricalEvent[];
   onSelectMonth: (ym: string) => void;
-  onOpenExhibit: (item: ExhibitItem) => void;
+  onOpenExhibit: (item: ExhibitItem, ctx?: BrowseContext) => void;
   onOpenEvent: (eventId: string) => void;
+  filterState: TimelineFilterState;
+  onChangeFilterState: (patch: Partial<TimelineFilterState>) => void;
+  monthCache: Record<string, ExhibitItem[]>;
+  onCacheMonth: (ym: string, items: ExhibitItem[]) => void;
   isCuratorMode?: boolean;
   mergeAnchorId?: string | null;
   onCancelMerge?: (anchorId?: string) => void;
@@ -184,17 +196,52 @@ export const TimelinePage: React.FC<Props> = ({
   onSelectMonth,
   onOpenExhibit,
   onOpenEvent,
+  filterState,
+  onChangeFilterState,
+  monthCache,
+  onCacheMonth,
   isCuratorMode = false,
   mergeAnchorId = null,
   onCancelMerge,
   onCommitMergeSeries,
 }) => {
-  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
-  const [eventFilter, setEventFilter] = useState<string>('all');
-  const [onlySeries, setOnlySeries] = useState(false);
-  const [currentPage, setCurrentPage] = useState(1);
-
   const isMergeMode = Boolean(isCuratorMode && mergeAnchorId);
+
+  // 合并模式本地使用独立 asc 排序以便按连续保存时间挑选；常规浏览完整持久化在 App 的 filterState 中！
+  const [mergeSortOrder, setMergeSortOrder] = useState<'asc' | 'desc'>('asc');
+  const [mergePage, setMergePage] = useState(1);
+
+  const sortOrder = isMergeMode ? mergeSortOrder : filterState.sortOrder;
+  const eventFilter = isMergeMode ? 'all' : filterState.eventFilter;
+  const onlySeries = isMergeMode ? false : filterState.onlySeries;
+  const currentPage = isMergeMode ? mergePage : filterState.page;
+
+  const setSortOrder = (next: 'asc' | 'desc' | ((prev: 'asc' | 'desc') => 'asc' | 'desc')) => {
+    const val = typeof next === 'function' ? next(sortOrder) : next;
+    if (isMergeMode) {
+      setMergeSortOrder(val);
+    } else {
+      onChangeFilterState({ sortOrder: val, page: 1 });
+    }
+  };
+  const setEventFilter = (next: string | ((prev: string) => string)) => {
+    const val = typeof next === 'function' ? next(eventFilter) : next;
+    onChangeFilterState({ eventFilter: val, page: 1 });
+  };
+  const setOnlySeries = (val: boolean) => onChangeFilterState({ onlySeries: val, page: 1 });
+  const setCurrentPage = (val: number) => {
+    if (isMergeMode) {
+      setMergePage(val);
+    } else {
+      onChangeFilterState({ page: val });
+    }
+  };
+
+  // 支持选择「全年」范围（scope 形如 '2026'）
+  const isYearScope = !isMergeMode && /^\d{4}$/.test(activeYm);
+  const [yearItems, setYearItems] = useState<ExhibitItem[]>([]);
+  const [yearLoading, setYearLoading] = useState(false);
+  const [yearProgress, setYearProgress] = useState('');
 
   // 合并组图状态（跨页保留已选图片与顺序！）
   const [pickedIds, setPickedIds] = useState<string[]>([]);
@@ -210,7 +257,6 @@ export const TimelinePage: React.FC<Props> = ({
   } | null>(null);
   const [previewId, setPreviewId] = useState<string | null>(null);
   const [existingSeriesId, setExistingSeriesId] = useState<string | null>(null);
-  const [highlightItemId, setHighlightItemId] = useState<string | null>(null);
 
   const initMergeKeyRef = useRef<string>('');
   const didCenterAnchorRef = useRef<string>('');
@@ -220,30 +266,104 @@ export const TimelinePage: React.FC<Props> = ({
   const seriesById = useMemo(() => new Map(seriesList.map((s) => [s.id, s])), [seriesList]);
 
   const years = useMemo(() => Array.from(new Set(months.map((m) => m.year))).sort((a, b) => a - b), [months]);
-  const activeMonth = useMemo(() => months.find((m) => m.key === activeYm) || months[0], [months, activeYm]);
-  const activeYear = activeMonth?.year || years[0];
+  const activeYear = isYearScope
+    ? Number(activeYm)
+    : months.find((m) => m.key === activeYm)?.year || years[years.length - 1] || years[0];
+  const activeMonth = useMemo(
+    () => (isYearScope ? null : months.find((m) => m.key === activeYm) || months[months.length - 1] || null),
+    [isYearScope, months, activeYm]
+  );
   const activeYearRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     activeYearRef.current?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
   }, [activeYear]);
 
-  // 切换月份时静默预加载相邻上下月 JSON
+  // 全年模式：限流渐进加载当年所有月份并写入共享缓存
   useEffect(() => {
-    if (!activeMonth) return;
+    if (!isYearScope) {
+      setYearItems([]);
+      setYearLoading(false);
+      setYearProgress('');
+      return;
+    }
+    const targetYear = Number(activeYm);
+    const yms = months
+      .filter((m) => m.year === targetYear)
+      .map((m) => m.key)
+      .sort()
+      .reverse();
+    if (yms.length === 0) {
+      setYearItems([]);
+      setYearLoading(false);
+      setYearProgress('');
+      return;
+    }
+    let cancelled = false;
+    // 先从已缓存的月份瞬间组装首屏
+    const preloaded: ExhibitItem[] = [];
+    for (const ym of yms) {
+      if (monthCache[ym]) preloaded.push(...monthCache[ym]);
+    }
+    if (preloaded.length > 0) {
+      setYearItems(preloaded);
+      setYearLoading(false);
+    } else {
+      setYearLoading(true);
+    }
+    setYearProgress(`正在调阅 0 / ${yms.length} 个月…`);
+
+    void loadMonthsProgressive(
+      yms,
+      6,
+      (chunks, done, total) => {
+        if (cancelled) return;
+        const flat = chunks.flat();
+        // 回填共享月份缓存
+        for (const chunk of chunks) {
+          const ym = chunk[0]?.ym;
+          if (ym && !monthCache[ym]) onCacheMonth(ym, chunk);
+        }
+        setYearItems(flat);
+        if (done > 0) setYearLoading(false);
+        setYearProgress(done < total ? `已载入 ${done} / ${total} 个月…` : '');
+      },
+      () => cancelled
+    ).finally(() => {
+      if (!cancelled) {
+        setYearLoading(false);
+        setYearProgress('');
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [isYearScope, activeYm, months]);
+
+  // 单月模式：静默预加载相邻上下月 JSON
+  useEffect(() => {
+    if (isYearScope || !activeMonth) return;
     const idx = months.findIndex((m) => m.key === activeMonth.key);
     const t = window.setTimeout(() => {
       if (idx > 0) prefetchMonthItems(months[idx - 1].key);
       if (idx >= 0 && idx < months.length - 1) prefetchMonthItems(months[idx + 1].key);
     }, 350);
     return () => window.clearTimeout(t);
-  }, [activeMonth, months]);
+  }, [isYearScope, activeMonth, months]);
+
+  const effectiveItems = isYearScope ? yearItems : items;
+  const effectiveLoading = isYearScope ? yearLoading && yearItems.length === 0 : loading;
 
   const orderedFlatItems = useMemo(
-    () => [...items].sort((a, b) => (sortOrder === 'asc' ? a.order - b.order : b.order - a.order)),
-    [items, sortOrder]
+    () =>
+      [...effectiveItems].sort((a, b) => {
+        const ymCmp = a.ym.localeCompare(b.ym);
+        if (ymCmp !== 0) return sortOrder === 'asc' ? ymCmp : -ymCmp;
+        return sortOrder === 'asc' ? a.order - b.order : b.order - a.order;
+      }),
+    [effectiveItems, sortOrder]
   );
-  const itemById = useMemo(() => new Map(items.map((x) => [x.id, x])), [items]);
+  const itemById = useMemo(() => new Map(effectiveItems.map((x) => [x.id, x])), [effectiveItems]);
   const flatIdxById = useMemo(() => {
     const m = new Map<string, number>();
     orderedFlatItems.forEach((it, idx) => m.set(it.id, idx));
@@ -333,22 +453,17 @@ export const TimelinePage: React.FC<Props> = ({
     }
   }, [isMergeMode, mergeAnchorId, activeYm, items, currentPage]);
 
-  // 正常模式下切换月份/筛选/排序时重置回第 1 页（合并模式下保持锚点页）
-  const prevNormalResetRef = useRef<string>('');
-  useEffect(() => {
-    const key = `${activeYm}|${eventFilter}|${onlySeries}|${sortOrder}`;
-    if (prevNormalResetRef.current && prevNormalResetRef.current !== key && !isMergeMode) {
-      setCurrentPage(1);
-    }
-    prevNormalResetRef.current = key;
-  }, [activeYm, eventFilter, onlySeries, sortOrder, isMergeMode]);
+  const monthsInYear = useMemo(() => {
+    const list = months.filter((m) => m.year === activeYear);
+    return sortOrder === 'desc' ? [...list].reverse() : list;
+  }, [months, activeYear, sortOrder]);
+  const yearTotalCount = useMemo(() => monthsInYear.reduce((s, m) => s + m.count, 0), [monthsInYear]);
+  const yearAnimCount = useMemo(() => monthsInYear.reduce((s, m) => s + m.animatedCount, 0), [monthsInYear]);
 
-  const monthsInYear = useMemo(() => months.filter((m) => m.year === activeYear), [months, activeYear]);
-
-  // 该月关联到的高频专题关键词（按件数倒序）
+  // 该月/全年关联到的高频专题关键词（按件数倒序）
   const monthEvents = useMemo(() => {
     const idCount = new Map<string, number>();
-    for (const it of items) {
+    for (const it of effectiveItems) {
       for (const eid of it.eventIds || []) {
         idCount.set(eid, (idCount.get(eid) || 0) + 1);
       }
@@ -360,27 +475,63 @@ export const TimelinePage: React.FC<Props> = ({
       })
       .filter((x): x is { ev: HistoricalEvent; count: number } => Boolean(x))
       .sort((a, b) => b.count - a.count);
-  }, [items, eventsById]);
+  }, [effectiveItems, eventsById]);
 
   const annotatedCount = useMemo(
-    () => items.filter((it) => it.caption?.trim() || it.title?.trim()).length,
-    [items]
+    () => effectiveItems.filter((it) => it.caption?.trim() || it.title?.trim()).length,
+    [effectiveItems]
   );
 
   const filteredItems = useMemo(() => {
-    if (eventFilter === 'all') return items;
-    if (eventFilter === 'annotated') return items.filter((it) => it.caption?.trim() || it.title?.trim());
-    return items.filter((it) => (it.eventIds || []).includes(eventFilter));
-  }, [items, eventFilter]);
+    if (eventFilter === 'all') return effectiveItems;
+    if (eventFilter === 'annotated') return effectiveItems.filter((it) => it.caption?.trim() || it.title?.trim());
+    return effectiveItems.filter((it) => (it.eventIds || []).includes(eventFilter));
+  }, [effectiveItems, eventFilter]);
 
   const units = useMemo(() => {
     const grouped = groupIntoUnits(filteredItems, seriesList, sortOrder);
     return onlySeries ? grouped.filter((u) => u.kind === 'series') : grouped;
   }, [filteredItems, seriesList, sortOrder, onlySeries]);
 
+  // 严格按当前展厅/筛选排序生成的详情页翻页队列（不混入不在当前展厅里的图片）
+  const contextItemIds = useMemo(() => {
+    const ids: string[] = [];
+    for (const u of units) {
+      if (u.kind === 'series') {
+        for (const it of u.items) ids.push(it.id);
+      } else {
+        ids.push(u.item.id);
+      }
+    }
+    return ids;
+  }, [units]);
+
+  const buildBrowseCtx = (): BrowseContext => {
+    const baseLabel = isYearScope
+      ? `${activeYear} 全年`
+      : activeMonth
+        ? activeMonth.label
+        : activeYm;
+    let suffix = '';
+    if (eventFilter === 'annotated') suffix = ' · 已注记';
+    else if (eventFilter !== 'all') {
+      const ev = eventsById.get(eventFilter);
+      if (ev) suffix = ` · ${ev.title}`;
+    }
+    if (onlySeries) suffix += ' · 仅系列';
+    return {
+      source: isYearScope ? 'year' : 'timeline',
+      label: `${baseLabel}${suffix}`,
+      itemIds: contextItemIds,
+      returnHash: `/timeline/${activeYm}`,
+      strict: eventFilter !== 'all' || onlySeries,
+      sortOrder,
+    };
+  };
+
   const seriesCount = useMemo(
-    () => groupIntoUnits(items, seriesList, 'asc').filter((u) => u.kind === 'series').length,
-    [items, seriesList]
+    () => groupIntoUnits(effectiveItems, seriesList, 'asc').filter((u) => u.kind === 'series').length,
+    [effectiveItems, seriesList]
   );
 
   // 分页计算（正常模式按 units 分页；合并模式按单张展平列表分页）
@@ -550,26 +701,32 @@ export const TimelinePage: React.FC<Props> = ({
     <main className={`container hall-main ${isMergeMode ? 'is-merge-mode' : ''}`}>
       <div className="hall-header">
         <div className="hall-title-group">
-          <SealStamp text={String(activeMonth?.year || '').slice(2) || '史'} size={38} />
+          <SealStamp text={String(activeYear || '').slice(2) || '史'} size={38} />
           <div>
             <h1>
-              {activeMonth ? `${activeMonth.label}展厅` : '基本陈列'}
+              {isYearScope
+                ? `${activeYear} 全年展厅`
+                : activeMonth
+                  ? `${activeMonth.label}展厅`
+                  : '基本陈列'}
               {isMergeMode && <span className="merge-mode-pill">合并组图模式</span>}
             </h1>
             <p className="hall-subtitle">
               {isMergeMode
                 ? `已以 ${anchorItem?.catalogNo || mergeAnchorId} 为中心展开一览视角，点选要合并的连续图片（跨页切换不会丢失已选）。`
-                : activeMonth?.eraTitle
-                  ? `${activeMonth.eraTitle} · ${activeMonth.eraSubtitle || '按保存时间序陈列'}`
-                  : '按互联网保存时间顺序编目，连续保存的切片彼此相邻。'}
+                : isYearScope
+                  ? `汇集 ${activeYear} 年全部 ${monthsInYear.length} 个月展馆${yearProgress ? ` · ${yearProgress}` : ' · 默认按最新时间倒序排列'}`
+                  : activeMonth?.eraTitle
+                    ? `${activeMonth.eraTitle} · ${activeMonth.eraSubtitle || '默认按最新时间倒序陈列'}`
+                    : '按互联网保存时间顺序编目，默认优先展示最新藏品。'}
             </p>
           </div>
         </div>
-        {activeMonth && (
+        {(isYearScope || activeMonth) && (
           <div className="hall-summary-meta tabular">
-            <span>{items.length} 件展品</span>
+            <span>{isYearScope ? `${effectiveItems.length} / ${yearTotalCount}` : items.length} 件展品</span>
             <span>{seriesCount} 组系列</span>
-            <span>{activeMonth.animatedCount} 幅动图</span>
+            <span>{isYearScope ? yearAnimCount : activeMonth?.animatedCount || 0} 幅动图</span>
           </div>
         )}
       </div>
@@ -648,10 +805,16 @@ export const TimelinePage: React.FC<Props> = ({
                   aria-selected={y === activeYear}
                   className={y === activeYear ? 'active' : ''}
                   onClick={() => {
-                    const first = months.find((m) => m.year === y);
-                    if (first) {
-                      setEventFilter('all');
-                      onSelectMonth(first.key);
+                    if (isYearScope) {
+                      onChangeFilterState({ scope: String(y), eventFilter: 'all', page: 1 });
+                      onSelectMonth(String(y));
+                    } else {
+                      const inYear = months.filter((m) => m.year === y);
+                      const pick = sortOrder === 'desc' ? inYear[inYear.length - 1] : inYear[0];
+                      if (pick) {
+                        onChangeFilterState({ scope: pick.key, eventFilter: 'all', page: 1 });
+                        onSelectMonth(pick.key);
+                      }
                     }
                   }}
                 >
@@ -668,7 +831,7 @@ export const TimelinePage: React.FC<Props> = ({
                 className={`kw-btn ${eventFilter === 'all' ? 'active' : ''}`}
                 onClick={() => setEventFilter('all')}
               >
-                全部 <span className="tabular">{items.length}</span>
+                全部 <span className="tabular">{effectiveItems.length}</span>
               </button>
               {annotatedCount > 0 && (
                 <button
@@ -703,13 +866,17 @@ export const TimelinePage: React.FC<Props> = ({
               <label className="select-wrap month-select-wrap">
                 <Calendar size={15} />
                 <select
-                  value={activeYm}
+                  value={isYearScope ? String(activeYear) : activeYm}
                   onChange={(e) => {
-                    setEventFilter('all');
-                    onSelectMonth(e.target.value);
+                    const nextScope = e.target.value;
+                    onChangeFilterState({ scope: nextScope, eventFilter: 'all', page: 1 });
+                    onSelectMonth(nextScope);
                   }}
-                  aria-label="选择月份"
+                  aria-label="选择全年或月份"
                 >
+                  <option value={String(activeYear)}>
+                    {activeYear} 全年（{yearTotalCount} 件）
+                  </option>
                   {monthsInYear.map((m) => (
                     <option key={m.key} value={m.key}>
                       {m.shortLabel}（{m.count} 件）
@@ -796,7 +963,7 @@ export const TimelinePage: React.FC<Props> = ({
       })()}
 
       {/* 展墙网格（正常一览模式 / 合并组图点选模式） */}
-      {loading ? (
+      {effectiveLoading ? (
         <div className="hall-loading">正在布展中，请稍候...</div>
       ) : isMergeMode ? (
         pageMergeItems.length === 0 ? (
@@ -888,33 +1055,28 @@ export const TimelinePage: React.FC<Props> = ({
       ) : (
         <>
           <div className="exhibit-grid">
-            {pageUnits.map((u) => {
-              const isHighlighted =
-                highlightItemId &&
-                (u.kind === 'series'
-                  ? u.items.some((x) => x.id === highlightItemId)
-                  : u.item.id === highlightItemId);
-              return u.kind === 'series' ? (
-                <div key={`series-${u.seriesId}`} className={isHighlighted ? 'exhibit-card-highlight' : ''}>
+            {pageUnits.map((u) =>
+              u.kind === 'series' ? (
+                <div key={`series-${u.seriesId}`}>
                   <SeriesExhibitCard
                     items={u.items}
                     series={u.series}
                     config={config}
                     eventsById={eventsById}
-                    onClick={() => onOpenExhibit(u.items[0])}
+                    onClick={() => onOpenExhibit(u.items[0], buildBrowseCtx())}
                   />
                 </div>
               ) : (
-                <div key={u.item.id} className={isHighlighted ? 'exhibit-card-highlight' : ''}>
+                <div key={u.item.id}>
                   <SingleExhibitCard
                     item={u.item}
                     config={config}
                     eventsById={eventsById}
-                    onClick={() => onOpenExhibit(u.item)}
+                    onClick={() => onOpenExhibit(u.item, buildBrowseCtx())}
                   />
                 </div>
-              );
-            })}
+              )
+            )}
           </div>
 
           <PaginationBar
@@ -927,8 +1089,49 @@ export const TimelinePage: React.FC<Props> = ({
         </>
       )}
 
-      {/* 底部翻月引导（合并模式下隐藏以免干扰悬浮底栏） */}
-      {!isMergeMode && activeMonth && (
+      {/* 底部翻月 / 翻年引导（合并模式下隐藏以免干扰悬浮底栏） */}
+      {!isMergeMode && isYearScope && (
+        <div className="hall-footer-nav">
+          {(() => {
+            const idx = years.indexOf(activeYear);
+            const prevY = idx > 0 ? years[idx - 1] : null;
+            const nextY = idx >= 0 && idx < years.length - 1 ? years[idx + 1] : null;
+            return (
+              <>
+                <div>
+                  {prevY && (
+                    <button
+                      type="button"
+                      className="btn-ghost"
+                      onClick={() => {
+                        onChangeFilterState({ scope: String(prevY), eventFilter: 'all', page: 1 });
+                        onSelectMonth(String(prevY));
+                      }}
+                    >
+                      ← {prevY} 全年展厅
+                    </button>
+                  )}
+                </div>
+                <div>
+                  {nextY && (
+                    <button
+                      type="button"
+                      className="btn-ghost"
+                      onClick={() => {
+                        onChangeFilterState({ scope: String(nextY), eventFilter: 'all', page: 1 });
+                        onSelectMonth(String(nextY));
+                      }}
+                    >
+                      {nextY} 全年展厅 →
+                    </button>
+                  )}
+                </div>
+              </>
+            );
+          })()}
+        </div>
+      )}
+      {!isMergeMode && !isYearScope && activeMonth && (
         <div className="hall-footer-nav">
           {(() => {
             const idx = months.findIndex((m) => m.key === activeMonth.key);
