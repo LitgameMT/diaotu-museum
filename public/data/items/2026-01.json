@@ -2676,16 +2676,15 @@
     "capturedAt": "2026-01-23 17:02:25",
     "sortTs": 1769158945,
     "title": "食堂里的意外惊喜",
-    "caption": "图片中展示了一只棕熊正在透过玻璃窗望向食堂内部，似乎对里面的食物产生了兴趣。这种场景让人联想到那些在深夜食堂工作的厨师或服务员，他们可能会因为长时间的工作而感到疲惫和孤独。然而，当他们看到一只可爱的动物出现在他们的工作环境中时，他们会感到惊讶和喜悦。",
+    "caption": "这就是熊吧",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [
-      "EV-EVT-PANDEMIC"
-    ],
+    "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-082",
