@@ -2344,5 +2344,19 @@
       "DT-202601-095",
       "DT-202601-106"
     ]
+  },
+  {
+    "id": "EV-my2syxif",
+    "title": "中日关系再恶化",
+    "category": "event",
+    "aliases": [
+      "中日关系再恶化"
+    ],
+    "subtitle": "2026",
+    "period": "2026",
+    "description": "",
+    "coverId": "DT-202601-116",
+    "accent": "#b43326",
+    "itemIds": []
   }
 ]
