@@ -3852,15 +3852,18 @@
     "fullBytes": 92960,
     "capturedAt": "2026-01-30 22:19:25",
     "sortTs": 1769782765,
-    "title": "北京道馆二店开业",
-    "caption": "图片展示了两个巨大的卡通形象雕塑，一个是皮卡丘，另一个是鸡蛋形状的雕塑。皮卡丘戴着帽子，站在一个标有“地平线”字样的台子上。鸡蛋雕塑旁边有一个告示牌，上面写着“今日暂停营业”。背景中有几个人在观看这些雕塑。",
+    "title": "生不逢时",
+    "caption": "道馆二店刚开业，就碰上高市早苗不当言论导致中日关系恶化",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2syxif"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-117",
