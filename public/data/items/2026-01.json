@@ -200,37 +200,6 @@
     }
   },
   {
-    "id": "DT-202601-007",
-    "catalogNo": "DT-202601-007",
-    "year": 2026,
-    "month": 1,
-    "ym": "2026-01",
-    "order": 7,
-    "sha1": "24f8c92449",
-    "originalName": "Image_877849481838399.jpg",
-    "origExt": ".jpg",
-    "thumbPath": "thumb/2026-01/007-24f8c92449.webp",
-    "fullPath": "full/2026-01/007-24f8c92449.webp",
-    "fullExt": ".webp",
-    "width": 863,
-    "height": 1920,
-    "animated": false,
-    "origBytes": 129535,
-    "thumbBytes": 13782,
-    "fullBytes": 52350,
-    "capturedAt": "2026-01-03 19:19:37",
-    "sortTs": 1767439177,
-    "title": "关于宿舍规定的严肃通知",
-    "caption": "图片展示了一份关于宿舍管理的通知，要求使用电子版文件，除了签名和时间外，其余内容需打印。每条规定需超过200字并精确到具体时间点，不能由宿舍长独自决定，而应通过宿舍座谈会讨论。同时强调宿舍问题要及时处理和上报。",
-    "material": "电子包浆 JPG 图像",
-    "condition": "包浆浓厚，历经多次转发",
-    "seriesId": null,
-    "seriesOrder": null,
-    "eventIds": [],
-    "isTreasure": false,
-    "aiDraft": null
-  },
-  {
     "id": "DT-202601-008",
     "catalogNo": "DT-202601-008",
     "year": 2026,
@@ -257,7 +226,9 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my01hutd"
+    ],
     "isTreasure": false,
     "aiDraft": null
   },
@@ -282,13 +253,15 @@
     "fullBytes": 66822,
     "capturedAt": "2026-01-03 22:39:58",
     "sortTs": 1767451198,
-    "title": "三个穿着不同风格服装的动漫女孩",
+    "title": "分不清",
     "caption": "这幅画展示了三位身着独特服饰的动漫风格的年轻女性角色。从左至右，第一位身穿蓝色格子裙和黑色外套，头戴帽子；第二位则穿着深色格纹连衣裙，搭配手套和高筒袜；第三位则是白色上衣配灰色裙子，长发披肩。这些角色可能代表了不同的个性或文化背景。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
     "aiDraft": null
   },
@@ -319,7 +292,9 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my01hutd"
+    ],
     "isTreasure": false,
     "aiDraft": null
   },
