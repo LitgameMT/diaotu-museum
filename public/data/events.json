@@ -2374,5 +2374,19 @@
     "itemIds": [
       "DT-202012-007"
     ]
+  },
+  {
+    "id": "EV-my2by1pz",
+    "title": "集美笑话",
+    "category": "ip",
+    "aliases": [
+      "集美笑话"
+    ],
+    "subtitle": "2026",
+    "period": "2026",
+    "description": "",
+    "coverId": "DT-202611-008",
+    "accent": "#b43326",
+    "itemIds": []
   }
 ]
