@@ -2143,15 +2143,18 @@
     "fullBytes": 75258,
     "capturedAt": "2026-01-17 02:51:26",
     "sortTs": 1768589486,
-    "title": "欧洲列强齐聚格陵兰",
-    "caption": "图片展示了一则新闻标题，内容是关于多个欧洲国家在格陵兰岛进行联合军事演习的新闻报道。虽然标题中提到了英国、瑞典、德国和法国等国家派出了少量兵力参与演习，但整体来看，这次演习规模并不算大。然而，这种多国参与的联合演习仍然展示了欧洲国家的团结与合作精神。",
+    "title": "欧洲列强齐聚格陵兰（？）",
+    "caption": "1位冠位魔术师，2位双子星，13门徒加上15名星际战士",
     "material": "高保真截图 PNG",
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2reudn"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-067",
