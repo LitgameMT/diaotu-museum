@@ -2286,5 +2286,19 @@
     "coverId": "DT-202601-021",
     "accent": "#b43326",
     "itemIds": []
+  },
+  {
+    "id": "EV-my2reudn",
+    "title": "格陵兰岛",
+    "category": "event",
+    "aliases": [
+      "格陵兰岛"
+    ],
+    "subtitle": "2026",
+    "period": "2026",
+    "description": "",
+    "coverId": "DT-202601-066",
+    "accent": "#b43326",
+    "itemIds": []
   }
 ]
