@@ -488,26 +488,11 @@ export const TimelinePage: React.FC<Props> = ({
         title: seriesTitle.trim(),
         caption: seriesCaption.trim(),
       });
-      // 合并完成：跳回正常一览视角并精准定位到新组图所在分页
-      const focusId = orderedSelectedIds[0] || mergeAnchorId;
-      setHighlightItemId(focusId);
-      setMergeFeedback({
-        kind: 'ok',
-        text: res.message,
-        openExhibitId: focusId,
-      });
-      window.setTimeout(() => {
-        setHighlightItemId((cur) => (cur === focusId ? null : cur));
-      }, 4200);
-      if (onCancelMerge) {
-        onCancelMerge(undefined);
-      }
-      // 估算合并后该展品所在 unit 页码（将在下一次渲染后通过 safePage 校正）
-      const targetOrder = itemById.get(focusId)?.order ?? 0;
-      const approxIdx = orderedFlatItems.findIndex((x) => x.order === targetOrder);
-      if (approxIdx >= 0) {
-        setCurrentPage(Math.floor(approxIdx / PAGE_SIZE) + 1);
-      }
+      // 合并完成：立刻返回当时的图片详情页（0ms 队列已生效，详情页直接展示新组图！）
+      const returnId = orderedSelectedIds.includes(mergeAnchorId)
+        ? mergeAnchorId
+        : orderedSelectedIds[0] || mergeAnchorId;
+      onCancelMerge?.(returnId);
     } catch (err: any) {
       setMergeFeedback({ kind: 'err', text: `合并失败：${err?.message || err}` });
     } finally {
@@ -528,12 +513,8 @@ export const TimelinePage: React.FC<Props> = ({
         title: '',
         caption: '',
       });
-      setMergeFeedback({
-        kind: 'ok',
-        text: res.message,
-        openExhibitId: mergeAnchorId,
-      });
-      onCancelMerge?.(undefined);
+      void res;
+      onCancelMerge?.(mergeAnchorId);
     } catch (err: any) {
       setMergeFeedback({ kind: 'err', text: `解散失败：${err?.message || err}` });
     } finally {

@@ -2892,6 +2892,31 @@ a {
   }
 }
 
+/* 桌面端详情页：左右翻页箭头与长图切换药丸固定在视口内，不随长图/超宽屏拉伸移位 */
+@media (min-width: 961px) {
+  .ep-stage-desktop .stage-nav-btn {
+    position: fixed;
+    top: calc(114px + (100dvh - 114px) / 2);
+    transform: translateY(-50%);
+    z-index: 25;
+  }
+
+  .ep-stage-desktop .stage-prev {
+    left: 28px;
+  }
+
+  .ep-stage-desktop .stage-next {
+    right: calc(410px + 28px);
+  }
+
+  .ep-stage-desktop .ep-tall-toolbar {
+    position: fixed;
+    top: 128px;
+    right: calc(410px + 28px);
+    z-index: 25;
+  }
+}
+
 @media (max-width: 960px) {
   .ep-mobile-top-note {
     display: block;

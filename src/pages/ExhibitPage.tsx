@@ -21,7 +21,7 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
-import type { ExhibitItem, ExhibitSeries, HistoricalEvent, MuseumConfig, SearchEntry, ThemeMode } from '../types';
+import type { ExhibitItem, ExhibitSeries, HistoricalEvent, MonthMeta, MuseumConfig, SearchEntry, ThemeMode } from '../types';
 import { formatBytes, getCachedMonthItems, getDisplayTitle, loadMonthItems, resolveAssetUrl } from '../lib/data';
 import { exportArtifactCardPng } from '../lib/cardExporter';
 import { SealStamp } from '../components/MuseumIcons';
@@ -32,6 +32,7 @@ interface Props {
   searchEntry?: SearchEntry | null;
   config: MuseumConfig;
   events: HistoricalEvent[];
+  months?: MonthMeta[];
   seriesList: ExhibitSeries[];
   monthCache: Record<string, ExhibitItem[]>;
   onCacheMonth: (ym: string, items: ExhibitItem[]) => void;
@@ -146,6 +147,7 @@ export const ExhibitPage: React.FC<Props> = ({
   searchEntry = null,
   config,
   events,
+  months = [],
   seriesList,
   monthCache,
   onCacheMonth,
@@ -384,18 +386,57 @@ export const ExhibitPage: React.FC<Props> = ({
     };
   }, [monthItems, targetItem, isSeries, seriesItems]);
 
-  // 真实相邻的上一张/下一张展品对象（供三栏滑动轨道直接渲染衔接）
+  const orderedMonthKeys = useMemo(
+    () => Array.from(new Set(months.map((m) => m.key))).sort(),
+    [months]
+  );
+  const currentMonthPos = inferredYm ? orderedMonthKeys.indexOf(inferredYm) : -1;
+  const prevMonthKey = currentMonthPos > 0 ? orderedMonthKeys[currentMonthPos - 1] : null;
+  const nextMonthKey =
+    currentMonthPos >= 0 && currentMonthPos < orderedMonthKeys.length - 1
+      ? orderedMonthKeys[currentMonthPos + 1]
+      : null;
+
+  const prevMonthItems = prevMonthKey
+    ? monthCache[prevMonthKey] || getCachedMonthItems(prevMonthKey) || null
+    : null;
+  const nextMonthItems = nextMonthKey
+    ? monthCache[nextMonthKey] || getCachedMonthItems(nextMonthKey) || null
+    : null;
+  const prevCrossItem =
+    prevMonthItems && prevMonthItems.length > 0 ? prevMonthItems[prevMonthItems.length - 1] : null;
+  const nextCrossItem =
+    nextMonthItems && nextMonthItems.length > 0 ? nextMonthItems[0] : null;
+
+  // 真实相邻的上一张/下一张展品对象（供三栏滑动轨道直接渲染衔接，月末/年末自动衔接下月/下年第一张！）
   const prevItem: ExhibitItem | null = isSeries
     ? safePageIdx > 0
       ? seriesItems[safePageIdx - 1]
-      : neighborItems.prev
-    : neighborItems.prev;
+      : neighborItems.prev || prevCrossItem
+    : neighborItems.prev || prevCrossItem;
 
   const nextItem: ExhibitItem | null = isSeries
     ? safePageIdx < seriesItems.length - 1
       ? seriesItems[safePageIdx + 1]
-      : neighborItems.next
-    : neighborItems.next;
+      : neighborItems.next || nextCrossItem
+    : neighborItems.next || nextCrossItem;
+
+  // 靠近月初/月末时静默预取相邻月份 JSON，跨月/跨年翻页 0ms 瞬开
+  useEffect(() => {
+    if (!targetItem || monthItems.length === 0) return;
+    const idx = monthItems.findIndex((x) => x.id === targetItem.id);
+    if (idx < 0) return;
+    if (idx <= 3 && prevMonthKey && !prevMonthItems) {
+      loadMonthItems(prevMonthKey)
+        .then((list) => onCacheMonth(prevMonthKey, list))
+        .catch(() => {});
+    }
+    if (idx >= monthItems.length - 4 && nextMonthKey && !nextMonthItems) {
+      loadMonthItems(nextMonthKey)
+        .then((list) => onCacheMonth(nextMonthKey, list))
+        .catch(() => {});
+    }
+  }, [targetItem?.id, monthItems, prevMonthKey, nextMonthKey, prevMonthItems, nextMonthItems, onCacheMonth]);
 
   // 静默预加载前后各 2 张的高清大图，滑动翻页零等待
   useEffect(() => {
@@ -412,21 +453,43 @@ export const ExhibitPage: React.FC<Props> = ({
     }
   }, [targetItem?.id, monthItems, config]);
 
+  const canGoPrev = Boolean(prevItem || prevMonthKey);
+  const canGoNext = Boolean(nextItem || nextMonthKey);
+
   const commitPrev = () => {
     if (isSeries && safePageIdx > 0) setPageIdx((i) => Math.max(0, i - 1));
     else if (neighborItems.prev) onOpenExhibitId(neighborItems.prev.id);
+    else if (prevCrossItem) onOpenExhibitId(prevCrossItem.id);
+    else if (prevMonthKey) {
+      void loadMonthItems(prevMonthKey).then((list) => {
+        onCacheMonth(prevMonthKey, list);
+        if (list.length > 0) onOpenExhibitId(list[list.length - 1].id);
+      });
+    }
   };
 
   const commitNext = () => {
     if (isSeries && safePageIdx < seriesItems.length - 1) setPageIdx((i) => Math.min(seriesItems.length - 1, i + 1));
     else if (neighborItems.next) onOpenExhibitId(neighborItems.next.id);
+    else if (nextCrossItem) onOpenExhibitId(nextCrossItem.id);
+    else if (nextMonthKey) {
+      void loadMonthItems(nextMonthKey).then((list) => {
+        onCacheMonth(nextMonthKey, list);
+        if (list.length > 0) onOpenExhibitId(list[0].id);
+      });
+    }
   };
 
   // 执行带物理衔接过渡的翻页（滑满 100% 宽度后再静默切换数据并重置轨道）
   const slideTo = (dir: -1 | 1) => {
     if (animating) return;
-    if (dir === -1 && !prevItem) return;
-    if (dir === 1 && !nextItem) return;
+    if (dir === -1 && !canGoPrev) return;
+    if (dir === 1 && !canGoNext) return;
+    if ((dir === -1 && !prevItem && prevMonthKey) || (dir === 1 && !nextItem && nextMonthKey)) {
+      if (dir === 1) commitNext();
+      else commitPrev();
+      return;
+    }
     const width = stageRef.current?.clientWidth || window.innerWidth;
     setAnimating(true);
     setDragPx(dir === 1 ? -width : width);
@@ -836,8 +899,13 @@ export const ExhibitPage: React.FC<Props> = ({
               <button
                 type="button"
                 className="stage-nav-btn stage-prev"
-                disabled={!prevItem}
+                disabled={!canGoPrev}
                 onClick={() => slideTo(-1)}
+                title={
+                  !neighborItems.prev && prevMonthKey
+                    ? `进入上一展馆（${prevMonthKey}）最后一张`
+                    : undefined
+                }
                 aria-label={isSeries ? '上一页' : '上一件'}
               >
                 <ChevronLeft size={24} />
@@ -883,8 +951,13 @@ export const ExhibitPage: React.FC<Props> = ({
               <button
                 type="button"
                 className="stage-nav-btn stage-next"
-                disabled={!nextItem}
+                disabled={!canGoNext}
                 onClick={() => slideTo(1)}
+                title={
+                  !neighborItems.next && nextMonthKey
+                    ? `进入下一展馆（${nextMonthKey}）第一张`
+                    : undefined
+                }
                 aria-label={isSeries ? '下一页' : '下一件'}
               >
                 <ChevronRight size={24} />
@@ -936,15 +1009,23 @@ export const ExhibitPage: React.FC<Props> = ({
             ← 左右滑动衔接切换{isSeries ? '页面' : '展品'} · 点击图片全屏查看 →
           </div>
           <div className="ep-mobile-pager">
-            <button type="button" className="btn-ghost compact" disabled={!prevItem} onClick={() => slideTo(-1)}>
+            <button type="button" className="btn-ghost compact" disabled={!canGoPrev} onClick={() => slideTo(-1)}>
               <ChevronLeft size={15} />
-              {isSeries && safePageIdx > 0 ? '上一页' : '上一件'}
+              {isSeries && safePageIdx > 0
+                ? '上一页'
+                : !neighborItems.prev && prevMonthKey
+                  ? `${prevMonthKey.slice(5)}月末`
+                  : '上一件'}
             </button>
             <span className="tabular ep-mobile-pager-text">
               {isSeries ? `${safePageIdx + 1} / ${seriesItems.length}` : `#${String(targetItem.order).padStart(3, '0')}`}
             </span>
-            <button type="button" className="btn-ghost compact" disabled={!nextItem} onClick={() => slideTo(1)}>
-              {isSeries && safePageIdx < seriesItems.length - 1 ? '下一页' : '下一件'}
+            <button type="button" className="btn-ghost compact" disabled={!canGoNext} onClick={() => slideTo(1)}>
+              {isSeries && safePageIdx < seriesItems.length - 1
+                ? '下一页'
+                : !neighborItems.next && nextMonthKey
+                  ? `${nextMonthKey.slice(5)}月首`
+                  : '下一件'}
               <ChevronRight size={15} />
             </button>
           </div>

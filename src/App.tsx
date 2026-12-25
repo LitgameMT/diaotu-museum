@@ -1670,6 +1670,7 @@ export const App: React.FC = () => {
             searchEntry={searchById.get(route.id) || null}
             config={config}
             events={events}
+            months={months}
             seriesList={seriesList}
             monthCache={monthCache}
             onCacheMonth={handleCacheMonth}
