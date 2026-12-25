@@ -1346,16 +1346,15 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [
-      "EV-my01hutd"
-    ],
+    "eventIds": [],
     "isTreasure": false,
     "aiDraft": null,
     "keywords": [
       "夜视仪",
       "士兵",
-      "三角洲",
-      "马杜罗"
+      "WAKE",
+      "UP",
+      "起床"
     ]
   },
   {
@@ -1473,7 +1472,7 @@
     "capturedAt": "2026-01-12 22:14:19",
     "sortTs": 1768227259,
     "title": "乐奈联动限定祖母",
-    "caption": "要乐奈，邦邦Ave Mujica那位偷团子的野生吉他手，被编排成“联动复刻方能得见祖母”，又以“跟奶奶切割”光速撤回；群友“震撼首发”“没绷住”接力——拿限定联动的稀缺逻辑认亲，又当场绝交，荒诞闭环。",
+    "caption": "bangdream出新游戏，和老游戏切割",
     "material": "电子包浆 JPG 图像",
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
@@ -1489,7 +1488,8 @@
       "matchedKeywords": [
         "要乐奈"
       ]
-    }
+    },
+    "keywords": []
   },
   {
     "id": "DT-202601-047",
