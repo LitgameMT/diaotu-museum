@@ -32,7 +32,7 @@ import { SealStamp } from './components/MuseumIcons';
 import { SearchModal } from './components/SearchModal';
 import { ViewModeDrawer, type ViewMode } from './components/ViewModeDrawer';
 import { HomePage } from './pages/HomePage';
-import { TimelinePage } from './pages/TimelinePage';
+import { TimelinePage, type MergeSeriesPayload } from './pages/TimelinePage';
 import { ExhibitPage } from './pages/ExhibitPage';
 
 // 按需代码分包：非首屏页面（专题展厅、策展台、馆外征集）首次进入再加载，首页首包大幅瘦身
@@ -48,17 +48,22 @@ const ContributePage = React.lazy(() =>
 
 type Route =
   | { page: 'home' }
-  | { page: 'timeline'; ym?: string }
+  | { page: 'timeline'; ym?: string; mergeAnchorId?: string }
   | { page: 'events'; eventId?: string }
   | { page: 'exhibit'; id: string }
   | { page: 'contribute' }
   | { page: 'curate' };
 
 function parseHash(): Route {
-  const hash = window.location.hash.replace(/^#\/?/, '').trim();
-  if (!hash) return { page: 'home' };
-  const parts = hash.split('/').filter(Boolean);
-  if (parts[0] === 'timeline') return { page: 'timeline', ym: parts[1] };
+  const rawHash = window.location.hash.replace(/^#\/?/, '').trim();
+  if (!rawHash) return { page: 'home' };
+  const [pathPart, queryPart = ''] = rawHash.split('?');
+  const parts = pathPart.split('/').filter(Boolean);
+  const params = new URLSearchParams(queryPart);
+  if (parts[0] === 'timeline') {
+    const mergeAnchorId = params.get('merge') || undefined;
+    return { page: 'timeline', ym: parts[1], mergeAnchorId };
+  }
   if (parts[0] === 'events') return { page: 'events', eventId: parts[1] };
   if (parts[0] === 'exhibit' && parts[1]) return { page: 'exhibit', id: decodeURIComponent(parts[1]) };
   if (parts[0] === 'contribute') return { page: 'contribute' };
@@ -924,6 +929,193 @@ export const App: React.FC = () => {
     [config, curatorAuthed, events, isCuratorMode, isLocalDev, monthCache, months, searchIndex, seriesList]
   );
 
+  // 馆长专属：在一览视角合并 / 更新 / 解散组图（单次原子提交 items/{ym}.json + series.json + search-index.json）
+  const handleCommitMergeSeries = useCallback(
+    async (
+      payload: MergeSeriesPayload
+    ): Promise<{
+      persisted: 'local' | 'github' | 'browser';
+      message: string;
+      seriesId: string | null;
+      dissolved: boolean;
+    }> => {
+      if (!curatorAuthed || !isCuratorMode) {
+        throw new Error('权限不足：只有登录馆长账号并处于馆长视角时才能合并或编辑组图。');
+      }
+      const { ym, existingSeriesId, orderedIds, title, caption } = payload;
+      const rawItems = monthCache[ym] || (await loadMonthItems(ym));
+      // 叠加本机尚未同步的 patch，避免合并组图覆盖刚刚编辑过的标题/注释/标签
+      const patches = pendingSaveRef.current.patches;
+      const baseItems = rawItems.map((it) => {
+        const p = patches[it.id];
+        if (!p || p.ym !== ym) return it;
+        return {
+          ...it,
+          title: p.title,
+          caption: p.caption,
+          isTreasure: p.isTreasure,
+          eventIds: p.eventIds,
+          keywords: p.keywords,
+        };
+      });
+
+      const validIdSet = new Set(baseItems.map((x) => x.id));
+      const cleanOrderedIds = Array.from(new Set(orderedIds.filter((id) => validIdSet.has(id))));
+      const dissolve = cleanOrderedIds.length < 2;
+
+      const targetSid = dissolve
+        ? null
+        : existingSeriesId || `SR-${ym.replace('-', '')}-${Date.now().toString(36).slice(-4)}`;
+
+      const selectedSet = new Set(cleanOrderedIds);
+      const affectedOtherSids = new Set<string>();
+      for (const it of baseItems) {
+        if (!it.seriesId) continue;
+        if (existingSeriesId && it.seriesId === existingSeriesId && !selectedSet.has(it.id)) {
+          affectedOtherSids.add(it.seriesId);
+        }
+        if (it.seriesId !== targetSid && selectedSet.has(it.id)) {
+          affectedOtherSids.add(it.seriesId);
+        }
+      }
+      if (dissolve && existingSeriesId) affectedOtherSids.add(existingSeriesId);
+
+      // 1) 更新每件展品的 seriesId / seriesOrder
+      const orderPosMap = new Map(cleanOrderedIds.map((id, i) => [id, i + 1]));
+      let nextItems: ExhibitItem[] = baseItems.map((it) => {
+        if (!dissolve && targetSid && orderPosMap.has(it.id)) {
+          return { ...it, seriesId: targetSid, seriesOrder: orderPosMap.get(it.id)! };
+        }
+        if (existingSeriesId && it.seriesId === existingSeriesId) {
+          return { ...it, seriesId: null, seriesOrder: null };
+        }
+        return it;
+      });
+
+      // 2) 维护 seriesList（剔除被移出的旧成员，解散不足 2 张的孤儿旧系列）
+      const orphanSids = new Set<string>();
+      let nextSeries: ExhibitSeries[] = [];
+      let foundExisting = false;
+      for (const s of seriesList) {
+        if (!dissolve && targetSid && s.id === targetSid) {
+          foundExisting = true;
+          nextSeries.push({
+            ...s,
+            title,
+            caption,
+            ym,
+            itemIds: cleanOrderedIds,
+          });
+          continue;
+        }
+        if (dissolve && existingSeriesId && s.id === existingSeriesId) {
+          continue;
+        }
+        if (affectedOtherSids.has(s.id)) {
+          const remain = s.itemIds.filter((id) => !selectedSet.has(id) && validIdSet.has(id));
+          if (remain.length < 2) {
+            orphanSids.add(s.id);
+            continue;
+          }
+          nextSeries.push({ ...s, itemIds: remain });
+          continue;
+        }
+        nextSeries.push(s);
+      }
+
+      if (!dissolve && targetSid && !foundExisting) {
+        const unionEvents = Array.from(
+          new Set(
+            nextItems
+              .filter((it) => selectedSet.has(it.id))
+              .flatMap((it) => it.eventIds || [])
+          )
+        );
+        nextSeries.push({
+          id: targetSid,
+          title,
+          caption,
+          ym,
+          itemIds: cleanOrderedIds,
+          eventIds: unionEvents,
+        });
+      }
+
+      if (orphanSids.size > 0) {
+        nextItems = nextItems.map((it) =>
+          it.seriesId && orphanSids.has(it.seriesId) ? { ...it, seriesId: null, seriesOrder: null } : it
+        );
+      }
+
+      // 3) 同步更新 searchIndex 中的 seriesId
+      const itemSeriesMap = new Map(nextItems.map((it) => [it.id, it.seriesId]));
+      const nextSearchIndex = searchIndex.map((row) =>
+        itemSeriesMap.has(row.id) ? { ...row, seriesId: itemSeriesMap.get(row.id) || null } : row
+      );
+
+      let persisted: 'local' | 'github' | 'browser' = 'browser';
+      let message = '';
+
+      if (isLocalDev) {
+        const r1 = await fetch('/__curate/save-month', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ym, items: nextItems }),
+        });
+        if (!r1.ok) throw new Error(await r1.text());
+        const r2 = await fetch('/__curate/save-meta', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ series: nextSeries }),
+        });
+        if (!r2.ok) throw new Error(await r2.text());
+        persisted = 'local';
+        message = dissolve
+          ? '已解散原组图并恢复为单张展示（已写入本地数据）'
+          : `已${existingSeriesId ? '更新' : '合并'} ${cleanOrderedIds.length} 张图片为组图（已写入本地数据）`;
+      } else {
+        const token = getSavedGhToken();
+        if (!config || !token) {
+          persisted = 'browser';
+          message = dissolve
+            ? '已在当前浏览器解散原组图（连接 GitHub 令牌后可全网同步）'
+            : `已在当前浏览器合并 ${cleanOrderedIds.length} 张组图（连接 GitHub 令牌后可全网同步）`;
+        } else {
+          const msg = dissolve
+            ? `curate(${ym}): dissolve series ${existingSeriesId}`
+            : `curate(${ym}): ${existingSeriesId ? 'update' : 'merge'} series ${targetSid} (${cleanOrderedIds.length} items)`;
+          await commitFilesAtomicToGitHub(
+            token,
+            config,
+            [
+              { path: `public/data/items/${ym}.json`, content: JSON.stringify(nextItems, null, 2) },
+              { path: 'public/data/series.json', content: JSON.stringify(nextSeries, null, 2) },
+              { path: 'public/data/search-index.json', content: JSON.stringify(nextSearchIndex) },
+            ],
+            msg
+          );
+          persisted = 'github';
+          message = dissolve
+            ? '已解散原组图并同步至 GitHub 仓库（约 1 分钟生效）'
+            : `已${existingSeriesId ? '更新' : '合并'} ${cleanOrderedIds.length} 张为组图并同步至 GitHub 仓库 ✓`;
+        }
+      }
+
+      primeMonthCache(ym, nextItems);
+      setMonthCache((prev) => ({ ...prev, [ym]: nextItems }));
+      setSeriesList(nextSeries);
+      setSearchIndex(nextSearchIndex);
+
+      return {
+        persisted,
+        message,
+        seriesId: targetSid,
+        dissolved: dissolve,
+      };
+    },
+    [config, curatorAuthed, isCuratorMode, isLocalDev, monthCache, searchIndex, seriesList]
+  );
+
   useEffect(() => {
     const onHash = () => {
       const next = parseHash();
@@ -932,7 +1124,10 @@ export const App: React.FC = () => {
         setActiveYm(next.ym);
       }
       setMobileOpen(false);
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      // 进入合并组图模式时不抢滚到顶部，由 TimelinePage 直接将锚点图居中
+      if (!(next.page === 'timeline' && next.mergeAnchorId)) {
+        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      }
     };
     window.addEventListener('hashchange', onHash);
     if (route.page === 'timeline' && route.ym) setActiveYm(route.ym);
@@ -1261,6 +1456,18 @@ export const App: React.FC = () => {
             }}
             onOpenExhibit={(item) => openExhibitById(item.id)}
             onOpenEvent={(eid) => navigate(`/events/${eid}`)}
+            isCuratorMode={isCuratorMode}
+            mergeAnchorId={route.mergeAnchorId || null}
+            onCancelMerge={(anchorId) => {
+              if (anchorId) {
+                navigate(`/exhibit/${encodeURIComponent(anchorId)}`);
+              } else {
+                const cleanHash = `#/timeline/${activeYm}`;
+                window.history.replaceState(null, '', cleanHash);
+                setRoute({ page: 'timeline', ym: activeYm });
+              }
+            }}
+            onCommitMergeSeries={handleCommitMergeSeries}
           />
         )}
 
@@ -1308,6 +1515,12 @@ export const App: React.FC = () => {
             onDeleteExhibit={handleDeleteExhibit}
             onCreateEvent={handleCreateQuickEvent}
             onSearchWord={handleSearchWord}
+            onStartMergeSeries={(item) => {
+              setActiveYm(item.ym);
+              const nextHash = `#/timeline/${item.ym}?merge=${encodeURIComponent(item.id)}`;
+              lastListHashRef.current = `/timeline/${item.ym}`;
+              window.location.hash = nextHash;
+            }}
           />
         )}
 

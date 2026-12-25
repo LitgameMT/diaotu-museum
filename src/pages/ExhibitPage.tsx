@@ -6,6 +6,7 @@ import {
   Columns2,
   Crown,
   Download,
+  Layers,
   Link2,
   Loader2,
   Maximize2,
@@ -61,6 +62,7 @@ interface Props {
     coverId?: string;
   }) => Promise<{ event: HistoricalEvent; persisted: 'local' | 'github' | 'browser'; message: string }>;
   onSearchWord?: (word: string) => void;
+  onStartMergeSeries?: (item: ExhibitItem) => void;
 }
 
 function inferYmFromId(id: string): string | null {
@@ -159,6 +161,7 @@ export const ExhibitPage: React.FC<Props> = ({
   onDeleteExhibit,
   onCreateEvent,
   onSearchWord,
+  onStartMergeSeries,
 }) => {
   const inferredYm = inferYmFromId(exhibitId);
   const [monthItems, setMonthItems] = useState<ExhibitItem[]>(() => {
@@ -972,6 +975,17 @@ export const ExhibitPage: React.FC<Props> = ({
                       <span>{isRecommendedNow ? '已锁为推荐' : '设为馆藏推荐'}</span>
                     </button>
                   </>
+                )}
+                {onStartMergeSeries && (
+                  <button
+                    type="button"
+                    className={`btn-ghost compact ep-debug-merge-btn ${isSeries ? 'is-accent-active' : ''}`}
+                    onClick={() => onStartMergeSeries(active)}
+                    title="跳至本月图片一览视角，以当前图片为中心点选要合并的组图"
+                  >
+                    <Layers size={14} />
+                    <span>{isSeries ? `管理组图（${seriesItems.length} 张）` : '合并组图'}</span>
+                  </button>
                 )}
               </div>
 
