@@ -847,18 +847,21 @@
     "fullBytes": 73452,
     "capturedAt": "2026-01-06 21:26:47",
     "sortTs": 1767706007,
-    "title": "原神的梗",
-    "caption": "图片展示了多个动漫角色之间的聊天记录，涉及到了《原神》游戏的梗，如“生物爹”和“我的约翰又在何方”，以及一些其他话题的讨论。",
+    "title": "迦人们谁懂啊",
+    "caption": "迦勒底朋友圈",
     "material": "电子包浆 JPG 图像",
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-mxztmsgq",
+      "EV-my2by1pz"
+    ],
     "isTreasure": false,
     "aiDraft": null,
     "keywords": [
-      "原神",
-      "生物爹"
+      "生物爹",
+      "fgo"
     ]
   },
   {
