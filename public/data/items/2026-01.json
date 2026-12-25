@@ -817,7 +817,9 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-STARRAIL"
+    ],
     "isTreasure": false,
     "aiDraft": null,
     "keywords": [
