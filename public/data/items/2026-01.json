@@ -1928,15 +1928,18 @@
     "fullBytes": 202750,
     "capturedAt": "2026-01-13 21:58:29",
     "sortTs": 1768312709,
-    "title": "弔图博物馆 - DT-202601-059",
-    "caption": "一群穿着动漫服饰的角色在房间里庆祝，其中一位角色披着金色斗篷，其他人鼓掌欢呼。",
+    "title": "恭喜羊可以称帝了",
+    "caption": "高松灯是旧时代最后一位主唱，也是新时代第一位主唱",
     "material": "电子包浆 JPG 图像",
     "condition": "馆藏级原画，纤毫毕现",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-060",
