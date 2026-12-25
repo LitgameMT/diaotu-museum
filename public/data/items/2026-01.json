@@ -122,7 +122,7 @@
     "fullBytes": 42368,
     "capturedAt": "2026-01-01 19:27:49",
     "sortTs": 1767266869,
-    "title": "烟花表演",
+    "title": "烟花表演有格调",
     "caption": "观众在海滩上观看壮观的烟花表演，背景是夜空和海面。",
     "material": "电子包浆 JPG 图像",
     "condition": "包浆浓厚，历经多次转发",
@@ -130,7 +130,8 @@
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-006",
