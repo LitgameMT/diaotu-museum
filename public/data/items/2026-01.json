@@ -1346,15 +1346,16 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my01hutd"
+    ],
     "isTreasure": false,
     "aiDraft": null,
     "keywords": [
       "夜视仪",
       "士兵",
-      "WAKE",
-      "UP",
-      "起床"
+      "三角洲",
+      "马杜罗"
     ]
   },
   {
