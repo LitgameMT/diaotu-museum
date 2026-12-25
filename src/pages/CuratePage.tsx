@@ -130,9 +130,9 @@ export const CuratePage: React.FC<Props> = ({
   };
 
   const addFeatured = async (id: string) => {
-    const next = [id, ...featuredIds.filter((x) => x !== id)].slice(0, 8);
+    const next = [id, ...featuredIds.filter((x) => x !== id)];
     const res = await onUpdateHomepageConfig({ featuredTreasureIds: next });
-    setModeNote(`已将 ${id} 加入首页镇馆之宝展墙。` + res.message);
+    setModeNote(`已将 ${id} 加入首页镇馆之宝展墙（当前共 ${next.length} 件）。` + res.message);
   };
 
   const setRecommended = async (id: string) => {
@@ -539,7 +539,7 @@ export const CuratePage: React.FC<Props> = ({
         <div className="curate-showcase-grid">
           <div className="curate-showcase-col">
             <div className="curate-sub-title">
-              <Crown size={14} /> 镇馆之宝展墙（已置顶 {featuredIds.length} / 8）
+              <Crown size={14} /> 镇馆之宝展墙（已置顶 {featuredIds.length} 件 · 不限数量，超过 8 件自动横幅滚动）
             </div>
             {featuredIds.length === 0 ? (
               <p className="curate-hint">暂未手动置顶，首页会自动从「镇馆标记」展品中补齐 8 张。</p>

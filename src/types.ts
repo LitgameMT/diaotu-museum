@@ -21,7 +21,7 @@ export interface MuseumConfig {
     anonKey: string;
     bucket: string;
   };
-  /** 首页上方「镇馆之宝」精选展墙（按顺序最多 8 张，不足时自动从 isTreasure 池补齐） */
+  /** 首页上方「镇馆之宝」精选展墙（不限数量，超过 8 张自动启用横幅滚动长卷；不足 8 张自动补齐） */
   featuredTreasureIds?: string[];
   /** 首页「今日馆藏推荐」主卡锁定展品 ID（留空则每日从 isTreasure 池轮换） */
   recommendedItemId?: string;

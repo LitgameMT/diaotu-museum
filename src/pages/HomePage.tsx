@@ -1,5 +1,5 @@
-import React, { useMemo } from 'react';
-import { ArrowRight, Shuffle } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play, Shuffle } from 'lucide-react';
 import type { HistoricalEvent, HotwordsData, MonthMeta, MuseumConfig, SearchEntry } from '../types';
 import { CURATOR_NOTES_POOL, getDailyTreasureSeed, resolveAssetUrl } from '../lib/data';
 import { CornerOrnament, CuratorChibi, SealStamp } from '../components/MuseumIcons';
@@ -43,7 +43,7 @@ export const HomePage: React.FC<Props> = ({
     return Array.from(map.entries()).sort((a, b) => a[0] - b[0]);
   }, [months]);
 
-  // 首页「镇馆之宝」展墙: 优先使用馆长手动配置的 featuredTreasureIds，不足再用 isTreasure 和均匀抽样补齐至 8 张
+  // 首页「镇馆之宝」展墙: 全部展示馆长手动置顶的 featuredTreasureIds（不限数量！），不足 8 张再用 isTreasure / 均匀抽样补齐
   const wallPicks = useMemo(() => {
     if (searchIndex.length === 0) return [];
     const byId = new Map(searchIndex.map((x) => [x.id, x]));
@@ -54,17 +54,64 @@ export const HomePage: React.FC<Props> = ({
         chosen.push(hit);
       }
     }
-    for (const t of searchIndex.filter((x) => x.isTreasure)) {
-      if (chosen.length >= 8) break;
-      if (!chosen.some((x) => x.id === t.id)) chosen.push(t);
+    if (chosen.length < 8) {
+      for (const t of searchIndex.filter((x) => x.isTreasure)) {
+        if (chosen.length >= 8) break;
+        if (!chosen.some((x) => x.id === t.id)) chosen.push(t);
+      }
+      const step = Math.max(1, Math.floor(searchIndex.length / 8));
+      for (let i = 0; i < searchIndex.length && chosen.length < 8; i += step) {
+        const cand = searchIndex[i];
+        if (!chosen.some((x) => x.id === cand.id)) chosen.push(cand);
+      }
     }
-    const step = Math.max(1, Math.floor(searchIndex.length / 8));
-    for (let i = 0; i < searchIndex.length && chosen.length < 8; i += step) {
-      const cand = searchIndex[i];
-      if (!chosen.some((x) => x.id === cand.id)) chosen.push(cand);
-    }
-    return chosen.slice(0, 8);
+    return chosen;
   }, [searchIndex, config.featuredTreasureIds]);
+
+  const isWallMarquee = wallPicks.length > 8;
+  const wallScrollRef = useRef<HTMLDivElement>(null);
+  const [wallPaused, setWallPaused] = useState(false);
+  const wallHoverRef = useRef(false);
+
+  // 超过 8 件时启用丝滑自动横幅滚播（悬停/触摸自动暂停，到头无缝循环）
+  useEffect(() => {
+    if (!isWallMarquee || wallPaused) return;
+    let rafId = 0;
+    let lastTs = 0;
+    let frac = 0;
+    const step = (ts: number) => {
+      const el = wallScrollRef.current;
+      if (el && !wallHoverRef.current) {
+        if (lastTs === 0) lastTs = ts;
+        const dt = Math.min(64, ts - lastTs);
+        lastTs = ts;
+        const half = el.scrollWidth / 2;
+        if (half > el.clientWidth) {
+          frac += dt * 0.038; // 约 38px/s，温和典雅不眩晕
+          if (frac >= 1) {
+            const px = Math.floor(frac);
+            frac -= px;
+            el.scrollLeft += px;
+            if (el.scrollLeft >= half) {
+              el.scrollLeft -= half;
+            }
+          }
+        }
+      } else {
+        lastTs = ts;
+      }
+      rafId = window.requestAnimationFrame(step);
+    };
+    rafId = window.requestAnimationFrame(step);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [isWallMarquee, wallPaused]);
+
+  const scrollWallBy = (dir: -1 | 1) => {
+    const el = wallScrollRef.current;
+    if (!el) return;
+    const delta = Math.max(240, Math.floor(el.clientWidth * 0.72)) * dir;
+    el.scrollBy({ left: delta, behavior: 'smooth' });
+  };
 
   // 首页「今日馆藏推荐」主卡: 优先使用馆长锁定的 recommendedItemId，否则从 isTreasure 池按日轮换
   const dailyTreasure = useMemo(() => {
@@ -128,7 +175,7 @@ export const HomePage: React.FC<Props> = ({
               </div>
             </div>
 
-            {wallPicks.length > 0 && (
+            {wallPicks.length > 0 && !isWallMarquee && (
               <div className="hero-gallery-strip" aria-label="镇馆之宝精选展墙">
                 {wallPicks.map((entry, idx) => (
                   <button
@@ -148,6 +195,78 @@ export const HomePage: React.FC<Props> = ({
                     )}
                   </button>
                 ))}
+              </div>
+            )}
+
+            {wallPicks.length > 0 && isWallMarquee && (
+              <div
+                className="hero-gallery-marquee-wrap"
+                aria-label="镇馆之宝滚动长卷"
+                onMouseEnter={() => { wallHoverRef.current = true; }}
+                onMouseLeave={() => { wallHoverRef.current = false; }}
+                onTouchStart={() => { wallHoverRef.current = true; }}
+                onTouchEnd={() => { window.setTimeout(() => { wallHoverRef.current = false; }, 1200); }}
+              >
+                <div className="hero-marquee-bar">
+                  <span className="hero-marquee-label tabular">
+                    镇馆之宝长卷 · 共 {wallPicks.length} 件
+                  </span>
+                  <div className="hero-marquee-ctrls">
+                    <button
+                      type="button"
+                      className="hero-marquee-btn"
+                      onClick={() => setWallPaused((p) => !p)}
+                      title={wallPaused ? '恢复自动横幅滚动' : '暂停自动横幅滚动'}
+                      aria-label={wallPaused ? '恢复滚动' : '暂停滚动'}
+                    >
+                      {wallPaused ? <Play size={12} /> : <Pause size={12} />}
+                      <span>{wallPaused ? '播放' : '暂停'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="hero-marquee-btn is-icon"
+                      onClick={() => scrollWallBy(-1)}
+                      aria-label="向左滚动"
+                    >
+                      <ChevronLeft size={14} />
+                    </button>
+                    <button
+                      type="button"
+                      className="hero-marquee-btn is-icon"
+                      onClick={() => scrollWallBy(1)}
+                      aria-label="向右滚动"
+                    >
+                      <ChevronRight size={14} />
+                    </button>
+                  </div>
+                </div>
+                <div className="hero-marquee-viewport" ref={wallScrollRef}>
+                  <div className="hero-marquee-track">
+                    {[...wallPicks, ...wallPicks].map((entry, idx) => {
+                      const isPinned =
+                        entry.isTreasure || (config.featuredTreasureIds || []).includes(entry.id);
+                      const isClone = idx >= wallPicks.length;
+                      return (
+                        <button
+                          key={`${entry.id}-${idx}`}
+                          type="button"
+                          aria-hidden={isClone ? true : undefined}
+                          tabIndex={isClone ? -1 : 0}
+                          className={`hero-strip-tile hero-marquee-tile ${isPinned ? 'is-pinned-treasure' : ''}`}
+                          onClick={() => onPickEntry(entry)}
+                          title={`查看 ${entry.title || entry.catalogNo}`}
+                        >
+                          <img
+                            src={resolveAssetUrl(config, entry.year, entry.thumbPath)}
+                            alt={isClone ? '' : entry.title || entry.catalogNo}
+                            loading={idx < 10 ? 'eager' : 'lazy'}
+                          />
+                          {isPinned && <span className="hero-strip-badge">镇</span>}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
               </div>
             )}
           </div>

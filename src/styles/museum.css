@@ -504,6 +504,98 @@ a {
   box-shadow: var(--shadow-soft);
 }
 
+/* 镇馆之宝长卷横幅滚动（超过 8 件自动启用） */
+.hero-gallery-marquee-wrap {
+  margin-top: 20px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.hero-marquee-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 0 2px;
+}
+
+.hero-marquee-label {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+}
+
+.hero-marquee-ctrls {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.hero-marquee-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px;
+  font-size: 12px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--surface-card);
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.hero-marquee-btn.is-icon {
+  padding: 3px 5px;
+}
+
+.hero-marquee-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.hero-marquee-viewport {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding: 5px 0 8px;
+  mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+}
+
+.hero-marquee-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.hero-marquee-track {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 12px;
+  width: max-content;
+}
+
+.hero-marquee-tile {
+  flex: 0 0 116px;
+  width: 116px;
+}
+
+@media (max-width: 760px) {
+  .hero-marquee-track {
+    gap: 8px;
+  }
+  .hero-marquee-tile {
+    flex: 0 0 88px;
+    width: 88px;
+  }
+}
+
 /* 首页各分区 */
 .home-section {
   margin-top: 56px;

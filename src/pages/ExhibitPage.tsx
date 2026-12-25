@@ -498,11 +498,11 @@ export const ExhibitPage: React.FC<Props> = ({
     const prev = config.featuredTreasureIds || [];
     const next = isFeaturedTreasure
       ? prev.filter((x) => x !== active.id)
-      : [active.id, ...prev.filter((x) => x !== active.id)].slice(0, 8);
+      : [active.id, ...prev.filter((x) => x !== active.id)];
     try {
       const res = await onUpdateHomepageConfig({ featuredTreasureIds: next });
       setFeedback(
-        (isFeaturedTreasure ? '已从首页镇馆之宝展墙移出。' : '已加入首页镇馆之宝展墙（最多 8 件）。') +
+        (isFeaturedTreasure ? '已从首页镇馆之宝展墙移出。' : `已加入首页镇馆之宝展墙（当前共 ${next.length} 件，超过 8 件自动横幅滚动）。`) +
           res.message
       );
     } catch (e: any) {
