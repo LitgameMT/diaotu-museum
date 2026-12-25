@@ -19,7 +19,7 @@
     "thumbBytes": 8230,
     "fullBytes": 28866,
     "capturedAt": "2022-05-01 17:30:04",
-    "sortTs": 1651397404.0,
+    "sortTs": 1651397404,
     "title": "JK姐妹共舞",
     "caption": "图片展示了两位穿着校服的学生在荡秋千，她们似乎正在享受户外活动。图片上的文字“要不要看jk吸血鬼”可能是对JK制服的一种调侃，JK是日本语中对初中女生的称呼。",
     "material": "电子包浆 JPG 图像",
@@ -53,7 +53,7 @@
     "thumbBytes": 25712,
     "fullBytes": 58602,
     "capturedAt": "2022-05-01 17:30:31",
-    "sortTs": 1651397431.0,
+    "sortTs": 1651397431,
     "title": "血腥与僵尸的融合",
     "caption": "这张图片通过将吸血鬼和僵尸的形象结合在一起，创造了一个既恐怖又有趣的场景。图片中的两个人物分别代表了吸血鬼和僵尸两种不同的恐怖元素。他们的表情和姿态都显得非常紧张和害怕，似乎正在经历某种可怕的事情。",
     "material": "电子包浆 JPG 图像",
@@ -122,9 +122,7 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [
-      "EV-EVT-RUUA"
-    ],
+    "eventIds": [],
     "isTreasure": false,
     "aiDraft": {
       "suggestedTitle": "",
