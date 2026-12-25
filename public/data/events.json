@@ -2265,5 +2265,19 @@
     "itemIds": [
       "DT-202602-010"
     ]
+  },
+  {
+    "id": "EV-my2pyg2q",
+    "title": "模板",
+    "category": "ip",
+    "aliases": [
+      "模板"
+    ],
+    "subtitle": "2026",
+    "period": "2026",
+    "description": "",
+    "coverId": "DT-202601-021",
+    "accent": "#b43326",
+    "itemIds": []
   }
 ]
