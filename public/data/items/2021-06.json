@@ -284,17 +284,16 @@
     "fullBytes": 127536,
     "capturedAt": "2021-06-05 22:15:26",
     "sortTs": 1622902526,
-    "title": "《崩坏：星穹铁道》玩家自嘲跑步记录",
-    "caption": "图片展示了一位使用游戏《崩坏：星穹铁道》中的角色进行虚拟跑步的截图。玩家通过VPN连接，以模拟真实的跑步数据，但结果显示其平均配速为每公里20分54秒57，总距离7724.868米，用时22分54秒，这显然是夸张和幽默的表现手法。",
+    "title": "梯子要记得取消",
+    "caption": "也不要中途换ip",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [
-      "EV-IP-STARRAIL"
-    ],
+    "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202106-011",
