@@ -2455,11 +2455,13 @@
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [
-      "EV-IP-GENSHIN"
+      "EV-IP-GENSHIN",
+      "EV-my2c49gm"
     ],
     "isTreasure": false,
     "aiDraft": null,
-    "humanVerified": true
+    "humanVerified": true,
+    "keywords": []
   },
   {
     "id": "DT-202601-076",
@@ -2482,15 +2484,18 @@
     "fullBytes": 126074,
     "capturedAt": "2026-01-22 11:49:18",
     "sortTs": 1769053758,
-    "title": "",
-    "caption": "",
+    "title": "我这个卡池正常吗",
+    "caption": "好像出了个了不起的角色",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2c49gm"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-077",
