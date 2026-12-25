@@ -1472,7 +1472,7 @@
     "capturedAt": "2026-01-12 22:14:19",
     "sortTs": 1768227259,
     "title": "乐奈联动限定祖母",
-    "caption": "要乐奈，邦邦Ave Mujica那位偷团子的野生吉他手，被编排成“联动复刻方能得见祖母”，又以“跟奶奶切割”光速撤回；群友“震撼首发”“没绷住”接力——拿限定联动的稀缺逻辑认亲，又当场绝交，荒诞闭环。",
+    "caption": "bangdream出新游戏，和老游戏切割",
     "material": "电子包浆 JPG 图像",
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
@@ -1488,7 +1488,8 @@
       "matchedKeywords": [
         "要乐奈"
       ]
-    }
+    },
+    "keywords": []
   },
   {
     "id": "DT-202601-047",
@@ -1583,14 +1584,15 @@
     "capturedAt": "2026-01-13 13:15:51",
     "sortTs": 1768281351,
     "title": "暴风少年的自白",
-    "caption": "图片中的人物身穿未来感十足的黑色战斗服，背景为蓝色，显得十分科幻和酷炫。旁边的文字表达了一种强烈的自我认同感，称自己既不是瓦学弟、go学长、cf校长、洲学弟，而是自称‘暴风少年’，这种说法可能是在调侃某些游戏或者电竞圈中的知名人物或称号。",
+    "caption": "逆转未来上线，不过没什么热度感觉",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-050",
@@ -1652,8 +1654,8 @@
     "fullBytes": 55148,
     "capturedAt": "2026-01-13 13:24:17",
     "sortTs": 1768281857,
-    "title": "弔图博物馆 - DT-202601-051",
-    "caption": "这幅图片展示了两位动漫风格的女性角色，她们穿着校服和裙子。其中一位粉红色头发的女孩被标记为“女性”，另一位蓝色头发的女孩则被标记为“男性”。图片上方有一段文字，提到这两位角色中有一位是独居的男性，并要求将瓶子里的水滴在被认为是男性角色的头上。",
+    "title": "gork选错了",
+    "caption": "右边才是男的",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
@@ -1669,7 +1671,8 @@
       "matchedKeywords": [
         "grok"
       ]
-    }
+    },
+    "keywords": []
   },
   {
     "id": "DT-202601-052",
@@ -1693,14 +1696,15 @@
     "capturedAt": "2026-01-13 13:26:39",
     "sortTs": 1768281999,
     "title": "弱女子们出来创业，请多多支持！",
-    "caption": "这是一幅描绘一群年轻女性在刀具店中展示和销售各种刀剑的图画。她们穿着不同的服装，有的手持大刀，有的则拿着小刀，表情各异，显得非常自信和热情。背景中有一些顾客正在观看她们的表演，整个场景充满了活力和趣味。",
+    "caption": "全是病娇",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-053",
@@ -1724,14 +1728,15 @@
     "capturedAt": "2026-01-13 14:39:48",
     "sortTs": 1768286388,
     "title": "菠萝族长售族事件",
-    "caption": "黄绿发色正是菠萝配色，扮的是《果宝特工》中的菠萝角色菠萝吹雪；于是这位“菠萝族长”当街叫卖菠萝，“谁会出卖自己的儿女”成了把菠萝拟人化的自嘲地狱梗——卖的不是儿女，是他的族胞。",
+    "caption": "黄绿发色正是菠萝配色，像一个菠萝；于是这位“菠萝族长”当街叫卖菠萝，“谁会出卖自己的儿女”成了把菠萝拟人化的自嘲地狱梗——卖的不是儿女，是他的族胞。",
     "material": "电子包浆 JPG 图像",
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-054",
@@ -1754,15 +1759,18 @@
     "fullBytes": 108350,
     "capturedAt": "2026-01-13 14:50:19",
     "sortTs": 1768287019,
-    "title": "穿越时空的华丽服饰",
-    "caption": "一位身着传统华服的女性，头戴金色的繁复头饰，手持玉玺，背景是现代混凝土墙，形成古今交融的有趣对比。",
+    "title": "羊称帝了",
+    "caption": "切割之后，新游羊宫妃那就是老资历了",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-055",
@@ -1816,13 +1824,15 @@
     "fullBytes": 115982,
     "capturedAt": "2026-01-13 15:16:05",
     "sortTs": 1768288565,
-    "title": "麦当劳与《东方Project》的炸鸡块联动",
-    "caption": "这张图片展示了由鸡块拼成的两个形象，一个是人形，另一个是类似卡通角色的形象。这种创意设计让人联想到麦当劳可能与《东方Project》进行合作。",
+    "title": "BAD M",
+    "caption": "万物皆可bad apple",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2qtb1w"
+    ],
     "isTreasure": false,
     "aiDraft": null,
     "keywords": [
@@ -1852,19 +1862,18 @@
     "fullBytes": 153462,
     "capturedAt": "2026-01-13 15:17:48",
     "sortTs": 1768288668,
-    "title": "《原神》角色大集合",
-    "caption": "这幅画作生动展现了《原神》中各具特色的角色齐聚一堂的场景。画面中，身着各式服饰、表情丰富的角色们或坐或站，展现出各自独特的魅力。从半人半仙的弓箭手甘雨，到拥有火焰元素的殡仪馆馆长胡桃，再到曾为土元素执政官的钟离，每一个角色都承载着丰富的背景故事和技能特色。",
+    "title": "印度方舟",
+    "caption": "巴别塔摩托化特训",
     "material": "高保真截图 PNG",
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2c49gm"
+    ],
     "isTreasure": false,
     "aiDraft": null,
-    "keywords": [
-      "原神",
-      "角色介绍"
-    ]
+    "keywords": []
   },
   {
     "id": "DT-202601-058",
@@ -1887,15 +1896,16 @@
     "fullBytes": 43946,
     "capturedAt": "2026-01-13 19:37:41",
     "sortTs": 1768304261,
-    "title": "兄弟们，我们好好和艾伦说",
-    "caption": "聊天记录显示两个人在讨论如何说服艾伦改变主意，其中一人提到如果不成功就会变成巨人，另一人则表示也要变。对话轻松幽默，充满了幻想元素。",
+    "title": "我也要变吗",
+    "caption": "巨人捏他“我也要死吗”",
     "material": "电子包浆 JPG 图像",
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-059",
@@ -1918,15 +1928,18 @@
     "fullBytes": 202750,
     "capturedAt": "2026-01-13 21:58:29",
     "sortTs": 1768312709,
-    "title": "弔图博物馆 - DT-202601-059",
-    "caption": "一群穿着动漫服饰的角色在房间里庆祝，其中一位角色披着金色斗篷，其他人鼓掌欢呼。",
+    "title": "恭喜羊可以称帝了",
+    "caption": "高松灯是旧时代最后一位主唱，也是新时代第一位主唱",
     "material": "电子包浆 JPG 图像",
     "condition": "馆藏级原画，纤毫毕现",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-060",
@@ -1981,13 +1994,13 @@
     "capturedAt": "2026-01-14 09:43:49",
     "sortTs": 1768355029,
     "title": "雪夜留宿异闻录：美玲与凯申",
-    "caption": "邦邦系（ガルパ）SS短剧：玩家＝プロデューサー，雪夜中计被仓谷美铃留宿，一句“温暖我安然入眠”盖棺。热评顿悟：本奔皮卡丘当小智，却成“美玲的凯申”——美玲谐宋美龄，凯申戏称蒋介石，甘当她家属；满屏“哪个美玲”接力辨人。",
+    "caption": "“美玲的凯申”——美玲谐宋美龄，凯申戏称蒋介石，甘当她家属；满屏“哪个美玲”接力辨人。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [
-      "EV-IP-MYGO"
+      "EV-mxztmsgq"
     ],
     "isTreasure": false,
     "aiDraft": null,
@@ -2049,8 +2062,8 @@
     "fullBytes": 40796,
     "capturedAt": "2026-01-14 09:54:36",
     "sortTs": 1768355676,
-    "title": "相亲对象的适性与毛色",
-    "caption": "儿子以'赛马娘2鼓励了我'为由拒相亲并宣布不孝；母亲静默两小时后回魂，王姨改行马探：'要长距离还是英里、芦毛还是栗毛？'——适性与毛色正是赛马娘角色属性，默认儿媳是匹赛马娘。",
+    "title": "王姨神了",
+    "caption": "王姨什么都能给你找到",
     "material": "电子包浆 JPG 图像",
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
@@ -2066,45 +2079,8 @@
       "matchedKeywords": [
         "赛马娘"
       ]
-    }
-  },
-  {
-    "id": "DT-202601-064",
-    "catalogNo": "DT-202601-064",
-    "year": 2026,
-    "month": 1,
-    "ym": "2026-01",
-    "order": 64,
-    "sha1": "000a4d06de",
-    "originalName": "Image_333477044571413.jpg",
-    "origExt": ".jpg",
-    "thumbPath": "thumb/2026-01/064-000a4d06de.webp",
-    "fullPath": "full/2026-01/064-000a4d06de.webp",
-    "fullExt": ".webp",
-    "width": 1280,
-    "height": 1943,
-    "animated": false,
-    "origBytes": 335696,
-    "thumbBytes": 24542,
-    "fullBytes": 104998,
-    "capturedAt": "2026-01-15 11:19:34",
-    "sortTs": 1768447174,
-    "title": "樱花树下的量产型狐娘",
-    "caption": "狐耳与狐尾是角色本体，并非发饰；制服被改成露肩露脐水手服，配项圈、心形领结与大腿X扣皮带，正是日推『量産型・地雷系』辣妹语法。所谓神秘感，全来自对官方校供制服的二次解构。",
-    "material": "电子包浆 JPG 图像",
-    "condition": "品相端正，轻微压缩痕",
-    "seriesId": null,
-    "seriesOrder": null,
-    "eventIds": [],
-    "isTreasure": false,
-    "aiDraft": null,
-    "keywords": [
-      "蔚蓝档案",
-      "白发",
-      "狐耳",
-      "水手服",
-      "角色"
-    ]
+    },
+    "keywords": []
   },
   {
     "id": "DT-202601-065",
@@ -2167,15 +2143,18 @@
     "fullBytes": 75258,
     "capturedAt": "2026-01-17 02:51:26",
     "sortTs": 1768589486,
-    "title": "欧洲列强齐聚格陵兰",
-    "caption": "图片展示了一则新闻标题，内容是关于多个欧洲国家在格陵兰岛进行联合军事演习的新闻报道。虽然标题中提到了英国、瑞典、德国和法国等国家派出了少量兵力参与演习，但整体来看，这次演习规模并不算大。然而，这种多国参与的联合演习仍然展示了欧洲国家的团结与合作精神。",
+    "title": "欧洲列强齐聚格陵兰（？）",
+    "caption": "1位冠位魔术师，2位双子星，13门徒加上15名星际战士",
     "material": "高保真截图 PNG",
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2reudn"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-067",
@@ -2371,14 +2350,15 @@
     "capturedAt": "2026-01-20 10:47:43",
     "sortTs": 1768877263,
     "title": "西楚霸王项羽：1v12，死斗谁赢？",
-    "caption": "这幅图以“西楚霸王”项羽为背景，他身穿盔甲，手持长剑，表情坚毅，下方配文“1v12，死斗谁赢？”显得豪迈而悲壮。图片下半部分展示了多种动物，包括藏狐、非洲金猫、豺、小熊猫、灵猫、北极狐、金丝猴、郊狼、小猴子、走鹃、掌猴斑猫、扬子鳄等，这些动物被排列成网格状，似乎在呼应项羽的挑战，形成了一种有趣的对比和反差。",
+    "caption": "这个小猴子是不是不对劲",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-073",
@@ -2401,15 +2381,16 @@
     "fullBytes": 17942,
     "capturedAt": "2026-01-21 12:05:25",
     "sortTs": 1768968325,
-    "title": "春节假期天数引发热议",
-    "caption": "在数学学习互助群里，有人询问春节放假的具体日期，得到回复是从2月7日到3月1日，总共只有四天，引发了大家的惊讶和讨论。",
+    "title": "数学互助群",
+    "caption": "我知道为什么需要帮助了",
     "material": "电子包浆 JPG 图像",
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-074",
@@ -2433,14 +2414,18 @@
     "capturedAt": "2026-01-21 16:02:50",
     "sortTs": 1768982570,
     "title": "《历史游戏》",
-    "caption": "这幅图片通过六个不同的场景和相应的文字描述，幽默地描绘了历史上一些著名人物的结局。左上角是“玩元神的下场：仓皇北逃”，右上角是“玩鸣潮的下场：景山自缢”，左下角是“玩崩铁的下场：火车爆炸”，右下角是“玩方周的下场：箭射周王”，中间左侧是“玩决渠令的下场：海岛奇兵”，中间右侧是“玩终末帝的下场成为新中国公民”。这些场景分别代表了不同历史时期和背景下的悲剧性结局",
+    "caption": "谐音梗扣钱",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2c49gm",
+      "EV-mxztmsgq"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-075",
@@ -2470,11 +2455,13 @@
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [
-      "EV-IP-GENSHIN"
+      "EV-IP-GENSHIN",
+      "EV-my2c49gm"
     ],
     "isTreasure": false,
     "aiDraft": null,
-    "humanVerified": true
+    "humanVerified": true,
+    "keywords": []
   },
   {
     "id": "DT-202601-076",
@@ -2497,15 +2484,18 @@
     "fullBytes": 126074,
     "capturedAt": "2026-01-22 11:49:18",
     "sortTs": 1769053758,
-    "title": "",
-    "caption": "",
+    "title": "我这个卡池正常吗",
+    "caption": "好像出了个了不起的角色",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2c49gm"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-077",
@@ -2534,7 +2524,10 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-mxztmsgq",
+      "EV-my2reudn"
+    ],
     "isTreasure": false,
     "aiDraft": null,
     "humanVerified": true,
@@ -2574,7 +2567,8 @@
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [
-      "EV-mxztmsgq"
+      "EV-mxztmsgq",
+      "EV-my2c49gm"
     ],
     "isTreasure": false,
     "aiDraft": null,
@@ -2614,12 +2608,13 @@
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [
-      "EV-IP-STARRAIL",
-      "EV-mxztmsgq"
+      "EV-mxztmsgq",
+      "EV-my2c49gm"
     ],
     "isTreasure": false,
     "aiDraft": null,
-    "humanVerified": true
+    "humanVerified": true,
+    "keywords": []
   },
   {
     "id": "DT-202601-080",
@@ -2649,7 +2644,8 @@
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [
-      "EV-IP-GENSHIN"
+      "EV-my2c49gm",
+      "EV-my2bv4de"
     ],
     "isTreasure": false,
     "aiDraft": null,
@@ -2680,16 +2676,15 @@
     "capturedAt": "2026-01-23 17:02:25",
     "sortTs": 1769158945,
     "title": "食堂里的意外惊喜",
-    "caption": "图片中展示了一只棕熊正在透过玻璃窗望向食堂内部，似乎对里面的食物产生了兴趣。这种场景让人联想到那些在深夜食堂工作的厨师或服务员，他们可能会因为长时间的工作而感到疲惫和孤独。然而，当他们看到一只可爱的动物出现在他们的工作环境中时，他们会感到惊讶和喜悦。",
+    "caption": "这就是熊吧",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [
-      "EV-EVT-PANDEMIC"
-    ],
+    "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": []
   },
   {
     "id": "DT-202601-082",
@@ -2744,13 +2739,13 @@
     "capturedAt": "2026-01-24 11:37:52",
     "sortTs": 1769225872,
     "title": "终末地的秘密",
-    "caption": "图片中展示了一个手机屏幕截图，显示时间为10:09，电池电量为71%。屏幕上有一个蓝色背景的应用界面，标题为“历史上的今天”，日期为2026年1月23日。下方有一行小字写着“1368 朱元璋建立明朝。”此外，还有一段文字：“此杨奇帅：怪不得终末地这么多事故，原来是明朝发力了。”这段话似乎是在调侃某个事件或现象与明朝有关。",
+    "caption": "终末地开服刚好是明朝建立",
     "material": "电子包浆 JPG 图像",
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [
-      "EV-IP-BMWF"
+      "EV-my2c49gm"
     ],
     "isTreasure": false,
     "aiDraft": {
@@ -2760,7 +2755,8 @@
       "matchedKeywords": [
         "杨奇"
       ]
-    }
+    },
+    "keywords": []
   },
   {
     "id": "DT-202601-084",
@@ -2783,15 +2779,14 @@
     "fullBytes": 59978,
     "capturedAt": "2026-01-25 20:38:45",
     "sortTs": 1769344725,
-    "title": "《艾尔登法环》中的救援难题",
+    "title": "善良的王",
     "caption": "玩家在游戏中遇到无法用大斧劈开铁链的困境，引发网友热议和讨论。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [
-      "EV-IP-MIYAZAKI",
-      "EV-IP-GENSHIN"
+      "EV-IP-MIYAZAKI"
     ],
     "isTreasure": false,
     "aiDraft": {
@@ -2801,7 +2796,8 @@
       "matchedKeywords": [
         "艾尔登法环"
       ]
-    }
+    },
+    "keywords": []
   },
   {
     "id": "DT-202601-085",
@@ -2856,13 +2852,13 @@
     "capturedAt": "2026-01-26 01:53:57",
     "sortTs": 1769363637,
     "title": "博士的真面目",
-    "caption": "图片展示的是《明日方舟》游戏中的核心人物博士，他身着黑色斗篷，面部被完全遮挡。尽管游戏中博士始终戴着兜帽，但根据官方动画《黎明前奏》，我们知道博士是一位男性。博士不仅是游戏的指挥中心，也是玩家在游戏中需要引导的角色。他的真实面貌一直是个谜团，引发了玩家的无限遐想。",
+    "caption": "我可以告诉你，源石计划是多托雷定的",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [
-      "EV-IP-STARRAIL"
+      "EV-my2c49gm"
     ],
     "isTreasure": false,
     "aiDraft": null,
@@ -2903,7 +2899,8 @@
     ],
     "isTreasure": false,
     "aiDraft": null,
-    "humanVerified": true
+    "humanVerified": true,
+    "keywords": []
   },
   {
     "id": "DT-202601-088",
@@ -2926,13 +2923,15 @@
     "fullBytes": 90088,
     "capturedAt": "2026-01-26 04:10:18",
     "sortTs": 1769371818,
-    "title": "萌新初探东方Project，大佬指路角色识别",
-    "caption": "图片展示了多个来自《东方Project》的角色形象，包括金发女性、穿蓝色连衣裙的女性、粉色长发的女性、绿色头发的男性、戴帽子的卡通女孩、灰色毛绒玩具和黑色长发女性。这些角色都是该系列游戏中的著名人物。",
+    "title": "这是东方吗？",
+    "caption": "有几个应该是吧",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2rqmhp"
+    ],
     "isTreasure": false,
     "aiDraft": null,
     "keywords": [
@@ -2962,14 +2961,12 @@
     "capturedAt": "2026-01-26 09:37:27",
     "sortTs": 1769391447,
     "title": "令和新解·辉夜姬百合姫考",
-    "caption": "辉夜姬以难题拒绝包括天皇在内的一切求婚者，令和网民新解：她是只爱女人的'百合姫'——恰与著名百合漫画杂志同名。配图《莉可丽丝》千束×泷奈，'テストに出ます'（会考这个）为经典考场格式梗。",
+    "caption": "辉夜姬以难题拒绝包括天皇在内的一切求婚者，令和网民新解：她是只爱女人的'百合姫",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [
-      "EV-EVT-GAOKAO"
-    ],
+    "eventIds": [],
     "isTreasure": false,
     "aiDraft": null,
     "keywords": [
