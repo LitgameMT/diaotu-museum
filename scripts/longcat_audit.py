@@ -240,7 +240,7 @@ def call_tavily_search(
     payload = {
         "query": q,
         "search_depth": "basic",
-        "max_results": count,
+        "max_results": min(count + 4, 10),
         "include_answer": False,
         "include_raw_content": False,
     }
@@ -260,19 +260,32 @@ def call_tavily_search(
             with _urlopen_tavily(req, timeout=25) as r:
                 d = json.loads(r.read().decode("utf-8", "ignore"))
                 out: list[dict[str, str]] = []
-                for sr in (d.get("results") or [])[:count]:
+                seen_keys: set[str] = set()
+                for sr in (d.get("results") or []):
                     title = str(sr.get("title") or "").strip()
                     content = re.sub(r"\s+", " ", str(sr.get("content") or "")).strip()[:280]
                     pub = str(sr.get("published_date") or "").strip()
                     url = str(sr.get("url") or "").strip()
                     media = re.sub(r"^https?://(www\.)?", "", url).split("/")[0] if url else ""
-                    if title or content:
-                        out.append({
-                            "title": title,
-                            "content": content,
-                            "publish_date": pub,
-                            "media": media,
-                        })
+                    if not (title or content):
+                        continue
+                    # 标题/摘要前缀去重，避免 BBC 中文、萌娘镜像等重复结果白占前 N 个坑位
+                    norm_title = re.sub(r"[\s\-_|·—]+", "", title.lower())[:28]
+                    norm_snip = re.sub(r"\s+", "", content.lower())[:42]
+                    dedup_key = norm_title or norm_snip
+                    if dedup_key in seen_keys or (norm_snip and norm_snip in seen_keys):
+                        continue
+                    seen_keys.add(dedup_key)
+                    if norm_snip:
+                        seen_keys.add(norm_snip)
+                    out.append({
+                        "title": title,
+                        "content": content,
+                        "publish_date": pub,
+                        "media": media,
+                    })
+                    if len(out) >= count:
+                        break
                 with _search_state_lock:
                     cache, usage = _load_search_state()
                     cache[q] = {
