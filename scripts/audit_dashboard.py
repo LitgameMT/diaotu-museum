@@ -273,14 +273,27 @@ PROGRESS_HTML = r"""<!doctype html>
   <div id="doneBanner" class="done-banner"></div>
 
   <section class="kpis">
-    <div class="kpi"><div class="k">2024–2026 优先完成</div><div class="v" id="kDone">-</div></div>
-    <div class="kpi"><div class="k">已纠错升级</div><div class="v accent" id="kUp">-</div></div>
+    <div class="kpi"><div class="k">全队列优先完成（51 个月）</div><div class="v" id="kDone">-</div><div class="sub" id="kDoneSub" style="margin-top:2px">2024–2026 补漏 + 2020–2022</div></div>
+    <div class="kpi"><div class="k">已纠错升级</div><div class="v accent" id="kUp">-</div><div class="sub" id="kUpSub" style="margin-top:2px">保留原有验核数据</div></div>
     <div class="kpi"><div class="k">预计完成时间</div><div class="v ok" id="kEta" style="font-size:21px">-</div><div class="sub" id="kEtaSub" style="margin-top:2px">计算中…</div></div>
-    <div class="kpi"><div class="k">联网搜索用量（缓存命中）</div><div class="v" id="kSearch" style="color:var(--web)">-</div></div>
+    <div class="kpi">
+      <div class="k">联网搜索额度（智谱 / Tavily）</div>
+      <div style="display:flex;flex-direction:column;gap:4px;margin-top:4px;font-size:15px;font-weight:700;color:var(--web)">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+          <span>智谱</span>
+          <span id="kZhipu">-</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--ok)">
+          <span>Tavily</span>
+          <span id="kTavily">-</span>
+        </div>
+      </div>
+      <div class="sub" id="kSearchSub" style="margin-top:4px">缓存命中 -</div>
+    </div>
   </section>
 
   <section class="panel">
-    <h2><span>2024–2026 各月验核进度（点击月份可筛选下方预览）</span><span class="sub" id="totalBarTxt"></span></h2>
+    <h2><span>各月验核进度（2024–2026 / 2020–2022，点击月份筛选下方预览）</span><span class="sub" id="totalBarTxt"></span></h2>
     <div class="bar-bg" style="margin-bottom:14px"><div class="bar-fg" id="totalBar" style="width:0%"></div></div>
     <div class="months-grid" id="monthsGrid"></div>
   </section>
@@ -359,9 +372,18 @@ PROGRESS_HTML = r"""<!doctype html>
       db.className = 'done-banner';
     }
     const pct = d.targetTotal > 0 ? Math.min(100, d.targetDone / d.targetTotal * 100) : 0;
+    const remCount = Math.max(0, (d.targetTotal || 0) - (d.targetDone || 0));
     $('kDone').textContent = `${d.targetDone} / ${d.targetTotal}`;
+    $('kDoneSub').textContent = `待跑 ${remCount} 条 · 2024–2026 补漏 + 2020–2022`;
     $('kUp').textContent = d.upgraded;
-    $('kSearch').textContent = `${su.totalCalls || 0} / 1000 (${su.cacheHits || 0})`;
+    $('kUpSub').textContent = `保留 ${d.kept} / 跳过 ${d.skipped} / 已联网 ${d.webVerified || 0}`;
+    const byEng = su.byEngine || {};
+    const zStd = Number(byEng.search_std || 0), zPro = Number(byEng.search_pro || 0), zQuark = Number(byEng.search_pro_quark || 0);
+    const zUsed = zStd + zPro + zQuark;
+    const tUsed = Number(byEng.tavily || 0);
+    $('kZhipu').textContent = `${zUsed} / 1000`;
+    $('kTavily').textContent = `${tUsed} / 1000`;
+    $('kSearchSub').textContent = `std:${zStd} pro:${zPro} quark:${zQuark} · 缓存 ${su.cacheHits || 0}`;
     $('kEta').textContent = d.etaClock || (d.targetDone >= d.targetTotal ? '已完成 ✓' : '估算中…');
     $('kEtaSub').textContent = d.etaDetail || `进度 ${pct.toFixed(1)}%`;
     $('totalBar').style.width = pct.toFixed(1) + '%';
@@ -1008,32 +1030,28 @@ def apply_manual_revisions_to_data() -> int:
         return applied
 
 
-def compute_target_counts(months: list[str]) -> dict[str, int]:
-    manual_revs = _load_manual_revisions()
-    targets: dict[str, int] = {}
+def compute_todo_counts(months: list[str], by_ym_cache: dict[str, dict[str, Any]], manual_revs: dict[str, Any]) -> dict[str, int]:
+    """精确计算每个月尚未跑完的 priority 待验核数量（与 longcat_audit.py 的过滤规则完全一致）。"""
+    todos: dict[str, int] = {}
     for ym in months:
         mp = ITEMS_DIR / f"{ym}.json"
         if not mp.exists():
-            targets[ym] = 0
+            todos[ym] = 0
             continue
         arr = json.loads(mp.read_text(encoding="utf-8"))
+        cache_d = by_ym_cache.get(ym, {})
         c = 0
         for it in arr:
-            if it["id"] in la.PROTECTED_IDS_DEFAULT or it["id"] in manual_revs or it.get("humanVerified"):
+            iid = it["id"]
+            if iid in la.PROTECTED_IDS_DEFAULT or iid in manual_revs or it.get("humanVerified"):
+                continue
+            if iid in cache_d:
                 continue
             blob = f"{it.get('title','')} {it.get('caption','')}"
             if SUSPECT_PATTERN.search(blob) or not (it.get("caption") or "").strip():
                 c += 1
-        targets[ym] = c
-    if LOG_FILE.exists():
-        log_txt = read_text_smart(LOG_FILE)
-        for m in re.finditer(r"\[AUDIT\]\s+(\d{4}-\d{2}):\s+checking\s+(\d+)/(\d+)", log_txt):
-            ym, n = m.group(1), int(m.group(2))
-            if ym in targets and n > 0:
-                ap = AUDIT_DIR / f"{ym}.json"
-                base = 1 if ym == "2026-11" and ap.exists() else 0
-                targets[ym] = max(targets[ym], n + base)
-    return targets
+        todos[ym] = c
+    return todos
 
 
 def tail_file(path: Path, max_lines: int = 40) -> str:
@@ -1077,7 +1095,6 @@ def build_status(month_filter: str, filter_mode: str, query_text: str, source: s
         "2021-08", "2021-07", "2021-06", "2021-01",
         "2020-12",
     ]
-    targets = compute_target_counts(months_target)
     manual_revs = _load_manual_revisions()
 
     by_ym_cache: dict[str, dict[str, Any]] = {}
@@ -1090,6 +1107,8 @@ def build_status(month_filter: str, filter_mode: str, query_text: str, source: s
                 continue
             by_ym_cache[af.stem] = dict(d)
             all_audited += len(d)
+
+    todos = compute_todo_counts(months_target, by_ym_cache, manual_revs)
 
     if source != "audit":
         for iid, rec in manual_revs.items():
@@ -1106,7 +1125,7 @@ def build_status(month_filter: str, filter_mode: str, query_text: str, source: s
         sk = sum(1 for v in d.values() if v.get("skipped"))
         wv = sum(1 for v in d.values() if v.get("researchVerified"))
         nr = sum(1 for v in d.values() if _is_need_review(v))
-        tgt = max(targets.get(ym, 0), done)
+        tgt = done + todos.get(ym, 0)
         target_total += tgt
         target_done += done
         upgraded_total += up
