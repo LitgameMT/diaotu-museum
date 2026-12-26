@@ -273,7 +273,7 @@ PROGRESS_HTML = r"""<!doctype html>
   <div id="doneBanner" class="done-banner"></div>
 
   <section class="kpis">
-    <div class="kpi"><div class="k">全队列优先完成（51 个月）</div><div class="v" id="kDone">-</div><div class="sub" id="kDoneSub" style="margin-top:2px">2024–2026 补漏 + 2020–2022</div></div>
+    <div class="kpi"><div class="k">全队列完成（51 个月）</div><div class="v" id="kDone">-</div><div class="sub" id="kDoneSub" style="margin-top:2px">2024–2026 补漏 + 2020–2022 全量</div></div>
     <div class="kpi"><div class="k">已纠错升级</div><div class="v accent" id="kUp">-</div><div class="sub" id="kUpSub" style="margin-top:2px">保留原有验核数据</div></div>
     <div class="kpi"><div class="k">预计完成时间</div><div class="v ok" id="kEta" style="font-size:21px">-</div><div class="sub" id="kEtaSub" style="margin-top:2px">计算中…</div></div>
     <div class="kpi">
@@ -374,7 +374,7 @@ PROGRESS_HTML = r"""<!doctype html>
     const pct = d.targetTotal > 0 ? Math.min(100, d.targetDone / d.targetTotal * 100) : 0;
     const remCount = Math.max(0, (d.targetTotal || 0) - (d.targetDone || 0));
     $('kDone').textContent = `${d.targetDone} / ${d.targetTotal}`;
-    $('kDoneSub').textContent = `待跑 ${remCount} 条 · 2024–2026 补漏 + 2020–2022`;
+    $('kDoneSub').textContent = `待跑 ${remCount} 条 · 2024–2026 补漏 + 2020–2022 全量`;
     $('kUp').textContent = d.upgraded;
     $('kUpSub').textContent = `保留 ${d.kept} / 跳过 ${d.skipped} / 已联网 ${d.webVerified || 0}`;
     const byEng = su.byEngine || {};
@@ -1030,8 +1030,14 @@ def apply_manual_revisions_to_data() -> int:
         return applied
 
 
-def compute_todo_counts(months: list[str], by_ym_cache: dict[str, dict[str, Any]], manual_revs: dict[str, Any]) -> dict[str, int]:
-    """精确计算每个月尚未跑完的 priority 待验核数量（与 longcat_audit.py 的过滤规则完全一致）。"""
+def compute_todo_counts(
+    months: list[str],
+    by_ym_cache: dict[str, dict[str, Any]],
+    manual_revs: dict[str, Any],
+    full_years: set[str] | None = None,
+) -> dict[str, int]:
+    """精确计算每个月尚未跑完的待验核数量（full_years 内按全量计，其余按 priority 过滤规则计）。"""
+    fy = full_years or set()
     todos: dict[str, int] = {}
     for ym in months:
         mp = ITEMS_DIR / f"{ym}.json"
@@ -1040,12 +1046,16 @@ def compute_todo_counts(months: list[str], by_ym_cache: dict[str, dict[str, Any]
             continue
         arr = json.loads(mp.read_text(encoding="utf-8"))
         cache_d = by_ym_cache.get(ym, {})
+        is_full = ym[:4] in fy
         c = 0
         for it in arr:
             iid = it["id"]
             if iid in la.PROTECTED_IDS_DEFAULT or iid in manual_revs or it.get("humanVerified"):
                 continue
             if iid in cache_d:
+                continue
+            if is_full:
+                c += 1
                 continue
             blob = f"{it.get('title','')} {it.get('caption','')}"
             if SUSPECT_PATTERN.search(blob) or not (it.get("caption") or "").strip():
@@ -1108,7 +1118,9 @@ def build_status(month_filter: str, filter_mode: str, query_text: str, source: s
             by_ym_cache[af.stem] = dict(d)
             all_audited += len(d)
 
-    todos = compute_todo_counts(months_target, by_ym_cache, manual_revs)
+    _st_for_fy = la.load_json(STATE_FILE, {}) if STATE_FILE.exists() else {}
+    full_years = {str(y).strip() for y in (_st_for_fy.get("fullYears") or []) if str(y).strip()}
+    todos = compute_todo_counts(months_target, by_ym_cache, manual_revs, full_years)
 
     if source != "audit":
         for iid, rec in manual_revs.items():
@@ -1261,6 +1273,14 @@ def build_status(month_filter: str, filter_mode: str, query_text: str, source: s
             "title": "部分搜索引擎已耗尽（已自动切换）",
             "detail": f"已耗尽：{', '.join(sorted(exhausted))}，当前继续使用备用引擎。",
         })
+    if "[MODEL_FALLBACK]" in latest_seg if 'latest_seg' in locals() else False:
+        fb_lines = [ln.strip() for ln in latest_seg.splitlines() if "[MODEL_FALLBACK]" in ln]
+        if fb_lines:
+            alerts.append({
+                "level": "warn",
+                "title": "龙猫主模型额度已耗尽（已自动退行备用模型）",
+                "detail": fb_lines[-1],
+            })
     tail_lines = log_tail.splitlines()[-12:]
     retry_cnt = sum(1 for ln in tail_lines if "RETRYABLE(" in ln)
     if retry_cnt >= 5:

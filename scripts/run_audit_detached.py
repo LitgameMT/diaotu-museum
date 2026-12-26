@@ -39,6 +39,7 @@ def write_state(data: dict) -> None:
 def main() -> None:
     months = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_MONTHS
     workers = sys.argv[2] if len(sys.argv) > 2 else "3"
+    full_years = sys.argv[3] if len(sys.argv) > 3 else ""
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     os.environ["PYTHONIOENCODING"] = "utf-8"
 
@@ -56,6 +57,7 @@ def main() -> None:
         "status": "running",
         "pid": os.getpid(),
         "months": months.split(","),
+        "fullYears": [y.strip() for y in full_years.split(",") if y.strip()],
         "workers": int(workers),
         "startedAt": started,
         "finishedAt": "",
@@ -70,13 +72,13 @@ def main() -> None:
     sys.path.insert(0, str(SCRIPT_DIR))
 
     print(
-        f"\n--- DETACHED RUN STARTED {started} (PID {os.getpid()}, months={len(state['months'])}, workers={workers}) ---",
+        f"\n--- DETACHED RUN STARTED {started} (PID {os.getpid()}, months={len(state['months'])}, workers={workers}, fullYears={state['fullYears']}) ---",
         flush=True,
     )
     try:
         import longcat_audit as la
 
-        sys.argv = [
+        argv = [
             "longcat_audit.py",
             "--months",
             months,
@@ -85,6 +87,9 @@ def main() -> None:
             "--workers",
             str(workers),
         ]
+        if state["fullYears"]:
+            argv.extend(["--full-years", ",".join(state["fullYears"])])
+        sys.argv = argv
         la.main()
         state["status"] = "done"
         state["finishedAt"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")

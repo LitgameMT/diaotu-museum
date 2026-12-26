@@ -483,71 +483,138 @@ def wait_for_network_recovery(base_url: str, max_wait_sec: int = 1800) -> bool:
     return False
 
 
+DEFAULT_LONGCAT_FALLBACK = "LongCat-2.6-Flash-Preview"
+_exhausted_longcat_models: set[str] = set()
+_longcat_model_lock = threading.Lock()
+
+
+def _is_longcat_quota_error(http_code: int, body: str) -> bool:
+    if http_code == 402:
+        return True
+    low = (body or "").lower()
+    keywords = (
+        "quota",
+        "insufficient",
+        "balance",
+        "credit",
+        "billing",
+        "exhaust",
+        "usage limit",
+        "exceeded your",
+        "no available package",
+        "out of token",
+        "token limit",
+        "额度",
+        "余额",
+        "不足",
+        "耗尽",
+        "用完",
+        "套餐",
+        "资源包",
+        "欠费",
+        "1113",
+    )
+    return any(k in low for k in keywords)
+
+
+def _get_longcat_model_chain(env: dict[str, str]) -> list[str]:
+    primary = env.get("LONGCAT_MODEL", "LongCat-2.5").strip() or "LongCat-2.5"
+    fb_raw = env.get("LONGCAT_FALLBACK_MODELS", DEFAULT_LONGCAT_FALLBACK)
+    fbs = [x.strip() for x in fb_raw.split(",") if x.strip()]
+    chain: list[str] = []
+    for m in [primary, *fbs]:
+        if m not in chain:
+            chain.append(m)
+    return chain
+
+
 def call_longcat(env: dict[str, str], b64: str | None, prompt: str, retries: int = 3) -> dict[str, Any]:
     global _net_fail_streak
     base = env.get("LONGCAT_BASE_URL", "https://api.longcat.chat/openai/v1").rstrip("/")
-    model = env.get("LONGCAT_MODEL", "LongCat-2.5")
+    model_chain = _get_longcat_model_chain(env)
     key = env["LONGCAT_API_KEY"]
     content: list[dict[str, Any]] = [{"type": "text", "text": prompt}]
     if b64:
         content.append({"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}})
-    payload = {
-        "model": model,
-        "max_tokens": 8000,
-        "temperature": 0.25,
-        "messages": [{"role": "user", "content": content}],
-    }
-    req = urllib.request.Request(
-        base + "/chat/completions",
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
-    )
+
     last_err = ""
-    for attempt in range(retries):
-        throttle(0.35)
-        try:
-            with _DIRECT_OPENER.open(req, timeout=160) as r:
+    for model in model_chain:
+        with _longcat_model_lock:
+            if model in _exhausted_longcat_models:
+                continue
+        payload = {
+            "model": model,
+            "max_tokens": 8000,
+            "temperature": 0.25,
+            "messages": [{"role": "user", "content": content}],
+        }
+        req = urllib.request.Request(
+            base + "/chat/completions",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
+        )
+        switched_model = False
+        for attempt in range(retries):
+            throttle(0.35)
+            try:
+                with _DIRECT_OPENER.open(req, timeout=160) as r:
+                    with _net_lock:
+                        _net_fail_streak = 0
+                    d = json.loads(r.read().decode("utf-8"))
+                    msg = d["choices"][0]["message"]
+                    raw = str(msg.get("content") or msg.get("reasoning_content") or "").strip()
+                    parsed = extract_json_obj(raw)
+                    if parsed:
+                        return parsed
+                    last_err = "json_parse_fail"
+                    time.sleep(1.5 * (attempt + 1))
+            except urllib.error.HTTPError as e:
                 with _net_lock:
                     _net_fail_streak = 0
-                d = json.loads(r.read().decode("utf-8"))
-                raw = str(d["choices"][0]["message"].get("content") or "").strip()
-                parsed = extract_json_obj(raw)
-                if parsed:
-                    return parsed
-                last_err = "json_parse_fail"
-                time.sleep(1.5 * (attempt + 1))
-        except urllib.error.HTTPError as e:
-            with _net_lock:
-                _net_fail_streak = 0
-            err = e.read().decode("utf-8", "ignore")
-            if "security_audit_fail" in err or "security_error" in err:
-                return {"skipped": "security_audit"}
-            last_err = f"HTTP_{e.code}"
-            if e.code in (429, 500, 502, 503, 504):
-                time.sleep(3.0 * (attempt + 1))
-                continue
-            return {"__retryable__": True, "__err__": last_err}
-        except Exception as e:
-            reason = getattr(e, "reason", None)
-            short_reason = str(reason)[:60] if reason is not None else str(e)[:60]
-            last_err = f"{type(e).__name__}:{short_reason}" if short_reason else type(e).__name__
-            is_net = isinstance(e, (urllib.error.URLError, TimeoutError, ConnectionError, OSError))
-            if is_net:
-                need_wait = False
-                with _net_lock:
-                    _net_fail_streak += 1
-                    if _net_fail_streak >= 4:
-                        need_wait = True
-                if need_wait:
-                    recovered = wait_for_network_recovery(base)
-                    with _net_lock:
-                        _net_fail_streak = 0 if recovered else _net_fail_streak
-                    if recovered:
-                        continue
-            if attempt == retries - 1:
+                err = e.read().decode("utf-8", "ignore")
+                if "security_audit_fail" in err or "security_error" in err:
+                    return {"skipped": "security_audit"}
+                last_err = f"HTTP_{e.code}"
+                # 额度耗尽/余额不足：立即标记该模型并无缝退行到下一个备用模型（如 LongCat-2.6-Flash-Preview）
+                if _is_longcat_quota_error(e.code, err):
+                    with _longcat_model_lock:
+                        already = model in _exhausted_longcat_models
+                        _exhausted_longcat_models.add(model)
+                    if not already:
+                        idx = model_chain.index(model)
+                        nxt = model_chain[idx + 1] if idx + 1 < len(model_chain) else "NONE"
+                        print(f"[MODEL_FALLBACK] {model} quota exhausted ({last_err}) -> switching to {nxt}", flush=True)
+                    switched_model = True
+                    break
+                if e.code in (429, 500, 502, 503, 504):
+                    time.sleep(3.0 * (attempt + 1))
+                    continue
                 return {"__retryable__": True, "__err__": last_err}
-            time.sleep(5.0 * (attempt + 1) if is_net else 2.5 * (attempt + 1))
-    return {"__retryable__": True, "__err__": last_err or "max_retries"}
+            except Exception as e:
+                reason = getattr(e, "reason", None)
+                short_reason = str(reason)[:60] if reason is not None else str(e)[:60]
+                last_err = f"{type(e).__name__}:{short_reason}" if short_reason else type(e).__name__
+                is_net = isinstance(e, (urllib.error.URLError, TimeoutError, ConnectionError, OSError))
+                if is_net:
+                    need_wait = False
+                    with _net_lock:
+                        _net_fail_streak += 1
+                        if _net_fail_streak >= 4:
+                            need_wait = True
+                    if need_wait:
+                        recovered = wait_for_network_recovery(base)
+                        with _net_lock:
+                            _net_fail_streak = 0 if recovered else _net_fail_streak
+                        if recovered:
+                            continue
+                if attempt == retries - 1:
+                    return {"__retryable__": True, "__err__": last_err}
+                time.sleep(5.0 * (attempt + 1) if is_net else 2.5 * (attempt + 1))
+        if switched_model:
+            continue
+        # 若只是 json_parse_fail 或临时错误耗尽重试，不标记为配额耗尽，直接返回交给上层记录
+        return {"__retryable__": True, "__err__": last_err or "max_retries"}
+    return {"__retryable__": True, "__err__": last_err or "all_longcat_models_exhausted"}
 
 
 def _clean_keywords(raw: Any) -> list[str]:
@@ -764,6 +831,12 @@ def main() -> None:
     parser.add_argument("--all", action="store_true")
     parser.add_argument("--reverse", action="store_true", help="Newest months first")
     parser.add_argument("--priority-only", action="store_true", help="Only audit items matching suspect weak/generic phrases")
+    parser.add_argument(
+        "--full-years",
+        type=str,
+        default="",
+        help="Comma separated years that ignore --priority-only and audit ALL items, e.g. 2020,2021,2022",
+    )
     parser.add_argument("--only-ids", type=str, default="", help="Comma separated catalog/item IDs")
     parser.add_argument("--force-ids", type=str, default="", help="Comma separated IDs to re-audit even if cached")
     parser.add_argument("--skip-ids", type=str, default="", help="Additional IDs to preserve untouched")
@@ -795,6 +868,7 @@ def main() -> None:
 
     only_ids = {x.strip() for x in args.only_ids.split(",") if x.strip()}
     force_ids = {x.strip() for x in args.force_ids.split(",") if x.strip()}
+    full_years = {x.strip() for x in args.full_years.split(",") if x.strip()}
     manual_revs = load_json(MANUAL_REV_FILE, {})
     manual_exempt_ids = set(manual_revs.keys()) if isinstance(manual_revs, dict) else set()
     skip_ids = (
@@ -839,7 +913,8 @@ def main() -> None:
                 continue
             if it["id"] in audit_cache and it["id"] not in force_ids:
                 continue
-            if args.priority_only and not only_ids and it["id"] not in force_ids:
+            is_full_year = ym[:4] in full_years
+            if args.priority_only and not is_full_year and not only_ids and it["id"] not in force_ids:
                 blob = f"{it.get('title', '')} {it.get('caption', '')}"
                 if not SUSPECT_PATTERN.search(blob) and (it.get("caption") or "").strip():
                     continue
@@ -850,7 +925,7 @@ def main() -> None:
         if candidates:
             print(
                 f"[AUDIT] {ym}: checking {len(candidates)}/{len(items)} items "
-                f"(LongCat-2.5, workers={args.workers}, priority={args.priority_only}, "
+                f"(LongCat-2.5, workers={args.workers}, mode={'FULL' if ym[:4] in full_years or not args.priority_only else 'priority'}, "
                 f"web_search={'ON:' + '>'.join(search_engines) if enable_search else 'OFF'})...",
                 flush=True,
             )
