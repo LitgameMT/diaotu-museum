@@ -320,7 +320,7 @@ PROGRESS_HTML = r"""<!doctype html>
     const d = await (await fetch('/api/status?' + qs.toString(), { cache: 'no-store' })).json();
     const su = d.searchUsage || {};
     const engTxt = su.byEngine ? Object.entries(su.byEngine).map(([k,v]) => `${k.replace('search_','')}:${v}`).join(' · ') : '';
-    $('updated').textContent = `更新时间：${d.now} ｜ 独立窗口互不影响` + (engTxt ? ` ｜ 智谱搜索 ${engTxt}` : '');
+    $('updated').textContent = `更新时间：${d.now} ｜ 独立窗口互不影响` + (engTxt ? ` ｜ 联网搜索 ${engTxt}` : '');
     const alerts = d.alerts || [];
     const hasErr = alerts.some(a => a.level === 'error');
     $('runDot').className = 'dot' + (hasErr ? ' err' : (d.running ? ' run' : ''));
@@ -1218,18 +1218,26 @@ def build_status(month_filter: str, filter_mode: str, query_text: str, source: s
             "title": "进程意外中断（未正常完成）",
             "detail": "状态文件仍为 running 但未检测到 Python 进程，可能被系统中断或电脑休眠过，请联系 AI 续跑。",
         })
-    exhausted = search_usage.get("exhausted") or []
-    if len(exhausted) >= 3:
+    exhausted = set(search_usage.get("exhausted") or [])
+    zhipu_all_out = {"search_std", "search_pro", "search_pro_quark"}.issubset(exhausted)
+    has_tavily = bool(la.load_env().get("TAVILY_API_KEY", "").strip()) and ("tavily" not in exhausted)
+    if zhipu_all_out and not has_tavily:
         alerts.append({
             "level": "error",
-            "title": "智谱付费搜索 3 个引擎配额已全部耗尽",
-            "detail": f"已耗尽引擎：{', '.join(exhausted)}，后续条目将无法联网查证！",
+            "title": "联网搜索引擎配额已全部耗尽",
+            "detail": f"已耗尽引擎：{', '.join(sorted(exhausted))}，后续条目将无法联网查证！",
+        })
+    elif zhipu_all_out and has_tavily:
+        alerts.append({
+            "level": "warn",
+            "title": "智谱搜索配额已耗尽（已自动切换 Tavily 兜底）",
+            "detail": f"智谱已耗尽：{', '.join(sorted(exhausted))}，当前由 Tavily 接管联网查证。",
         })
     elif exhausted:
         alerts.append({
             "level": "warn",
-            "title": f"部分智谱搜索引擎已耗尽（已自动切换）",
-            "detail": f"已耗尽：{', '.join(exhausted)}，当前继续使用备用引擎。",
+            "title": "部分搜索引擎已耗尽（已自动切换）",
+            "detail": f"已耗尽：{', '.join(sorted(exhausted))}，当前继续使用备用引擎。",
         })
     tail_lines = log_tail.splitlines()[-12:]
     retry_cnt = sum(1 for ln in tail_lines if "RETRYABLE(" in ln)

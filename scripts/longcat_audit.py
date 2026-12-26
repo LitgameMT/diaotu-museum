@@ -43,6 +43,7 @@ SEARCH_USAGE_FILE = CACHE_DIR / "search_usage.json"
 ENV_FILE = PROJECT_ROOT / ".env.local"
 
 ZHIPU_SEARCH_URL = "https://open.bigmodel.cn/api/paas/v4/web_search"
+TAVILY_SEARCH_URL = "https://api.tavily.com/search"
 DEFAULT_SEARCH_ENGINES = ["search_std", "search_pro", "search_pro_quark"]
 ENGINE_QUOTAS = {
     "search_std": 500,
@@ -192,6 +193,126 @@ def _load_search_state() -> tuple[dict[str, Any], dict[str, Any]]:
     return cache, usage
 
 
+def _urlopen_tavily(req: urllib.request.Request, timeout: int = 25):
+    """Tavily 为海外接口：优先走系统代理，若代理未开则自动回退直连。"""
+    try:
+        return urllib.request.urlopen(req, timeout=timeout)
+    except urllib.error.HTTPError:
+        raise
+    except Exception:
+        return _DIRECT_OPENER.open(req, timeout=timeout)
+
+
+def call_tavily_search(
+    env: dict[str, str],
+    query: str,
+    count: int = 5,
+) -> dict[str, Any]:
+    """
+    Tavily REST API 联网搜索（共享搜索缓存与用量统计，智谱配额耗尽后自动兜底）。
+    返回: {"results": [...], "engine": str, "cached": bool, "error": str}
+    """
+    q = _normalize_query(query)
+    if len(q) < 2:
+        return {"results": [], "engine": "", "cached": False, "error": "empty_query"}
+    api_key = env.get("TAVILY_API_KEY", "").strip()
+    if not api_key:
+        return {"results": [], "engine": "", "cached": False, "error": "missing_tavily_key"}
+
+    with _search_state_lock:
+        cache, usage = _load_search_state()
+        if q in cache:
+            rec = cache[q]
+            usage["cacheHits"] = int(usage.get("cacheHits", 0)) + 1
+            usage["lastQuery"] = q
+            usage["lastEngine"] = f"{rec.get('engine', '')}(cache)"
+            usage["updatedAt"] = time.strftime("%Y-%m-%d %H:%M:%S")
+            save_json(SEARCH_USAGE_FILE, usage)
+            return {
+                "results": rec.get("results") or [],
+                "engine": rec.get("engine") or "cache",
+                "cached": True,
+                "error": "",
+            }
+        if "tavily" in (set(_exhausted_engines) | set(usage.get("exhausted") or [])):
+            return {"results": [], "engine": "", "cached": False, "error": "tavily_exhausted"}
+
+    payload = {
+        "query": q,
+        "search_depth": "basic",
+        "max_results": count,
+        "include_answer": False,
+        "include_raw_content": False,
+    }
+    req = urllib.request.Request(
+        TAVILY_SEARCH_URL,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+            "User-Agent": "diaotu-museum-audit/1.0",
+        },
+    )
+    last_err = ""
+    for attempt in range(2):
+        throttle_search(0.35)
+        try:
+            with _urlopen_tavily(req, timeout=25) as r:
+                d = json.loads(r.read().decode("utf-8", "ignore"))
+                out: list[dict[str, str]] = []
+                for sr in (d.get("results") or [])[:count]:
+                    title = str(sr.get("title") or "").strip()
+                    content = re.sub(r"\s+", " ", str(sr.get("content") or "")).strip()[:280]
+                    pub = str(sr.get("published_date") or "").strip()
+                    url = str(sr.get("url") or "").strip()
+                    media = re.sub(r"^https?://(www\.)?", "", url).split("/")[0] if url else ""
+                    if title or content:
+                        out.append({
+                            "title": title,
+                            "content": content,
+                            "publish_date": pub,
+                            "media": media,
+                        })
+                with _search_state_lock:
+                    cache, usage = _load_search_state()
+                    cache[q] = {
+                        "engine": "tavily",
+                        "ts": time.strftime("%Y-%m-%d %H:%M:%S"),
+                        "results": out,
+                    }
+                    save_json(SEARCH_CACHE_FILE, cache)
+                    by_eng = usage.setdefault("byEngine", {})
+                    by_eng["tavily"] = int(by_eng.get("tavily", 0)) + 1
+                    usage["totalCalls"] = int(usage.get("totalCalls", 0)) + 1
+                    usage["lastQuery"] = q
+                    usage["lastEngine"] = "tavily"
+                    usage["updatedAt"] = time.strftime("%Y-%m-%d %H:%M:%S")
+                    save_json(SEARCH_USAGE_FILE, usage)
+                return {"results": out, "engine": "tavily", "cached": False, "error": ""}
+        except urllib.error.HTTPError as e:
+            body = e.read().decode("utf-8", "ignore")
+            last_err = f"tavily:HTTP{e.code}"
+            if e.code in (401, 402, 403, 432, 433) or "quota" in body.lower() or "credit" in body.lower() or "usage limit" in body.lower():
+                with _search_state_lock:
+                    _exhausted_engines.add("tavily")
+                    _, usage = _load_search_state()
+                    usage["exhausted"] = sorted(set(usage.get("exhausted") or []) | {"tavily"})
+                    usage["updatedAt"] = time.strftime("%Y-%m-%d %H:%M:%S")
+                    save_json(SEARCH_USAGE_FILE, usage)
+                break
+            if e.code in (429, 500, 502, 503, 504) and attempt == 0:
+                time.sleep(2.0)
+                continue
+            break
+        except Exception as e:
+            last_err = f"tavily:{type(e).__name__}"
+            if attempt == 0:
+                time.sleep(1.5)
+                continue
+            break
+    return {"results": [], "engine": "", "cached": False, "error": last_err or "tavily_failed"}
+
+
 def call_zhipu_search(
     env: dict[str, str],
     query: str,
@@ -199,13 +320,19 @@ def call_zhipu_search(
     count: int = 5,
 ) -> dict[str, Any]:
     """
-    带缓存与引擎池回退的智谱 web_search 调用。
+    带缓存与引擎池回退的联网搜索：优先使用智谱 web_search（search_std -> search_pro -> search_pro_quark），
+    配额耗尽或缺失密钥时自动无缝切换至 Tavily REST API。
     返回: {"results": [...], "engine": str, "cached": bool, "error": str}
     """
     q = _normalize_query(query)
     if len(q) < 2:
         return {"results": [], "engine": "", "cached": False, "error": "empty_query"}
     api_key = env.get("ZHIPU_API_KEY", "").strip()
+    has_tavily = bool(env.get("TAVILY_API_KEY", "").strip())
+
+    # 如果显式只指定了 tavily，或智谱 key 缺失且已配 tavily，直接走 tavily
+    if engines == ["tavily"] or (not api_key and has_tavily):
+        return call_tavily_search(env, q, count=count)
     if not api_key:
         return {"results": [], "engine": "", "cached": False, "error": "missing_zhipu_key"}
 
@@ -227,7 +354,15 @@ def call_zhipu_search(
         exhausted = set(_exhausted_engines) | set(usage.get("exhausted") or [])
 
     last_err = ""
+    tried_tavily = False
     for eng in engines:
+        if eng == "tavily":
+            tried_tavily = True
+            tr = call_tavily_search(env, q, count=count)
+            if not tr.get("error"):
+                return tr
+            last_err = tr.get("error") or last_err
+            continue
         if eng in exhausted:
             continue
         payload = {
@@ -302,6 +437,14 @@ def call_zhipu_search(
                     time.sleep(1.5)
                     continue
                 break
+
+    # 智谱引擎全部耗尽或暂不可用时，自动无缝回退至 Tavily
+    if not tried_tavily and has_tavily and "tavily" not in exhausted:
+        tr = call_tavily_search(env, q, count=count)
+        if not tr.get("error"):
+            return tr
+        last_err = tr.get("error") or last_err
+
     return {"results": [], "engine": "", "cached": False, "error": last_err or "all_engines_exhausted"}
 
 
