@@ -550,6 +550,29 @@ def call_longcat(env: dict[str, str], b64: str | None, prompt: str, retries: int
     return {"__retryable__": True, "__err__": last_err or "max_retries"}
 
 
+def _clean_keywords(raw: Any) -> list[str]:
+    if isinstance(raw, str):
+        parts = re.split(r"[\s,，、;；/|]+", raw)
+    elif isinstance(raw, list):
+        parts = [str(x) for x in raw]
+    else:
+        return []
+    out: list[str] = []
+    seen: set[str] = set()
+    for p in parts:
+        tok = p.strip().strip("#").strip()
+        if not tok or len(tok) > 18:
+            continue
+        low = tok.lower()
+        if low in seen:
+            continue
+        seen.add(low)
+        out.append(tok)
+        if len(out) >= 6:
+            break
+    return out
+
+
 def _clean_audit_obj(res: dict[str, Any]) -> dict[str, Any]:
     return {
         "changed": bool(res.get("changed", False)),
@@ -557,6 +580,7 @@ def _clean_audit_obj(res: dict[str, Any]) -> dict[str, Any]:
         "caption": str(res.get("caption") or "").strip()[:240],
         "addEvents": [str(x).strip() for x in (res.get("addEvents") or []) if str(x).strip()],
         "removeEvents": [str(x).strip() for x in (res.get("removeEvents") or []) if str(x).strip()],
+        "keywords": _clean_keywords(res.get("keywords")),
         "reason": str(res.get("reason") or "").strip()[:160],
     }
 
@@ -615,7 +639,7 @@ def audit_one(
         "只要有任何错认、漏梗或敷衍描述，必须输出 changed=true 并给出更精准的重写！\n"
         "注意：重写后的 title 和 caption 是给博物馆游客直接看的成品文案，**绝不要出现“旧注误认”“已修正”“原标注漏梗”等审校元话语**（纠错说明只写进 reason 字段）。\n"
         "严格只输出以下纯 JSON（不要 markdown 代码块）：\n"
-        '{"changed":true,"title":"6到14字","caption":"30到95字直击笑点与出处的考据注释","addEvents":[],"removeEvents":[],"reason":"一句话说明纠错或补挖的深层梗"'
+        '{"changed":true,"title":"6到14字","caption":"30到95字直击笑点与出处的考据注释","addEvents":[],"removeEvents":[],"keywords":["3到6个检索关键词：作品/角色/热梗/事件"],"reason":"一句话说明纠错或补挖的深层梗"'
         f"{search_json_field}"
         "}"
     )
@@ -664,7 +688,7 @@ def audit_one(
         "- 若检索结果揭示了关键背景（如真实人物逝世时间、重大事件、原作名场面、热梗来历），必须在 title/caption 中精准点破笑点与史实！\n"
         "- title 和 caption 是给游客看的成品文案，**绝不要出现“旧注误认”“据搜索结果”“已修正”等元话语**（核查说明只写进 reason）。\n"
         "- 严格只输出纯 JSON（不要 markdown 代码块）：\n"
-        '{"changed":true,"title":"6到14字","caption":"35到105字直击笑点与史实的考据注释","addEvents":[],"removeEvents":[],"reason":"一句话说明纠错或联网查证的关键事实"}'
+        '{"changed":true,"title":"6到14字","caption":"35到105字直击笑点与史实的考据注释","addEvents":[],"removeEvents":[],"keywords":["3到6个检索关键词：作品/角色/热梗/事件"],"reason":"一句话说明纠错或联网查证的关键事实"}'
     )
     res2 = call_longcat(env, b64, prompt2)
     if res2.get("skipped") or res2.get("__retryable__"):
@@ -901,7 +925,16 @@ def main() -> None:
                 if it.get("humanVerified") and it["id"] not in force_ids:
                     continue
                 rec = audit_cache.get(it["id"])
-                if not rec or rec.get("skipped") or not rec.get("changed"):
+                if not rec or rec.get("skipped"):
+                    continue
+                # 无论 changed 真假，只要产出了新索引关键词且原条为空/需要补充，均写入 keywords
+                rec_kws = _clean_keywords(rec.get("keywords"))
+                if not rec_kws and rec.get("searchQuery"):
+                    rec_kws = _clean_keywords(rec.get("searchQuery"))
+                if rec_kws and not it.get("keywords"):
+                    it["keywords"] = rec_kws
+                    file_changed = True
+                if not rec.get("changed"):
                     continue
                 if rec.get("title"):
                     it["title"] = rec["title"]
@@ -909,6 +942,11 @@ def main() -> None:
                 if rec.get("caption"):
                     it["caption"] = rec["caption"]
                     file_changed = True
+                if rec_kws and it.get("keywords") != rec_kws:
+                    merged_kws = list(dict.fromkeys([*(it.get("keywords") or []), *rec_kws]))[:6]
+                    if merged_kws != list(it.get("keywords") or []):
+                        it["keywords"] = merged_kws
+                        file_changed = True
                 cur_eids = [x for x in (it.get("eventIds") or []) if x in ev_by_id_live]
                 for rm_title in rec.get("removeEvents") or []:
                     ev_obj = ev_by_title.get(rm_title)
