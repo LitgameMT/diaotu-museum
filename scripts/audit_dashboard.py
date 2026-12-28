@@ -633,20 +633,26 @@ REVIEW_HTML = r"""<!doctype html>
     }
   }
 
+  let prevDoneJobIds = null;
   async function refreshJobs() {
     const d = await (await fetch('/api/jobs', { cache: 'no-store' })).json();
     const list = d.jobs || [];
     const nextMap = new Map();
-    let prevDoneCount = 0;
-    for (const old of jobsByItem.values()) if (old.status === 'done') prevDoneCount++;
-    let newDoneCount = 0;
+    const curDoneIds = new Set();
     let runningN = 0, queuedN = 0;
     for (const j of list) {
       if (j.status === 'running') runningN++;
       if (j.status === 'queued') queuedN++;
-      if (j.status === 'done') newDoneCount++;
+      if (j.status === 'done' && j.jobId) curDoneIds.add(j.jobId);
       if (!nextMap.has(j.itemId)) nextMap.set(j.itemId, j); // 最新一条优先
     }
+    let hasNewlyCompleted = false;
+    if (prevDoneJobIds !== null) {
+      for (const jid of curDoneIds) {
+        if (!prevDoneJobIds.has(jid)) { hasNewlyCompleted = true; break; }
+      }
+    }
+    prevDoneJobIds = curDoneIds;
     jobsByItem = nextMap;
 
     $('kRun').textContent = `${runningN} / ${queuedN}`;
@@ -681,12 +687,12 @@ REVIEW_HTML = r"""<!doctype html>
       if (card) card.classList.toggle('is-running', Boolean(busy));
     });
 
-    if (newDoneCount > prevDoneCount) loadCards(true);
+    if (hasNewlyCompleted && !hasTypingFocus()) loadCards(true);
   }
 
   function hasTypingFocus() {
     const ae = document.activeElement;
-    if (ae && ae.tagName === 'TEXTAREA') return true;
+    if (ae && (ae.tagName === 'TEXTAREA' || (ae.tagName === 'INPUT' && ae.closest && ae.closest('#cardsGrid')))) return true;
     for (const v of drafts.values()) if (String(v || '').trim()) return true;
     return false;
   }
