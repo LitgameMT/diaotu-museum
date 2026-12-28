@@ -383,7 +383,7 @@ PROGRESS_HTML = r"""<!doctype html>
     const tUsed = Number(byEng.tavily || 0);
     $('kZhipu').textContent = `${zUsed} / 1000`;
     $('kTavily').textContent = `${tUsed} / 1000`;
-    $('kSearchSub').textContent = `std:${zStd} pro:${zPro} quark:${zQuark} · 缓存 ${su.cacheHits || 0}`;
+    $('kSearchSub').textContent = `std:${zStd} pro:${zPro} quark:${zQuark} · 缓存 ${su.cacheHits || 0}` + (d.searchFallbackNote ? ` · ${d.searchFallbackNote}` : '');
     $('kEta').textContent = d.etaClock || (d.targetDone >= d.targetTotal ? '已完成 ✓' : '估算中…');
     $('kEtaSub').textContent = d.etaDetail || `进度 ${pct.toFixed(1)}%`;
     $('totalBar').style.width = pct.toFixed(1) + '%';
@@ -1232,9 +1232,9 @@ def build_status(month_filter: str, filter_mode: str, query_text: str, source: s
     err_tail = tail_file(ERR_FILE, 20) if (ERR_FILE.exists() and ERR_FILE.stat().st_size > 0) else ""
     log_tail = tail_file(LOG_FILE, 40)
 
-    # 醒目异常告警检测
+    # 醒目异常告警检测（仅针对当前最新运行段，已自动接管/已恢复的问题自动清除！）
     alerts: list[dict[str, str]] = []
-    if err_tail.strip():
+    if err_tail.strip() and state_status != "done":
         alerts.append({
             "level": "error",
             "title": "检测到 stderr 异常输出",
@@ -1252,9 +1252,11 @@ def build_status(month_filter: str, filter_mode: str, query_text: str, source: s
             "title": "进程意外中断（未正常完成）",
             "detail": "状态文件仍为 running 但未检测到 Python 进程，可能被系统中断或电脑休眠过，请联系 AI 续跑。",
         })
+
     exhausted = set(search_usage.get("exhausted") or [])
     zhipu_all_out = {"search_std", "search_pro", "search_pro_quark"}.issubset(exhausted)
     has_tavily = bool(la.load_env().get("TAVILY_API_KEY", "").strip()) and ("tavily" not in exhausted)
+    search_fallback_note = ""
     if zhipu_all_out and not has_tavily:
         alerts.append({
             "level": "error",
@@ -1262,39 +1264,38 @@ def build_status(month_filter: str, filter_mode: str, query_text: str, source: s
             "detail": f"已耗尽引擎：{', '.join(sorted(exhausted))}，后续条目将无法联网查证！",
         })
     elif zhipu_all_out and has_tavily:
-        alerts.append({
-            "level": "warn",
-            "title": "智谱搜索配额已耗尽（已自动切换 Tavily 兜底）",
-            "detail": f"智谱已耗尽：{', '.join(sorted(exhausted))}，当前由 Tavily 接管联网查证。",
-        })
+        # 已成功自动切换到 Tavily，属正常接管状态，不再长期挂黄框告警
+        search_fallback_note = "已切 Tavily"
     elif exhausted:
-        alerts.append({
-            "level": "warn",
-            "title": "部分搜索引擎已耗尽（已自动切换）",
-            "detail": f"已耗尽：{', '.join(sorted(exhausted))}，当前继续使用备用引擎。",
-        })
-    if "[MODEL_FALLBACK]" in latest_seg if 'latest_seg' in locals() else False:
-        fb_lines = [ln.strip() for ln in latest_seg.splitlines() if "[MODEL_FALLBACK]" in ln]
-        if fb_lines:
-            alerts.append({
-                "level": "warn",
-                "title": "龙猫主模型额度已耗尽（已自动退行备用模型）",
-                "detail": fb_lines[-1],
-            })
-    tail_lines = log_tail.splitlines()[-12:]
-    retry_cnt = sum(1 for ln in tail_lines if "RETRYABLE(" in ln)
-    if retry_cnt >= 5:
+        # 部分智谱引擎已满但仍有备用引擎接管，仅在卡片副标题提示，不挂常驻告警
+        search_fallback_note = f"已绕过 {len(exhausted)} 个耗尽引擎"
+
+    # 仅检测当前最新一次启动后的日志段，避免历史旧故障常驻不消
+    cur_seg = latest_seg if 'latest_seg' in locals() else log_tail
+    cur_lines = [ln for ln in cur_seg.splitlines() if ln.strip()]
+    cur_tail_12 = cur_lines[-12:]
+    if "[MODEL_FALLBACK]" in cur_seg:
+        search_fallback_note = (search_fallback_note + " · 2.6-Flash").lstrip(" ·")
+    retry_cnt = sum(1 for ln in cur_tail_12 if "RETRYABLE(" in ln)
+    if retry_cnt >= 5 and len(pids) > 0:
         alerts.append({
             "level": "warn",
             "title": f"近期失败重试偏高（近 12 条日志内 {retry_cnt} 条 RETRYABLE）",
-            "detail": "可能是模型接口波动或限流，若持续上涨请通知 AI 检查。",
+            "detail": "可能是模型接口波动或限流，后续连续成功后会自动清除。",
         })
-    if any(k in log_tail for k in ("HTTP_401", "HTTP_403", "HTTP_402", "Traceback")):
+    # 仅检查本轮最新 20 行内是否出现未恢复的认证/额度/崩溃异常
+    recent_20 = "\n".join(cur_lines[-20:])
+    if any(k in recent_20 for k in ("HTTP_401", "HTTP_403", "HTTP_402", "Traceback")):
         alerts.append({
             "level": "error",
-            "title": "日志中出现认证/额度/代码异常关键词",
+            "title": "本轮日志出现认证/额度/代码异常关键词",
             "detail": "检测到 HTTP_401/402/403 或 Traceback，请立即复制发给 AI！",
         })
+
+    # 若无任何活跃告警，清理前端残留展示字段
+    if not alerts:
+        last_error = ""
+        err_tail = ""
 
     return {
         "now": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
@@ -1304,6 +1305,7 @@ def build_status(month_filter: str, filter_mode: str, query_text: str, source: s
         "finishedAt": finished_at,
         "lastError": last_error,
         "alerts": alerts,
+        "searchFallbackNote": search_fallback_note,
         "allAudited": all_audited,
         "targetTotal": target_total,
         "targetDone": target_done,
