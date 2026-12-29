@@ -119,32 +119,117 @@ def img_to_jpeg_b64(img_path: Path, max_side: int = 860, quality: int = 82) -> s
         return base64.b64encode(buf.getvalue()).decode("ascii")
 
 
+def _try_parse_json_dict(raw: str) -> dict[str, Any] | None:
+    raw = (raw or "").strip()
+    if not raw:
+        return None
+    try:
+        obj = json.loads(raw)
+        return obj if isinstance(obj, dict) else None
+    except json.JSONDecodeError:
+        fixed = re.sub(r",\s*([}\]])", r"\1", raw)
+        try:
+            obj = json.loads(fixed)
+            return obj if isinstance(obj, dict) else None
+        except json.JSONDecodeError:
+            return None
+
+
+def _iter_balanced_json_objects(text: str) -> list[str]:
+    """扫描文本中的顶层平衡 {...} 片段，跳过 JSON 字符串内部的引号与转义括号。"""
+    objs: list[str] = []
+    n = len(text)
+    i = 0
+    while i < n:
+        if text[i] != "{":
+            i += 1
+            continue
+        start = i
+        depth = 0
+        in_str = False
+        esc = False
+        while i < n:
+            ch = text[i]
+            if in_str:
+                if esc:
+                    esc = False
+                elif ch == "\\":
+                    esc = True
+                elif ch == '"':
+                    in_str = False
+            else:
+                if ch == '"':
+                    in_str = True
+                elif ch == "{":
+                    depth += 1
+                elif ch == "}":
+                    depth -= 1
+                    if depth == 0:
+                        objs.append(text[start : i + 1])
+                        i += 1
+                        break
+            i += 1
+        else:
+            break
+    return objs
+
+
 def extract_json_obj(text: str) -> dict[str, Any] | None:
     text = (text or "").strip()
     if not text:
         return None
-    text = re.sub(r"^```(?:json)?\s*", "", text)
-    text = re.sub(r"\s*```$", "", text)
-    try:
-        obj = json.loads(text)
-        return obj if isinstance(obj, dict) else None
-    except json.JSONDecodeError:
-        pass
-    m = re.search(r"\{[\s\S]*\}", text)
-    if m:
-        raw_obj = m.group(0)
-        try:
-            obj = json.loads(raw_obj)
-            return obj if isinstance(obj, dict) else None
-        except json.JSONDecodeError:
-            # 容错：清理尾随逗号再试一次
-            fixed = re.sub(r",\s*([}\]])", r"\1", raw_obj)
-            try:
-                obj = json.loads(fixed)
-                return obj if isinstance(obj, dict) else None
-            except json.JSONDecodeError:
-                return None
+    # 1) 优先直接解析整体文本
+    obj = _try_parse_json_dict(text)
+    if obj is not None:
+        return obj
+    # 2) 从末尾逆向尝试 fenced code block（避免推理文本前部出现示例块）
+    fenced = re.findall(r"```(?:json)?\s*([\s\S]*?)```", text, flags=re.IGNORECASE)
+    for blk in reversed(fenced):
+        obj = _try_parse_json_dict(blk)
+        if obj is not None:
+            return obj
+    # 3) 去掉首尾围栏后再试一次整体解析
+    stripped = re.sub(r"^```(?:json)?\s*", "", text, flags=re.IGNORECASE)
+    stripped = re.sub(r"\s*```$", "", stripped).strip()
+    obj = _try_parse_json_dict(stripped)
+    if obj is not None:
+        return obj
+    # 4) 按平衡花括号逆向尝试（优先取末尾完整 JSON，避开前文说明文字里的花括号）
+    for cand in reversed(_iter_balanced_json_objects(stripped)):
+        obj = _try_parse_json_dict(cand)
+        if obj is not None:
+            return obj
     return None
+
+
+def _log_json_parse_fail(
+    model: str,
+    finish_reason: str,
+    content_raw: str,
+    reason_raw: str,
+    usage: Any,
+) -> None:
+    try:
+        CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        dbg_file = CACHE_DIR / "longcat_json_fail.log"
+        # 防止调试日志无限膨胀：超过 2 MB 时保留后半段
+        if dbg_file.exists() and dbg_file.stat().st_size > 2 * 1024 * 1024:
+            tail = dbg_file.read_text(encoding="utf-8", errors="ignore")[-512 * 1024 :]
+            dbg_file.write_text(tail, encoding="utf-8")
+        ts = time.strftime("%Y-%m-%d %H:%M:%S")
+        c_tail = content_raw[-300:].replace("\n", "\\n")
+        r_tail = reason_raw[-300:].replace("\n", "\\n")
+        line = (
+            f"[{ts}] model={model} finish={finish_reason} "
+            f"content_len={len(content_raw)} reason_len={len(reason_raw)} usage={usage}\n"
+            f"  content_tail: {c_tail}\n"
+            f"  reason_tail:  {r_tail}\n"
+        )
+        with _save_lock:
+            with dbg_file.open("a", encoding="utf-8") as f:
+                f.write(line)
+    except Exception:
+        pass
 
 
 def throttle(min_interval: float = 0.35) -> None:
@@ -542,32 +627,44 @@ def call_longcat(env: dict[str, str], b64: str | None, prompt: str, retries: int
         with _longcat_model_lock:
             if model in _exhausted_longcat_models:
                 continue
+        max_tokens = int(env.get("LONGCAT_MAX_TOKENS", "8000") or "8000")
         payload = {
             "model": model,
-            "max_tokens": 8000,
+            "max_tokens": max_tokens,
             "temperature": 0.25,
             "messages": [{"role": "user", "content": content}],
         }
         req = urllib.request.Request(
             base + "/chat/completions",
             data=json.dumps(payload).encode("utf-8"),
-            headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
+            headers={
+                "Authorization": "Bearer " + key,
+                "Content-Type": "application/json",
+                "Connection": "close",
+            },
         )
         switched_model = False
         for attempt in range(retries):
-            throttle(0.35)
+            throttle(0.55)
             try:
-                with _DIRECT_OPENER.open(req, timeout=160) as r:
+                with _DIRECT_OPENER.open(req, timeout=210) as r:
                     with _net_lock:
                         _net_fail_streak = 0
                     d = json.loads(r.read().decode("utf-8"))
-                    msg = d["choices"][0]["message"]
-                    raw = str(msg.get("content") or msg.get("reasoning_content") or "").strip()
-                    parsed = extract_json_obj(raw)
+                    choice = d["choices"][0]
+                    finish_reason = str(choice.get("finish_reason") or "")
+                    msg = choice["message"]
+                    content_raw = str(msg.get("content") or "").strip()
+                    reason_raw = str(msg.get("reasoning_content") or "").strip()
+                    parsed = extract_json_obj(content_raw) if content_raw else None
+                    if not parsed and reason_raw:
+                        parsed = extract_json_obj(reason_raw)
                     if parsed:
                         return parsed
-                    last_err = "json_parse_fail"
-                    time.sleep(1.5 * (attempt + 1))
+                    _log_json_parse_fail(model, finish_reason, content_raw, reason_raw, d.get("usage"))
+                    last_err = f"json_parse_fail({finish_reason or 'empty'})"
+                    # 若已被长度截断，仍重试有限次但拉长间隔；普通格式问题快速重试
+                    time.sleep((4.0 if finish_reason == "length" else 2.0) * (attempt + 1))
             except urllib.error.HTTPError as e:
                 with _net_lock:
                     _net_fail_streak = 0
@@ -609,7 +706,12 @@ def call_longcat(env: dict[str, str], b64: str | None, prompt: str, retries: int
                             continue
                 if attempt == retries - 1:
                     return {"__retryable__": True, "__err__": last_err}
-                time.sleep(5.0 * (attempt + 1) if is_net else 2.5 * (attempt + 1))
+                if is_net:
+                    # RemoteDisconnected / 连接重置时拉长退避（15s -> 30s），避免连续撞上上游限流/断连
+                    wait_s = 15.0 * (2 ** attempt)
+                    time.sleep(min(wait_s, 60.0))
+                else:
+                    time.sleep(3.0 * (attempt + 1))
         if switched_model:
             continue
         # 若只是 json_parse_fail 或临时错误耗尽重试，不标记为配额耗尽，直接返回交给上层记录

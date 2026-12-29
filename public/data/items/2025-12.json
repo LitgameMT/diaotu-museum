@@ -700,7 +700,9 @@
     "isTreasure": false,
     "aiDraft": null,
     "keywords": [
-      "欧金金"
+      "欧金金",
+      "表情包",
+      "出处"
     ]
   },
   {
@@ -1249,7 +1251,9 @@
     "aiDraft": null,
     "keywords": [
       "中专妹",
-      "二游"
+      "二游",
+      "梗",
+      "来源"
     ]
   },
   {
@@ -1969,9 +1973,7 @@
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [
-      "EV-EVT-SPORTS"
-    ],
+    "eventIds": [],
     "isTreasure": false,
     "aiDraft": {
       "suggestedTitle": "",
@@ -2444,15 +2446,26 @@
     "fullBytes": 17392,
     "capturedAt": "2025-12-19 14:47:54",
     "sortTs": 1766126874.0,
-    "title": "CP处理方式的幽默转变",
-    "caption": "图片展示了关于动漫分区调整的讨论，其中提到日漫专区可能取消，并建议将相关内容转移到国产区，同时提到了一些具体的动漫作品及其可能的去处，如《Fate/Grand Order》可以去历史同人，《迷宫饭》和《母鸡卡》可以去《罗德岛》，《名侦探柯南》可以去《王者荣耀》。这些提议充满了幽默感，反映了粉丝社区中常见的有趣交流。",
+    "title": "日漫撤区，同人连夜认亲",
+    "caption": "CP32杭州场改办“新国风专场”，日本IP专区与主题街道全取消，同人本连夜挂靠联动过的国产区：FGO入历史同人，迷宫饭与母鸡卡（Ave Mujica）转罗德岛，柯南凭王者荣耀旧联动上岸，笑点在集体认国产爹。",
     "material": "电子包浆 JPG 图像",
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2syxif",
+      "EV-my2c49gm"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "Comicup",
+      "CP32",
+      "新国风专场",
+      "母鸡卡",
+      "明日方舟",
+      "王者荣耀"
+    ]
   },
   {
     "id": "DT-202512-073",
@@ -3320,15 +3333,24 @@
     "fullBytes": 82508,
     "capturedAt": "2025-12-26 23:30:02",
     "sortTs": 1766763002.0,
-    "title": "",
-    "caption": "",
+    "title": "标题规避学·芙莉莲卷",
+    "caption": "图中皆《葬送的芙莉莲》reaction，标题均写作『乐榨之魔姆降世』『磨道祖師』『惊天磨道团』『夹勒比嗨道』——错字连篇，实为规避版权审查的暗号；『未删减版』与『全删减版』同框最抽象。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2pyg2q"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "葬送的芙莉莲",
+      "reaction视频",
+      "标题错字",
+      "版权规避",
+      "未删减版"
+    ]
   },
   {
     "id": "DT-202512-099",

@@ -20,18 +20,24 @@
     "fullBytes": 96072,
     "capturedAt": "2022-04-01 19:17:47",
     "sortTs": 1648811867.0,
-    "title": "《西游记》中的奇幻冒险",
-    "caption": "这幅插画描绘了两个穿着传统服饰的角色，其中一人手持一把大刀，另一人似乎在尖叫。这些元素让人联想到经典的中国神话故事《西游记》。",
+    "title": "幽幽子白玉楼西瓜受难图",
+    "caption": "同人画师 amibazh（西行寺麻麻子）作于 2021 年的东方油画风二创（Pixiv 92674387）。西瓜堆前，西行寺幽幽子遭长刀穿腹痛苦捂肚，魂魄妖梦自后惊恐抱住，以古典厚涂笔触拉满荒诞张力。",
     "material": "电子包浆 JPG 图像",
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2rqmhp"
+    ],
     "isTreasure": false,
     "aiDraft": null,
     "keywords": [
       "西游记",
-      "插画"
+      "插画",
+      "东方Project",
+      "西行寺幽幽子",
+      "魂魄妖梦",
+      "amibazh"
     ]
   },
   {
@@ -55,15 +61,23 @@
     "fullBytes": 35938,
     "capturedAt": "2022-04-03 20:46:09",
     "sortTs": 1648989969.0,
-    "title": "粉色背景上的俏皮文字",
-    "caption": "图片中展示了一段带有emoji和符号的俏皮文字，内容围绕“发色图”展开，充满了幽默感。",
+    "title": "好色无敌催图圣经",
+    "caption": "粉底白字的群聊发癫催图文本，水印「肥宅快乐墙」。前半借「一旦接受……我就是无敌的」「变身」叠唱「发色图了吗」，后半穿插「释放自我（字正腔圆）」与「哼啊啊啊」，并以箭头标出「搞点色的」「帮帮我」鬼畜唱腔。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "发色图了吗",
+      "一旦接受好色的自己",
+      "搞点色的",
+      "哼啊啊啊",
+      "肥宅快乐墙",
+      "发癫文学"
+    ]
   },
   {
     "id": "DT-202204-003",
@@ -86,15 +100,26 @@
     "fullBytes": 72670,
     "capturedAt": "2022-04-07 22:06:31",
     "sortTs": 1649340391.479,
-    "title": "期待成长中的二次元少女",
-    "caption": "这幅画描绘了两名年轻女性角色，她们似乎正在享受某种甜点。上方的角色有着紫色的长发和红色的眼睛，下方的角色则拥有金色的长发和粉色的蝴蝶结装饰。她们的表情看起来非常开心和满足。",
+    "title": "嫌太嫩即刻加封紫妈",
+    "caption": "贴吧改图名场面：楼主「礼院风纪部」发衔棒棒糖的紫发少女称「太嫩了，希望能老一点」，楼下「金殿玉瓷的山丘」果断将其 P 成金发荷叶帽八云紫，直击东方圈「永远十七岁」实则老妖怪的岁数梗。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2rqmhp",
+      "EV-mxztc3fn"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "八云紫",
+      "紫妈",
+      "永远十七岁",
+      "东方Project",
+      "贴吧P图",
+      "年龄梗"
+    ]
   },
   {
     "id": "DT-202204-004",
@@ -117,15 +142,25 @@
     "fullBytes": 96936,
     "capturedAt": "2022-04-09 05:50:36",
     "sortTs": 1649454636.0,
-    "title": "外卖小哥的录音室之旅",
-    "caption": "一位身穿美团外卖制服的外卖小哥坐在专业的录音室内，正在操作音频设备。他戴着头盔，似乎在调整声音效果。屏幕上显示着复杂的音频编辑软件界面，显示出他对音频制作的认真态度。",
+    "title": "外卖骑手兼职调校宗师",
+    "caption": "「外卖小哥是隐藏大佬」反向凡尔赛模板变体。黄衣美团骑手戴头盔坐镇录音室调音台，面对歌声合成轨道指点江山：帮拆音改咬字、重画 PIT 与 DYN 参数，临走勉励「好好调校，以后也能像我一样送外卖」。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2pyg2q"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "外卖小哥",
+      "美团外卖",
+      "拆音",
+      "PIT",
+      "DYN",
+      "调校"
+    ]
   },
   {
     "id": "DT-202204-005",
@@ -148,15 +183,25 @@
     "fullBytes": 37290,
     "capturedAt": "2022-04-09 05:51:19",
     "sortTs": 1649454679.0,
-    "title": "外卖小哥的音乐家梦",
-    "caption": "一位坐在电脑前专注工作的年轻人，旁边站着一位拿着外卖的外卖小哥。小哥似乎在帮助他调整音乐的细节，包括和弦和音色，并鼓励他要好好编曲，未来也能像他一样送外卖。",
+    "title": "外卖骑手再临编曲大师",
+    "caption": "与调校版呼应的编曲版「外卖扫地僧」模板。戴白耳机的黄衣骑手伏案操作宿主软件，旁人恭立观摩；配文自嘲其改和弦、优化音色并「重新扒了母带」，临别送上终极期许：「好好编曲，以后也能像我一样送外卖」。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2pyg2q"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "外卖小哥",
+      "编曲",
+      "和弦",
+      "母带",
+      "音乐人自嘲",
+      "iMoonOfficial"
+    ]
   },
   {
     "id": "DT-202204-006",
@@ -179,15 +224,26 @@
     "fullBytes": 51990,
     "capturedAt": "2022-04-10 21:14:11",
     "sortTs": 1649596451.824,
-    "title": "美式幽默",
-    "caption": "图片展示了美国国旗和BBC标志之间的互动，通过一系列表情包表达了美国试图促进各国发展的愿望，但最终被BBC以各种理由拒绝。",
+    "title": "波兰球「发个屁」寓言",
+    "caption": "波兰球作者「我是黑板擦子」（Hbcz）绘时政条漫。美球当众放屁后，日球赞「促进发展」，中球回怼核废水、俄球力挺；BBC 字幕恶搞「基辅之屁」并反指中俄排屁毁臭氧层，美球得意再放一个。",
     "material": "高频流转 JPEG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2sj7td",
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "波兰球",
+      "我是黑板擦子",
+      "Hbcz",
+      "基辅之屁",
+      "BBC",
+      "时政讽刺"
+    ]
   },
   {
     "id": "DT-202204-007",
@@ -210,15 +266,25 @@
     "fullBytes": 62326,
     "capturedAt": "2022-04-14 20:24:20",
     "sortTs": 1649939060.649,
-    "title": "紧急求助帖",
-    "caption": "这是一张显示多个紧急求助信息的截图，每个信息都包含了编号、时间、程度、分类、摘要和地址等信息。这些求助信息主要涉及疾病、物资短缺和其他紧急情况。",
+    "title": "抗疫互助榜的荒诞插队",
+    "caption": "2022 年 4 月 14 日上海封控期「我们来帮你·上海抗疫互助」截图。哮喘、抑郁症、糖尿病救命药与婴儿断奶求援之间，编号 1480 赫然挂出「极紧急·物质·急需男人解决生理需求」，红圈醒目。",
     "material": "高频流转 JPEG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "上海抗疫互助",
+      "我们来帮你",
+      "2022上海封控",
+      "急需男人",
+      "生理需求",
+      "长宁"
+    ]
   },
   {
     "id": "DT-202204-008",
@@ -241,8 +307,8 @@
     "fullBytes": 71108,
     "capturedAt": "2022-04-15 23:18:48",
     "sortTs": 1650035928.309,
-    "title": "当你真的不知道这道题的答案但你又不想在试卷上留下",
-    "caption": "图片展示了一张沙发，其中一张椅子被移走，形成了一个类似于考试试卷上的空白区域。这个场景幽默地表达了学生在面对不会做的题目时，为了不留下空白而采取的一种夸张行为。",
+    "title": "强行填满空白的考场心法",
+    "caption": "暗红皮沙发缺失一块坐垫，主人直接把黑色木餐椅塞进凹槽充数，配「当你真的不知道这道题的答案但你又不想在试卷上留下空白」文案，精准还原考场面对难题死活也要凑字数的倔强与心虚。",
     "material": "高频流转 JPEG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
@@ -251,7 +317,12 @@
     "isTreasure": false,
     "aiDraft": null,
     "keywords": [
-      "塑料椅"
+      "塑料椅",
+      "填空白",
+      "考场",
+      "试卷",
+      "木餐椅",
+      "皮沙发"
     ]
   },
   {
@@ -275,17 +346,24 @@
     "fullBytes": 140194,
     "capturedAt": "2022-04-17 14:19:54",
     "sortTs": 1650176394.0,
-    "title": "拿痛枪上战场",
-    "caption": "图片中展示了一把步枪，其枪托部分装饰有动漫风格的图案，而持枪者身穿迷彩服。这种结合现实军事装备和虚拟游戏元素的装饰，引发了关于FPS游戏中的“痛枪”皮肤的讨论。",
+    "title": "樱Trick痛枪现身战线",
+    "caption": "2022 年 4 月 16 日流传于 S1 论坛（S1Fun）的迷因帖：迷彩服持枪者臂绑黄袖标，手中栓动狙击步枪贴满百合番《樱Trick》贴纸。楼下感叹痛枪皮肤照进现实，「再也不骂 COD 的二次元痛枪了」。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-RUUA"
+    ],
     "isTreasure": false,
     "aiDraft": null,
     "keywords": [
-      "痛枪"
+      "痛枪",
+      "樱Trick",
+      "S1Fun",
+      "狙击步枪",
+      "COD",
+      "黄袖标"
     ]
   },
   {
@@ -309,15 +387,23 @@
     "fullBytes": 100530,
     "capturedAt": "2022-04-20 21:01:45",
     "sortTs": 1650459705.0,
-    "title": "匿名用户的差评",
-    "caption": "图片展示了一位用户在米来的差评截图，内容中提到了一些网络流行语和表情符号，以及对于商家服务的批评。",
+    "title": "外卖差评的散装英语决战",
+    "caption": "2022年4月14日外卖差评对线：顾客用「我leg去」「beef有black点点」「自寻salute」痛批，店主祭出「one愣one愣」「土turtle」「无可phone告」反杀。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "外卖差评",
+      "商家回复",
+      "散装英语",
+      "中英夹杂",
+      "我leg去",
+      "无可phone告"
+    ]
   },
   {
     "id": "DT-202204-011",
@@ -340,15 +426,26 @@
     "fullBytes": 100218,
     "capturedAt": "2022-04-20 21:06:15",
     "sortTs": 1650459975.26,
-    "title": "弔图博物馆 - DT-202204-011",
-    "caption": "这幅画展示了一个卡通角色，她的绿色头发中间有一个明显的洞。这个设计可能是为了增加角色的独特性和趣味性。图片上方有文字“不懂就问，为什么她脑袋上有个洞啊？”和“如图，为什么她头上有个洞啊”，以及右侧重复的文字“呐呐呐呐”。这些文字似乎在强调对这一特征的疑问和好奇。",
+    "title": "早苗蛙卡遭误认脑洞",
+    "caption": "B站动态「小乞盖」一本正经发问「为什么她脑袋上有个洞」，配图实为《东方Project》东风谷早苗与刷屏「呐呐呐呐」气泡；头顶白色青蛙发卡融进白底，恰好造成颅顶镂空的经典视觉错觉。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2rqmhp",
+      "EV-mxztc3fn"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "东风谷早苗",
+      "青蛙发卡",
+      "脑袋上有个洞",
+      "呐呐呐",
+      "东方Project",
+      "视觉错觉"
+    ]
   },
   {
     "id": "DT-202204-012",
@@ -371,15 +468,26 @@
     "fullBytes": 42892,
     "capturedAt": "2022-04-20 21:12:28",
     "sortTs": 1650460348.0,
-    "title": "从厄运女神到财富女王",
-    "caption": "图片展示了一个广告场景，其中一位动漫风格的女性角色和一位现实中的男性坐在桌子两侧。女性角色的背景是橙色的，上面写着“转转”两个字，而男性则穿着花衬衫，戴着眼镜。他们之间的对话框显示女性在问：“神主桑还记得我吗？”男性回答：“希腊奶~”。整个场景似乎是在讲述一个关于转变的故事，即从一个被遗忘的角色到一个成功的企业家的故事。",
+    "title": "厄神转转喜提神主希腊奶",
+    "caption": "贴吧恶搞「BBA小说」广告（头像正是八云紫）：将《东方风神录》厄神键山雏旋转昵称「转转」与二手平台双关，编排她被神主遗忘后靠二手生意发家，重逢却换来 ZUN 经典空耳「希腊奶（知らない）」。",
     "material": "现代压缩 WebP 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2rqmhp",
+      "EV-mxztc3fn"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "键山雏",
+      "转转",
+      "ZUN",
+      "希腊奶",
+      "BBA小说",
+      "东方风神录"
+    ]
   },
   {
     "id": "DT-202204-013",
@@ -402,17 +510,23 @@
     "fullBytes": 39334,
     "capturedAt": "2022-04-21 22:04:29",
     "sortTs": 1650549869.967,
-    "title": "断水之痛",
-    "caption": "图片展示了一个损坏的水龙头，水流从损坏的地方流出，形成了一个不规则的形状。这个场景让人联想到生活中遇到的小麻烦和不便，就像回答“跟往常一样啊”时所感受到的无聊和重复。",
+    "title": "勉强通水的「跟往常一样」",
+    "caption": "陶瓷洗手池主体彻底碎裂，仅余两块残片分别架住水龙头与下水口，水流居然还能精准直落排水孔；配文「当有人问你最近怎样然后你回答跟往常一样啊」，道尽表面维持正常、实则崩盘的精神状态。",
     "material": "电子包浆 JPG 图像",
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [
-      "EV-EVT-PANDEMIC"
-    ],
+    "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "碎裂洗手池",
+      "跟往常一样啊",
+      "今日memes",
+      "精神状态",
+      "生活崩盘",
+      "勉强运转"
+    ]
   },
   {
     "id": "DT-202204-014",
@@ -435,17 +549,25 @@
     "fullBytes": 149674,
     "capturedAt": "2022-04-21 22:04:46",
     "sortTs": 1650549886.726,
-    "title": "《原神》游戏界面：探索与战斗",
-    "caption": "这是一张来自《原神》游戏的截图，展示了玩家在游戏中进行探索和战斗的场景。屏幕上显示了多个任务标记和时间节点，以及玩家的状态和信息。",
+    "title": "日晕行动的城防副炮高压",
+    "caption": "《明日方舟》第十章「破碎日冕」绝境关卡 H10-1（日晕行动-1）截图，2022 年 4 月 21 日实装。右侧详列伦蒂尼姆城防副炮真实伤害与曼弗雷德凋亡损伤机制，地图缩略图带固有「CCTV」标识。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [
-      "EV-IP-GENSHIN"
+      "EV-my2c49gm"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "明日方舟",
+      "H10-1",
+      "日晕行动",
+      "破碎日冕",
+      "伦蒂尼姆城防副炮",
+      "曼弗雷德"
+    ]
   },
   {
     "id": "DT-202204-015",
@@ -468,14 +590,25 @@
     "fullBytes": 26552,
     "capturedAt": "2022-04-26 22:08:59",
     "sortTs": 1650982139.55,
-    "title": "数学公式时钟",
-    "caption": "这是一张以卡通女孩为主题的时钟图片，她的周围环绕着各种复杂的数学公式和符号。这些公式包括分数、根号等，看起来非常专业和复杂。",
+    "title": "全由九构成的笨蛋挂钟",
+    "caption": "游民星空水印的琪露诺数学挂钟，表盘 1 至 12 点全由数字 9 配合根号、阶乘、循环小数等运算拼成，逐一验算精确成立，致敬琪露诺在《东方花映塚》说明书中被标为「笨蛋」的传奇代号「⑨」。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2rqmhp",
+      "EV-mxztc3fn"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "琪露诺",
+      "⑨",
+      "数学挂钟",
+      "数字9",
+      "东方Project",
+      "游民星空"
+    ]
   }
 ]

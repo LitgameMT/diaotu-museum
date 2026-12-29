@@ -373,15 +373,24 @@
     "fullBytes": 42712,
     "capturedAt": "2024-10-03 23:12:13",
     "sortTs": 1727968333.793,
-    "title": "",
-    "caption": "",
+    "title": "灭月宣言与团圆之问",
+    "caption": "东方Project《绀珠传》EX面纯狐，挚爱殒于月都之手，千年执念便是踏平月球、令中秋再无圆月可赏。孰料一句“你家能团圆吗”直戳灭门之痛——她恰是这团圆节里最无家之人，遂当场破防。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2rqmhp"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "东方project",
+      "纯狐",
+      "嫦娥",
+      "绀珠传",
+      "中秋"
+    ]
   },
   {
     "id": "DT-202410-013",
@@ -1171,20 +1180,24 @@
     "fullBytes": 37834,
     "capturedAt": "2024-10-08 18:19:47",
     "sortTs": 1728382787.0,
-    "title": "AI助手融入日常",
-    "caption": "这幅漫画生动描绘了AI助手如何无缝融入人们生活的方方面面，从起床、穿衣、做饭到工作，AI助手无处不在地提供帮助和建议，展现了科技在日常生活中的渗透和便利。",
+    "title": "猴王巡山倦勤图",
+    "caption": "黑神话同人条漫：仙女驾云紧追，黑袍神将亮出真身，天命人当场卡壳——原来大圣的『日常』就是天天上山跑图，看山看海看到麻木，最后一骨碌躺平认命：山没变，猴先麻了。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [
-      "EV-EVT-AI"
+      "EV-IP-BMWF"
     ],
     "isTreasure": false,
     "aiDraft": null,
     "keywords": [
       "AI",
-      "助手日常生活应用"
+      "助手日常生活应用",
+      "黑神话：悟空",
+      "天命人",
+      "同人条漫",
+      "跑图"
     ]
   },
   {
@@ -1221,7 +1234,8 @@
       "小猿口算",
       "蓝底",
       "黄衣",
-      "黑人"
+      "黑人",
+      "表情包"
     ]
   },
   {
@@ -1307,15 +1321,24 @@
     "fullBytes": 25486,
     "capturedAt": "2024-10-09 21:40:30",
     "sortTs": 1728481230.0,
-    "title": "2024年某游戏比赛记录",
-    "caption": "图片展示了一个手机屏幕截图，显示了两名玩家的对战记录。上方玩家名为“董佳嘉”，下方玩家昵称为“扣一波蛋仔手册（我）”。两人均未取得胜利。",
+    "title": "零胜双雄的巅峰之夜",
+    "caption": "《蛋仔派对》1v1加载页：双方'胜0场'，匹配系统连夜把两名全败菜鸟撮进同一局，'本场PK目标：比谁快'已成行为艺术。昵称'扣一波蛋仔手册'正是短视频'扣1领手册'骗评文化的活化石。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-EVT-PANDEMIC"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "蛋仔派对",
+      "叮咚鸡",
+      "扣1骗评",
+      "胜0场",
+      "菜鸟互啄"
+    ]
   },
   {
     "id": "DT-202410-041",
@@ -1933,7 +1956,8 @@
     "keywords": [
       "小猿口算",
       "巅峰对决",
-      "大朋友"
+      "大朋友",
+      "2024"
     ]
   },
   {
@@ -2170,7 +2194,8 @@
     "keywords": [
       "网信办",
       "黑话烂梗",
-      "整治行动"
+      "整治行动",
+      "2024"
     ]
   },
   {
@@ -2602,15 +2627,14 @@
     "fullBytes": 62500,
     "capturedAt": "2024-10-14 18:48:00",
     "sortTs": 1728902880.348,
-    "title": "《崩坏：星穹铁道》中的情感纠葛",
-    "caption": "这幅漫画描绘了《崩坏：星穹铁道》中角色的复杂情感和决策过程。左上角的女孩坚定表示她愿意不惜一切代价复活Crychic，而右上角的角色对此提出质疑。左下角的角色陷入沉思，似乎在权衡未来的选择，右下角的角色则表现出困惑和惊讶。这些角色可能代表了游戏中玩家所面临的道德抉择和情感冲突。",
+    "title": "《复活CRYCHIC宣言》",
+    "caption": "Bang Dream二创名场面：高松灯放话要复活解散的旧团CRYCHIC、毫不留恋地散伙MyGO，队友集体破防——纯玩“CRYCHIC才是本体、MyGO只是代餐”的队内梗。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [
-      "EV-IP-MYGO",
-      "EV-IP-STARRAIL"
+      "EV-IP-MYGO"
     ],
     "isTreasure": false,
     "aiDraft": {
@@ -2624,7 +2648,10 @@
     "keywords": [
       "崩坏",
       "星穹铁道",
-      "Crychic"
+      "Crychic",
+      "MyGO",
+      "CRYCHIC",
+      "高松灯"
     ]
   },
   {
@@ -3173,15 +3200,22 @@
     "fullBytes": 42288,
     "capturedAt": "2024-10-18 20:04:41",
     "sortTs": 1729253081.528,
-    "title": "福瑞宿舍里的“吴京们”",
-    "caption": "图片展示了一个手机屏幕截图，显示的是一个租房平台的账单页面。页面上方有用户的头像和名称，以及一些操作按钮。下方列出了未缴费用水、用电量和电费的详细信息，包括缴费单号、用水量、用电量、电费金额等。此外，还有一个提示信息提醒用户选择支付方式。",
+    "title": "福大六椅临门：只耗电不泄密",
+    "caption": "吴京在《我是特种兵之利刃出鞘》中演何晨光，被电刑逼供仍吼“我不可能告诉你任何事情”，浮夸表情成鬼畜名场面；图中福州大学宿舍六人天天坐电椅，用水0、用电5699度，秘密没漏，电费高达¥3037.57。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "吴京",
+      "何晨光",
+      "我是特种兵之利刃出鞘",
+      "电椅",
+      "福州大学"
+    ]
   },
   {
     "id": "DT-202410-097",
@@ -4080,9 +4114,7 @@
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [
-      "EV-EVT-SPORTS"
-    ],
+    "eventIds": [],
     "isTreasure": false,
     "aiDraft": {
       "suggestedTitle": "",
@@ -5033,15 +5065,22 @@
     "fullBytes": 48476,
     "capturedAt": "2024-10-28 23:50:59",
     "sortTs": 1730130659.0,
-    "title": "《PS5》公开测试时间",
-    "caption": "图片展示了一个关于PS5公开测试的时间安排，从2024年10月29日至11月4日，不同平台有不同的开放时间。",
+    "title": "液氮也拦不住开测",
+    "caption": "“这周六能约你去看电影吗”换来“你能喝液氮我也不去”；配图：PS5的PS Plus用户10月29日11:00起抢先，PS5/Xbox/Steam 11月1日11:00起跨平台开测。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "PS5",
+      "公开测试",
+      "PlayStation Plus",
+      "液氮",
+      "2024年10月29日"
+    ]
   },
   {
     "id": "DT-202410-154",
@@ -5709,15 +5748,22 @@
     "fullBytes": 74880,
     "capturedAt": "2024-10-31 18:18:26",
     "sortTs": 1730369906.0,
-    "title": "《命运之轮》游戏中的常见问候语",
-    "caption": "图片展示了一个类似于《命运之轮》（Wheel of Fortune）的游戏节目场景，其中有一个单词板显示着“HEY I HEER”，下方是两个动漫风格的女孩头像，分别代表3000美元和9000美元的奖金。这个场景结合了游戏节目的元素和动漫角色的表情，形成了一种有趣的对比。",
+    "title": "嘿先生问好·冷面军帽娘",
+    "caption": "COMMON GREETINGS谜板亮出HEY _I__ER，补全即HEY MISTER；POP TEAM EPIC的Pipimi咧嘴喊先生，金发军帽双马尾少女却只回冷脸——你礼貌问好，她嫌你多礼。",
     "material": "电子包浆 JPG 图像",
     "condition": "馆藏级原画，纤毫毕现",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "Wheel of Fortune",
+      "POP TEAM EPIC",
+      "Pipimi",
+      "HEY MISTER",
+      "金发军帽双马尾"
+    ]
   },
   {
     "id": "DT-202410-174",

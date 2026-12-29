@@ -574,7 +574,8 @@
     "keywords": [
       "想成为人类",
       "验证码",
-      "漫画"
+      "漫画",
+      "出处"
     ]
   },
   {
@@ -1440,7 +1441,6 @@
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [
-      "EV-EVT-SPORTS",
       "EV-IP-BOCCHI-UMA"
     ],
     "isTreasure": false,
@@ -1541,7 +1541,6 @@
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [
-      "EV-EVT-SPORTS",
       "EV-mxztmsgq"
     ],
     "isTreasure": false,
@@ -1816,8 +1815,8 @@
     "fullBytes": 83294,
     "capturedAt": "2024-12-08 17:10:08",
     "sortTs": 1733649008.0,
-    "title": "DIO的基因占比比较高",
-    "caption": "图片展示了《JOJO的奇妙冒险》中著名反派角色DIO的截图。DIO以其独特的黑色头发和紫色眼睛，以及金色盔甲而闻名。图片中的弹幕反映了观众对于DIO这一角色的复杂情感，既有对其强大能力的钦佩，也有对其冷酷无情的批判。这些弹幕体现了观众在观看过程中产生的各种反应和思考。",
+    "title": "DIO百年成长报告：零",
+    "caption": "《JOJO的奇妙冒险》名场面：DIO与乔纳森沉船决战后沉海，百年后仅捞回头颅接在乔纳森遗体上复活，故“100年毫无成长”笑他本体永远停在少年、还白占一副绅士肉体。弹幕“助太郎的初吻是我迪奥哒”套用DIO“○○是我DIO哒”的自称句式，把抢吻旧梗砸向承太郎。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
@@ -1826,7 +1825,11 @@
     "isTreasure": false,
     "aiDraft": null,
     "keywords": [
-      "DIO"
+      "DIO",
+      "JOJO的奇妙冒险",
+      "乔纳森",
+      "沉船决战",
+      "初吻梗"
     ]
   },
   {
@@ -2252,7 +2255,8 @@
     "aiDraft": null,
     "keywords": [
       "游戏能力下降一万倍",
-      "小说"
+      "小说",
+      "出处"
     ]
   },
   {
@@ -2307,15 +2311,22 @@
     "fullBytes": 56326,
     "capturedAt": "2024-12-12 08:24:05",
     "sortTs": 1733963045.701,
-    "title": "涉黄章节引热议",
-    "caption": "图片展示了一个在线社区或评论区的对话截图，其中一位用户提到内容涉黄，而另一位用户回应称这不是废话吗？还有其他用户猜测这是什么平台以及表达不满。",
+    "title": "都涉黄了？上这不看黄看啥",
+    "caption": "鸽天尊《琼明神女录》『白衣剑仙』第二章，原作正是刘备圈有名的NTR香艳神作；偏有人在评论区一本正经举报『都涉黄了』，随即被怼『上这不看黄看你妈了个X』——JM编号、NTR后缀的ID早已自报家门。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "琼明神女录",
+      "白衣剑仙",
+      "鸽天尊",
+      "裴语涵",
+      "刘备圈"
+    ]
   },
   {
     "id": "DT-202412-071",
@@ -2478,7 +2489,8 @@
     "keywords": [
       "月之森",
       "前后",
-      "表情"
+      "表情",
+      "梗"
     ]
   },
   {
@@ -2738,15 +2750,24 @@
     "fullBytes": 39288,
     "capturedAt": "2024-12-15 10:26:54",
     "sortTs": 1734229614.0,
-    "title": "弔图博物馆 - DT-202412-083",
-    "caption": "这幅图片展示了一个卡通形象，其夸张的笑容和明亮的眼睛传达出一种欢乐的氛围。图片中的文字“大家都在笑呢真是太好了”增加了幽默感，暗示这个角色在享受周围人们的笑声。",
+    "title": "加奈的金瞳营业笑",
+    "caption": "《推しの子》有马加奈的金瞳笑颜被配上“大家都在笑呢，真是太好啦”：嘴角拉到最满，眼神却像在被全场目光校准，标准到发亮的正能量，反而露出营业笑特有的紧绷。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2pyg2q"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "有马加奈",
+      "我推的孩子",
+      "大家都在笑呢",
+      "营业笑",
+      "金瞳笑颜"
+    ]
   },
   {
     "id": "DT-202412-084",
@@ -2783,7 +2804,8 @@
     "keywords": [
       "MyGO",
       "玩乐队",
-      "开心"
+      "开心",
+      "出处"
     ]
   },
   {
@@ -3498,9 +3520,7 @@
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [
-      "EV-EVT-SPORTS"
-    ],
+    "eventIds": [],
     "isTreasure": false,
     "aiDraft": null,
     "keywords": [
@@ -3732,7 +3752,9 @@
       ]
     },
     "keywords": [
-      "哎我操日本怎么那么坏"
+      "哎我操日本怎么那么坏",
+      "表情包",
+      "出处"
     ]
   },
   {
@@ -4070,15 +4092,22 @@
     "fullBytes": 72940,
     "capturedAt": "2024-12-24 20:35:21",
     "sortTs": 1735043721.0,
-    "title": "圣诞夜里的历史提醒",
-    "caption": "图片展示了一个关于圣诞节的促销信息，但巧妙地加入了关于长津湖战役的历史教育元素，通过销售小夜灯来提醒人们铭记历史和缅怀先烈。",
+    "title": "秒改名的长津湖胜利小夜灯",
+    "caption": "1950年12月24日长津湖战役胜利，官媒力推'12月24日不是平安夜，是长津湖胜利日'。被群友一句纠正后，摊主秒把小夜灯改名'长津湖胜利纪念款'：5r、先到先得、南苑自取、圣诞树配图全不变，纯口头纪念。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "长津湖战役",
+      "平安夜",
+      "长津湖胜利日",
+      "小夜灯",
+      "改名玩梗"
+    ]
   },
   {
     "id": "DT-202412-123",
@@ -4366,7 +4395,8 @@
     "aiDraft": null,
     "keywords": [
       "胡锡进",
-      "群友现状"
+      "群友现状",
+      "2024"
     ]
   },
   {
@@ -4405,7 +4435,8 @@
       "演讲",
       "抽帧",
       "长图",
-      "红幕"
+      "红幕",
+      "2024"
     ]
   },
   {
@@ -4940,7 +4971,9 @@
     "isTreasure": false,
     "aiDraft": null,
     "keywords": [
-      "拼好饭被偷了"
+      "拼好饭被偷了",
+      "表情包",
+      "出处"
     ]
   },
   {
@@ -4964,15 +4997,25 @@
     "fullBytes": 62042,
     "capturedAt": "2024-12-31 21:15:57",
     "sortTs": 1735650957.0,
-    "title": "《弔图博物馆》之华服CP猜想",
-    "caption": "这幅画描绘了两位穿着现代服装的女性角色，一位戴着蓝色长发和红色饮料托盘，另一位则有着金色双马尾和黄色遮阳帽。她们似乎在享受某种休闲时光，背景中有城市景观。图片下方还有一段有趣的文字，提到了一些关于服装和角色的细节。",
+    "title": "金拱门葱铃打工图",
+    "caption": "左初音未来、右镜音铃，同穿金拱门工服；镜音铃贴脸比心，Q版初音冒青筋，坐实葱铃互撩。底部另挂邦邦/MyGO cp名单：丰川祥子、三角初华、若叶睦、椎名立希，跨圈乱点。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-IP-MYGO"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "初音未来",
+      "镜音铃",
+      "麦当劳员工服",
+      "大祥老师",
+      "丰川祥子",
+      "椎名立希"
+    ]
   },
   {
     "id": "DT-202412-150",
