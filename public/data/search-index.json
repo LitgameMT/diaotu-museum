@@ -50697,22 +50697,29 @@
     "id": "DT-202309-057",
     "catalogNo": "DT-202309-057",
     "ym": "2023-09",
-    "title": "兄妹情深，人偶引发的误会",
-    "caption": "这幅画描绘了三个动漫风格的女孩，其中一位拿着游戏手柄，另一位似乎在思考，还有一位表情惊讶。背景是深色的，给人一种神秘的感觉。",
+    "title": "哥哥犯法了吗",
+    "caption": "贴吧灵魂拷问：本子剧情里妹妹假扮人偶替罪，楼主一本正经请教哥哥触犯哪条法律，严肃的普法请求配上荒诞案情，笑点全在认真二字。",
     "eventIds": [],
     "seriesId": null,
     "thumbPath": "thumb/2023-09/057-6c78b0c5a8.webp",
     "year": 2023,
     "month": 9,
     "animated": false,
-    "isTreasure": false
+    "isTreasure": false,
+    "keywords": [
+      "本子",
+      "假扮人偶",
+      "贴吧提问",
+      "犯法吗",
+      "二次元"
+    ]
   },
   {
     "id": "DT-202309-058",
     "catalogNo": "DT-202309-058",
     "ym": "2023-09",
-    "title": "俄军舰艇能力尽失",
-    "caption": "图片展示了一个社交媒体平台上的帖子，内容提到俄罗斯军队已经失去了击沉乌克兰海军大型舰艇的能力。下方有多个用户的评论，其中一些用户表示了对这一消息的不屑和调侃。",
+    "title": "你是懂标题的",
+    "caption": "俄国防部宣布摧毁乌海军最后一艘战舰“尤里·奥列菲连科”号，楼主顺势得出“俄军已失去击沉乌军大型舰艇的能力”，逻辑毫无破绽，回帖齐赞：明天去UC震惊部报到。",
     "eventIds": [
       "EV-EVT-RUUA"
     ],
@@ -50721,14 +50728,21 @@
     "year": 2023,
     "month": 9,
     "animated": false,
-    "isTreasure": false
+    "isTreasure": false,
+    "keywords": [
+      "俄乌冲突",
+      "尤里·奥列菲连科",
+      "震惊部",
+      "标题党",
+      "逻辑鬼才"
+    ]
   },
   {
     "id": "DT-202309-059",
     "catalogNo": "DT-202309-059",
     "ym": "2023-09",
-    "title": "火影忍者手游吧中的有趣对话",
-    "caption": "图片展示了火影忍者手游吧中的一个聊天记录截图，其中包含了关于“yyds”这个流行语的使用和讨论，以及一些其他有趣的回复。",
+    "title": "火星文大战yyds",
+    "caption": "晚辈夸姑父做饭yyds、xswl轮番轰炸，姑父直接掏出世纪初火星文绝学回击，满屏神秘符号配上博人传父子交心画面，两个时代的互联网就此完成会师。",
     "eventIds": [],
     "seriesId": null,
     "thumbPath": "thumb/2023-09/059-91af1bb700.webp",
@@ -50737,30 +50751,42 @@
     "animated": false,
     "isTreasure": false,
     "keywords": [
-      "yyds"
+      "yyds",
+      "xswl",
+      "火星文",
+      "时代的碰撞",
+      "火影忍者手游吧"
     ]
   },
   {
     "id": "DT-202309-060",
     "catalogNo": "DT-202309-060",
     "ym": "2023-09",
-    "title": "大学目的调查",
-    "caption": "一张关于大学生活目标的问卷图片，选项包括追求学术、谋取职业、推动社会进步和消遣娱乐等，最后一个选项是没想过，大家都读我也读。",
+    "title": "读大学的终极答案",
+    "caption": "学术高峰、决胜职场、推动社会进步轮番登场，被绿勾选中的却是“没想过，大家读我也读”，一句大实话让整份正经问卷瞬间变得无比诚实。",
     "eventIds": [],
     "seriesId": null,
     "thumbPath": "thumb/2023-09/060-3746d09a90.webp",
     "year": 2023,
     "month": 9,
     "animated": false,
-    "isTreasure": false
+    "isTreasure": false,
+    "keywords": [
+      "问卷调查",
+      "随大流",
+      "大学",
+      "大实话"
+    ]
   },
   {
     "id": "DT-202309-061",
     "catalogNo": "DT-202309-061",
     "ym": "2023-09",
-    "title": "网友间的幽默互动",
-    "caption": "图片展示了一个QQ音乐的聊天界面，其中一位用户LV71偷盘子超级会上网连续发了三条消息，内容为“我刚刚看到一个评论”、“给我笑傻逼了”和“说good huawei的反义词是啥”，最后一条消息显示对方回复了一首歌曲《Bad Apple!!》来自专辑《ANIMELO SUMMER...》，歌手为nomico(のみこ)，这首歌曲出自游戏《弹丸论破》系列。",
-    "eventIds": [],
+    "title": "好华为对坏苹果",
+    "caption": "good huawei的反义词是什么？答案直接甩出东方Project名曲《Bad Apple!!》——好华为对坏苹果，顺手还能给苹果手机上点眼药。",
+    "eventIds": [
+      "EV-my2rqmhp"
+    ],
     "seriesId": null,
     "thumbPath": "thumb/2023-09/061-281807fc34.webp",
     "year": 2023,
@@ -50771,73 +50797,100 @@
       "Bad",
       "Apple!!",
       "ANIMELO",
-      "SUMMER"
+      "SUMMER",
+      "Bad Apple!!",
+      "nomico"
     ]
   },
   {
     "id": "DT-202309-062",
     "catalogNo": "DT-202309-062",
     "ym": "2023-09",
-    "title": "《崩坏：星穹铁道》中的情感交流",
-    "caption": "图片展示了两个动漫风格的女性角色之间的对话。第一个角色身穿蓝色服装，长发飘逸，似乎在表达某种情感或命令。第二个角色穿着绿色和白色相间的衣服，表情惊讶，双手举起，好像是在回应第一个角色的发言。对话框中包含了中文文本，其中一些是常见的网络用语和表情符号。",
-    "eventIds": [
-      "EV-IP-STARRAIL"
-    ],
+    "title": "评论区谐音审判现场",
+    "caption": "楼主一句“直角”祭出演出图，评论区立刻开始花式调戏：话里有话、成事不足谈O有余轮番上阵，最后原角色气急败坏喊出“成天不聊胸部的话题会死啊”收尾。",
+    "eventIds": [],
     "seriesId": null,
     "thumbPath": "thumb/2023-09/062-b9cc69040e.webp",
     "year": 2023,
     "month": 9,
     "animated": false,
-    "isTreasure": false
+    "isTreasure": false,
+    "keywords": [
+      "NGA",
+      "谐音梗",
+      "直角",
+      "论坛灌水",
+      "表情包"
+    ]
   },
   {
     "id": "DT-202309-063",
     "catalogNo": "DT-202309-063",
     "ym": "2023-09",
-    "title": "收藏已久的神秘图片",
-    "caption": "这张图片展示了两个卡通形象，左边是一只戴着绿色帽子的白色兔子，右边是白色的猫形生物。这些角色可能来自某个动画或游戏系列。",
+    "title": "军帽兔子撞脸丘比",
+    "caption": "《那年那兔那些事》的兔子侧脸竟与《魔法少女小圆》的丘比神似，楼主珍藏多时才敢发，网友连夜自首“无意点进，晶哥勿抓”，直呼现在是猎杀时刻。",
     "eventIds": [],
     "seriesId": null,
     "thumbPath": "thumb/2023-09/063-a387d7931d.webp",
     "year": 2023,
     "month": 9,
     "animated": false,
-    "isTreasure": false
+    "isTreasure": false,
+    "keywords": [
+      "那兔",
+      "丘比",
+      "魔法少女小圆",
+      "撞脸",
+      "bilibili"
+    ]
   },
   {
     "id": "DT-202309-064",
     "catalogNo": "DT-202309-064",
     "ym": "2023-09",
-    "title": "",
-    "caption": "",
+    "title": "绅士站重点圈画课",
+    "caption": "同人志详情页被热心网友圈出书名与核心标签，绅士指名次数十七万有余，再配一张尼古拉斯凯奇式会心一笑，懂的都懂，无需多言。",
     "eventIds": [],
     "seriesId": null,
     "thumbPath": "thumb/2023-09/064-eb720cbaf5.webp",
     "year": 2023,
     "month": 9,
     "animated": false,
-    "isTreasure": false
+    "isTreasure": false,
+    "keywords": [
+      "少女前线",
+      "UMP45",
+      "同人本",
+      "尼古拉斯凯奇",
+      "表情包"
+    ]
   },
   {
     "id": "DT-202309-065",
     "catalogNo": "DT-202309-065",
     "ym": "2023-09",
-    "title": "考试的字迹",
-    "caption": "图片展示了建造砖墙的两个阶段，左侧是整齐排列的砖块，右侧是正在施工中的墙体。上方文字“考试的字迹”和下方文字“试卷的第一页”以及“试卷的最后一页”暗示了考试开始和结束时字迹的变化。",
+    "title": "试卷首尾砖墙考",
+    "caption": "卷首字迹如标准砌墙横平竖直，写到最后一页已成歪斜坍塌的工地现场，监考老师未至，手骨先崩，字如其人从承诺变成事故报告。",
     "eventIds": [],
     "seriesId": null,
     "thumbPath": "thumb/2023-09/065-13086b3e7f.webp",
     "year": 2023,
     "month": 9,
     "animated": false,
-    "isTreasure": false
+    "isTreasure": false,
+    "keywords": [
+      "考试字迹",
+      "砌墙梗",
+      "试卷",
+      "对比图"
+    ]
   },
   {
     "id": "DT-202309-066",
     "catalogNo": "DT-202309-066",
     "ym": "2023-09",
-    "title": "抠搜青年：享受省钱的乐趣",
-    "caption": "图片展示了一则关于中国临期食品消费者的统计数据，指出年龄在26至35岁的人群中，有47.8%的人购买临期食品。下方有一条评论提到人们开始接受并享受购买临期食品的生活方式，暗示了一种经济压力下的生活态度。",
+    "title": "抠搜青年的诚实",
+    "caption": "报道盛赞年轻人“理直气壮地抠搜”、享受省钱成就感，26至35岁消费者占比近半，评论一针见血：都吃临期了还不承认穷，硬说是爱吃快过期的。",
     "eventIds": [
       "EV-EVT-PANDEMIC"
     ],
@@ -50846,87 +50899,123 @@
     "year": 2023,
     "month": 9,
     "animated": false,
-    "isTreasure": false
+    "isTreasure": false,
+    "keywords": [
+      "临期食品",
+      "抠搜",
+      "年轻人消费",
+      "新闻评论"
+    ]
   },
   {
     "id": "DT-202309-067",
     "catalogNo": "DT-202309-067",
     "ym": "2023-09",
-    "title": "洞窟探险",
-    "caption": "图片展示了一个粉色的洞穴剖面图，标注了约5公里的距离和可能的救援等待时间。左侧有一个紫色的问号图标，右侧有日文文字说明。",
+    "title": "肉粉色洞穴剖面图",
+    "caption": "2018年泰国睡美人洞救援的新闻示意图，肉粉色洞体剖面标注“少年们避水等待救援”，网友看完只提了一个朴实诉求：做剖面图至少换个颜色吧大哥。",
     "eventIds": [],
     "seriesId": null,
     "thumbPath": "thumb/2023-09/067-cfe2f8811e.webp",
     "year": 2023,
     "month": 9,
     "animated": false,
-    "isTreasure": false
+    "isTreasure": false,
+    "keywords": [
+      "泰国睡美人洞",
+      "洞穴救援",
+      "剖面图",
+      "示意图",
+      "视错觉"
+    ]
   },
   {
     "id": "DT-202309-068",
     "catalogNo": "DT-202309-068",
     "ym": "2023-09",
-    "title": "绚丽福大特色品牌",
-    "caption": "画面展示了一群穿着蓝色舞裙的女性在舞台上表演舞蹈，舞台背景为紫色灯光效果。图片下方有文字“特色品牌 纽丽福大”和“多彩艺术、科技学术热血运动、志愿服务”，整体给人一种活力四溢的感觉。",
+    "title": "绚丽福大品牌之夜",
+    "caption": "福州大学官方宣传图，紫光笼罩的舞台上蓝白裙摆齐飞，“多彩艺术、科技学术、热血运动、志愿服务”标语之下，庄重与幽冥感仅一线之隔。",
     "eventIds": [],
     "seriesId": null,
     "thumbPath": "thumb/2023-09/068-d52a3122d1.webp",
     "year": 2023,
     "month": 9,
     "animated": false,
-    "isTreasure": false
+    "isTreasure": false,
+    "keywords": [
+      "福州大学",
+      "绚丽福大",
+      "高校宣传",
+      "舞台群舞"
+    ]
   },
   {
     "id": "DT-202309-069",
     "catalogNo": "DT-202309-069",
     "ym": "2023-09",
-    "title": "《微信聊天记录》",
-    "caption": "这是一张显示两个人在微信上聊天的截图。其中一个人提到想给他的女朋友购买一套新的衣服，并询问价格。另一个人回应说不需要太多钱，只需89元。随后，他提到了一个游戏角色“卡莎”，并表示现在的女孩子太会P图了。这段对话充满了轻松和幽默的氛围。",
+    "title": "给卡莎买新衣服",
+    "caption": "儿子管妈妈要钱给“女朋友莎莎”买89元的“新衣服”，实为英雄联盟卡莎的皮肤，妈妈豪爽转账800嘱咐男孩子要大方，看到游戏立绘只感慨：现在小女生太会P图了。",
     "eventIds": [],
     "seriesId": null,
     "thumbPath": "thumb/2023-09/069-8703ed9034.webp",
     "year": 2023,
     "month": 9,
     "animated": false,
-    "isTreasure": false
+    "isTreasure": false,
+    "keywords": [
+      "英雄联盟",
+      "卡莎",
+      "游戏皮肤",
+      "微信聊天",
+      "微信转账"
+    ]
   },
   {
     "id": "DT-202309-070",
     "catalogNo": "DT-202309-070",
     "ym": "2023-09",
-    "title": "Y'all thought it was a c",
-    "caption": "这幅画描绘了一个表情符号角色，一开始被误认为是代表关心的爱心表情符号，但实际上它正在拥抱一颗心形物体，而后面的小生物则显得困惑和惊讶。这个场景通过对比和意外的转折来制造幽默效果。",
+    "title": "关怀表情的真相",
+    "caption": "你们都以为那是脸书的关怀表情，实际上是黄脸小人把整颗红心按在怀里疯狂啃食，两颗小表情在旁目击全程，温柔人设当场崩塌。",
     "eventIds": [],
     "seriesId": null,
     "thumbPath": "thumb/2023-09/070-d8647b7ff1.webp",
     "year": 2023,
     "month": 9,
     "animated": false,
-    "isTreasure": false
+    "isTreasure": false,
+    "keywords": [
+      "care emoji",
+      "表情包",
+      "Facebook",
+      "反转梗"
+    ]
   },
   {
     "id": "DT-202309-071",
     "catalogNo": "DT-202309-071",
     "ym": "2023-09",
-    "title": "等待中的幽默对话",
-    "caption": "图片中显示了一个正在等待的游戏界面，配文“在兄弟玉足上尝到了女朋友牛子的味道”，这段话可能是在调侃某种游戏内的互动或者玩家之间的聊天内容。",
+    "title": "匹配等待的怪谈",
+    "caption": "匹配界面静候“正在等待……”之际，聊天栏飘过一句“在兄弟玉足上尝到了女朋友牛子的味道”，此等江湖见闻，下列哪个说法都不可能正确。",
     "eventIds": [],
     "seriesId": null,
     "thumbPath": "thumb/2023-09/071-135dfb2ae2.webp",
     "year": 2023,
     "month": 9,
     "animated": false,
-    "isTreasure": false
+    "isTreasure": false,
+    "keywords": [
+      "游戏聊天",
+      "正在等待",
+      "抽象发言",
+      "怪谈"
+    ]
   },
   {
     "id": "DT-202309-072",
     "catalogNo": "DT-202309-072",
     "ym": "2023-09",
-    "title": "晓美焰名字的一半",
-    "caption": "图片展示了一个手写的日语假名序列 'あけは カナメむ'，这是《弹丸论破》中角色晓美焰名字的一部分。",
-    "eventIds": [
-      "EV-IP-STARRAIL"
-    ],
+    "title": "晓美焰的半字诀",
+    "caption": "「あけみほむら」（晓美焰）竖排平假名遮去一半，恰好显出「かなめまどか」——鹿目圆的名字，圆学感叹这叫“夺走她的一部分”，学无止境。",
+    "eventIds": [],
     "seriesId": null,
     "thumbPath": "thumb/2023-09/072-ecefa898f2.webp",
     "year": 2023,
@@ -50934,127 +51023,188 @@
     "animated": false,
     "isTreasure": false,
     "keywords": [
-      "晓美焰"
+      "晓美焰",
+      "魔法少女小圆",
+      "鹿目圆",
+      "平假名",
+      "文字梗"
     ]
   },
   {
     "id": "DT-202309-073",
     "catalogNo": "DT-202309-073",
     "ym": "2023-09",
-    "title": "蓝色头发的动漫女孩",
-    "caption": "图片中展示了一个蓝发动漫女孩，她穿着白色上衣和红色领带，表情看起来有些困惑或好奇。这种表情在动漫中常常用来表现角色的内心活动或情感变化。",
+    "title": "沙耶加的深夜微笑",
+    "caption": "《魔法少女小圆》美树沙耶加在昏暗胶片噪点里抿嘴一笑，正是流传多年的“沙耶加酱的脸”，越温柔越不祥，恐怖与治愈之间只隔一帧。",
     "eventIds": [],
     "seriesId": null,
     "thumbPath": "thumb/2023-09/073-818c5d6cde.webp",
     "year": 2023,
     "month": 9,
     "animated": false,
-    "isTreasure": false
+    "isTreasure": false,
+    "keywords": [
+      "美树沙耶加",
+      "魔法少女小圆",
+      "沙耶加酱的脸",
+      "表情包"
+    ]
   },
   {
     "id": "DT-202309-074",
     "catalogNo": "DT-202309-074",
     "ym": "2023-09",
-    "title": "天才的自我认知",
-    "caption": "画面中的人物眼睛瞪得大大的，嘴角上扬，似乎在自豪地宣称自己是个天才。这种表情和文字结合在一起，形成了一种自嘲式的幽默感。",
+    "title": "我...我是天才呀！",
+    "caption": "沙耶加“我啊，真是个笨蛋”的地狱台词被P成“我是天才呀”，泪中带笑嘴角上扬，绝望硬改成天才宣言，堪称魔圆最毒的鸡汤表情包。",
     "eventIds": [],
     "seriesId": null,
     "thumbPath": "thumb/2023-09/074-dd59f26ea3.webp",
     "year": 2023,
     "month": 9,
     "animated": false,
-    "isTreasure": false
+    "isTreasure": false,
+    "keywords": [
+      "美树沙耶加",
+      "我啊真是个笨蛋",
+      "魔法少女小圆",
+      "表情包",
+      "地狱笑话"
+    ]
   },
   {
     "id": "DT-202309-075",
     "catalogNo": "DT-202309-075",
     "ym": "2023-09",
-    "title": "认真打球的同学们",
-    "caption": "图片展示了一群穿着校服的学生在走廊里排队等待的场景，他们似乎是因为迟到而被要求站在那里。其中一位家长发消息说：“认真的样子真帅”，另一位家长则表示看到了自己的儿子并感到高兴。最后，班主任解释了这些学生迟到的原因。",
+    "title": "罚站照里的好爸爸",
+    "caption": "班主任晒出6:30至6:50因打球、拖拉迟到的同学名单，黄梓浩爸爸立刻点赞“认真的样子真帅”，笑出声宣布看到儿子，浑然不知这是曝光现场。",
     "eventIds": [],
     "seriesId": null,
     "thumbPath": "thumb/2023-09/075-a5203abc83.webp",
     "year": 2023,
     "month": 9,
     "animated": false,
-    "isTreasure": false
+    "isTreasure": false,
+    "keywords": [
+      "班级群",
+      "罚站",
+      "迟到",
+      "家长",
+      "黄梓浩"
+    ]
   },
   {
     "id": "DT-202309-076",
     "catalogNo": "DT-202309-076",
     "ym": "2023-09",
-    "title": "国庆快乐",
-    "caption": "图片展示了几个不同的场景，包括人们在户外活动、建筑工地上的工人以及一些食物和饮料。这些场景似乎都与庆祝国庆节有关。",
+    "title": "文艺相册寻味之旅",
+    "caption": "废墟探险相册取名“生活洒遍”“欢度国庆”满怀诗意，翻到“春天觅食”一页，镜头却端端正正对准一个锈迹斑斑的蹲便器，评论区笑作一团。",
     "eventIds": [],
     "seriesId": null,
     "thumbPath": "thumb/2023-09/076-32d6da9510.webp",
     "year": 2023,
     "month": 9,
     "animated": false,
-    "isTreasure": false
+    "isTreasure": false,
+    "keywords": [
+      "废墟探险",
+      "相册",
+      "春天觅食",
+      "蹲便器",
+      "QQ空间"
+    ]
   },
   {
     "id": "DT-202309-077",
     "catalogNo": "DT-202309-077",
     "ym": "2023-09",
-    "title": "“弔图博物馆”之《工作与面包》",
-    "caption": "这幅图片通过两个卡通形象展示了工作和生活的平衡。左侧的角色请求得到一片面包，而右侧的角色则被要求去工作。这种对比反映了在日常生活中，人们常常需要在满足基本需求和工作责任之间做出选择。",
-    "eventIds": [],
+    "title": "想要面包先干活",
+    "caption": "裹着塑料袋的魂魄妖梦fumo哀求“只要一片面包”，穿苏联军装的妖梦冷冷回敬“那就去工作”，东方fumo集体演绎配给制生存哲学。",
+    "eventIds": [
+      "EV-mxztc3fn"
+    ],
     "seriesId": null,
     "thumbPath": "thumb/2023-09/077-9ec3fe0487.webp",
     "year": 2023,
     "month": 9,
     "animated": false,
-    "isTreasure": false
+    "isTreasure": false,
+    "keywords": [
+      "魂魄妖梦",
+      "fumo",
+      "东方圈子",
+      "面包梗",
+      "苏联军装"
+    ]
   },
   {
     "id": "DT-202309-078",
     "catalogNo": "DT-202309-078",
     "ym": "2023-09",
-    "title": "Zinkya's Aspirational Ad",
-    "caption": "A humorous post by Zinkya detailing her goal to marry a Kikisame Marisa cosplayer while climbing the world's highest peaks, humorously updating her progress.",
-    "eventIds": [],
+    "title": "fumo登山家的婚约",
+    "caption": "zinkya带着东方fumo玩偶攀登勃朗峰并为其拍照，宣称这一切只为有朝一日娶到雾雨魔理沙coser，进度持续更新直至成功，中二婚约基建现场。",
+    "eventIds": [
+      "EV-mxztc3fn"
+    ],
     "seriesId": null,
     "thumbPath": "thumb/2023-09/078-6ee2894b93.webp",
     "year": 2023,
     "month": 9,
     "animated": false,
-    "isTreasure": false
+    "isTreasure": false,
+    "keywords": [
+      "zinkya",
+      "fumo",
+      "勃朗峰",
+      "雾雨魔理沙",
+      "coser"
+    ]
   },
   {
     "id": "DT-202309-079",
     "catalogNo": "DT-202309-079",
     "ym": "2023-09",
-    "title": "工具箱中的金属零件",
-    "caption": "图片展示了一些散落在桌面上的金属零件，可能是某种机械设备的组成部分。这些零件看起来像是被拆解下来的，旁边有一个工具箱和一些其他物品。",
+    "title": "兵刃出鞘指甲刀",
+    "caption": "桌面随拍里指甲刀斜立如出鞘短刃，另一把静候后方，光影自带武侠片气场，随手一拍便成居家兵器谱。",
     "eventIds": [],
     "seriesId": null,
     "thumbPath": "thumb/2023-09/079-74538e353a.webp",
     "year": 2023,
     "month": 9,
     "animated": false,
-    "isTreasure": false
+    "isTreasure": false,
+    "keywords": [
+      "指甲刀",
+      "视错觉",
+      "摆拍",
+      "武侠"
+    ]
   },
   {
     "id": "DT-202309-080",
     "catalogNo": "DT-202309-080",
     "ym": "2023-09",
-    "title": "生日宴会：一场恶魔般的仪式",
-    "caption": "图片展示了一个关于生日宴会的幽默评论，将生日宴比作恶魔的仪式，大家围绕着象征失去岁月的燃烧物体吟唱，同时脑海中浮现贪婪的欲望，最后被火焰吹灭和一刀刺穿。",
+    "title": "生日宴恶魔仪式说",
+    "caption": "没品笑话百科考证生日宴实为恶魔仪式：众人围绕燃烧物吟唱，它计量你失去的岁月，随后吹灭火焰、一刀刺穿，许愿环节顿显邪典本色。",
     "eventIds": [],
     "seriesId": null,
     "thumbPath": "thumb/2023-09/080-3b85a81b69.webp",
     "year": 2023,
     "month": 9,
     "animated": false,
-    "isTreasure": false
+    "isTreasure": false,
+    "keywords": [
+      "生日",
+      "恶魔仪式",
+      "蜡烛",
+      "英式没品笑话百科"
+    ]
   },
   {
     "id": "DT-202309-081",
     "catalogNo": "DT-202309-081",
     "ym": "2023-09",
-    "title": "电锯人与电次的战斗",
-    "caption": "这是一幅来自漫画《电锯人》的场景，描绘了主角电锯人和他的对手在战场上激烈交战的情景。画面中可以看到电锯人的强大力量和敌人的脆弱性。此外，还有一段对话显示电锯人对即将到来的战斗感到兴奋，而敌人则显得有些不安。",
+    "title": "哀悼之后电次登场",
+    "caption": "五条悟被腰斩后“连一刻都没有为oo的死亡哀悼”秒变全网模板：这回轮到虎杖悠仁“阵亡”，立刻赶到战场的是《电锯人》电次，宿傩只留一句“希望你别来扫兴”。",
     "eventIds": [],
     "seriesId": null,
     "thumbPath": "thumb/2023-09/081-44834e10d7.webp",
@@ -51064,43 +51214,61 @@
     "isTreasure": false,
     "keywords": [
       "电锯人",
-      "漫画"
+      "漫画",
+      "咒术回战",
+      "电次",
+      "虎杖悠仁",
+      "梗图"
     ]
   },
   {
     "id": "DT-202309-082",
     "catalogNo": "DT-202309-082",
     "ym": "2023-09",
-    "title": "鹿紫雲一",
-    "caption": "这幅漫画描绘了一个身穿传统服饰的角色在战场上奔跑的场景。他手持长棍，表情坚定，背景中有其他战斗中的角色和建筑物的残骸。画面右侧的文字似乎是在描述这个角色的行动和情感。",
+    "title": "雷神即刻投入战地",
+    "caption": "咒术回战原版名场面：五条悟刚被腰斩成“2.5条悟”，旁白一句“无暇哀悼五条悟之死”，雷神鹿紫云一即刻投入战地，死亡接力自此开链。",
     "eventIds": [],
     "seriesId": null,
     "thumbPath": "thumb/2023-09/082-dc7a28283d.webp",
     "year": 2023,
     "month": 9,
     "animated": false,
-    "isTreasure": false
+    "isTreasure": false,
+    "keywords": [
+      "咒术回战",
+      "五条悟",
+      "鹿紫云一",
+      "雷神",
+      "梗图"
+    ]
   },
   {
     "id": "DT-202309-083",
     "catalogNo": "DT-202309-083",
     "ym": "2023-09",
-    "title": "《我的世界》里的战斗",
-    "caption": "这是一幅来自某部漫画的页面，描绘了两个角色在一片废墟中进行激烈的战斗。左侧的角色手持武器，似乎正在攻击右侧的角色。背景中有破碎的建筑和瓦砾，营造出一种紧张和混乱的氛围。画面中的文字“纯爱战神”可能是对左侧角色的昵称或称号，而“乙骨忧太”则可能是指右侧角色的名字。",
+    "title": "纯爱战神接棒时刻",
+    "caption": "鹿紫云被斩成鹿紫云N分之一，连一刻哀悼都不配拥有——立刻来到战场的是“纯爱战神”乙骨忧太，咒术回战流水线决斗的汉化接力现场。",
     "eventIds": [],
     "seriesId": null,
     "thumbPath": "thumb/2023-09/083-91646afbdf.webp",
     "year": 2023,
     "month": 9,
     "animated": false,
-    "isTreasure": false
+    "isTreasure": false,
+    "keywords": [
+      "咒术回战",
+      "乙骨忧太",
+      "鹿紫云一",
+      "纯爱战神",
+      "梗图"
+    ]
   },
   {
     "id": "DT-202309-084",
     "catalogNo": "DT-202309-084",
     "ym": "2023-09",
-    "title": "西中之战",
-    "caption": "这幅漫画描绘了《滑头鬼之孙》中的角色虎杖悠仁在战斗场景中的情景。他身穿黑色长袍，手持一把剑，表情坚定。背景中有其他角色和建筑物的残骸，暗示了一场激烈的战斗刚刚结束。",
+    "title": "西中之虎虎杖登场",
+    "caption": "乙骨忧太刚“阵亡”，接力棒递到“西中之虎”虎杖悠仁手上，评论区只惦记“这个b不会反转术式”，咒术回战死亡接力被网友原样复读，永不过期。",
     "eventIds": [],
     "seriesId": null,
     "thumbPath": "thumb/2023-09/084-16af8eaf26.webp",
@@ -51110,7 +51278,11 @@
     "isTreasure": false,
     "keywords": [
       "滑头鬼之孙",
-      "虎杖悠仁"
+      "虎杖悠仁",
+      "咒术回战",
+      "乙骨忧太",
+      "西中之虎",
+      "反转术式"
     ]
   },
   {
