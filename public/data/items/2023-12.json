@@ -1114,15 +1114,23 @@
     "fullBytes": 59950,
     "capturedAt": "2023-12-02 12:59:15",
     "sortTs": 1701493155,
-    "title": "每日名人名言",
-    "caption": "帖子中展示了四位历史人物的“咕噜咕噜”名言，分别是老舍、王国维、屈原和陆秀夫，这些名字后面标注了他们的生卒年份。",
+    "title": "四位先贤咕噜录",
+    "caption": "老舍、王国维投水，屈原沉江，陆秀夫负帝投海；把四位先贤的死法统一缩写成“咕噜咕噜”，地狱笑话冷到发硬。",
     "material": "电子包浆 JPG 图像",
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "老舍",
+      "王国维",
+      "屈原",
+      "陆秀夫",
+      "咕噜咕噜",
+      "地狱笑话"
+    ]
   },
   {
     "id": "DT-202312-030",
@@ -1145,8 +1153,8 @@
     "fullBytes": 50334,
     "capturedAt": "2023-12-02 17:49:05",
     "sortTs": 1701510545,
-    "title": "《崩坏：星穹铁道》648元充值券",
-    "caption": "这是一张关于《崩坏：星穹铁道》游戏内648元充值券的广告图片。广告中展示了一个卡通形象，并配有文字说明，提到当你觉得自己很笨很没用时，可以想想这个充值券的价格，暗示玩家购买此充值券是一种值得的投资。",
+    "title": "反向优惠充值券",
+    "caption": "六百四十八元档充值被标成七百一十八元券后价，还售出十件；“觉得自己没用时想想这十个人”专嘲加价买单的冤大头。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
@@ -1162,7 +1170,15 @@
       "matchedKeywords": [
         "星穹铁道"
       ]
-    }
+    },
+    "keywords": [
+      "崩坏星穹铁道",
+      "648充值",
+      "券后价",
+      "反向优惠",
+      "冤大头",
+      "白露"
+    ]
   },
   {
     "id": "DT-202312-031",
@@ -1185,8 +1201,8 @@
     "fullBytes": 74362,
     "capturedAt": "2023-12-02 17:50:09",
     "sortTs": 1701510609,
-    "title": "情报网的力量",
-    "caption": "图片中的人物似乎在自信地宣称自己的情报能力，并询问对方是否喜欢看“小男娘”。这个短语可能指的是某种特定的文化现象或流行趋势。",
+    "title": "情报网锁定口味",
+    "caption": "把《火影忍者》自来也的“不要小看我的情报网”换成卡卡西，右侧却精准戳中“喜欢看小男娘”；所谓情报能力，原来是偷看搜索记录。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
@@ -1195,7 +1211,12 @@
     "isTreasure": false,
     "aiDraft": null,
     "keywords": [
-      "小男娘"
+      "小男娘",
+      "火影忍者",
+      "自来也",
+      "卡卡西",
+      "不要小看我的情报网",
+      "情报网"
     ]
   },
   {
@@ -1219,15 +1240,23 @@
     "fullBytes": 65256,
     "capturedAt": "2023-12-02 17:50:42",
     "sortTs": 1701510642,
-    "title": "存款目标",
-    "caption": "图片中展示了一个关于25岁男性存款目标的讨论，其中提到一个有趣的计算方法来估算存款金额，以及对于不同性别存款标准的对比。",
+    "title": "二十五岁五百万",
+    "caption": "把奶茶店时薪二十五元乘满二十四小时、三百六十五天、二十五年，再忽略税费与生活开销，就能给二十五岁定出五百万存款门槛。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "25岁存款",
+      "奶茶店",
+      "时薪计算",
+      "离谱算术",
+      "存款焦虑",
+      "网络嘴炮"
+    ]
   },
   {
     "id": "DT-202312-033",
@@ -1250,8 +1279,8 @@
     "fullBytes": 39012,
     "capturedAt": "2023-12-02 17:57:34",
     "sortTs": 1701511054,
-    "title": "《蜡笔小新》中的可爱瞬间",
-    "caption": "这幅漫画展示了《蜡笔小新》中的一个经典场景，小新的背影显得非常可爱和立体，让人忍俊不禁。",
+    "title": "女仆装立体感",
+    "caption": "漫画分镜把女仆装背影画成两只鼓胀的面团，蝴蝶结被挤在正中；一句“很有立体感”把夸张笔法当成实物鉴定。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
@@ -1261,7 +1290,11 @@
     "aiDraft": null,
     "keywords": [
       "蜡笔小新",
-      "背影"
+      "背影",
+      "女仆装",
+      "立体感",
+      "夸张画风",
+      "漫画分镜"
     ]
   },
   {
@@ -1285,15 +1318,22 @@
     "fullBytes": 23674,
     "capturedAt": "2023-12-02 18:04:08",
     "sortTs": 1701511448,
-    "title": "网友热议考研成绩",
-    "caption": "图片上方展示了一个思维导图，内容为“德艺双馨”，下方是关于考研成绩的讨论，其中一条评论提到“哥们你德艺治全面发展呀”，另一条评论表示“这个成绩考研不行，得二战”。这些评论反映了网友们对于考研成绩的不同看法和反应。",
+    "title": "德艺治成绩单",
+    "caption": "雷达成绩图只在美术、政治等少数科目鼓包，主科凹成深坑；网友先笑偏科，再看注释才懂“德艺治全面发展”的谐音。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "成绩雷达图",
+      "偏科",
+      "德艺治",
+      "考研二战",
+      "成绩单"
+    ]
   },
   {
     "id": "DT-202312-035",
@@ -1316,15 +1356,22 @@
     "fullBytes": 70724,
     "capturedAt": "2023-12-02 18:19:43",
     "sortTs": 1701512383,
-    "title": "津A·OP414",
-    "caption": "图片展示了一辆白色大众汽车的车尾，车牌号为“津A·OP414”，车主评论称这个车牌号比车还值钱，表示晚上看到后笑死了。",
+    "title": "津A老号车牌",
+    "caption": "一块津A开头的0P414挂在车尾，车主凌晨越看越乐：早年的津A号段稀缺到仿佛铁皮比车还金贵。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "津A车牌",
+      "0P414",
+      "车牌价值",
+      "大众汽车",
+      "比车值钱"
+    ]
   },
   {
     "id": "DT-202312-036",
@@ -1347,15 +1394,22 @@
     "fullBytes": 50142,
     "capturedAt": "2023-12-02 18:19:47",
     "sortTs": 1701512387,
-    "title": "凌晨三点，负责鬼压床的鬼",
-    "caption": "图片中展示了一个在凌晨三点仍然熬夜的人被鬼压床的场景，幽默地表达了熬夜的疲惫和无奈。",
+    "title": "凌晨三点压床鬼",
+    "caption": "凌晨三点负责压床的鬼看见宿主还在熬夜，第一反应是这家伙过几天会不会变成同事；熬夜到连阴间都提前招聘。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "鬼压床",
+      "熬夜",
+      "凌晨三点",
+      "阴间同事",
+      "打工人"
+    ]
   },
   {
     "id": "DT-202312-037",
@@ -1378,15 +1432,22 @@
     "fullBytes": 40256,
     "capturedAt": "2023-12-02 18:25:18",
     "sortTs": 1701512718,
-    "title": "公寓禁养宠物",
-    "caption": "图片中展示了一只胖乎乎的猫躺在地上，下方配文“公寓禁养宠物，有人举报你家有叫声，这个是？”和“压咸菜的石头”，暗示这只猫被误认为是宠物而受到举报。",
+    "title": "压咸菜的石头",
+    "caption": "公寓禁养宠物被举报有叫声，猫蜷成一团便能申报“压咸菜的石头”；命名权一换，宠物瞬间降格为厨房重物。",
     "material": "电子包浆 JPG 图像",
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "公寓禁养宠物",
+      "压咸菜的石头",
+      "猫",
+      "举报",
+      "命名学"
+    ]
   },
   {
     "id": "DT-202312-038",
@@ -1409,8 +1470,8 @@
     "fullBytes": 72028,
     "capturedAt": "2023-12-02 18:25:32",
     "sortTs": 1701512732,
-    "title": "白色情人节与色情特辑",
-    "caption": "图片展示了一个超市中的广告牌，上面写着“2020年3月5日-3月18日 色情特辑 白人节”，旁边是Raffaello巧克力的货架。下方左侧是一位女士似乎在激动地指着某处，右侧是一只表情不悦的猫咪看着一盘蔬菜。这些元素结合在一起，形成了一种幽默的效果。",
+    "title": "色情白人节特辑",
+    "caption": "货架上的白色情人节促销牌把“白色”写成“色情”，网友顺势改叫“色情白人节”；节日营销一错别字，瞬间开黄腔。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
@@ -1419,7 +1480,11 @@
     "isTreasure": false,
     "aiDraft": null,
     "keywords": [
-      "白色情人节"
+      "白色情人节",
+      "色情特辑",
+      "白人节",
+      "谐音梗",
+      "超市货架"
     ]
   },
   {
@@ -1443,15 +1508,22 @@
     "fullBytes": 13408,
     "capturedAt": "2023-12-02 19:12:05",
     "sortTs": 1701515525,
-    "title": "弔图博物馆 - DT-202312-039",
-    "caption": "这幅图片展示了一个有趣的对话气泡图案，上半部分显示了一个不完整的数字“2”，下半部分则由两部分组成，一部分是字母“A”和“Y”，另一部分是单词“Ex Legends”。上方配文为“亲爱的 你来画另一半”，暗示着这是一个需要观众参与完成的艺术作品。",
+    "title": "爱心变Apex",
+    "caption": "半颗爱心被补成《Apex英雄》logo里的P，旁边补齐EX与Legends；一句画另一半，被玩家临摹成游戏商标。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "亲爱的画另一半",
+      "Apex英雄",
+      "Apex Legends",
+      "爱心",
+      "游戏商标"
+    ]
   },
   {
     "id": "DT-202312-040",
@@ -1474,15 +1546,23 @@
     "fullBytes": 82432,
     "capturedAt": "2023-12-02 23:17:55",
     "sortTs": 1701530275,
-    "title": "Kinder Chocolate 巧克力棒包装设",
-    "caption": "图片展示了一盒Kinder巧克力棒的包装，上面有多个社交媒体用户的评论和转发，询问这是否是原版。包装上显示产品为4件装，每件71克，净含量509克。背景中可以看到货架上摆放的其他商品。",
+    "title": "巧克力男孩原版",
+    "caption": "金发蓝衣、竖大拇指的梗图男被P上健达巧克力包装，转发一圈后评论集体发问“这不是原版？”——童年包装反倒成了盗版。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "健达巧克力",
+      "Kinder",
+      "巧克力男孩",
+      "金发蓝衣",
+      "这不是原版",
+      "点赞梗"
+    ]
   },
   {
     "id": "DT-202312-041",
@@ -1505,15 +1585,23 @@
     "fullBytes": 39358,
     "capturedAt": "2023-12-03 12:49:51",
     "sortTs": 1701578991,
-    "title": "理科男的黑色幽默",
-    "caption": "图片展示了一个关于路由器设置的文本，表达了用户对路由器设置界面复杂性和专业术语的不满。作者尝试通过旧路由器进行桥接设置，但发现所有操作都充满了专业术语，让人难以理解。",
+    "title": "路由器黑话录",
+    "caption": "DHCP、掩码、MAC、WDS、地址池、DNS轮番上阵，想拿旧路由器做桥接的人满头大汗；教程作者和设置界面共用一套暗语。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "路由器",
+      "桥接",
+      "DHCP",
+      "MAC",
+      "DNS",
+      "理科男"
+    ]
   },
   {
     "id": "DT-202312-042",
@@ -1536,21 +1624,22 @@
     "fullBytes": 49362,
     "capturedAt": "2023-12-03 12:53:42",
     "sortTs": 1701579222,
-    "title": "网友的才华有多横溢",
-    "caption": "图片展示了一个关于Opera GX浏览器的梗，该浏览器在账号拥有者连续两周没有使用时，系统会默认用户已经去世并自动清空历史记录，并将新的历史记录伪造为在线学习课程、志愿者活动等阳光内容。这个梗反映了人们对生死和数字遗产处理的幽默思考。",
+    "title": "赛博清白来世",
+    "caption": "Opera GX 的 Fake My History 在停用十四天后把浏览记录换成志愿服务、网课等阳光搜索；“假装我已死了”一键生效，开发者配享太庙。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [
-      "EV-EVT-PANDEMIC"
-    ],
+    "eventIds": [],
     "isTreasure": false,
     "aiDraft": null,
     "keywords": [
       "Opera",
       "GX",
-      "浏览器"
+      "浏览器",
+      "Opera GX",
+      "Fake My History",
+      "浏览记录"
     ]
   },
   {
@@ -1574,8 +1663,8 @@
     "fullBytes": 64046,
     "capturedAt": "2023-12-03 13:14:18",
     "sortTs": 1701580458,
-    "title": "2024龙年央视春晚Logo设计解读",
-    "caption": "该图片展示了一个关于2024龙年央视春晚Logo设计的讨论帖。帖子中提到春晚首次使用汉字作为Logo，并询问有哪些亮点值得关注以及背后蕴含的文化意义。下方有一条回复建议使用“NMSL”作为Logo，因为这个词包含了龙和熊猫这两个中国元素，同时也表达了对大年三十上班的美好祝福。",
+    "title": "春晚标识阴阳祝",
+    "caption": "正牌标识取九叠篆“龘”字，网友却递上熊猫头NMSL：既可读作年末顺利，也撞上那句骂人缩写，祝大年三十上班的人非常阴阳。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
@@ -1584,7 +1673,12 @@
     "isTreasure": false,
     "aiDraft": null,
     "keywords": [
-      "NMSL"
+      "NMSL",
+      "2024春晚",
+      "龙行龘龘",
+      "年末顺利",
+      "熊猫头",
+      "大年三十"
     ]
   },
   {
@@ -1608,15 +1702,22 @@
     "fullBytes": 57112,
     "capturedAt": "2023-12-03 13:14:27",
     "sortTs": 1701580467,
-    "title": "代购群友独自用餐",
-    "caption": "图片展示了一位顾客在餐厅用餐的场景，背景中有动漫风格的立牌陪伴他用餐。根据图片中的文字说明，这位顾客是因为一个人去吃饭，而店员特意将立牌摆放过来陪伴他用餐。",
+    "title": "立牌陪席实录",
+    "caption": "独自吃饭时店员把动漫立牌摆到对面陪席，正面看是端庄女主，侧过去却露出整块支架；所谓陪伴终究是一块亚克力。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "一人食",
+      "动漫立牌",
+      "店员陪席",
+      "亚克力周边",
+      "餐厅"
+    ]
   },
   {
     "id": "DT-202312-045",
@@ -1639,15 +1740,13 @@
     "fullBytes": 115384,
     "capturedAt": "2023-12-03 18:01:58",
     "sortTs": 1701597718,
-    "title": "促销入的怪猎",
-    "caption": "图片展示了一位玩家在社交媒体上分享自己因为玩游戏《怪物猎人》而与女友发生争执的经历。玩家表示自己在游戏中投入了很多时间和精力，但女友对此并不理解，甚至因此与他发生了肢体冲突。",
+    "title": "旧大剑始乱终弃",
+    "caption": "刷出冰鱼龙斩剑2便卖掉防卫队炎刃型大剑5，还用“该抛弃就抛弃”教女友装备观；对方代入旧大剑，当场哭诉始乱终弃。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [
-      "EV-IP-GENSHIN"
-    ],
+    "eventIds": [],
     "isTreasure": false,
     "aiDraft": {
       "suggestedTitle": "",
@@ -1656,7 +1755,15 @@
       "matchedKeywords": [
         "原神"
       ]
-    }
+    },
+    "keywords": [
+      "怪物猎人世界",
+      "冰原",
+      "防卫队大剑",
+      "冰鱼龙斩剑2",
+      "始乱终弃",
+      "装备观"
+    ]
   },
   {
     "id": "DT-202312-046",
@@ -1679,15 +1786,23 @@
     "fullBytes": 42888,
     "capturedAt": "2023-12-03 19:33:40",
     "sortTs": 1701603220,
-    "title": "解冻进行时",
-    "caption": "图片展示了三个区域——中区、美区和日区——被冰封住，上面分别有中国、美国和日本的人物形象。上方文字“他们要开始解冻了......”暗示这些区域即将恢复活力。下方文字“快跑”则可能是在提醒人们抓紧时间逃离即将到来的变化。",
+    "title": "岁末解冻警报",
+    "caption": "年末三大解冻信号同时逼近：中区刘德华、欧美牛姐、日区尼禄从冰封里复活，超市循环与Padoru转圈又要上线，只能先喊快跑。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "解冻三巨头",
+      "刘德华",
+      "恭喜发财",
+      "牛姐",
+      "尼禄",
+      "Padoru"
+    ]
   },
   {
     "id": "DT-202312-047",
@@ -1710,15 +1825,25 @@
     "fullBytes": 198722,
     "capturedAt": "2023-12-04 10:10:25",
     "sortTs": 1701655825,
-    "title": "声逢其时",
-    "caption": "一张福州大学第十四届校园十佳歌手大赛初赛晋级名单的海报，名单中重复出现了多个‘张三’和不同的学院名称，显得有些滑稽。",
+    "title": "十佳歌手张三榜",
+    "caption": "福州大学校园十佳歌手晋级名单里，一串“张三（xx学院）”原封不动挂在海报上；比赛还没开唱，模板占位符先成了主角。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2pyg2q"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "福州大学",
+      "十佳歌手",
+      "张三",
+      "初赛晋级",
+      "占位符",
+      "模板"
+    ]
   },
   {
     "id": "DT-202312-048",
@@ -1741,15 +1866,23 @@
     "fullBytes": 102406,
     "capturedAt": "2023-12-04 10:44:56",
     "sortTs": 1701657896,
-    "title": "《弔图博物馆》之“秒被推倒”",
-    "caption": "这幅画描绘了一个卡通风格的女孩，她穿着蓝色的服装，头上戴着一个带有狐狸耳朵和尾巴的头饰。她的眼睛睁得很大，嘴巴张开，看起来非常惊讶或害怕。周围有多个对话框，其中包含了各种威胁和恐吓的话语，如“等一下！”、“算我求你了”、“现在是狼人！”等。这些话语似乎是在模仿某种游戏或者互动场景中的对话。",
+    "title": "狼人真寻求饶",
+    "caption": "《别当欧尼酱了！》的绪山真寻被二创成狼人，喊着现在是狼人、要用雄性方式对待，转眼被推倒求饶；血气方刚梗撞车秒怂。",
     "material": "电子包浆 JPG 图像",
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "绪山真寻",
+      "别当欧尼酱了",
+      "狼人",
+      "雄性方式",
+      "血气方刚",
+      "同人漫画"
+    ]
   },
   {
     "id": "DT-202312-049",
@@ -1772,15 +1905,23 @@
     "fullBytes": 140204,
     "capturedAt": "2023-12-04 10:47:32",
     "sortTs": 1701658052,
-    "title": "明朝宫廷秘闻",
-    "caption": "这幅画描绘了明朝时期的一则宫廷秘闻，讲述了皇太子朱瞻基与一只长颈鹿的奇妙故事，以及由此引发的一系列宫廷变故。",
+    "title": "长颈鹿麒麟野史",
+    "caption": "把永乐十二年榜葛剌进贡长颈鹿被当作麒麟的旧事，接成朱瞻基与鹿妖生女、干预胡后废立和土木之变的同人野史。",
     "material": "电子包浆 JPG 图像",
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "永乐十二年",
+      "榜葛剌",
+      "长颈鹿",
+      "麒麟",
+      "朱瞻基",
+      "同人野史"
+    ]
   },
   {
     "id": "DT-202312-050",
@@ -1803,21 +1944,25 @@
     "fullBytes": 72610,
     "capturedAt": "2023-12-04 10:47:34",
     "sortTs": 1701658054,
-    "title": "野史新解：朱祁镇的姐姐守护红魔门",
-    "caption": "这幅画通过将历史人物与现代元素结合，创造了一个幽默的场景。朱祁镇的姐姐穿着古代服饰，站在一扇装饰华丽的门前，似乎在守护着这扇门。这个场景让人联想到动漫《Fate/stay night》中的红魔馆，其中吉尔伽美什作为门卫的角色。这种跨时代的融合产生了喜剧效果。",
+    "title": "红魔馆朱氏门番",
+    "caption": "把《东方Project》红魔馆门卫红美铃接进明史野史，说朱祁镇有个红发姐姐在馆门口值班；历史人名与二次元门番的错位才是笑点。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [
-      "EV-IP-GENSHIN"
+      "EV-my2rqmhp",
+      "EV-mxztc3fn"
     ],
     "isTreasure": false,
     "aiDraft": null,
     "keywords": [
       "朱祁镇姐姐",
       "红魔馆",
-      "门卫"
+      "门卫",
+      "朱祁镇",
+      "红美铃",
+      "东方Project"
     ]
   },
   {
@@ -1841,15 +1986,23 @@
     "fullBytes": 257404,
     "capturedAt": "2023-12-04 10:54:11",
     "sortTs": 1701658451,
-    "title": "毒品与迷幻药",
-    "caption": "这幅画展示了各种毒品和迷幻药的名称及其相关描述，每个物品都配有幽默的文字说明。",
+    "title": "Wojak药力图鉴",
+    "caption": "用Wojak脸谱把K粉、可卡因、摇头丸、笑气、浴盐等成瘾物写成一行体验卡；越像正经科普，越像反向整活。",
     "material": "电子包浆 JPG 图像",
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "药物梗图",
+      "Wojak",
+      "K粉",
+      "可卡因",
+      "摇头丸",
+      "笑气"
+    ]
   },
   {
     "id": "DT-202312-052",
@@ -1872,17 +2025,24 @@
     "fullBytes": 18320,
     "capturedAt": "2023-12-04 12:58:39",
     "sortTs": 1701665919,
-    "title": "东京都花咲川办事处的严肃通知",
-    "caption": "东京都花咲川办事处发布了一条关于家中老人的火化通告，引发了群聊中的幽默反应。",
+    "title": "花咲川火化通知",
+    "caption": "“东京都花咲川办事处”通告家里有老人必须火化，群友秒回不管死活都火化；管理员补上“去世的老人”，才有人惊觉读岔了。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [
-      "EV-EVT-PANDEMIC"
+      "EV-IP-MYGO"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "花咲川",
+      "椎名立希",
+      "MyGO",
+      "火化通知",
+      "群聊误会"
+    ]
   },
   {
     "id": "DT-202312-053",
@@ -1905,15 +2065,23 @@
     "fullBytes": 34266,
     "capturedAt": "2023-12-04 20:37:36",
     "sortTs": 1701693456,
-    "title": "《质疑反派》",
-    "caption": "图片展示了一个社交媒体上的帖子，内容是关于阅读小说时对反派角色的理解和反应。作者提到在看书时经常会遇到一些难以理解的情节，例如反派角色为了突破境界而牺牲自己的手下。同时，也提到了在下棋时，三星差一张的情况下的兴奋情绪。",
+    "title": "追三星五费悟道",
+    "caption": "看小说时痛斥反派献祭手下，转头在自走棋里为三星五费卖光棋子、求人别投；质疑反派到最后自己成了反派。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "三星五费",
+      "金铲铲之战",
+      "云顶之弈",
+      "质疑反派",
+      "搜哈",
+      "卖牌"
+    ]
   },
   {
     "id": "DT-202312-054",
@@ -1936,15 +2104,22 @@
     "fullBytes": 176280,
     "capturedAt": "2023-12-05 00:41:04",
     "sortTs": 1701708064,
-    "title": "《宫崎英高笑话》中的小黄人",
-    "caption": "这幅画展示了一个穿着黑色和红色服装的小黄人玩偶，头戴带有金色装饰的头饰，背景是紫色的。旁边还有一个相同的小黄人玩偶放在桌子上。",
+    "title": "玩偶官服画像",
+    "caption": "照着金发红眼玩偶画成油画：官帽、黑袍与红绣鞋一应俱全，一笔一画把桌边的小玩意供成了清代官老爷。",
     "material": "电子包浆 JPG 图像",
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "玩偶",
+      "手绘油画",
+      "清朝官帽",
+      "金发红眼",
+      "反差感"
+    ]
   },
   {
     "id": "DT-202312-055",
@@ -1967,15 +2142,22 @@
     "fullBytes": 75836,
     "capturedAt": "2023-12-05 01:12:49",
     "sortTs": 1701709969,
-    "title": "年龄与动漫角色的幽默对照",
-    "caption": "这幅图通过不同年龄段与动漫角色的搭配，展现了从萝莉到御姐的转变。每个角色都穿着紫色服装，头戴白色蝴蝶结帽子，但表情和姿态各异，反映了不同的性格特点。这种对比既有趣又富有创意，让人在欣赏的同时也能感受到年龄带来的变化。",
+    "title": "十七岁问号分级",
+    "caption": "同一金发角色按三到九岁、十到十五岁、十六到二十岁逐级贴标签，末格却写“十七歳（？）”并换成成人坐姿；问号才是真注脚。",
     "material": "电子包浆 JPG 图像",
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "年龄分级",
+      "十七歳",
+      "金发角色",
+      "御姐",
+      "二次元梗"
+    ]
   },
   {
     "id": "DT-202312-056",
@@ -1998,15 +2180,23 @@
     "fullBytes": 44482,
     "capturedAt": "2023-12-05 01:13:36",
     "sortTs": 1701710016,
-    "title": "白人姓氏 White 的趣谈",
-    "caption": "一张带有英文姓名标签的照片，名字为 'DICK LONG'，日期标注为1945年，引发关于姓氏 White 的有趣讨论。",
+    "title": "怀特姓氏之问",
+    "caption": "知乎讨论White作姓为何不译“白”，回答甩出1945年的Dick Long：直译是迪克·朗，拆开看却像一句下流双关，他笑得格外灿烂。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "White",
+      "Dick Long",
+      "英文姓名",
+      "姓氏翻译",
+      "双关",
+      "1945"
+    ]
   },
   {
     "id": "DT-202312-057",
