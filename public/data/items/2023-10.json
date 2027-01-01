@@ -5549,15 +5549,22 @@
     "fullBytes": 171508,
     "capturedAt": "2023-10-14 18:18:33",
     "sortTs": 1697278713.0,
-    "title": "神秘的红绿色调艺术作品",
-    "caption": "这幅画描绘了两个穿着红绿服饰的女性角色，她们似乎在跳舞或进行某种仪式。背景是白色的，带有一些抽象的设计元素。画面下方有一个红色的印章和一些日文文字。",
+    "title": "水彩双姬背身对峙",
+    "caption": "水彩晕染的少女双人对峙：左执锯齿纸垂锁链、右持神札木牌，两人背向错身即将开打，末尾朱红落款印章替画面压住阵脚，判定点仿佛已在下一秒就位。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "同人图",
+      "水彩",
+      "日系插画",
+      "朱印",
+      "少女"
+    ]
   },
   {
     "id": "DT-202310-142",
@@ -5580,15 +5587,25 @@
     "fullBytes": 76960,
     "capturedAt": "2023-10-14 18:22:23",
     "sortTs": 1697278943.0,
-    "title": "Zinkya's Aspirational Ad",
-    "caption": "A humorous post by Zinkya detailing their goal to marry a Krisame Marisa cosplayer while climbing the world's highest peaks, accompanied by images of a cosplayer and a cat dressed ",
+    "title": "携fumo登勃朗峰求婚",
+    "caption": "为了娶到一位雾雨魔理沙coser，zinkya把东方fumo玩偶带上勃朗峰逐峰打卡，并承诺持续更新进度直到成功——登山是次要的，征婚进度表才是主线。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2rqmhp"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "zinkya",
+      "fumo",
+      "勃朗峰",
+      "雾雨魔理沙",
+      "coser",
+      "东方Project"
+    ]
   },
   {
     "id": "DT-202310-143",
@@ -5611,15 +5628,24 @@
     "fullBytes": 38606,
     "capturedAt": "2023-10-14 18:22:25",
     "sortTs": 1697278945.0,
-    "title": "Zinkya 的幽默推特",
-    "caption": "这是一条带有幽默意味的推文，用户 Zinkya 以一种玩笑的方式回应了一些女性私信他，认为他是单身狗的情况。他提到自己经常发 Femu 文章，并且和某人一起睡觉，因此不希望再被私信。这条推文以轻松幽默的方式表达了他的态度。",
+    "title": "和fumo同眠的澄清",
+    "caption": "被当单身狗围攻后zinkya放话：你们没看我天天发Fumo文吗？枕头左边那位就是'她'——随即补刀，除非你是二次元妹子否则别私，兄弟们随意，晚安。",
     "material": "电子包浆 JPG 图像",
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2rqmhp"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "zinkya",
+      "fumo",
+      "单身狗",
+      "推特",
+      "二次元"
+    ]
   },
   {
     "id": "DT-202310-144",
@@ -5642,17 +5668,24 @@
     "fullBytes": 59452,
     "capturedAt": "2023-10-14 20:04:08",
     "sortTs": 1697285048.0,
-    "title": "明日方舟之恋",
-    "caption": "图片展示了一片宁静的自然风景，有草地和树木，阳光透过云层洒下。配文讨论了如何追求喜欢玩《明日方舟》的男性，其中提到了一种幽默的方法，即穿上黑丝和靴子跑步后脱鞋并把脚放给他看。",
+    "title": "追明日方舟男友攻略",
+    "caption": "追玩明日方舟的男生有多难？高赞支招：黑丝套靴跑十公里，回来脱鞋把脚递到博士面前——芳男的好恶已被这门玄学学科彻底拿捏。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [
-      "EV-IP-STARRAIL"
+      "EV-my2c49gm"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "明日方舟",
+      "博士",
+      "黑丝",
+      "段子",
+      "追人攻略"
+    ]
   },
   {
     "id": "DT-202310-145",
@@ -5675,15 +5708,22 @@
     "fullBytes": 183656,
     "capturedAt": "2023-10-14 21:20:24",
     "sortTs": 1697289624.0,
-    "title": "《遇见铁头佬》——希特勒与内塔尼亚胡的物理展现",
-    "caption": "这幅图片通过对比希特勒和内塔尼亚胡的形象，以及背景中的柏林墙倒塌和犹太人大屠杀的场景，以一种幽默的方式展现了历史事件的严肃性和荒谬性。",
+    "title": "当内子遇洗头佬",
+    "caption": "十·七冲突爆发后，仿'当XX遇见XX'理论片海报把内塔尼亚胡与希特勒并排'遇见'：以色列行动代号'铁剑'，海报宣称'物理展现文明的力量'，右派恐怖片同步上映。",
     "material": "电子包浆 JPG 图像",
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "巴以冲突",
+      "内塔尼亚胡",
+      "希特勒",
+      "铁剑行动",
+      "恶搞海报"
+    ]
   },
   {
     "id": "DT-202310-146",
@@ -5706,16 +5746,13 @@
     "fullBytes": 29638,
     "capturedAt": "2023-10-14 22:59:31",
     "sortTs": 1697295571.0,
-    "title": "神碑之战",
-    "caption": "图片中展示了一个穿着黑色衣服的人坐在桌子旁，桌子上摆放着各种物品，包括一瓶饮料和一些文件。背景中有其他人在进行某种活动。整个场景看起来像是在进行一场会议或讨论。",
+    "title": "头套牌手的神碑疑云",
+    "caption": "卡牌对局席上惊现马头头套选手，群友辣评'一副舍弃了浮木的打扮''我觉得他玩的是神碑'——头套即牌风，胜负全凭造型拿捏。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [
-      "EV-IP-LOL",
-      "EV-IP-GENSHIN"
-    ],
+    "eventIds": [],
     "isTreasure": false,
     "aiDraft": {
       "suggestedTitle": "",
@@ -5726,7 +5763,11 @@
       ]
     },
     "keywords": [
-      "神碑"
+      "神碑",
+      "游戏王",
+      "马头头套",
+      "卡牌对局",
+      "辣评"
     ]
   },
   {
@@ -5750,15 +5791,24 @@
     "fullBytes": 96316,
     "capturedAt": "2023-10-15 01:00:03",
     "sortTs": 1697302803.0,
-    "title": "当成人正襟上孔夫子",
-    "caption": "这是一幅关于《当成人正襟上孔夫子》的介绍图片，该节目由南海卫剧制作，灵感来源于《当马克思思上孔夫子》，探讨了东方Project中的角色鬼人印正与孔夫子之间的虚拟对话，以及天邪鬼思想与中国传统文化的关系。",
+    "title": "当鬼人正邪遇上夫子",
+    "caption": "网友把湘派理论片《当马克思遇见孔夫子》的格式套进东方Project：天邪鬼鬼人正邪闯岳麓书院对谈孔夫子，五集目录、每集30分钟连分集名都工整复刻，考据式恶搞信手拈来。",
     "material": "电子包浆 JPG 图像",
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2rqmhp"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "当马克思遇见孔夫子",
+      "鬼人正邪",
+      "东方Project",
+      "湖南卫视",
+      "恶搞"
+    ]
   },
   {
     "id": "DT-202310-148",
@@ -5781,15 +5831,22 @@
     "fullBytes": 36742,
     "capturedAt": "2023-10-15 09:31:57",
     "sortTs": 1697333517.0,
-    "title": "神秘动漫人物引发好奇",
-    "caption": "一张动漫风格的图片展示了一位长发女性角色，引发了群聊中关于其身份的好奇和讨论。",
+    "title": "芙莉莲卡牌认亲现场",
+    "caption": "群聊甩出一张白发精灵魔法使画像问'这是谁'，答'葬送的芙莉莲'还不过瘾，追问'葬送有这卡？''指定吗'——动画刚开播，群里已经开始惦记抽卡了。",
     "material": "电子包浆 JPG 图像",
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "葬送的芙莉莲",
+      "芙莉莲",
+      "群聊",
+      "抽卡",
+      "新番"
+    ]
   },
   {
     "id": "DT-202310-149",
@@ -5812,15 +5869,22 @@
     "fullBytes": 67878,
     "capturedAt": "2023-10-15 11:04:53",
     "sortTs": 1697339093.0,
-    "title": "学校洗衣房的逆天场景",
-    "caption": "图片展示了一台滚筒洗衣机，门被打开后可以看到里面不仅装满了衣物，还意外地发现了一个蓝色的塑料盆和绿色的抹布等杂物一同被清洗，这种情景让人忍俊不禁。配文提到新生们似乎对洗衣房的使用方式越来越简单直接，可能是因为他们对于洗衣流程的不熟悉或者是对空间的利用比较随意。",
+    "title": "滚筒连桶洗奇观",
+    "caption": "校园洗衣机开门即巅峰：浅蓝水桶连桶带衣物整只塞进滚筒，桶里衣物内裤俱全。楼主感慨新生越来越单纯，其实是把'连桶带衣'当成了使用说明。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "洗衣房",
+      "滚筒洗衣机",
+      "新生",
+      "校园",
+      "贴吧"
+    ]
   },
   {
     "id": "DT-202310-150",
@@ -5843,15 +5907,22 @@
     "fullBytes": 57728,
     "capturedAt": "2023-10-15 11:39:04",
     "sortTs": 1697341144.0,
-    "title": "小朋友的毕业感慨",
-    "caption": "图片展示了一个社交媒体上的对话截图，其中一位用户分享了一个有趣的经历：他听到了邻居家的孩子刚刚参加完幼儿园毕业典礼后兴奋地说：“毕业啦！以后不用读书了！”另一位用户“一只西瓜”对此进行了夸张的回应，使用了非常长的“哈哈哈”来表达自己的笑声。",
+    "title": "幼儿园毕业不用读书",
+    "caption": "邻居家小孩幼儿园毕业兴高采烈宣布'毕业啦！以后不用读书了！'——人类幼崽对人生阶段最大的误判，收获111条消息里最长的一串'哈哈哈'。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "幼儿园毕业",
+      "不用读书了",
+      "哈哈哈",
+      "小孩",
+      "聊天记录"
+    ]
   },
   {
     "id": "DT-202310-151",
@@ -5874,15 +5945,22 @@
     "fullBytes": 58858,
     "capturedAt": "2023-10-15 11:56:19",
     "sortTs": 1697342179.0,
-    "title": "《一纸病检定生死》",
-    "caption": "图片展示了一个知乎帖子的截图，内容是一篇只有两句话的小说，通过女主手里的病检报告和男主手里的彩票形成鲜明对比，引发读者思考。",
+    "title": "两句话小说天花板",
+    "caption": "'我们分手吧。'她捏着病检报告；'好。'他捏着刚中大奖的彩票。四十二个字，分手、绝症、暴富、释怀全齐，评论区还在为'报告到底是谁的'吵出第二部。",
     "material": "电子包浆 JPG 图像",
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "知乎",
+      "两句话小说",
+      "病检报告",
+      "彩票",
+      "反转"
+    ]
   },
   {
     "id": "DT-202310-152",
@@ -5905,8 +5983,8 @@
     "fullBytes": 63286,
     "capturedAt": "2023-10-15 12:05:32",
     "sortTs": 1697342732.0,
-    "title": "审查制度与动漫创作",
-    "caption": "图片展示了一个动漫角色的截图，并配有文字讨论了审查制度和动漫制作之间的关系。有人提到放企业宣传广告已经很不错了，还有人表示不需要大会员就可以观看，这被认为是天才般的决策。同时，提到了lex改变番剧和mygo再次回归的情况。",
+    "title": "先审后播的破局广告",
+    "caption": "《高达创战元宇宙》整季打包过审一次放完，转发链狂欢：'放企业宣传广告而已''还省了大会员''官方上传就不用先审后播了罢'——lex改变了番剧，mygo又改回来了。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
@@ -5922,7 +6000,14 @@
       "matchedKeywords": [
         "mygo"
       ]
-    }
+    },
+    "keywords": [
+      "高达创战元宇宙",
+      "B站",
+      "先审后播",
+      "LexBurner",
+      "MyGO"
+    ]
   },
   {
     "id": "DT-202310-153",
@@ -5945,15 +6030,22 @@
     "fullBytes": 42574,
     "capturedAt": "2023-10-15 14:31:55",
     "sortTs": 1697351515.0,
-    "title": "物理学中的规则类怪谈",
-    "caption": "一张关于量子力学和光学中悖论的图片，内容幽默地探讨了光的本质以及观测对现实的影响。",
+    "title": "双缝实验规则怪谈",
+    "caption": "知乎把双缝实验写成规则类怪谈：光既是粒子又是现象，你决定观测哪条性质；'发现条纹多于两道请勿慌张，重新观察仍是两道'——热评盖章：规则怪谈都是编的，这是真的。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "规则怪谈",
+      "双缝实验",
+      "量子力学",
+      "知乎",
+      "波粒二象性"
+    ]
   },
   {
     "id": "DT-202310-154",
@@ -5976,15 +6068,22 @@
     "fullBytes": 25556,
     "capturedAt": "2023-10-15 19:04:26",
     "sortTs": 1697367866.0,
-    "title": "叛逆的物语与《魔法少女小圆》",
-    "caption": "图片中展示了一段文字，内容为“有个猜想，不一定对 叛逆的物语是不是也可以叫《魔法少女小圆-逆袭的吼姆拉》”，这段文字通过将两个看似不相关的作品进行联想，创造了一种幽默和有趣的对比。",
+    "title": "逆袭的吼姆拉考据",
+    "caption": "剧场版《魔法少女小圆：叛逆的物语》里晓美焰成魔逆天改命，网友一拍大腿：这不就是《逆袭的吼姆拉》？高达粉的命名法式被强行通融，爽感与错位齐飞。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "叛逆的物语",
+      "魔法少女小圆",
+      "晓美焰",
+      "逆袭的夏亚",
+      "玩梗"
+    ]
   },
   {
     "id": "DT-202310-155",
@@ -6007,8 +6106,8 @@
     "fullBytes": 52492,
     "capturedAt": "2023-10-16 10:20:03",
     "sortTs": 1697422803.0,
-    "title": "魂系游戏的定义与分类",
-    "caption": "这幅图通过幽默的方式解释了什么是魂系游戏，分为保守派、中立派和自由派，并列举了一些典型的魂系游戏作品。",
+    "title": "魂系定义光谱九宫格",
+    "caption": "从'名字必须叫黑暗之魂'的保守派到'够痛苦就算魂'的自由派，魂系定义吵成光谱，制作派再添一刀：必须宫崎英高、谁做无所谓、乃至掏出高等数学教材——论痛苦，谁敌得过高数。",
     "material": "电子包浆 JPG 图像",
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
@@ -6027,7 +6126,14 @@
         "魂系",
         "英高"
       ]
-    }
+    },
+    "keywords": [
+      "魂系游戏",
+      "宫崎英高",
+      "黑暗之魂",
+      "高等数学",
+      "九宫格"
+    ]
   },
   {
     "id": "DT-202310-156",
@@ -6050,15 +6156,22 @@
     "fullBytes": 32876,
     "capturedAt": "2023-10-16 10:21:40",
     "sortTs": 1697422900.0,
-    "title": "2023年某次聚会",
-    "caption": "图片中展示了一个穿着黑色T恤和白色裤子的男子站在一张摆满酒瓶的桌子前，他的表情看起来有些严肃。桌子上散落着各种饮料瓶子和一些餐具，背景中有几个人坐在沙发上。",
+    "title": "酒桌中央的立桌战神",
+    "caption": "宴席高潮，黑衣大哥纹丝不动站上摆满啤酒瓶的圆桌，握拳亮相，一桌宾客举杯仰望——圆桌骑士的终极形态：字面意思站在桌上。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "站上桌子",
+      "酒桌",
+      "宴席",
+      "大哥",
+      "战神"
+    ]
   },
   {
     "id": "DT-202310-157",
@@ -6081,15 +6194,24 @@
     "fullBytes": 31774,
     "capturedAt": "2023-10-16 10:21:41",
     "sortTs": 1697422901.0,
-    "title": "红光下的神秘聚会",
-    "caption": "画面中展示了一个昏暗的场景，中心是一位穿着红色连衣裙的女性形象，她站在一张桌子前，桌子上摆放着各种物品。周围有几个人坐在桌旁，似乎在观看或参与某种活动。整个场景给人一种神秘和复古的感觉。",
+    "title": "红魔馆晚餐会助兴",
+    "caption": "红魔馆晚宴正酣，芙兰朵露站上长桌中央起舞，烛台高悬、宾客环桌，红光把整张桌子染成她裙摆的颜色——站在桌上这件事，这家从来没人敢拦。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2rqmhp"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "东方Project",
+      "芙兰朵露",
+      "红魔馆",
+      "同人动画",
+      "宴会"
+    ]
   },
   {
     "id": "DT-202310-158",
@@ -6112,15 +6234,24 @@
     "fullBytes": 68102,
     "capturedAt": "2023-10-16 10:21:43",
     "sortTs": 1697422903.0,
-    "title": "弔图博物馆 - 玩家自绘",
-    "caption": "这幅图片展示了一个游戏场景，其中一位玩家绘制了多个卡通形象。这些形象包括一个穿着红色裙子的女性角色和几个小动物或机器人。背景似乎是在一个室内环境中。",
+    "title": "给大哥手绘芙兰全套",
+    "caption": "同一张站桌照片被信手涂鸦：大哥凭空长出白帽金发与红裙，握拳变成登场姿势，身侧两位宾客也被点成坐席神主——一步到位的定点改造，酒瓶宴席秒变红魔馆。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2rqmhp"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "P图",
+      "涂鸦",
+      "芙兰朵露",
+      "红魔馆",
+      "站桌"
+    ]
   },
   {
     "id": "DT-202310-159",
@@ -6143,15 +6274,22 @@
     "fullBytes": 57850,
     "capturedAt": "2023-10-16 13:36:54",
     "sortTs": 1697434614.0,
-    "title": "",
-    "caption": "",
+    "title": "金斧银斧的男娘轮回",
+    "caption": "伊索寓言'金斧头银斧头'的诚实话筒考验，被改写成男娘与扶她女神围绕大小的谎言循环：撒谎装大反被撅，女神添油加醋互不相让，结尾还煞有介事挂上日文同人大标题。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "金斧头银斧头",
+      "寓言改编",
+      "男娘",
+      "贴吧",
+      "二创"
+    ]
   },
   {
     "id": "DT-202310-160",
@@ -6174,15 +6312,22 @@
     "fullBytes": 75208,
     "capturedAt": "2023-10-16 13:37:11",
     "sortTs": 1697434631.0,
-    "title": "学校洗衣房惊现神奇洗衣术",
-    "caption": "图片展示了一台滚筒洗衣机，门被打开后可以看到里面不仅装满了衣物，还有一个内桶也一同被放入其中进行清洗。这种操作方式让人忍俊不禁，同时也反映了新生们的创意与幽默感。",
+    "title": "不带桶还滚啥",
+    "caption": "与前者同源的完整帖：新生把连桶带衣整只塞进滚筒洗衣机，本吧神回复一锤定音——'滚筒洗衣机不带桶还滚啥'。楼主还在心疼内裤，评论区已经开始给洗衣机讲道理。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "洗衣房",
+      "滚筒洗衣机",
+      "神回复",
+      "贴吧",
+      "新生"
+    ]
   },
   {
     "id": "DT-202310-161",
@@ -6205,15 +6350,22 @@
     "fullBytes": 78130,
     "capturedAt": "2023-10-16 17:45:56",
     "sortTs": 1697449556.0,
-    "title": "寻找真正的中国人",
-    "caption": "这幅图片展示了四个不同的人物形象，每个都带有鲜明的标签和表情。左上角是一位白发老人，身着黑色西装，背景是深色的，他似乎在讲述一个故事：“其实我早就不是一个中国人了”。右上角是一位身穿红色运动服的女性运动员，她张开双臂，背后是白色的天空，她的衣服上有“BEIJING 2022”的字样，以及五环标志和中国国旗。左下角是一位年轻男子，穿着黑色的衣服，他的眼神坚定而",
+    "title": "从下图中找出中国人",
+    "caption": "考题四选一：马克思扮演者自述'其实我早就是一个中国人了'，谷爱凌披旗夺冠，外国博主感叹中国厉害，鸿星尔克小哥请求划走不爱国的人——身份错位大赏，标准答案：都对，又都不像。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "当马克思遇见孔夫子",
+      "谷爱凌",
+      "鸿星尔克",
+      "爱国梗",
+      "找出中国人"
+    ]
   },
   {
     "id": "DT-202310-162",
@@ -6236,15 +6388,24 @@
     "fullBytes": 101118,
     "capturedAt": "2023-10-17 08:17:31",
     "sortTs": 1697501851.0,
-    "title": "坦克上的小女孩",
-    "caption": "这幅画描绘了一个穿着绿色裙子和红色帽子的女孩站在一辆旧式坦克上，背景是蓝天白云和一只飞翔的小鸟。这种场景可能是在讽刺战争与和平的主题，或者是对历史遗迹的一种幽默表现。",
+    "title": "门番队防空坦克上岗",
+    "caption": "红魔馆门番队喜提德式坦克：红美铃立于写有'紅魔館門番隊'的炮塔遥指长空，天上魔理沙拖着螺旋云逃之夭夭——防火防盗防黑白魔法使，门卫编制终于机械化。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2rqmhp"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "东方Project",
+      "红美铃",
+      "魔理沙",
+      "红魔馆门番队",
+      "坦克"
+    ]
   },
   {
     "id": "DT-202310-163",
@@ -6267,15 +6428,22 @@
     "fullBytes": 144002,
     "capturedAt": "2023-10-17 08:22:16",
     "sortTs": 1697502136.0,
-    "title": "",
-    "caption": "",
+    "title": "当大西王遇见波尔布特",
+    "caption": "理论片海报模板再出续作：屠蜀的大西王张献忠对坐红色高棉头目波尔布特，'系统阐述图图的电视理论片'，出品方'成都西王府宣传部'、承制'柬埔寨金边'，黑历史的跨时空会讲工整得瘆人。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "张献忠",
+      "波尔布特",
+      "当马克思遇见孔夫子",
+      "恶搞海报",
+      "黑色幽默"
+    ]
   },
   {
     "id": "DT-202310-164",
@@ -6298,15 +6466,22 @@
     "fullBytes": 48584,
     "capturedAt": "2023-10-17 08:26:57",
     "sortTs": 1697502417.0,
-    "title": "手机屏幕上的热搜话题",
-    "caption": "图片展示了一个手机屏幕截图，上面列出了多个热搜话题和它们的阅读量。这些话题包括“警报主页”、“加购游戏号母婴课”、“群员提醒要求开车 请管理员上门取药”等，每个话题后面都有一个数字表示其热度。",
+    "title": "热搜榜上的开车惨案",
+    "caption": "B站热搜惨遭P图：'群员频繁要求开车 遭管理员上门砍死'高居第三，后续'已死群员三更托梦 管理继续开车'杀回榜首——从生到死，开车的执念连阎王都拦不住。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "热搜榜",
+      "P图",
+      "开车",
+      "管理员",
+      "托梦"
+    ]
   },
   {
     "id": "DT-202310-165",
@@ -6329,15 +6504,22 @@
     "fullBytes": 111358,
     "capturedAt": "2023-10-17 08:40:47",
     "sortTs": 1697503247.0,
-    "title": "手机聊天界面中的可爱卡通表情包",
-    "caption": "图片展示了一个手机聊天界面的截图，其中包含了多个可爱的卡通形象作为表情包。这些表情包似乎来自某个动画或游戏系列，每个表情都有不同的动作和表情，非常有趣。",
+    "title": "夸人可爱的当场翻车",
+    "caption": "嘴上夸'和你聊天感觉你好可爱，比那些只会发死猫的男生好多了'，镜头往下一拉：表情面板一整屏全是同款猫耳小娘——五十步笑百步，猫密度反而更胜一筹。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "聊天记录",
+      "表情包",
+      "猫耳",
+      "夸人",
+      "反差"
+    ]
   },
   {
     "id": "DT-202310-166",
@@ -6360,15 +6542,22 @@
     "fullBytes": 42054,
     "capturedAt": "2023-10-17 21:24:37",
     "sortTs": 1697549077.0,
-    "title": "月薪与月份天数的关系",
-    "caption": "图片中的人物似乎在思考关于月薪和月份天数之间的关系。他提出了一个有趣的假设：如果他所在的月份有90天而不是通常的30天，那么他的月薪将会是9000元。这个想法既有趣又富有想象力，因为它颠覆了我们对工资和时间的常规理解。",
+    "title": "月薪天数换算公式",
+    "caption": "Roll Safe指头点太阳穴智慧脸配上神级算术：月薪三千只因一个月只有30天，若一个月有90天月薪将高达9000——按天计薪的数学天才，建议直接去财务部上任。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "Roll Safe",
+      "月薪",
+      "智商梗",
+      "梗图",
+      "打工人"
+    ]
   },
   {
     "id": "DT-202310-167",
@@ -6391,15 +6580,22 @@
     "fullBytes": 30846,
     "capturedAt": "2023-10-18 07:51:59",
     "sortTs": 1697586719.0,
-    "title": "成都冒菜始于清末明初",
-    "caption": "图片展示了一个橙色背景的广告牌，上面写着“成都冒菜”和“始于清末明初”，旁边还有英文翻译“DAO COOKING”。广告牌的设计简洁明了，以白色字体在橙色背景下显得格外醒目。",
+    "title": "清末明初改写国史",
+    "caption": "冒菜店招牌'始于清末明初'一字之差，民初变明初，硬生生让大明国祚续到清末——月厨当场联想'郑成功赢了圣杯战争后：反清复明大成功'，一锅冒菜改写了中国史。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "成都冒菜",
+      "清末民初",
+      "反清复明",
+      "错别字",
+      "玩梗"
+    ]
   },
   {
     "id": "DT-202310-168",
@@ -6422,15 +6618,23 @@
     "fullBytes": 19494,
     "capturedAt": "2023-10-18 09:17:57",
     "sortTs": 1697591877.0,
-    "title": "禁言通知",
-    "caption": "图片展示了一个聊天界面中的禁言通知，用户被管理员禁言了10分钟，原因是发送了三个重复的广告信息。",
+    "title": "缺德三巨头神龟出道",
+    "caption": "忍者神龟logo模板收录缺德名场面三巨头：被腰斩的'五杀悟'、掉了头的'巴麻美'、拦腰而断的'芙兰达'，三连发进群直接喜提管理员禁言10分钟——梗太缺德，判得也不冤。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "忍者神龟logo",
+      "五条悟",
+      "巴麻美",
+      "芙兰达",
+      "缺德梗",
+      "禁言"
+    ]
   },
   {
     "id": "DT-202310-169",
