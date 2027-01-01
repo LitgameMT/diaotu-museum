@@ -20,20 +20,21 @@
     "fullBytes": 38108,
     "capturedAt": "2023-11-01 13:40:19",
     "sortTs": 1698817219.0,
-    "title": "操场上的二次元邂逅",
-    "caption": "一位网友在操场上偶遇了一个初音未来的痛包，试图与她搭讪，结果因为不了解痛包的主题而闹出了尴尬的误会。",
+    "title": "米库称呼风波",
+    "caption": "操场偶遇初音未来痛包，夸一句“好可爱的米库”换来“这是初音未来，懂不懂啊死现充”；称呼不标准直接被逐出同好圈。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [
-      "EV-IP-MYGO"
-    ],
+    "eventIds": [],
     "isTreasure": false,
     "aiDraft": null,
     "keywords": [
       "初音未来",
-      "痛包"
+      "痛包",
+      "米库",
+      "死现充",
+      "操场搭话"
     ]
   },
   {
@@ -57,15 +58,22 @@
     "fullBytes": 79026,
     "capturedAt": "2023-11-01 13:41:50",
     "sortTs": 1698817310.0,
-    "title": "实验室新手",
-    "caption": "图片展示了一个人在实验室中因为操作失误而导致的两种不同后果。上方的场景显示了一个穿着白色实验服和口罩的人正在检查一个装有蓝色液体的试管，他似乎在进行某种化学实验或测试。下方的场景则描绘了另一个年轻人，他的表情显得非常痛苦，因为他可能刚刚发生了意外。",
+    "title": "实验精度滑坡",
+    "caption": "实验刚开始为0.1毫升误差重做，临近截止却“大约10毫升，搞里头”；大学实验室的严谨与糊弄被时间一刀切开。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "实验室",
+      "0.1ml",
+      "10ml",
+      "赶ddl",
+      "大学生"
+    ]
   },
   {
     "id": "DT-202311-003",
@@ -88,15 +96,22 @@
     "fullBytes": 68694,
     "capturedAt": "2023-11-01 14:06:17",
     "sortTs": 1698818777.0,
-    "title": "跨越界限的餐桌",
-    "caption": "一对夫妻因文化差异在家庭聚餐中感受到隔阂，幽默地描绘了他们之间的社会屏障。",
+    "title": "体制内的上坐",
+    "caption": "婚宴座次按身份重排：妻子因“体制内”被请去主桌，丈夫因未育只能坐小孩桌；一句“上坐”把夫妻划进两个世界。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "体制内",
+      "上坐",
+      "孔孟故里",
+      "家族聚餐",
+      "两个世界"
+    ]
   },
   {
     "id": "DT-202311-004",
@@ -119,15 +134,22 @@
     "fullBytes": 119706,
     "capturedAt": "2023-11-01 18:06:47",
     "sortTs": 1698833207.0,
-    "title": "水晶球的秘密",
-    "caption": "一位女士提醒购买水晶球的人要小心阳光照射，避免火灾，这让人联想到保护水晶球的重要性。",
+    "title": "水晶球防火课",
+    "caption": "卖家神秘叮嘱遮住水晶球，买家以为是灵异禁忌，实则怕阳光聚光点燃屋子；玄学包装下藏着一条防火常识。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "水晶球",
+      "聚光",
+      "防火",
+      "灵异误会",
+      "阳光"
+    ]
   },
   {
     "id": "DT-202311-005",
@@ -150,8 +172,8 @@
     "fullBytes": 45292,
     "capturedAt": "2023-11-01 18:06:56",
     "sortTs": 1698833216.0,
-    "title": "《原神》中的幽默对话",
-    "caption": "在游戏《原神》中，普拉纳士兵表示奴隶买卖已被禁止，取而代之的是人才市场的出现。",
+    "title": "奴隶市场改名",
+    "caption": "须弥沙漠的普拉纳士兵说奴隶买卖已被禁、此处改称人才市场；游戏台词只换一个词，就把劳资关系戳成黑色幽默。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
@@ -160,7 +182,14 @@
       "EV-IP-GENSHIN"
     ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "原神",
+      "普拉纳士兵",
+      "人才市场",
+      "奴隶买卖",
+      "职场讽刺"
+    ]
   },
   {
     "id": "DT-202311-006",
@@ -183,15 +212,22 @@
     "fullBytes": 74914,
     "capturedAt": "2023-11-02 09:49:39",
     "sortTs": 1698889779.0,
-    "title": "2023年秋招焦虑症",
-    "caption": "图片展示了一个社交媒体平台上的帖子，内容是一位用户分享了自己在准备秋招过程中因为频繁使用某款游戏而影响工作效率和生活的困扰。他提到自己在工作日的午休时间以及周末都在玩游戏，导致自己的专注力和耐心下降，甚至影响到他在团队中的表现。他感到非常焦虑，不知道如何调整自己的状态来应对即将到来的招聘季。",
+    "title": "合租后的瞄准",
+    "caption": "暑假实习与女友合租后，午休周末只惦记亲密相处，打CSGO时反应变迟钝；发帖求调理，楼下只甩来“参考文献”。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "暑假实习",
+      "合租",
+      "CSGO",
+      "参考文献",
+      "注意力"
+    ]
   },
   {
     "id": "DT-202311-007",
@@ -214,15 +250,22 @@
     "fullBytes": 52536,
     "capturedAt": "2023-11-02 12:45:08",
     "sortTs": 1698900308.0,
-    "title": "最狠不过的搞笑合集",
-    "caption": "画面中展示了一位穿着黑色衬衫的男子，他的表情看起来有些严肃。图片上方的字幕写着“最狠不过的搞笑合集”，下方则有一段对话：“父母：你没出息 我：没关系，大家都没除夕”。这段对话似乎是在调侃某种社会现象或文化习惯。",
+    "title": "没除夕的安慰",
+    "caption": "把“没出息”改写成“没除夕”，拿农历新年的时间差给自己开脱：春节未到，人人暂时都没出息。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "谐音梗",
+      "没出息",
+      "除夕",
+      "破防",
+      "时事"
+    ]
   },
   {
     "id": "DT-202311-008",
@@ -245,8 +288,8 @@
     "fullBytes": 46384,
     "capturedAt": "2023-11-02 12:58:37",
     "sortTs": 1698901117.0,
-    "title": "魔幻手机中的红衣少女",
-    "caption": "图片中展示了一位穿着红色服装的女性角色，她的表情看起来有些惊讶或困惑。背景模糊不清，但似乎是在户外环境中。图片右上角有蓝色的文字“魔幻手机”，可能是该角色的名字或者她所属的作品名称。",
+    "title": "动漫高手劝学",
+    "caption": "《魔幻手机》里的傻妞一本正经劝人把儿女私情放一边、先练成动漫高手；2008年科幻剧台词意外成了二次元劝学。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
@@ -255,7 +298,11 @@
     "isTreasure": false,
     "aiDraft": null,
     "keywords": [
-      "魔幻手机"
+      "魔幻手机",
+      "傻妞",
+      "动漫高手",
+      "儿女私情",
+      "舒畅"
     ]
   },
   {
@@ -279,15 +326,22 @@
     "fullBytes": 57044,
     "capturedAt": "2023-11-02 16:40:37",
     "sortTs": 1698914437.0,
-    "title": "药娘 starter pack",
-    "caption": "图片展示了一个“中国药娘starterpack”，包括身高超过1.75米、一个卡通形象玩偶、一张表情包、一张贴纸等物品。其中一些物品带有特定的标签和说明，例如'INFP-T'、'bilibili'、'已确诊抑郁症/焦虑症/人格障碍QAQ'等。",
+    "title": "机科专精初始包",
+    "caption": "“中国药娘starterpack”把高个子、猫娘玩偶、B站GitHub、INFP-T与抑郁标签打包；帖子追问“为什么都是机科专精”，把圈层画像做成自嘲清单。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "药娘",
+      "starterpack",
+      "机科专精",
+      "INFP-T",
+      "跨性别"
+    ]
   },
   {
     "id": "DT-202311-010",
@@ -310,15 +364,13 @@
     "fullBytes": 25534,
     "capturedAt": "2023-11-03 18:43:12",
     "sortTs": 1699008192.0,
-    "title": "被牢大包围",
-    "caption": "图片展示了六位年轻人在不同的场景中自拍，他们的表情各异，有的微笑，有的严肃。其中一位穿着印有“2U”标志的衣服，另一位则穿着红色T恤上写着“RED TEARS”。下方配文“完蛋！我被牢大包围了”，暗示了一种被困或被包围的感觉。",
+    "title": "六重牢大包围",
+    "caption": "“牢大”是科比的黑梗称呼，六张滤镜自拍拼成包围网；地狱笑话把篮球偶像抽象化，再配一句“完蛋”假装被追杀。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [
-      "EV-EVT-SPORTS"
-    ],
+    "eventIds": [],
     "isTreasure": false,
     "aiDraft": {
       "suggestedTitle": "",
@@ -327,7 +379,14 @@
       "matchedKeywords": [
         "牢大"
       ]
-    }
+    },
+    "keywords": [
+      "牢大",
+      "科比",
+      "地狱笑话",
+      "抽象梗",
+      "包围"
+    ]
   },
   {
     "id": "DT-202311-011",
@@ -350,15 +409,22 @@
     "fullBytes": 18972,
     "capturedAt": "2023-11-04 10:35:45",
     "sortTs": 1699065345.0,
-    "title": "职场小尴尬",
-    "caption": "图片展示了一个在社交媒体平台上发布的帖子，内容是关于一个人在出差时被老板忘记名字而只能用微信名称呼的趣事。配图为动漫风格的女生头像和聊天记录截图。",
+    "title": "老板的微信名",
+    "caption": "和老板出差时，对方忘了备注只能照微信名喊“调月莉音，到车站了吗”；二次元网名撞进职场，本人尴尬到直接挂断。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "蔚蓝档案",
+      "调月莉音",
+      "微信名",
+      "老板",
+      "出差"
+    ]
   },
   {
     "id": "DT-202311-012",
@@ -381,15 +447,22 @@
     "fullBytes": 32446,
     "capturedAt": "2023-11-05 10:21:49",
     "sortTs": 1699150909.0,
-    "title": "哥谭迷雾",
-    "caption": "图片中展示了一个穿着蝙蝠侠服装的人，背景是黑暗的。配文提到哥谭市的人们可能无法辨认出布鲁斯·韦恩（Batman），这让人联想到在混乱的环境中，即使是英雄也可能被忽视或误解。",
+    "title": "面具下的柯洁",
+    "caption": "戴上面具后，连熟人也没认出直播里的柯洁；网友借蝙蝠侠“哥谭人认不出布鲁斯”的老梗，给认脸失败找了个体面借口。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "柯洁",
+      "蝙蝠侠",
+      "哥谭",
+      "布鲁斯",
+      "认脸"
+    ]
   },
   {
     "id": "DT-202311-013",
@@ -412,15 +485,22 @@
     "fullBytes": 65160,
     "capturedAt": "2023-11-05 12:28:32",
     "sortTs": 1699158512.0,
-    "title": "包子的意外惊喜",
-    "caption": "图片展示了一个轻松幽默的场景，一个人在包子店吃早餐时，将手指插入包子中，结果引起了周围人的惊慌。",
+    "title": "包子里的手指",
+    "caption": "男友闲到把手指从包子底戳出，冲女友喊“包子里有手指头”；整店食客瞬间起立，恶作剧演成食品安全事故。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "包子",
+      "恶作剧",
+      "手指头",
+      "包子店",
+      "食安惊魂"
+    ]
   },
   {
     "id": "DT-202311-014",
@@ -443,15 +523,22 @@
     "fullBytes": 57274,
     "capturedAt": "2023-11-05 12:30:23",
     "sortTs": 1699158623.0,
-    "title": "白子的庄重承诺",
-    "caption": "图片展示了一段对话，其中白子在聊天中使用了幽默的表达方式来传达自己的意思。他首先表示自己在阿拜多斯等待老师，然后通过一系列的双关语表达了自己的态度和行为不受他人影响。",
+    "title": "白子的不等号",
+    "caption": "白子用一串“≠”把邀请、同意、动手、逃跑逐项拆开，最后丢出“老师不享受≠我不享受”；冷面角色突然玩起逻辑鬼才。",
     "material": "电子包浆 JPG 图像",
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "蔚蓝档案",
+      "砂狼白子",
+      "阿拜多斯",
+      "不等号",
+      "老师"
+    ]
   },
   {
     "id": "DT-202311-015",
@@ -474,15 +561,22 @@
     "fullBytes": 28392,
     "capturedAt": "2023-11-05 12:34:58",
     "sortTs": 1699158898.0,
-    "title": "寻找治疗多动症的最佳方案",
-    "caption": "图片中展示了一位身穿白色医生服的男性，他微笑着伸出双手，似乎在介绍或推荐某种治疗方法。他的胸前挂着听诊器，显得专业而亲切。背景是白色的，突出了医生的形象。图片下方有一段文字：“我们终于找到了治疗多动症的最好方案”，旁边还有一个手机应用的广告图标，提示用户可以通过摇一摇或点击图标跳转到第三方应用。",
+    "title": "摇一摇治疗方案",
+    "caption": "医生宣布找到多动症最佳方案，手里托着的却是“摇一摇跳转第三方”广告；最烦人的诱导跳转被反讽成治疗方案。",
     "material": "电子包浆 JPG 图像",
     "condition": "包浆浓厚，历经多次转发",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "多动症",
+      "摇一摇",
+      "广告跳转",
+      "处方",
+      "医生"
+    ]
   },
   {
     "id": "DT-202311-016",
@@ -505,15 +599,22 @@
     "fullBytes": 56068,
     "capturedAt": "2023-11-05 12:35:29",
     "sortTs": 1699158929.0,
-    "title": "使用濒危植物覆盖",
-    "caption": "图片中展示了一位穿着蓝色工装裤和白色衬衫的人正在种植植物，同时配有文字说明提到在埋葬尸体时应使用濒危植物进行覆盖，因为挖掘这些植物是违法的。这个场景结合了严肃的话题和轻松的园艺建议，形成了一种幽默的效果。",
+    "title": "濒危植物掩埋",
+    "caption": "园艺贴士一本正经地教人埋尸体后用濒危植物覆盖，理由竟是挖它们违法；犯罪提示被包装成环保常识，冷得发黑。",
     "material": "电子包浆 JPG 图像",
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "濒危植物",
+      "埋尸体",
+      "园艺技巧",
+      "违法",
+      "黑色幽默"
+    ]
   },
   {
     "id": "DT-202311-017",
@@ -536,15 +637,22 @@
     "fullBytes": 27088,
     "capturedAt": "2023-11-05 12:35:40",
     "sortTs": 1699158940.0,
-    "title": "少女三楼娇呼丢死人",
-    "caption": "图片展示了一个社交媒体评论截图，内容为“喂？那个猫 少女在三楼窗户娇羞的喊了一声 丢死人了 然后从窗户丢下一具尸体”，日期标注为10月13日，地点是福建，获得了99000个点赞和8673条回复。",
+    "title": "丢死人的实义",
+    "caption": "少女娇羞喊“丢死人了”，紧接着真从三楼扔下一具尸体；口头禅被按字面执行，评论区秒变刑案现场。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "丢死人",
+      "字面梗",
+      "三楼",
+      "尸体",
+      "评论区"
+    ]
   },
   {
     "id": "DT-202311-018",
@@ -567,15 +675,24 @@
     "fullBytes": 119342,
     "capturedAt": "2023-11-05 12:53:12",
     "sortTs": 1699159992.0,
-    "title": "东方语文小课堂",
-    "caption": "这幅图片展示了六个动漫风格的女性角色，每个角色下方都有对应的中文短语。这些短语都是中国成语或者诗句，通过将这些短语与角色的表情和姿态相结合，创造了一种幽默的效果。",
+    "title": "东方语文课堂",
+    "caption": "六位东方角色配上成语式标题，名字、人设与词义暗中打双关；“东方语文小课堂”把幻想乡人物做成一道语文谜题。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2rqmhp"
+    ],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "东方project",
+      "上白泽慧音",
+      "成语双关",
+      "角色梗",
+      "语文小课堂"
+    ]
   },
   {
     "id": "DT-202311-019",
@@ -598,8 +715,8 @@
     "fullBytes": 31334,
     "capturedAt": "2023-11-05 18:24:34",
     "sortTs": 1699179874.0,
-    "title": "高考压力",
-    "caption": "图片中展示了一位穿着蓝色衬衫的男士，背景模糊不清。上方有一段文字“老师说：‘多考一分，干掉千人’ 高考状元”，这段话反映了高考竞争激烈的情况，暗示了高分的重要性以及取得状元的难度。",
+    "title": "状元的冷脸答卷",
+    "caption": "老师喊“多考一分干掉千人”，配的却是《潜伏》吴敬中端坐的冷脸；状元的满分答法，是把竞争口号直接升级成肃杀气场。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
@@ -615,7 +732,14 @@
       "matchedKeywords": [
         "高考"
       ]
-    }
+    },
+    "keywords": [
+      "高考",
+      "多考一分",
+      "潜伏",
+      "吴敬中",
+      "高考状元"
+    ]
   },
   {
     "id": "DT-202311-020",
@@ -638,15 +762,22 @@
     "fullBytes": 108368,
     "capturedAt": "2023-11-07 10:54:24",
     "sortTs": 1699325664.0,
-    "title": "请...请和我交往...前辈！",
-    "caption": "图片中展示了一个动漫风格的玩偶站在商店门口，手里拿着一堆玩具盒。这些盒子上有各种动漫角色的图案和文字说明。背景是一家店铺，店内陈列着更多的商品。",
+    "title": "高达模型告白",
+    "caption": "猫耳女仆抱着三盒高达模型羞涩告白，台词还是标准的“请和我交往，前辈”；模型先当聘礼，二次元浪漫分量十足。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "猫耳女仆",
+      "高达模型",
+      "前辈告白",
+      "秋叶原",
+      "二次元浪漫"
+    ]
   },
   {
     "id": "DT-202311-021",
@@ -669,15 +800,22 @@
     "fullBytes": 47496,
     "capturedAt": "2023-11-07 13:14:37",
     "sortTs": 1699334077.0,
-    "title": "欢迎新成员",
-    "caption": "图片展示了《玩具总动员》中的多个动画角色围成一圈，似乎在欢迎一位新的白色机器人加入他们的行列。",
+    "title": "音箱玩具入伙",
+    "caption": "胡迪向玩具们介绍安迪妈妈的新物件：一只智能音箱被当成新玩具入伙；语音助手混进《玩具总动员》，辈分瞬间升到家长级。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "玩具总动员",
+      "胡迪",
+      "智能音箱",
+      "安迪妈妈",
+      "新成员"
+    ]
   },
   {
     "id": "DT-202311-022",
@@ -700,18 +838,23 @@
     "fullBytes": 58976,
     "capturedAt": "2023-11-07 14:48:55",
     "sortTs": 1699339735.0,
-    "title": "转转FUMO商品评价",
-    "caption": "用户对转转平台购买的动漫手办给出五星好评，但随后在65天后的追评中提到一系列不幸事件，包括游戏保底失败、电子产品损坏等，暗示这些事件可能与购买的手办有关。",
+    "title": "转转厄运玩偶",
+    "caption": "五星好评后追评：转转买的键山雏FUMO太“真”，抽卡歪到300保底、耳机手机接连坏；厄运神玩偶把二设诅咒落实成购物事故。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2rqmhp"
+    ],
     "isTreasure": false,
     "aiDraft": null,
     "keywords": [
       "转转",
-      "FUMO"
+      "FUMO",
+      "键山雏",
+      "厄运",
+      "300保底"
     ]
   },
   {
@@ -735,15 +878,22 @@
     "fullBytes": 137168,
     "capturedAt": "2023-11-07 14:51:30",
     "sortTs": 1699339890.0,
-    "title": "严肃通知中的幽默转折",
-    "caption": "图片展示了一份关于教师心理培训的通知，其中包含了严肃的内容和幽默的细节，例如不参加培训罚款200元以及要求提交手写的培训心得体会。",
+    "title": "周末心理培训",
+    "caption": "郑州23岁女教师遗书痛陈非教学负担，首个周末多地就安排心理讲座：签到缺席罚200、还得手写心得；用考勤处理心理困境，讽刺感扑面而来。",
     "material": "电子包浆 JPG 图像",
     "condition": "清晰完好，如初见般鲜活",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "教师心理培训",
+      "23岁女教师",
+      "周末签到",
+      "扣200",
+      "手写心得"
+    ]
   },
   {
     "id": "DT-202311-024",
@@ -766,15 +916,22 @@
     "fullBytes": 83292,
     "capturedAt": "2023-11-07 15:03:53",
     "sortTs": 1699340633.0,
-    "title": "2023年11月，幽默的省钱建议",
-    "caption": "图片中展示了一位男士在谈论如何通过节省购买电脑部件的钱来投资一段美好的恋情，这种说法既有趣又富有哲理。",
+    "title": "省下预算恋爱",
+    "caption": "装机预算全部砍掉，拿去谈一场恋爱，最后只收获一句“打水漂”；硬件至少还能点亮，感情投入连报错都没有。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "装机",
+      "预算",
+      "谈恋爱",
+      "打水漂",
+      "省钱"
+    ]
   },
   {
     "id": "DT-202311-025",
@@ -797,15 +954,22 @@
     "fullBytes": 56396,
     "capturedAt": "2023-11-07 15:05:11",
     "sortTs": 1699340711.0,
-    "title": "福建高校评分大揭秘",
-    "caption": "图片展示了几个福建大学的评分和评论，其中厦门大学得分最高为9.0分，而福州大学得分最低为3.5分。这些评分反映了学生们对各自学校的看法和评价。",
+    "title": "高校评分错位",
+    "caption": "虎扑给福建高校打分：厦大9.0靠“妈妈母校”，福大3.5只因“辅导员有病”，福师大评价却是夜店见闻；评分与理由完全错位。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
     "eventIds": [],
     "isTreasure": false,
-    "aiDraft": null
+    "aiDraft": null,
+    "keywords": [
+      "虎扑评分",
+      "福建高校",
+      "厦门大学",
+      "福州大学",
+      "离谱评论"
+    ]
   },
   {
     "id": "DT-202311-026",
@@ -828,20 +992,24 @@
     "fullBytes": 67494,
     "capturedAt": "2023-11-07 15:49:13",
     "sortTs": 1699343353.0,
-    "title": "《东方》系列游戏中的灵梦与博丽灵梦",
-    "caption": "图片展示了两个动漫风格的女性角色站在墓碑前，其中一位手持食物。左侧的角色是博丽灵梦，右侧的角色是来自《东方project》系列的灵梦。背景中有“西行寺幽幽子之墓”的字样，暗示这是《东方project》中的一个场景。",
+    "title": "幽幽子墓前自助",
+    "caption": "灵梦端着餐盘到西行寺幽幽子墓前吃自助，魂魄妖梦在旁握铲；把东方角色的冥界设定拧成“墓地自助餐”的冷幽默。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [],
+    "eventIds": [
+      "EV-my2rqmhp"
+    ],
     "isTreasure": false,
     "aiDraft": null,
     "keywords": [
       "东方",
       "project",
       "灵梦",
-      "博丽灵梦"
+      "博丽灵梦",
+      "东方project",
+      "魂魄妖梦"
     ]
   },
   {
@@ -865,16 +1033,13 @@
     "fullBytes": 81520,
     "capturedAt": "2023-11-07 17:25:25",
     "sortTs": 1699349125.0,
-    "title": "日企片商S1社社长向Uzi发出“合作邀请”，引发",
-    "caption": "图片展示了一封日本知名片商S1社社长在推特上发布的公开信，内容荒谬且充满商业意图，引起了网友们的关注和讨论。",
+    "title": "千万日元邀约",
+    "caption": "NGA搬运一封荒诞公开信：自称S1社社长者向Uzi开出千万日元邀约；电竞顶流被写成成人片男主，离谱到只剩“生草”可评。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
     "seriesOrder": null,
-    "eventIds": [
-      "EV-IP-LOL",
-      "EV-EVT-SPORTS"
-    ],
+    "eventIds": [],
     "isTreasure": false,
     "aiDraft": {
       "suggestedTitle": "",
@@ -888,7 +1053,10 @@
     },
     "keywords": [
       "RNG",
-      "Uzi"
+      "Uzi",
+      "S1社",
+      "公开信",
+      "千万日元"
     ]
   },
   {
@@ -912,8 +1080,8 @@
     "fullBytes": 51704,
     "capturedAt": "2023-11-07 18:10:16",
     "sortTs": 1699351816.0,
-    "title": "翻译组不许再把派翻译成批了",
-    "caption": "图片展示了两个场景，左侧是动画《进击的巨人》中的角色艾伦和米卡莎，右侧是动画《海贼王》中的角色路飞。左边的字幕写着“那个安妮居然说‘批’狼吞虎咽”，右边的字幕写着“她已经4年没吃过批了啊”。这些字幕是对中文中“批”字的幽默用法进行了调侃。",
+    "title": "派与批的译事",
+    "caption": "《进击的巨人》亚妮吃派被字幕写成“批”，《葬送的芙莉莲》里四年没吃派也照错；同一字误译连跨两部番，严肃场景秒变双关。",
     "material": "电子包浆 JPG 图像",
     "condition": "品相端正，轻微压缩痕",
     "seriesId": null,
@@ -923,7 +1091,11 @@
     "aiDraft": null,
     "keywords": [
       "进击的巨人",
-      "海贼王"
+      "海贼王",
+      "派批错译",
+      "亚妮",
+      "葬送的芙莉莲",
+      "字幕组"
     ]
   },
   {
