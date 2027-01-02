@@ -3,6 +3,8 @@
 > **交接对象**：WorkBuddy（限免模型并行验核）  
 > **交接时间**：2026-12-31  
 > **任务目标**：完成 **2023 年全部 12 个月（共 `2,445` 张）** 的逐张真看图 + 联网考据审校 + 索引关键词补全 + 专题标签校对，合并写入馆藏数据并安全推送到 GitHub `LitgameMT/diaotu-museum`（`main` 分支）。  
+> **路径更新（2027-01-02）**：主仓库与 7 个 `diaotu-assets-*` 图库已统一迁移至 `G:\workai\diaotu\` 下（详见 `docs/workbuddy-path-migration-notice.md`）。
+
 > **安全说明**：本文档不包含任何 API Key、密码或 GitHub PAT。
 
 ---
@@ -47,17 +49,17 @@
 
 ## 三、关键路径与运行环境
 
-- **主仓库**：`G:\ai-study\diaotu-museum`（分支 `main`，远端 `https://github.com/LitgameMT/diaotu-museum.git`）
+- **主仓库**：`G:\workai\diaotu\diaotu-museum`（分支 `main`，远端 `https://github.com/LitgameMT/diaotu-museum.git`）
 - **线上站点**：`https://litgamemt.github.io/diaotu-museum/`
-- **2023 年图片仓库（本地实体图）**：`G:\ai-study\diaotu-assets-2023\`
+- **2023 年图片仓库（本地实体图）**：`G:\workai\diaotu\diaotu-assets-2023\`
   - 每条展品在 `public/data/items/2023-XX.json` 中有 `fullPath`（高清原图相对路径）与 `thumbPath`（缩略图相对路径），绝对路径拼法：
-    `G:\ai-study\diaotu-assets-2023\` + `fullPath`（若不存在则回退 `thumbPath`）
-- **OCR 缓存（已 100% 扫描完，仅作辅助线索，不可替代看原图）**：`G:\ai-study\diaotu-museum\scripts\.ai_cache\ocr\2023-XX.json`
-- **验核缓存目录**：`G:\ai-study\diaotu-museum\scripts\.ai_cache\longcat_audit\2023-XX.json`
-- **人工批注豁免文件**：`G:\ai-study\diaotu-museum\scripts\.ai_cache\manual_revisions.json`（当前 19 条）
+    `G:\workai\diaotu\diaotu-assets-2023\` + `fullPath`（若不存在则回退 `thumbPath`）
+- **OCR 缓存（已 100% 扫描完，仅作辅助线索，不可替代看原图）**：`G:\workai\diaotu\diaotu-museum\scripts\.ai_cache\ocr\2023-XX.json`
+- **验核缓存目录**：`G:\workai\diaotu\diaotu-museum\scripts\.ai_cache\longcat_audit\2023-XX.json`
+- **人工批注豁免文件**：`G:\workai\diaotu\diaotu-museum\scripts\.ai_cache\manual_revisions.json`（当前 19 条）
 - **托管 Python**：`F:\AppData\workbuddy\.workbuddy\binaries\python\envs\default\Scripts\python.exe`
-- **通用合并脚本（已内置）**：`G:\ai-study\diaotu-museum\scripts\merge_audit_results.py`
-- **本地监控看板（可选）**：`G:\ai-study\diaotu-museum\scripts\audit_dashboard.py`（默认 `http://127.0.0.1:8787/`）
+- **通用合并脚本（已内置）**：`G:\workai\diaotu\diaotu-museum\scripts\merge_audit_results.py`
+- **本地监控看板（可选）**：`G:\workai\diaotu\diaotu-museum\scripts\audit_dashboard.py`（默认 `http://127.0.0.1:8787/`）
 - **临时文件目录**：放 `%TEMP%\diaotu_2023_work\`（**绝不要**把拆帧图、裁切图、中间 `manifest/result` JSON 写进仓库目录），合并校验完毕后直接删除。
 
 ---
@@ -132,8 +134,8 @@
 
 ### Step 1：开工前同步远端
 ```powershell
-git -C G:\ai-study\diaotu-museum fetch origin main
-git -C G:\ai-study\diaotu-museum merge --no-edit origin/main
+git -C G:\workai\diaotu\diaotu-museum fetch origin main
+git -C G:\workai\diaotu\diaotu-museum merge --no-edit origin/main
 ```
 
 ### Step 2：生成 2023 年分片 Manifest 到 `%TEMP%\diaotu_2023_work\`
@@ -143,7 +145,7 @@ $py = "F:\AppData\workbuddy\.workbuddy\binaries\python\envs\default\Scripts\pyth
 import json
 from pathlib import Path
 
-ROOT = Path(r"G:\ai-study\diaotu-museum")
+ROOT = Path(r"G:\workai\diaotu\diaotu-museum")
 ASSETS = ROOT.parent / "diaotu-assets-2023"
 OCR_DIR = ROOT / "scripts" / ".ai_cache" / "ocr"
 AUDIT_DIR = ROOT / "scripts" / ".ai_cache" / "longcat_audit"
@@ -196,7 +198,7 @@ for m in range(12, 0, -1):
 ```powershell
 $py = "F:\AppData\workbuddy\.workbuddy\binaries\python\envs\default\Scripts\python.exe"
 $files = Get-ChildItem "$env:TEMP\diaotu_2023_work\result_2023-*.json" | ForEach-Object { $_.FullName }
-& $py "G:\ai-study\diaotu-museum\scripts\merge_audit_results.py" @files
+& $py "G:\workai\diaotu\diaotu-museum\scripts\merge_audit_results.py" @files
 ```
 脚本会自动完成：
 1. 写入 `scripts/.ai_cache/longcat_audit/2023-XX.json`（不覆盖已有缓存外的人工项）；
@@ -211,7 +213,7 @@ $py = "F:\AppData\workbuddy\.workbuddy\binaries\python\envs\default\Scripts\pyth
 @'
 import json
 from pathlib import Path
-ROOT = Path(r"G:\ai-study\diaotu-museum")
+ROOT = Path(r"G:\workai\diaotu\diaotu-museum")
 A = ROOT / "scripts" / ".ai_cache" / "longcat_audit"
 tot = done = kw_has = bad_meta = 0
 BANNED = ("图片展示了", "图中展示", "旧注", "已修正", "据搜索结果", "原标注")
@@ -228,11 +230,11 @@ print(f"2023 CHECK: cached={done}/{tot} ({done/tot*100:.1f}%) keywords={kw_has}/
 '@ | & $py -
 
 # 安全提交、先拉合并远端（保留热词与线上编辑）、再推送
-git -C G:\ai-study\diaotu-museum fetch origin main
-git -C G:\ai-study\diaotu-museum add public/data/items/2023-*.json public/data/events.json public/data/search-index.json
-git -C G:\ai-study\diaotu-museum commit -m "data(audit): complete 2023 full audit with vision and web verification"
-git -C G:\ai-study\diaotu-museum merge --no-edit origin/main
-git -C G:\ai-study\diaotu-museum push origin main
+git -C G:\workai\diaotu\diaotu-museum fetch origin main
+git -C G:\workai\diaotu\diaotu-museum add public/data/items/2023-*.json public/data/events.json public/data/search-index.json
+git -C G:\workai\diaotu\diaotu-museum commit -m "data(audit): complete 2023 full audit with vision and web verification"
+git -C G:\workai\diaotu\diaotu-museum merge --no-edit origin/main
+git -C G:\workai\diaotu\diaotu-museum push origin main
 ```
 
 > **若分阶段推送（推荐）**：每完成 1~3 个月就 `git add` 对应 `public/data/items/2023-XX.json public/data/events.json public/data/search-index.json` 并按上面 `commit -> fetch -> merge -> push` 流程推一次。
@@ -245,5 +247,5 @@ git -C G:\ai-study\diaotu-museum push origin main
 ## 八、给 WorkBuddy 的开场指令模板（可直接复制粘贴）
 
 ```text
-请先完整阅读 G:\ai-study\diaotu-museum\docs\audit-2023-handoff.md，严格按照其中的红线、专题白名单、考据风格、分片步骤与合并脚本，开始并行验核「弔图博物馆」2023 年全部 2,445 张图片（优先从 2023-12 往回推进；每张图务必真看原图 + 必要时联网核实 + 生成 3~6 个 keywords）。每完成 1~2 个月用 scripts/merge_audit_results.py 合并并按文档步骤 fetch/merge 后推送到 origin/main。全程不要碰热词文件、不要打印任何密钥、临时文件放 %TEMP%\diaotu_2023_work\ 并在收尾后清理。
+请先完整阅读 G:\workai\diaotu\diaotu-museum\docs\audit-2023-handoff.md，严格按照其中的红线、专题白名单、考据风格、分片步骤与合并脚本，开始并行验核「弔图博物馆」2023 年全部 2,445 张图片（优先从 2023-12 往回推进；每张图务必真看原图 + 必要时联网核实 + 生成 3~6 个 keywords）。每完成 1~2 个月用 scripts/merge_audit_results.py 合并并按文档步骤 fetch/merge 后推送到 origin/main。全程不要碰热词文件、不要打印任何密钥、临时文件放 %TEMP%\diaotu_2023_work\ 并在收尾后清理。
 ```

@@ -7,7 +7,7 @@ import react from '@vitejs/plugin-react';
 const PROJECT_ROOT = path.resolve(__dirname);
 const DATA_DIR = path.join(PROJECT_ROOT, 'public', 'data');
 const ITEMS_DIR = path.join(DATA_DIR, 'items');
-const ASSETS_PARENT = path.dirname(PROJECT_ROOT); // G:\ai-study
+const ASSETS_PARENT = path.dirname(PROJECT_ROOT); // G:\workai\diaotu
 const ARCHIVE_ROOT = 'E:\\弔图博物馆';
 const PYTHON_EXE =
   fs.existsSync('F:\\AppData\\workbuddy\\.workbuddy\\binaries\\python\\envs\\default\\Scripts\\python.exe')

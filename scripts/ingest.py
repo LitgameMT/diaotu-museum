@@ -29,7 +29,7 @@ ARCHIVE_ROOT = Path(r"E:\弔图博物馆")
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_ROOT / "public" / "data"
 ITEMS_DIR = DATA_DIR / "items"
-ASSETS_PARENT = PROJECT_ROOT.parent  # G:\ai-study
+ASSETS_PARENT = PROJECT_ROOT.parent  # G:\workai\diaotu
 
 SUPPORTED_EXTS = {".jpg", ".jpeg", ".png", ".gif", ".webp", ".heic", ".heif"}
 THUMB_MAX = 560

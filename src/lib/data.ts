@@ -15,7 +15,7 @@ export function resolveAssetUrl(config: MuseumConfig | null, year: number, relPa
   if (!relPath) return '';
   if (/^https?:\/\//i.test(relPath)) return relPath;
   const clean = relPath.replace(/^\/+/, '');
-  // 本地开发通过 Vite 中间件直接读取 G:\ai-study\diaotu-assets-{year}\ 零拷贝预览
+  // 本地开发通过 Vite 中间件直接读取 G:\workai\diaotu\diaotu-assets-{year}\ 零拷贝预览
   if (IS_DEV) {
     return `/local-assets/${year}/${clean}`;
   }
